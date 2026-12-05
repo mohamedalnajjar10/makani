@@ -8,6 +8,7 @@
     "api:openapi": "node src/openapi.mjs"
   },
   "dependencies": {
+    "@casl/ability": "^6",
     "@nestjs/core": "^11",
     "@nestjs/platform-fastify": "^11",
     "@nestjs/common": "^11",

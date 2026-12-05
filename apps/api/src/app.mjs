@@ -3,11 +3,17 @@ import {Controller, Get, Module} from '@nestjs/common';
 import {NestFactory} from '@nestjs/core';
 import {FastifyAdapter} from '@nestjs/platform-fastify';
 import {ApiOkResponse, ApiOperation} from '@nestjs/swagger';
+import {ForbiddenError, createMongoAbility} from '@casl/ability';
 import {z} from 'zod';
 import {healthResponse} from '@makani/validation';
 
+const healthAbility = createMongoAbility([{action: 'read', subject: 'Health'}]);
+
 class HealthController {
-  health() { return healthResponse.parse({status:'ok'}); }
+  health() {
+    ForbiddenError.from(healthAbility).throwUnlessCan('read', 'Health');
+    return healthResponse.parse({status: 'ok'});
+  }
 }
 Controller()(HealthController);
 const descriptor = Object.getOwnPropertyDescriptor(HealthController.prototype,'health');

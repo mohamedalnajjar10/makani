@@ -26,3 +26,9 @@ docker compose -f infra/docker/compose.dev.yml down
 لتفعيل إرسال الأخطاء للخادم اضبط `SENTRY_DSN`. يستخدم التتبّع `OTEL_EXPORTER_OTLP_ENDPOINT` عند توفيره. يعمل الخادم محلياً دون حساب مراقبة.
 
 الخطة المعتمدة في [makani_master_plan.md](makani_master_plan.md)، والقرارات في [docs/architecture](docs/architecture).
+
+## تفعيل المستودع البعيد
+
+بعد إنشاء مستودع GitHub الخاص، ارفع الفرع `main` وشغّل مسار `Foundation` على طلب دمج تجريبي. اضبط حماية الفرع لتطلب الفحوص المتاحة في حسابك، وحدد المراجعين في `CODEOWNERS`، ثم اطلب مراجعة Codex على الطلب التجريبي. يعتمد تفعيل CodeQL في المستودع الخاص على إعدادات GitHub وترخيصه.
+
+خطوات الحسابات الخارجية واختبار صورة بناء EAS مؤجلة حسب قرار مالك المشروع. اختبار Expo المحلي يصدّر حزمة Android إلى `apps/mobile/dist`.

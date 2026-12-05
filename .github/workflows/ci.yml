@@ -11,6 +11,13 @@ jobs:
         with:
           node-version: 26.14.0
       - uses: pnpm/action-setup@v4
+      - name: Resolve pnpm store
+        id: pnpm-store
+        run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
       - run: pnpm install --frozen-lockfile
       - run: pnpm setup:dev
       - run: pnpm boundaries
@@ -39,7 +46,7 @@ jobs:
       - run: pnpm exec lhci autorun
         env:
           CHROME_PATH: /usr/bin/google-chrome
-      - run: pnpm --filter @makani/mobile exec expo export --platform android --output-dir dist
+      - run: pnpm --filter @makani/mobile exec expo export --platform android --max-workers 2 --output-dir dist
       - name: Check API health
         run: |
           pnpm --filter @makani/api start &
