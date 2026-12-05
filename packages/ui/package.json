@@ -1,0 +1,1 @@
+{"name":"@makani/ui","private":true,"exports":{"./card":"./components/card.jsx","./styles.css":"./styles.css"},"peerDependencies":{"react":"^19"}}

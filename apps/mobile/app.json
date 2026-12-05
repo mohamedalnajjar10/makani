@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "مكاني",
+    "slug": "makani",
+    "scheme": "makani",
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

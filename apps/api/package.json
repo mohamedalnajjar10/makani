@@ -1,0 +1,24 @@
+{
+  "name": "@makani/api",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch src/main.mjs",
+    "start": "node src/main.mjs",
+    "test": "node --test",
+    "api:openapi": "node src/openapi.mjs"
+  },
+  "dependencies": {
+    "@nestjs/core": "^11",
+    "@nestjs/platform-fastify": "^11",
+    "@nestjs/common": "^11",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7",
+    "pino": "^9",
+    "@sentry/node": "^10",
+    "@opentelemetry/sdk-node": "^0.215",
+    "@opentelemetry/auto-instrumentations-node": "^0.68",
+    "@nestjs/swagger": "^11",
+    "zod": "^4",
+    "@makani/validation": "workspace:*"
+  }
+}

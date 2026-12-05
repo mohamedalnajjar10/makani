@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@source "./components";
+body { margin: 0; background: #f7f7f3; color: #193831; font-family: system-ui, sans-serif; }
+main { padding: 3rem 1.5rem; }
+h1 { font-size: 2rem; font-weight: 650; }

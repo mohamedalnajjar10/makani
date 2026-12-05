@@ -1,0 +1,1 @@
+{"name":"@makani/validation","private":true,"type":"module","exports":"./index.mjs","dependencies":{"zod":"^4"}}

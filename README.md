@@ -1,0 +1,28 @@
+# منصة مكاني
+
+يتطلب التطوير Docker Desktop في وضع Linux وNode.js 26.14.0 وpnpm 10.10.0. من جذر المستودع:
+
+```powershell
+pnpm install
+pnpm setup:dev
+pnpm dev
+```
+
+يفتح الموقع على http://localhost:3000 ولوحة الإدارة على http://localhost:3001. مسار صحة الخادم هو http://localhost:3002/health. يعرض Expo عنوان اتصال تطبيق الموبايل في الطرفية.
+
+تقتصر منافذ خدمات Compose على الجهاز المحلي. لإيقافها مع الاحتفاظ بالبيانات:
+
+```powershell
+docker compose -f infra/docker/compose.dev.yml down
+```
+
+| الخدمة | منفذ الجهاز |
+|---|---|
+| PostgreSQL / PgBouncer | 15432 / 16432 |
+| Valkey / Meilisearch | 16379 / 17700 |
+| MinIO API / Console | 19000 / 19001 |
+| Mailpit SMTP / Web | 11025 / 18025 |
+
+لتفعيل إرسال الأخطاء للخادم اضبط `SENTRY_DSN`. يستخدم التتبّع `OTEL_EXPORTER_OTLP_ENDPOINT` عند توفيره. يعمل الخادم محلياً دون حساب مراقبة.
+
+الخطة المعتمدة في [makani_master_plan.md](makani_master_plan.md)، والقرارات في [docs/architecture](docs/architecture).

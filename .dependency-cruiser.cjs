@@ -1,0 +1,1 @@
+module.exports = {forbidden: [{name:'no-cycles',severity:'error',from:{},to:{circular:true}}, {name:'module-public-api', severity:'error',from:{path:'^apps/api/src/modules/([^/]+)/'},to:{path:'^apps/api/src/modules/',pathNot:['^apps/api/src/modules/$1/','/index\\.[cm]?[jt]s$']}}],options:{doNotFollow:{path:'node_modules'}}};

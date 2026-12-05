@@ -1,0 +1,66 @@
+name: Foundation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.14.0
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm setup:dev
+      - run: pnpm boundaries
+      - run: pnpm test:runtime
+      - run: pnpm --filter @makani/api test
+      - run: pnpm --filter @makani/database test:int
+      - run: pnpm --filter @makani/api api:openapi
+      - name: Check compatibility with the base API
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --depth=1 origin "$BASE_COMMIT"
+          if git cat-file -e "$BASE_COMMIT:docs/api/openapi.json"; then
+            git show "$BASE_COMMIT:docs/api/openapi.json" > "$RUNNER_TEMP/base.json"
+            docker run --rm -v "$RUNNER_TEMP/base.json:/base.json:ro" -v "$PWD/docs/api/openapi.json:/head.json:ro" tufin/oasdiff:latest breaking /base.json /head.json --fail-on ERR
+          fi
+      - run: pnpm --filter @makani/api-client generate
+      - run: pnpm lint
+      - run: pnpm exec knip --include files
+      - run: pnpm typecheck
+      - run: git diff --exit-code -- docs/api packages/api-client
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright test
+      - run: pnpm exec lhci autorun
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - run: pnpm --filter @makani/mobile exec expo export --platform android --output-dir dist
+      - name: Check API health
+        run: |
+          pnpm --filter @makani/api start &
+          curl --retry 60 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:3002/health | jq -e '.status == "ok"'
+      - if: always()
+        run: docker compose -f infra/docker/compose.dev.yml down
+  codeql:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@v4
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.2 git /repo --redact

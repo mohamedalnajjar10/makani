@@ -1,0 +1,17 @@
+{
+  "name": "@makani/database",
+  "private": true,
+  "scripts": {
+    "db:migrate": "node migrate.mjs",
+    "test:int": "node --test integration.test.mjs",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.44",
+    "pg": "^8"
+  },
+  "devDependencies": {
+    "@testcontainers/postgresql": "^11",
+    "drizzle-kit": "^0.31"
+  }
+}

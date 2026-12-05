@@ -1,0 +1,16 @@
+{
+  "build": {
+    "development": {
+      "node": "26.14.0",
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "node": "26.14.0",
+      "distribution": "internal"
+    },
+    "production": {
+      "node": "26.14.0"
+    }
+  }
+}

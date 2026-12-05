@@ -1,0 +1,44 @@
+name: makani-dev
+services:
+  postgis:
+    image: postgis/postgis:18-3.6
+    environment:
+      POSTGRES_USER: makani
+      POSTGRES_PASSWORD: makani_dev
+      POSTGRES_DB: makani_dev
+    ports: ["127.0.0.1:15432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U makani -d makani_dev"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    environment:
+      DATABASE_URL: postgres://makani:makani_dev@postgis:5432/makani_dev
+      POOL_MODE: transaction
+      AUTH_TYPE: scram-sha-256
+    depends_on:
+      postgis:
+        condition: service_healthy
+    ports: ["127.0.0.1:16432:5432"]
+  valkey:
+    image: valkey/valkey:8
+    ports: ["127.0.0.1:16379:6379"]
+  meilisearch:
+    image: getmeili/meilisearch:v1.14
+    environment:
+      MEILI_MASTER_KEY: makani_local_dev_only
+    ports: ["127.0.0.1:17700:7700"]
+  minio:
+    build: ./minio
+    command: server /data --console-address ":9001"
+    ports: ["127.0.0.1:19000:9000","127.0.0.1:19001:9001"]
+    volumes: ["objects:/data"]
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:11025:1025","127.0.0.1:18025:8025"]
+volumes:
+  pgdata:
+  objects:

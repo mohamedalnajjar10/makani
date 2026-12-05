@@ -1,0 +1,37 @@
+{
+  "name": "makani",
+  "private": true,
+  "scripts": {
+    "dev": "turbo run dev",
+    "setup:dev": "docker compose -f infra/docker/compose.dev.yml up -d --wait && pnpm --filter @makani/database db:migrate",
+    "build": "turbo run build",
+    "prepare": "husky",
+    "boundaries": "depcruise --config .dependency-cruiser.cjs apps/api/src",
+    "test:runtime": "node scripts/check-runtime.mjs",
+    "lint": "eslint apps packages scripts tests",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "packageManager": "pnpm@10.10.0",
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "husky": "^9.1.7",
+    "@commitlint/cli": "^20",
+    "@commitlint/config-conventional": "^20",
+    "dependency-cruiser": "^17",
+    "sharp": "^0.34",
+    "@node-rs/argon2": "^2",
+    "bullmq": "^5",
+    "orval": "^8",
+    "knip": "^5",
+    "@playwright/test": "^1.57",
+    "@lhci/cli": "^0.15",
+    "typescript": "^5.9",
+    "eslint": "^9",
+    "@eslint/js": "^9",
+    "globals": "^16"
+  },
+  "engines": {
+    "node": "26.14.x"
+  }
+}

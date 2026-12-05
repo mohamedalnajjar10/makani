@@ -1,0 +1,18 @@
+{
+  "name": "@makani/admin",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build"
+  },
+  "dependencies": {
+    "next": "^16",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "next-intl": "^4",
+    "@makani/i18n": "workspace:*",
+    "@makani/ui": "workspace:*",
+    "tailwindcss": "^4",
+    "@tailwindcss/postcss": "^4"
+  }
+}
