@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": [
+    "**/*.mjs",
+    "**/*.jsx",
+    "**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next",
+    ".expo",
+    "dist"
+  ]
+}

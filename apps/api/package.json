@@ -5,7 +5,9 @@
     "dev": "node --watch src/main.mjs",
     "start": "node src/main.mjs",
     "test": "node --test",
-    "api:openapi": "node src/openapi.mjs"
+    "api:openapi": "node src/openapi.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.check.json"
   },
   "dependencies": {
     "@casl/ability": "^6",

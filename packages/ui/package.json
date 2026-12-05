@@ -1,1 +1,25 @@
-{"name":"@makani/ui","private":true,"exports":{"./card":"./components/card.jsx","./styles.css":"./styles.css"},"peerDependencies":{"react":"^19"}}
+{
+  "name": "@makani/ui",
+  "private": true,
+  "exports": {
+    "./styles.css": "./styles.css",
+    "./components/*": "./components/*.jsx",
+    "./lib/*": "./lib/*.mjs",
+    "./hooks/*": "./hooks/*.mjs"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.check.json"
+  },
+  "imports": {
+    "#components/*": "./components/*.jsx",
+    "#hooks/*": "./hooks/*.mjs",
+    "#lib/*": "./lib/*.mjs"
+  },
+  "dependencies": {
+    "cn": "^0.5.2"
+  }
+}

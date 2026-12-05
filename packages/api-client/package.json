@@ -1,1 +1,13 @@
-{"name":"@makani/api-client","private":true,"scripts":{"generate":"orval --config orval.config.mjs"},"dependencies":{"@tanstack/react-query":"^5","react":"^19"}}
+{
+  "name": "@makani/api-client",
+  "private": true,
+  "scripts": {
+    "generate": "orval --config orval.config.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.check.json"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5",
+    "react": "^19"
+  }
+}

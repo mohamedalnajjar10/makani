@@ -2,7 +2,9 @@
   "name": "@makani/mobile",
   "private": true,
   "scripts": {
-    "dev": "expo start"
+    "dev": "expo start",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.check.json"
   },
   "dependencies": {
     "expo": "~58.1.1",
@@ -14,7 +16,8 @@
     "react": "19.3.0",
     "react-native": "0.88.1",
     "react-dom": "19.3.0",
-    "@makani/i18n": "workspace:*"
+    "@makani/i18n": "workspace:*",
+    "@expo/metro-runtime": "~58.0.18"
   },
   "main": "expo-router/entry"
 }

@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+/** @param {{children: import("react").ReactNode, params: Promise<{locale: string}>}} props */
 export default async function Layout({children, params}) {
   const {locale} = await params;
   if (!['ar','en'].includes(locale)) notFound();

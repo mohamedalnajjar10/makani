@@ -8,8 +8,8 @@
     "prepare": "husky",
     "boundaries": "depcruise --config .dependency-cruiser.cjs apps/api/src",
     "test:runtime": "node scripts/check-runtime.mjs",
-    "lint": "eslint apps packages scripts tests",
-    "typecheck": "tsc --noEmit"
+    "lint": "eslint scripts tests && turbo run lint",
+    "typecheck": "tsc -p tsconfig.json && turbo run typecheck"
   },
   "dependencies": {},
   "packageManager": "pnpm@10.10.0",
@@ -29,7 +29,10 @@
     "typescript": "^5.9",
     "eslint": "^9",
     "@eslint/js": "^9",
-    "globals": "^16"
+    "globals": "^16",
+    "@types/node": "^26",
+    "@types/react": "^19",
+    "@types/pg": "^8"
   },
   "engines": {
     "node": "26.14.x"

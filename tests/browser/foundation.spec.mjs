@@ -1,5 +1,9 @@
 import {expect,test} from '@playwright/test';
-for (const [port,ar,en] of [[3100,'مكاني','Makani'],[3101,'إدارة مكاني','Makani administration']]) {
+const apps = [
+  {port: 3100, ar: 'مكاني', en: 'Makani'},
+  {port: 3101, ar: 'إدارة مكاني', en: 'Makani administration'}
+];
+for (const {port, ar, en} of apps) {
   test('locale and direction on '+port,async ({page})=>{
     await page.goto('http://127.0.0.1:'+port);
     await expect(page.getByRole('heading',{name:ar,exact:true})).toBeVisible();

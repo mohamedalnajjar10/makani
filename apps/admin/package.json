@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3001",
-    "build": "next build"
+    "build": "next build",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.check.json"
   },
   "dependencies": {
     "next": "^16",
@@ -14,5 +16,10 @@
     "@makani/ui": "workspace:*",
     "tailwindcss": "^4",
     "@tailwindcss/postcss": "^4"
+  },
+  "imports": {
+    "#components/*": "./components/*.jsx",
+    "#hooks/*": "./hooks/*.mjs",
+    "#lib/*": "./lib/*.mjs"
   }
 }

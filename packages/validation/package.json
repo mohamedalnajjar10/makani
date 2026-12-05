@@ -1,1 +1,13 @@
-{"name":"@makani/validation","private":true,"type":"module","exports":"./index.mjs","dependencies":{"zod":"^4"}}
+{
+  "name": "@makani/validation",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "dependencies": {
+    "zod": "^4"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.check.json"
+  }
+}

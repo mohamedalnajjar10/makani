@@ -8,6 +8,7 @@ assert(await verify(await hash('local-test'), 'local-test'));
 const queue = new Queue('makani-runtime-check',{connection:{host:'127.0.0.1',port:16379}});
 try {
   const job = await queue.add('probe',{});
+  assert(job.id);
   assert(await queue.getJob(job.id));
   await job.remove();
 } finally { await queue.close(); }

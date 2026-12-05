@@ -1,5 +1,11 @@
 {
   "tasks": {
+    "lint": {},
+    "typecheck": {
+      "dependsOn": [
+        "^typecheck"
+      ]
+    },
     "dev": {
       "cache": false,
       "persistent": true
@@ -13,5 +19,9 @@
         "dist/**"
       ]
     }
-  }
+  },
+  "globalDependencies": [
+    "eslint.config.mjs",
+    "tsconfig.json"
+  ]
 }

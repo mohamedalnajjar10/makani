@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": true,
+  "tsx": false,
+  "rtl": true,
+  "tailwind": {
+    "config": "",
+    "css": "../../packages/ui/styles.css",
+    "baseColor": "stone",
+    "cssVariables": true
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "#components",
+    "hooks": "#hooks",
+    "lib": "#lib",
+    "utils": "@makani/ui/lib/utils",
+    "ui": "@makani/ui/components"
+  }
+}

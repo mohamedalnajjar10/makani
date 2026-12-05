@@ -4,7 +4,9 @@
   "scripts": {
     "db:migrate": "node migrate.mjs",
     "test:int": "node --test integration.test.mjs",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.check.json"
   },
   "dependencies": {
     "drizzle-orm": "^0.44",
