@@ -25,7 +25,7 @@
     "orval": "^8",
     "knip": "^5",
     "@playwright/test": "^1.57",
-    "@lhci/cli": "^0.15",
+    "@lhci/cli": "^0.16.0",
     "typescript": "^5.9",
     "eslint": "^9",
     "@eslint/js": "^9",
