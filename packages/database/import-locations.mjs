@@ -45,16 +45,13 @@ export async function importEgyptLocations(client) {
       const slug = slugs.has(`${governorateId}/${base}`) ? `${base}-${id}` : base;
       slugs.add(`${governorateId}/${slug}`);
       await client.query(`
-        INSERT INTO cities (id, governorate_id, slug, name_ar, name_en)
-        VALUES ($1, $2, $3, $4, $5) ON CONFLICT (id) DO NOTHING
+        INSERT INTO cities (id, governorate_id, slug, name_ar, name_en, center)
+        VALUES ($1, $2, $3, $4, $5,
+          CASE WHEN $1::int = 17 THEN ST_SetSRID(ST_MakePoint(31.47, 30.03), 4326)::geography END)
+        ON CONFLICT (id) DO NOTHING
       `, [id, governorateId, slug, nameAr, nameEn]);
       await addAliases(client, 'city', id, nameAr, nameEn);
     }
-    // GeoNames 7799991. Preserve corrections applied after the initial import.
-    await client.query(`
-      UPDATE cities SET center = ST_SetSRID(ST_MakePoint(31.47, 30.03), 4326)::geography
-      WHERE id = 17 AND center IS NULL
-    `);
     await importCurated(client);
     await client.query('COMMIT');
   } catch (error) {

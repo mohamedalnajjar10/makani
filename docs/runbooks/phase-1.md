@@ -17,7 +17,7 @@
 | REF-02 | تتضمن [الدفعة المنقحة](../../packages/database/curated-locations.mjs) مدينتين مرجعيتين وأربعة أحياء وسبعة مجتمعات عقارية تشمل المناطق المستهدفة. يختبر التكامل مسافة القاهرة الجديدة والتجمع الخامس وقيد الحي والمدينة. يعيد [اختبار API](../../apps/api/reference.test.mjs) التجمع الخامس حيًا داخل القاهرة الجديدة. الهدف التقريبي في الخطة هو 300–500 سجل. بقية التغطية والإحداثيات الموثقة معلقة. |
 | REF-03 | يجري [اختبار Zod](../../packages/validation/categories.test.mjs) التحقق من الفئات الإحدى عشرة لكل من المسودة والبيع والإيجار، ويتحقق من المرافق التسعة ومن رفض الحقول والمدد غير الصالحة. يعيد اختبار قاعدة البيانات تشغيل البذور ويقارن الصفوف. |
 | REF-04 | يختبر [reference.test](../../apps/api/reference.test.mjs) المسارات العامة التسعة. عقد [OpenAPI](../api/openapi.json) وعميل [Orval](../../packages/api-client/src/generated.ts) مولّدان. لم يجد oasdiff تغييرات كاسرة مقابل origin/main. |
-| REF-05 | يثبت [اختبار إدارة المواقع](../../apps/api/reference-admin.test.mjs) رفض غير الأدمن، وإنشاء حي، وظهوره بالبحث، وتعطيله، وتسجيل التعديل. يعمل التعديل عبر API. واجهة تحرير المواقع داخل تطبيق الإدارة واختبار إعادة الاستيراد بعد تعديل أدمن معلّقان. |
+| REF-05 | يثبت [اختبار API](../../apps/api/reference-admin.test.mjs) رفض غير الأدمن وتسجيل التعديل. يثبت [اختبار المتصفح](../../tests/browser/locations-admin.spec.mjs) إنشاء حي من تطبيق الإدارة وظهوره في البحث ثم إخفاءه. يحافظ اختبار قاعدة البيانات على اسم وحالة الظهور اللذين عدّلهما محرر عند إعادة الاستيراد. |
 
 ## التشغيل المحلي
 
@@ -31,6 +31,8 @@ pnpm dev
 ```
 
 واجهة الحساب على `http://localhost:3000/ar/account`. يعمل API على منفذ 3002. للمحاكي استخدم عنوان المضيف المناسب أو ضع `EXPO_PUBLIC_API_URL`. في تشغيل HTTPS اضبط `MAKANI_WEB_ORIGIN` على أصل الويب المعتمد و`MAKANI_API_URL` على أصل API الذي يصل إليه خادم الويب. كوكيز الويب خاصة بالمضيف ويضيف التطبيق خاصية Secure عندما يكون الأصل المعتمد HTTPS.
+
+واجهة تنقيح المواقع على `http://localhost:3001/ar/locations` لحساب يحمل دور ADMIN. في تشغيل HTTPS اضبط `MAKANI_ADMIN_ORIGIN` على أصل لوحة الإدارة المعتمد.
 
 ```powershell
 pnpm --filter @makani/database db:migrate
@@ -78,3 +80,4 @@ pnpm --filter @makani/mobile exec expo export --platform android --max-workers 2
 | الأخطاء ومصادقة البريد | [#25](https://github.com/mohamedalnajjar10/makani/pull/25)، [#26](https://github.com/mohamedalnajjar10/makani/pull/26) | [النقل](https://github.com/mohamedalnajjar10/makani/actions/runs/47678777608)، [الدخول](https://github.com/mohamedalnajjar10/makani/actions/runs/47678781997) |
 | الهاتف والمزوّدون | [#27](https://github.com/mohamedalnajjar10/makani/pull/27)، [#28](https://github.com/mohamedalnajjar10/makani/pull/28)، [#29](https://github.com/mohamedalnajjar10/makani/pull/29) | [الهاتف](https://github.com/mohamedalnajjar10/makani/actions/runs/47678963996)، [الهوية الخارجية](https://github.com/mohamedalnajjar10/makani/actions/runs/47679111701)، [الرسائل](https://github.com/mohamedalnajjar10/makani/actions/runs/47679298946) |
 | الويب والمواقع المنقحة والإدارة | [#30](https://github.com/mohamedalnajjar10/makani/pull/30)، [#32](https://github.com/mohamedalnajjar10/makani/pull/32)، [#34](https://github.com/mohamedalnajjar10/makani/pull/34) | [الويب](https://github.com/mohamedalnajjar10/makani/actions/runs/47679430565)، [التنقيح](https://github.com/mohamedalnajjar10/makani/actions/runs/47679920210)، [الإدارة](https://github.com/mohamedalnajjar10/makani/actions/runs/47680268167) |
+| اختبار مسار الويب وإثبات القبول | [#35](https://github.com/mohamedalnajjar10/makani/pull/35) | [CI](https://github.com/mohamedalnajjar10/makani/actions/runs/47681204209) |

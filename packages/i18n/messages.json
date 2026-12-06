@@ -7,6 +7,13 @@
     "governoratesError": "تعذّر تحميل المحافظات",
     "retry": "إعادة المحاولة",
     "otpSms": "رمز توثيق هاتفك في مكاني: {code}",
+    "locationAdmin": {
+      "title": "إدارة المواقع", "kind": "نوع الموقع", "governorate": "محافظة", "city": "مدينة", "district": "حي",
+      "compound": "كمبوند", "id": "معرّف السجل", "slug": "معرّف الرابط", "nameAr": "الاسم بالعربية",
+      "nameEn": "الاسم بالإنجليزية", "sortOrder": "ترتيب الظهور", "parentId": "معرّف الموقع التابع له",
+      "districtId": "معرّف الحي (اختياري)", "latitude": "خط العرض", "longitude": "خط الطول",
+      "visibility": "الظهور", "active": "مفعّل", "inactive": "مخفي", "save": "حفظ الموقع"
+    },
     "identity": {
       "account": "حسابي", "login": "تسجيل الدخول", "register": "إنشاء حساب", "logout": "تسجيل الخروج",
       "refresh": "استئناف الجلسة", "email": "البريد الإلكتروني", "password": "كلمة المرور", "fullName": "الاسم الكامل",
@@ -25,6 +32,13 @@
     "governoratesError": "Could not load governorates",
     "retry": "Retry",
     "otpSms": "Your Makani phone verification code: {code}",
+    "locationAdmin": {
+      "title": "Manage locations", "kind": "Location type", "governorate": "Governorate", "city": "City", "district": "District",
+      "compound": "Compound", "id": "Record ID", "slug": "URL slug", "nameAr": "Arabic name",
+      "nameEn": "English name", "sortOrder": "Display order", "parentId": "Parent location ID",
+      "districtId": "District ID (optional)", "latitude": "Latitude", "longitude": "Longitude",
+      "visibility": "Visibility", "active": "Active", "inactive": "Hidden", "save": "Save location"
+    },
     "identity": {
       "account": "My account", "login": "Sign in", "register": "Create account", "logout": "Sign out",
       "refresh": "Resume session", "email": "Email", "password": "Password", "fullName": "Full name",

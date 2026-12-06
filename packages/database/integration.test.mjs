@@ -49,6 +49,10 @@ test('extensions migration supports a fresh database and retry', async () => {
         WHERE c.slug = 'new-cairo' AND ST_DWithin(d.center, c.center, 10000)
       `);
       assert.deepEqual(district.rows, [{slug: 'fifth-settlement'}]);
+      await client.query("UPDATE districts SET name_en = 'Curator name', is_active = false WHERE id = 1002");
+      await importEgyptLocations(client);
+      assert.deepEqual((await client.query('SELECT name_en, is_active FROM districts WHERE id = 1002')).rows,
+        [{name_en: 'Curator name', is_active: false}]);
       await assert.rejects(client.query(`
         INSERT INTO compounds (id, city_id, district_id, slug, name_ar, name_en)
         VALUES (9999, 17, 1003, 'invalid-parent', 'اختبار', 'Fixture')

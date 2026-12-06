@@ -68,12 +68,18 @@ importers:
 
   apps/admin:
     dependencies:
+      '@makani/api-client':
+        specifier: workspace:*
+        version: link:../../packages/api-client
       '@makani/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
       '@makani/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@makani/validation':
+        specifier: workspace:*
+        version: link:../../packages/validation
       '@tailwindcss/postcss':
         specifier: ^4
         version: 4.3.5

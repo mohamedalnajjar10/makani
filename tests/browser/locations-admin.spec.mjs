@@ -1,0 +1,49 @@
+import {randomBytes, randomInt, randomUUID} from 'node:crypto';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {expect, test} from '@playwright/test';
+
+const fixture = promisify(execFile);
+
+test('Arabic admin can create and deactivate a location through the generated client', async ({page, request}) => {
+  const email = `browser-admin-${randomUUID()}@example.test`;
+  const password = randomBytes(24).toString('base64url');
+  const districtId = String(randomInt(1000000000, 2000000000));
+  const slug = `browser-district-${districtId}`;
+  const registration = await request.post('http://127.0.0.1:3102/v1/auth/register', {
+    data: {email, password, fullName: 'Curator fixture'}, headers: {'idempotency-key': randomUUID()},
+  });
+  expect(registration.status()).toBe(201);
+  const {id} = await registration.json();
+  /** @param {'grant' | 'cleanup'} action */
+  const prepare = (action) => fixture(process.execPath, ['apps/api/test-support/browser-admin.mjs', action, id, districtId]);
+
+  try {
+    await prepare('grant');
+    await page.goto('http://127.0.0.1:3101/ar');
+    await page.getByRole('link', {name: 'إدارة المواقع'}).click();
+    await page.getByLabel('البريد الإلكتروني').fill(email);
+    await page.getByLabel('كلمة المرور').fill(password);
+    await page.getByRole('button', {name: 'تسجيل الدخول'}).click();
+    await page.getByLabel('نوع الموقع').selectOption('district');
+    async function fillLocation() {
+      await page.getByLabel('معرّف السجل').fill(districtId);
+      await page.getByLabel('معرّف الرابط').fill(slug);
+      await page.getByLabel('الاسم بالعربية').fill('حي اختبار الواجهة');
+      await page.getByLabel('الاسم بالإنجليزية').fill(slug);
+      await page.getByLabel('معرّف الموقع التابع له').fill('17');
+    }
+    await fillLocation();
+    await page.getByRole('button', {name: 'حفظ الموقع'}).click();
+    await expect(page.getByRole('status')).toHaveText('تم حفظ التغيير');
+
+    const url = `http://127.0.0.1:3102/v1/locations/autocomplete?q=${slug}`;
+    expect((await (await request.get(url)).json())[0]?.slug).toBe(slug);
+    await fillLocation();
+    await page.getByLabel('الظهور').selectOption('false');
+    await page.getByRole('button', {name: 'حفظ الموقع'}).click();
+    await expect.poll(async () => (await request.get(url)).json()).toEqual([]);
+  } finally {
+    await prepare('cleanup');
+  }
+});
