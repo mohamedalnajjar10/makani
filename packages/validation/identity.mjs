@@ -16,6 +16,12 @@ export const phoneChallengeInput = z.strictObject({
 export const phoneVerificationInput = z.strictObject({challengeId: z.uuid(), code: z.string().regex(/^[0-9]{6}$/)});
 export const phoneChallengeResponse = z.object({challengeId: z.uuid(), expiresAt: z.iso.datetime()});
 export const listerUpgradeInput = z.strictObject({listerType: z.enum(['OWNER', 'BROKER', 'DEVELOPER'])});
+const nonce = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
+export const oauthChallengeInput = z.strictObject({provider: z.enum(['google', 'apple'])});
+export const oauthChallengeResponse = z.object({nonce});
+export const oauthInput = z.strictObject({
+  idToken: z.string().min(1).max(16384), nonce, platform, fullName: z.string().trim().min(2).max(120).optional(),
+});
 
 export const accountResponse = z.object({
   id: z.uuid(), fullName: z.string(), role, phoneVerified: z.boolean(),

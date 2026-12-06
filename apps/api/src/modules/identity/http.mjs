@@ -6,13 +6,14 @@ import {ApiBody, ApiHeader, ApiOperation, ApiResponse} from '@nestjs/swagger';
 import {createMongoAbility, ForbiddenError, subject} from '@casl/ability';
 import pg from 'pg';
 import {z} from 'zod';
-import {accountResponse, idempotencyKey, listerUpgradeInput, loginInput, phoneChallengeInput, phoneChallengeResponse,
-  phoneVerificationInput, refreshInput, registrationInput, sessionResponse} from '@makani/validation';
+import {accountResponse, idempotencyKey, listerUpgradeInput, loginInput, oauthChallengeInput, oauthChallengeResponse, oauthInput,
+  phoneChallengeInput, phoneChallengeResponse, phoneVerificationInput, refreshInput, registrationInput, sessionResponse} from '@makani/validation';
 import {authenticate, identityKey, issueAccess} from './access.mjs';
 import {Accounts} from './accounts.mjs';
 import {IdentityProblems} from './problems.mjs';
 import {Sessions} from './sessions.mjs';
 import {PhoneVerification} from './phone.mjs';
+import {OAuth} from './oauth.mjs';
 import {IdentityThrottle} from './throttle.mjs';
 
 const anonymous = createMongoAbility([{action: ['register', 'login', 'refresh', 'logout'], subject: 'Session'}]);
@@ -52,6 +53,7 @@ class IdentityController {
     this.sessions = new Sessions(database.pool);
     this.accounts = new Accounts(database.pool, this.sessions);
     this.phone = new PhoneVerification(database.pool);
+    this.oauth = new OAuth(database.pool, this.sessions, throttle.redis);
   }
 
   /** @param {Request} request */
@@ -118,6 +120,27 @@ class IdentityController {
   }
 
   /** @param {Request} request */
+  async oauthChallenge(request) {
+    await this.allow(request, 'login', 10);
+    const {provider} = parse(oauthChallengeInput, request.body);
+    return oauthChallengeResponse.parse(await this.oauth.challenge(provider));
+  }
+
+  /** @param {Request} request */
+  google(request) { return this.providerLogin('google', request); }
+
+  /** @param {Request} request */
+  apple(request) { return this.providerLogin('apple', request); }
+
+  /** @param {'google' | 'apple'} provider @param {Request} request */
+  async providerLogin(provider, request) {
+    await this.allow(request, 'login', 10);
+    identityKey();
+    const {session, account} = await this.oauth.signIn(provider, parse(oauthInput, request.body));
+    return publicSession(account, session);
+  }
+
+  /** @param {Request} request */
   async ownAccount(request) {
     const account = await authenticate(request.headers.authorization, this.database.pool);
     const ability = createMongoAbility([{action: 'update', subject: 'User', conditions: {id: account.id}}]);
@@ -144,7 +167,7 @@ function schema(value, io) {
 }
 
 /**
- * @param {'register' | 'login' | 'refresh' | 'logout' | 'me' | 'requestPhone' | 'verifyPhone' | 'upgrade'} method
+ * @param {'register' | 'login' | 'refresh' | 'logout' | 'me' | 'requestPhone' | 'verifyPhone' | 'upgrade' | 'oauthChallenge' | 'google' | 'apple'} method
  * @param {number} status
  * @param {z.ZodType} [body]
  * @param {z.ZodType} [output]
@@ -173,6 +196,9 @@ route('me', 200, undefined, accountResponse);
 route('requestPhone', 202, phoneChallengeInput, phoneChallengeResponse, 'auth/otp/request');
 route('verifyPhone', 200, phoneVerificationInput, accountResponse, 'auth/otp/verify');
 route('upgrade', 200, listerUpgradeInput, accountResponse, 'me/upgrade-to-lister');
+route('oauthChallenge', 200, oauthChallengeInput, oauthChallengeResponse, 'auth/oauth/challenge');
+route('google', 200, oauthInput, sessionResponse, 'auth/oauth/google');
+route('apple', 200, oauthInput, sessionResponse, 'auth/oauth/apple');
 
 export class IdentityModule {}
 Module({controllers: [IdentityController], providers: [IdentityDatabase, IdentityThrottle]})(IdentityModule);

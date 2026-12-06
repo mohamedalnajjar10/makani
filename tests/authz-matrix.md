@@ -20,3 +20,6 @@
 | `POST /v1/auth/otp/request` | Authenticated | Own phone challenge | CASL update User and active owned account lock | `apps/api/phone-flow.test.mjs` |
 | `POST /v1/auth/otp/verify` | Authenticated | Own phone challenge | CASL update User and owned challenge predicate | `apps/api/phone-flow.test.mjs` |
 | `POST /v1/me/upgrade-to-lister` | Phone-verified account | Own profile | CASL update User and active owned account lock | `apps/api/phone-flow.test.mjs` |
+| `POST /v1/auth/oauth/challenge` | Anonymous | Short-lived nonce | CASL login Session and Valkey nonce expiry | Provider live test pending |
+| `POST /v1/auth/oauth/google` | Google identity holder | Bound provider account | CASL login Session, provider subject, claims and single-use nonce | `apps/api/oauth.test.mjs` verifies signed claims |
+| `POST /v1/auth/oauth/apple` | Apple identity holder | Bound provider account | CASL login Session, provider subject, claims and single-use nonce | `apps/api/oauth.test.mjs` verifies signed claims |

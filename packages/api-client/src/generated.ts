@@ -445,6 +445,83 @@ export type Upgrade200 = {
   phoneVerified: boolean;
 };
 
+export type OauthChallengeBodyProvider = typeof OauthChallengeBodyProvider[keyof typeof OauthChallengeBodyProvider];
+
+
+export const OauthChallengeBodyProvider = {
+  google: 'google',
+  apple: 'apple',
+} as const;
+
+export type OauthChallengeBody = {
+  provider: OauthChallengeBodyProvider;
+};
+
+export type OauthChallenge200 = {
+  /** @pattern ^[A-Za-z0-9_-]{43}$ */
+  nonce: string;
+};
+
+export type GoogleBodyPlatform = typeof GoogleBodyPlatform[keyof typeof GoogleBodyPlatform];
+
+
+export const GoogleBodyPlatform = {
+  WEB: 'WEB',
+  IOS: 'IOS',
+  ANDROID: 'ANDROID',
+} as const;
+
+export type GoogleBody = {
+  /**
+     * @minLength 1
+     * @maxLength 16384
+     */
+  idToken: string;
+  /** @pattern ^[A-Za-z0-9_-]{43}$ */
+  nonce: string;
+  platform?: GoogleBodyPlatform;
+  /**
+     * @minLength 2
+     * @maxLength 120
+     */
+  fullName?: string;
+};
+
+export type Google200 = {
+  accessToken: string;
+  refreshToken: string;
+};
+
+export type AppleBodyPlatform = typeof AppleBodyPlatform[keyof typeof AppleBodyPlatform];
+
+
+export const AppleBodyPlatform = {
+  WEB: 'WEB',
+  IOS: 'IOS',
+  ANDROID: 'ANDROID',
+} as const;
+
+export type AppleBody = {
+  /**
+     * @minLength 1
+     * @maxLength 16384
+     */
+  idToken: string;
+  /** @pattern ^[A-Za-z0-9_-]{43}$ */
+  nonce: string;
+  platform?: AppleBodyPlatform;
+  /**
+     * @minLength 2
+     * @maxLength 120
+     */
+  fullName?: string;
+};
+
+export type Apple200 = {
+  accessToken: string;
+  refreshToken: string;
+};
+
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
@@ -2222,4 +2299,244 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getUpgradeMutationOptions(options), queryClient);
+    }
+
+export type oauthChallengeResponse200 = {
+  data: OauthChallenge200
+  status: 200
+}
+
+export type oauthChallengeResponseSuccess = (oauthChallengeResponse200) & {
+  headers: Headers;
+};
+;
+
+export type oauthChallengeResponse = (oauthChallengeResponseSuccess)
+
+export const getOauthChallengeUrl = () => {
+
+
+
+
+  return `/v1/auth/oauth/challenge`
+}
+
+export const oauthChallenge = async (oauthChallengeBody: OauthChallengeBody, options?: Parameters<typeof request>[1]): Promise<oauthChallengeResponse> => {
+
+  return request<oauthChallengeResponse>(getOauthChallengeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(oauthChallengeBody)
+  }
+);}
+
+
+
+
+
+export const getOauthChallengeMutationKey = () => ['oauthChallenge'] as const;
+
+export const getOauthChallengeMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof oauthChallenge>>, TError,OauthChallengeMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof oauthChallenge>>, TError,OauthChallengeMutationVariables, TContext> => {
+
+const mutationKey = getOauthChallengeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof oauthChallenge>>, OauthChallengeMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  oauthChallenge(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type OauthChallengeMutationResult = NonNullable<Awaited<ReturnType<typeof oauthChallenge>>>
+    export type OauthChallengeMutationBody = OauthChallengeBody
+    export type OauthChallengeMutationError = unknown
+    export type OauthChallengeMutationVariables = {data: OauthChallengeBody}
+
+    export const useOauthChallenge = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof oauthChallenge>>, TError,OauthChallengeMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof oauthChallenge>>,
+        TError,
+        OauthChallengeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getOauthChallengeMutationOptions(options), queryClient);
+    }
+
+export type googleResponse200 = {
+  data: Google200
+  status: 200
+}
+
+export type googleResponseSuccess = (googleResponse200) & {
+  headers: Headers;
+};
+;
+
+export type googleResponse = (googleResponseSuccess)
+
+export const getGoogleUrl = () => {
+
+
+
+
+  return `/v1/auth/oauth/google`
+}
+
+export const google = async (googleBody: GoogleBody, options?: Parameters<typeof request>[1]): Promise<googleResponse> => {
+
+  return request<googleResponse>(getGoogleUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(googleBody)
+  }
+);}
+
+
+
+
+
+export const getGoogleMutationKey = () => ['google'] as const;
+
+export const getGoogleMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof google>>, TError,GoogleMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof google>>, TError,GoogleMutationVariables, TContext> => {
+
+const mutationKey = getGoogleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof google>>, GoogleMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  google(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type GoogleMutationResult = NonNullable<Awaited<ReturnType<typeof google>>>
+    export type GoogleMutationBody = GoogleBody
+    export type GoogleMutationError = unknown
+    export type GoogleMutationVariables = {data: GoogleBody}
+
+    export const useGoogle = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof google>>, TError,GoogleMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof google>>,
+        TError,
+        GoogleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getGoogleMutationOptions(options), queryClient);
+    }
+
+export type appleResponse200 = {
+  data: Apple200
+  status: 200
+}
+
+export type appleResponseSuccess = (appleResponse200) & {
+  headers: Headers;
+};
+;
+
+export type appleResponse = (appleResponseSuccess)
+
+export const getAppleUrl = () => {
+
+
+
+
+  return `/v1/auth/oauth/apple`
+}
+
+export const apple = async (appleBody: AppleBody, options?: Parameters<typeof request>[1]): Promise<appleResponse> => {
+
+  return request<appleResponse>(getAppleUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(appleBody)
+  }
+);}
+
+
+
+
+
+export const getAppleMutationKey = () => ['apple'] as const;
+
+export const getAppleMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof apple>>, TError,AppleMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof apple>>, TError,AppleMutationVariables, TContext> => {
+
+const mutationKey = getAppleMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof apple>>, AppleMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  apple(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type AppleMutationResult = NonNullable<Awaited<ReturnType<typeof apple>>>
+    export type AppleMutationBody = AppleBody
+    export type AppleMutationError = unknown
+    export type AppleMutationVariables = {data: AppleBody}
+
+    export const useApple = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof apple>>, TError,AppleMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof apple>>,
+        TError,
+        AppleMutationVariables,
+        TContext
+      > => {
+      return useMutation(getAppleMutationOptions(options), queryClient);
     }
