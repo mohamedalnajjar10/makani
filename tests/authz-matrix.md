@@ -12,3 +12,8 @@
 | `GET /v1/locations/cities/:id/compounds` | Anonymous | Compounds in active city | CASL `read Location` | `apps/api/reference.test.mjs` |
 | `GET /v1/locations/resolve` | Anonymous | Active location path | CASL `read Location` | `apps/api/reference.test.mjs` |
 | `GET /v1/locations/autocomplete` | Anonymous | Matching active locations | CASL `read Location` | `apps/api/reference.test.mjs` |
+| `POST /v1/auth/register` | Anonymous | Registration | CASL register Session and idempotency transaction | `apps/api/email-auth.test.mjs` |
+| `POST /v1/auth/login` | Anonymous | Own credentials | CASL login Session and password verification | `apps/api/email-auth.test.mjs` |
+| `POST /v1/auth/refresh` | Holder of refresh token | Bound session | CASL refresh Session and owned hashed token | `apps/api/email-auth.test.mjs` |
+| `POST /v1/auth/logout` | Holder of refresh token | Bound session family | CASL logout Session and owned hashed token | `apps/api/email-auth.test.mjs` |
+| `GET /v1/me` | Authenticated | Own account | CASL read User constrained by account id | `apps/api/email-auth.test.mjs` |

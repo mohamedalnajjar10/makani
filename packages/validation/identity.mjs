@@ -1,0 +1,19 @@
+import {z} from 'zod';
+
+const email = z.email().max(254).transform(value => value.toLowerCase());
+const password = z.string().min(12).max(128);
+const platform = z.enum(['WEB', 'IOS', 'ANDROID']).default('WEB');
+const role = z.enum(['SEEKER', 'LISTER', 'MODERATOR', 'ADMIN']);
+
+export const registrationInput = z.strictObject({email, password, fullName: z.string().trim().min(2).max(120)});
+export const loginInput = z.strictObject({email, password: z.string().min(1).max(128), platform});
+export const refreshInput = z.strictObject({refreshToken: z.string().regex(/^[A-Za-z0-9_-]{43}$/)});
+export const idempotencyKey = z.string().regex(/^[A-Za-z0-9_-]{16,128}$/);
+
+export const accountResponse = z.object({
+  id: z.uuid(), fullName: z.string(), role, phoneVerified: z.boolean(),
+});
+export const sessionResponse = z.object({accessToken: z.string(), refreshToken: z.string()});
+export const accessClaims = z.object({
+  sub: z.uuid(), sid: z.uuid(), role, tv: z.number().int().nonnegative(), pv: z.boolean(),
+});
