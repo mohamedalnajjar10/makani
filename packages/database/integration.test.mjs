@@ -44,6 +44,20 @@ test('extensions migration supports a fresh database and retry', async () => {
     } finally {
       client.release();
     }
+    const account = await pool.query("INSERT INTO users (email, full_name) VALUES ('phase-one@example.test', 'Phase One') RETURNING id, role, token_version");
+    const {id, role, token_version: tokenVersion} = account.rows[0];
+    assert.equal(role, 'SEEKER');
+    assert.equal(tokenVersion, 0);
+    await assert.rejects(pool.query("INSERT INTO users (email, full_name) VALUES ('PHASE-ONE@example.test', 'Duplicate')"), {code: '23505'});
+    await assert.rejects(pool.query("UPDATE users SET phone_e164 = 'invalid' WHERE id = $1", [id]), {code: '23514'});
+    const session = await pool.query(`
+      INSERT INTO refresh_tokens (user_id, family_id, token_hash, platform, expires_at)
+      VALUES ($1, uuidv7(), 'test-hash-1', 'WEB', now() + interval '30 days') RETURNING family_id
+    `, [id]);
+    await assert.rejects(pool.query(`
+      INSERT INTO refresh_tokens (user_id, family_id, token_hash, platform, expires_at)
+      VALUES ($1, $2, 'test-hash-2', 'WEB', now() + interval '30 days')
+    `, [id, session.rows[0].family_id]), {code: '23505'});
   } finally {
     await pool.end();
     await container.stop();
