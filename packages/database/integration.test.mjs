@@ -28,7 +28,7 @@ test('extensions migration supports a fresh database and retry', async () => {
       assert.equal((await client.query('SELECT id FROM amenities')).rowCount, 9);
       await importEgyptLocations(client);
       const locations = await client.query('SELECT id, governorate_id, slug FROM cities ORDER BY id');
-      assert.equal(locations.rowCount, 396);
+      assert.equal(locations.rowCount, 397);
       assert.equal((await client.query('SELECT id FROM governorates')).rowCount, 27);
       const aliases = await client.query('SELECT count(*)::int AS total FROM location_aliases');
       await importEgyptLocations(client);
@@ -40,7 +40,18 @@ test('extensions migration supports a fresh database and retry', async () => {
         WHERE ST_DWithin(center, ST_SetSRID(ST_MakePoint(31.47, 30.03), 4326)::geography, 1000)
       `);
       assert.deepEqual(near.rows, [{slug: 'new-cairo'}]);
-      assert.equal((await client.query('SELECT count(*)::int AS total FROM cities WHERE center IS NULL')).rows[0].total, 395);
+      assert.equal((await client.query('SELECT count(*)::int AS total FROM cities WHERE center IS NULL')).rows[0].total, 396);
+      assert.equal((await client.query('SELECT id FROM districts')).rowCount, 4);
+      assert.equal((await client.query('SELECT id FROM compounds')).rowCount, 7);
+      const district = await client.query(`
+        SELECT d.slug FROM districts d JOIN cities c ON c.id = d.city_id
+        WHERE c.slug = 'new-cairo' AND ST_DWithin(d.center, c.center, 10000)
+      `);
+      assert.deepEqual(district.rows, [{slug: 'fifth-settlement'}]);
+      await assert.rejects(client.query(`
+        INSERT INTO compounds (id, city_id, district_id, slug, name_ar, name_en)
+        VALUES (9999, 17, 1003, 'invalid-parent', 'اختبار', 'Fixture')
+      `), {code: '23503'});
     } finally {
       client.release();
     }

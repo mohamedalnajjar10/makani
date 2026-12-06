@@ -29,6 +29,10 @@ test('anonymous clients can read the phase-one location and category contracts',
     await request('/locations/cities/2147483647/districts', 404);
     await request('/locations/cities/invalid/compounds', 400);
     assert.equal((await request('/locations/resolve?path=cairo/new-cairo'))[1].type, 'CITY');
+    const district = await request('/locations/resolve?path=cairo/new-cairo/fifth-settlement');
+    assert.equal(district[2].type, 'DISTRICT');
+    assert.deepEqual((await request('/locations/autocomplete?q=5th%20Settlement')).map(
+      (/** @type {{type:string, slug:string}} */ item) => [item.type, item.slug]), [['DISTRICT', 'fifth-settlement']]);
     await request('/locations/resolve?path=cairo/unknown', 404);
     const matches = await request('/locations/autocomplete?q=' + encodeURIComponent('القاهره الجديده'));
     assert(matches.some((/** @type {{slug:string}} */ item) => item.slug === 'new-cairo'));
