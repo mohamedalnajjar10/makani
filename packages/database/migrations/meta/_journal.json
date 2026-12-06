@@ -22,6 +22,13 @@
       "when": 1796576844846,
       "tag": "0002_egypt_locations",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796577304926,
+      "tag": "0003_identity",
+      "breakpoints": true
     }
   ]
 }
