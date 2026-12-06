@@ -5,6 +5,8 @@ export function normalizeLocation(value) {
   return value.normalize('NFKC').toLowerCase()
     .replace(/[\u064B-\u065F\u0670\u0640]/gu, '')
     .replace(/[أإآٱ]/gu, 'ا').replace(/ة/gu, 'ه').replace(/ى/gu, 'ي')
+    .replace(/ؤ/gu, 'و').replace(/ئ/gu, 'ي')
+    .replace(/[٠-٩]/gu, digit => String(digit.charCodeAt(0) - 0x0660))
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
