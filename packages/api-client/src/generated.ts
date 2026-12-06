@@ -275,6 +275,211 @@ export type AutocompleteLocations200Item = {
   type: AutocompleteLocations200ItemType;
 };
 
+export type PutAdminLocationBody = {
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  slug: string;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameAr: string;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameEn: string;
+  active: boolean;
+  /** @nullable */
+  center: {
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  latitude: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  longitude: number;
+} | null;
+  kind: 'governorate';
+  /**
+     * @minimum 0
+     * @maximum 32767
+     */
+  sortOrder: number;
+} | {
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  slug: string;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameAr: string;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameEn: string;
+  active: boolean;
+  /** @nullable */
+  center: {
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  latitude: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  longitude: number;
+} | null;
+  kind: 'city';
+  /**
+     * @maximum 32767
+     * @exclusiveMinimum 0
+     */
+  parentId: number;
+} | {
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  slug: string;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameAr: string;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameEn: string;
+  active: boolean;
+  /** @nullable */
+  center: {
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  latitude: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  longitude: number;
+} | null;
+  kind: 'district';
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  parentId: number;
+} | {
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  slug: string;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameAr: string;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameEn: string;
+  active: boolean;
+  /** @nullable */
+  center: {
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  latitude: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  longitude: number;
+} | null;
+  kind: 'compound';
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  parentId: number;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  districtId?: number | null;
+};
+
+/**
+ * @nullable
+ */
+export type PutAdminLocation200Center = {
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  latitude: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  longitude: number;
+} | null;
+
+export type PutAdminLocation200Kind = typeof PutAdminLocation200Kind[keyof typeof PutAdminLocation200Kind];
+
+
+export const PutAdminLocation200Kind = {
+  governorate: 'governorate',
+  city: 'city',
+  district: 'district',
+  compound: 'compound',
+} as const;
+
+export type PutAdminLocation200 = {
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  slug: string;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameAr: string;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameEn: string;
+  active: boolean;
+  /** @nullable */
+  center: PutAdminLocation200Center;
+  kind: PutAdminLocation200Kind;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  id: number;
+};
+
 export type RegisterBody = {
   /**
      * @maxLength 254
@@ -1663,6 +1868,89 @@ export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autoc
 
 
 
+
+export type putAdminLocationResponse200 = {
+  data: PutAdminLocation200
+  status: 200
+}
+
+export type putAdminLocationResponseSuccess = (putAdminLocationResponse200) & {
+  headers: Headers;
+};
+;
+
+export type putAdminLocationResponse = (putAdminLocationResponseSuccess)
+
+export const getPutAdminLocationUrl = (kind: string,
+    id: string,) => {
+
+
+
+
+  return `/v1/admin/locations/${kind}/${id}`
+}
+
+export const putAdminLocation = async (kind: string,
+    id: string,
+    putAdminLocationBody: PutAdminLocationBody, options?: Parameters<typeof request>[1]): Promise<putAdminLocationResponse> => {
+
+  return request<putAdminLocationResponse>(getPutAdminLocationUrl(kind,id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(putAdminLocationBody)
+  }
+);}
+
+
+
+
+
+export const getPutAdminLocationMutationKey = () => ['putAdminLocation'] as const;
+
+export const getPutAdminLocationMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putAdminLocation>>, TError,PutAdminLocationMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof putAdminLocation>>, TError,PutAdminLocationMutationVariables, TContext> => {
+
+const mutationKey = getPutAdminLocationMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof putAdminLocation>>, PutAdminLocationMutationVariables> = (props) => {
+          const {kind,id,data} = props ?? {};
+
+          return  putAdminLocation(kind,id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PutAdminLocationMutationResult = NonNullable<Awaited<ReturnType<typeof putAdminLocation>>>
+    export type PutAdminLocationMutationBody = PutAdminLocationBody
+    export type PutAdminLocationMutationError = unknown
+    export type PutAdminLocationMutationVariables = {kind: string;id: string;data: PutAdminLocationBody}
+
+    export const usePutAdminLocation = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putAdminLocation>>, TError,PutAdminLocationMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof putAdminLocation>>,
+        TError,
+        PutAdminLocationMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPutAdminLocationMutationOptions(options), queryClient);
+    }
 
 export type registerResponse201 = {
   data: Register201

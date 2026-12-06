@@ -5,7 +5,8 @@ import pg from 'pg';
 import {drizzle} from 'drizzle-orm/node-postgres';
 import {migrate} from 'drizzle-orm/node-postgres/migrator';
 import {seedCategories} from './seed-categories.mjs';
-import {importEgyptLocations, normalizeLocation} from './import-locations.mjs';
+import {importEgyptLocations} from './import-locations.mjs';
+import {normalizeLocation} from '@makani/validation';
 
 test('extensions migration supports a fresh database and retry', async () => {
   const container = await new PostgreSqlContainer('postgis/postgis:18-3.6').start();

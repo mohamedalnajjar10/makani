@@ -722,6 +722,392 @@
         ]
       }
     },
+    "/v1/admin/locations/{kind}/{id}": {
+      "put": {
+        "operationId": "putAdminLocation",
+        "parameters": [
+          {
+            "name": "kind",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "slug": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                      },
+                      "nameAr": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "nameEn": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "active": {
+                        "type": "boolean"
+                      },
+                      "center": {
+                        "nullable": true,
+                        "type": "object",
+                        "properties": {
+                          "latitude": {
+                            "type": "number",
+                            "minimum": 22,
+                            "maximum": 31.7
+                          },
+                          "longitude": {
+                            "type": "number",
+                            "minimum": 24.7,
+                            "maximum": 37
+                          }
+                        },
+                        "required": [
+                          "latitude",
+                          "longitude"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "governorate"
+                        ]
+                      },
+                      "sortOrder": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 32767
+                      }
+                    },
+                    "required": [
+                      "slug",
+                      "nameAr",
+                      "nameEn",
+                      "active",
+                      "center",
+                      "kind",
+                      "sortOrder"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "slug": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                      },
+                      "nameAr": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "nameEn": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "active": {
+                        "type": "boolean"
+                      },
+                      "center": {
+                        "nullable": true,
+                        "type": "object",
+                        "properties": {
+                          "latitude": {
+                            "type": "number",
+                            "minimum": 22,
+                            "maximum": 31.7
+                          },
+                          "longitude": {
+                            "type": "number",
+                            "minimum": 24.7,
+                            "maximum": 37
+                          }
+                        },
+                        "required": [
+                          "latitude",
+                          "longitude"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "city"
+                        ]
+                      },
+                      "parentId": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 32767
+                      }
+                    },
+                    "required": [
+                      "slug",
+                      "nameAr",
+                      "nameEn",
+                      "active",
+                      "center",
+                      "kind",
+                      "parentId"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "slug": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                      },
+                      "nameAr": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "nameEn": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "active": {
+                        "type": "boolean"
+                      },
+                      "center": {
+                        "nullable": true,
+                        "type": "object",
+                        "properties": {
+                          "latitude": {
+                            "type": "number",
+                            "minimum": 22,
+                            "maximum": 31.7
+                          },
+                          "longitude": {
+                            "type": "number",
+                            "minimum": 24.7,
+                            "maximum": 37
+                          }
+                        },
+                        "required": [
+                          "latitude",
+                          "longitude"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "district"
+                        ]
+                      },
+                      "parentId": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 2147483647
+                      }
+                    },
+                    "required": [
+                      "slug",
+                      "nameAr",
+                      "nameEn",
+                      "active",
+                      "center",
+                      "kind",
+                      "parentId"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "slug": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                      },
+                      "nameAr": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "nameEn": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "active": {
+                        "type": "boolean"
+                      },
+                      "center": {
+                        "nullable": true,
+                        "type": "object",
+                        "properties": {
+                          "latitude": {
+                            "type": "number",
+                            "minimum": 22,
+                            "maximum": 31.7
+                          },
+                          "longitude": {
+                            "type": "number",
+                            "minimum": 24.7,
+                            "maximum": 37
+                          }
+                        },
+                        "required": [
+                          "latitude",
+                          "longitude"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "compound"
+                        ]
+                      },
+                      "parentId": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 2147483647
+                      },
+                      "districtId": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 0,
+                        "exclusiveMinimum": true,
+                        "maximum": 2147483647
+                      }
+                    },
+                    "required": [
+                      "slug",
+                      "nameAr",
+                      "nameEn",
+                      "active",
+                      "center",
+                      "kind",
+                      "parentId"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "slug": {
+                      "type": "string",
+                      "maxLength": 100,
+                      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                    },
+                    "nameAr": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "nameEn": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120
+                    },
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "center": {
+                      "nullable": true,
+                      "type": "object",
+                      "properties": {
+                        "latitude": {
+                          "type": "number",
+                          "minimum": 22,
+                          "maximum": 31.7
+                        },
+                        "longitude": {
+                          "type": "number",
+                          "minimum": 24.7,
+                          "maximum": 37
+                        }
+                      },
+                      "required": [
+                        "latitude",
+                        "longitude"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "governorate",
+                        "city",
+                        "district",
+                        "compound"
+                      ]
+                    },
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "exclusiveMinimum": true,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "slug",
+                    "nameAr",
+                    "nameEn",
+                    "active",
+                    "center",
+                    "kind",
+                    "id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "AdminLocation"
+        ]
+      }
+    },
     "/v1/auth/register": {
       "post": {
         "operationId": "register",

@@ -1,5 +1,13 @@
 import {z} from 'zod';
 
+/** @param {string} value */
+export function normalizeLocation(value) {
+  return value.normalize('NFKC').toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/gu, '')
+    .replace(/[أإآٱ]/gu, 'ا').replace(/ة/gu, 'ه').replace(/ى/gu, 'ي')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
 export const referenceSlug = z.string().max(100).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 export const referenceId = z.coerce.number().int().positive().max(2147483647);
 export const referenceSearch = z.string().trim().min(2).max(100);
@@ -21,3 +29,16 @@ export const amenitiesResponse = z.array(referenceRow.extend({categoryIds: z.arr
 const jsonSchema = z.looseObject({type: z.string()});
 export const attributesResponse = z.object({version: z.number().int(), draft: jsonSchema,
   sale: jsonSchema, rent: jsonSchema});
+
+const locationBase = {slug: referenceSlug, nameAr: z.string().trim().min(1).max(120),
+  nameEn: z.string().trim().min(1).max(120), active: z.boolean(),
+  center: z.object({latitude: z.number().min(22).max(31.7), longitude: z.number().min(24.7).max(37)}).nullable()};
+const parentId = z.number().int().positive().max(2147483647);
+export const locationKind = z.enum(['governorate', 'city', 'district', 'compound']);
+export const adminLocationInput = z.discriminatedUnion('kind', [
+  z.strictObject({...locationBase, kind: z.literal('governorate'), sortOrder: z.number().int().nonnegative().max(32767)}),
+  z.strictObject({...locationBase, kind: z.literal('city'), parentId: parentId.max(32767)}),
+  z.strictObject({...locationBase, kind: z.literal('district'), parentId}),
+  z.strictObject({...locationBase, kind: z.literal('compound'), parentId, districtId: parentId.nullable().optional()}),
+]);
+export const adminLocationResult = z.object({...locationBase, kind: locationKind, id: parentId});

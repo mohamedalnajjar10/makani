@@ -5,6 +5,7 @@ import {z} from 'zod';
 import {amenitiesResponse, attributesResponse, categoriesResponse, locationList, locationMatches} from '@makani/validation';
 import {ReferenceRepository} from './repository.mjs';
 import {ReferenceService} from './service.mjs';
+import {AdminLocationController} from './admin.mjs';
 
 const publicAbility = createMongoAbility([{action: 'read', subject: ['Location', 'Category']}]);
 
@@ -75,7 +76,7 @@ publicRead('autocomplete', 'locations/autocomplete', 'autocompleteLocations', 'L
 
 export class ReferenceModule {}
 Module({
-  controllers: [ReferenceController],
+  controllers: [ReferenceController, AdminLocationController],
   providers: [ReferenceRepository, {provide: ReferenceService, inject: [ReferenceRepository],
     useFactory: (/** @type {ReferenceRepository} */ repository) => new ReferenceService(repository)}],
 })(ReferenceModule);

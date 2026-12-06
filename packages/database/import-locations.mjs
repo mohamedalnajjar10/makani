@@ -1,13 +1,6 @@
 import {readFile} from 'node:fs/promises';
+import {normalizeLocation} from '@makani/validation';
 import {curatedCities, curatedCompounds, curatedDistricts} from './curated-locations.mjs';
-
-/** @param {string} value */
-export function normalizeLocation(value) {
-  return value.normalize('NFKC').toLowerCase()
-    .replace(/[\u064B-\u065F\u0670\u0640]/gu, '')
-    .replace(/[أإآٱ]/gu, 'ا').replace(/ة/gu, 'ه').replace(/ى/gu, 'ي')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-}
 
 /**
  * @param {'governorates' | 'cities'} table

@@ -2,7 +2,7 @@ import {NotFoundException, BadRequestException} from '@nestjs/common';
 import {z} from 'zod';
 import {
   amenitiesResponse, attributesResponse, categoriesResponse, categorySubmissionSchema, findPropertyCategory,
-  locationList, locationMatches, referenceId, referencePath, referenceSearch, referenceSlug,
+  locationList, locationMatches, normalizeLocation, referenceId, referencePath, referenceSearch, referenceSlug,
 } from '@makani/validation';
 
 const names = 'id, slug, name_ar AS "nameAr", name_en AS "nameEn"';
@@ -106,10 +106,7 @@ export class ReferenceService {
 
   /** @param {string} rawQuery */
   async autocomplete(rawQuery) {
-    const query = parseInput(referenceSearch, rawQuery).normalize('NFKC').toLowerCase()
-      .replace(/[\u064B-\u065F\u0670\u0640]/gu, '')
-      .replace(/[أإآٱ]/gu, 'ا').replace(/ة/gu, 'ه').replace(/ى/gu, 'ي')
-      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const query = normalizeLocation(parseInput(referenceSearch, rawQuery));
     if (query.length < 2) return [];
     return locationMatches.parse(await this.repository.rows(`
       WITH locations AS (
