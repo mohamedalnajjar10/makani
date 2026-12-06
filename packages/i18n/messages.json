@@ -5,7 +5,8 @@
     "governorates": "المحافظات",
     "loadingGovernorates": "جارٍ تحميل المحافظات",
     "governoratesError": "تعذّر تحميل المحافظات",
-    "retry": "إعادة المحاولة"
+    "retry": "إعادة المحاولة",
+    "apiProblems": {"400": "الطلب غير صالح", "401": "تعذّر التحقق من بيانات الدخول", "409": "يتعارض الطلب مع البيانات الحالية", "429": "طلبات كثيرة. حاول لاحقًا", "500": "حدث خطأ داخلي", "503": "الخدمة غير متاحة مؤقتًا"}
   },
   "en": {
     "web": "Makani",
@@ -13,6 +14,7 @@
     "governorates": "Governorates",
     "loadingGovernorates": "Loading governorates",
     "governoratesError": "Could not load governorates",
-    "retry": "Retry"
+    "retry": "Retry",
+    "apiProblems": {"400": "Invalid request", "401": "Authentication failed", "409": "Request conflict", "429": "Too many requests. Try again later", "500": "Internal server error", "503": "Service temporarily unavailable"}
   }
 }
