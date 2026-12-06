@@ -15,6 +15,13 @@
       "when": 1796576599669,
       "tag": "0001_property_categories",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796576844846,
+      "tag": "0002_egypt_locations",
+      "breakpoints": true
     }
   ]
 }
