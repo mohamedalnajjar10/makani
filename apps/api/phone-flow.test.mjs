@@ -4,11 +4,13 @@ import {test} from 'node:test';
 import pg from 'pg';
 import {createApp} from './src/app.mjs';
 import {deliverNextOtp} from './src/modules/identity/index.mjs';
+import {PhoneVerification} from './src/modules/identity/phone.mjs';
 
 test('local registration, outbox OTP and concurrent lister upgrade work end to end', async () => {
   process.env.AUTH_SIGNING_KEY = randomBytes(32).toString('hex');
   process.env.OTP_LOCAL_ENABLED = '1';
   const email = `${randomUUID()}@example.test`;
+  const otherEmail = `${randomUUID()}@example.test`;
   const password = randomBytes(24).toString('base64url');
   const pool = new pg.Pool({connectionString: process.env.DATABASE_URL ||
     'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev'});
@@ -43,12 +45,21 @@ test('local registration, outbox OTP and concurrent lister upgrade work end to e
     assert.deepEqual(events.rows, [{payload: {}}]);
 
     const received = new Map();
-    await deliverNextOtp(pool, {async send(message) { received.set(message.challengeId, message); }});
+    await deliverNextOtp(pool, {async send(message) { received.set(message.challengeId, message); }}, challengeId);
     const delivered = received.get(challengeId);
     assert.equal(delivered?.phone, phone);
     assert.match(delivered?.code, /^[0-9]{6}$/);
     const other = await api.inject({method: 'POST', url: '/v1/auth/otp/verify', payload: {challengeId, code: delivered.code}});
     assert.equal(other.statusCode, 401);
+    await pool.query(`
+      INSERT INTO users (full_name, email, password_hash)
+      SELECT 'Foreign challenge test', $2, password_hash FROM users WHERE email = $1
+    `, [email, otherEmail]);
+    const otherLogin = await api.inject({method: 'POST', url: '/v1/auth/login', remoteAddress, payload: {email: otherEmail, password}});
+    assert.equal(otherLogin.statusCode, 200);
+    const foreign = await api.inject({method: 'POST', url: '/v1/auth/otp/verify', remoteAddress,
+      payload: {challengeId, code: delivered.code}, headers: {authorization: `Bearer ${otherLogin.json().accessToken}`}});
+    assert.equal(foreign.statusCode, 404);
     const attempted = await post('/v1/auth/otp/verify', {challengeId, code: delivered.code === '000000' ? '111111' : '000000'});
     assert.equal(attempted.statusCode, 401);
     const verified = await post('/v1/auth/otp/verify', {challengeId, code: delivered.code});
@@ -56,6 +67,27 @@ test('local registration, outbox OTP and concurrent lister upgrade work end to e
     assert.equal(verified.json().phoneVerified, true);
     assert.equal(verified.body.includes(phone), false);
     assert.equal((await post('/v1/auth/otp/verify', {challengeId, code: delivered.code})).statusCode, 401);
+
+    async function anotherChallenge() {
+      const number = `+2011${randomInt(100000000).toString().padStart(8, '0')}`;
+      const response = await post('/v1/auth/otp/request', {phone: number});
+      assert.equal(response.statusCode, 202);
+      const id = response.json().challengeId;
+      challenges.push(id);
+      await deliverNextOtp(pool, {async send(message) { received.set(message.challengeId, message); }}, id);
+      const code = received.get(id)?.code;
+      assert.equal(typeof code, 'string');
+      return {challengeId: id, code};
+    }
+    const locked = await anotherChallenge();
+    const wrongCode = locked.code === '000000' ? '111111' : '000000';
+    for (let attempt = 0; attempt < 5; attempt++) {
+      assert.equal((await post('/v1/auth/otp/verify', {...locked, code: wrongCode})).statusCode, 401);
+    }
+    assert.equal((await post('/v1/auth/otp/verify', locked)).statusCode, 401);
+    const expired = await anotherChallenge();
+    await pool.query("UPDATE otp_challenges SET expires_at = now() - interval '1 second' WHERE id = $1", [expired.challengeId]);
+    assert.equal((await post('/v1/auth/otp/verify', expired)).statusCode, 401);
 
     const upgrades = await Promise.all([upgrade(), upgrade()]);
     assert(upgrades.some(response => response.statusCode === 200 && response.json().role === 'LISTER'));
@@ -70,7 +102,32 @@ test('local registration, outbox OTP and concurrent lister upgrade work end to e
   } finally {
     await app.close();
     await pool.query('DELETE FROM outbox_events WHERE aggregate_id = ANY($1::uuid[])', [challenges]);
-    await pool.query('DELETE FROM users WHERE email = $1', [email]);
+    await pool.query('DELETE FROM users WHERE email IN ($1, $2)', [email, otherEmail]);
+    await pool.end();
+  }
+});
+
+test('each lister type upgrades once with the default badge state', async () => {
+  const pool = new pg.Pool({connectionString: process.env.DATABASE_URL ||
+    'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev'});
+  const service = new PhoneVerification(pool);
+  /** @type {string[]} */
+  const users = [];
+  try {
+    for (const type of /** @type {const} */ (['OWNER', 'BROKER', 'DEVELOPER'])) {
+      const {rows: [user]} = await pool.query(`
+        INSERT INTO users (full_name, phone_e164, phone_verified_at) VALUES ('Upgrade fixture', $1, now()) RETURNING id, token_version
+      `, [`+2015${randomInt(100000000).toString().padStart(8, '0')}`]);
+      users.push(user.id);
+      const result = await service.upgrade(user, type);
+      assert.equal(result.role, 'LISTER');
+      const repeated = await service.upgrade(user, type);
+      assert.equal(repeated.id, result.id);
+      const {rows: [persisted]} = await pool.query('SELECT lister_type, is_verified_badge, token_version FROM users WHERE id = $1', [user.id]);
+      assert.deepEqual(persisted, {lister_type: type, is_verified_badge: false, token_version: 1});
+    }
+  } finally {
+    await pool.query('DELETE FROM users WHERE id = ANY($1::uuid[])', [users]);
     await pool.end();
   }
 });

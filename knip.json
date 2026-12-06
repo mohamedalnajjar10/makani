@@ -1,7 +1,7 @@
 {
   "workspaces": {
     ".": {"entry":["scripts/*.mjs","tests/browser/*.mjs"],"project":["scripts/*.mjs","tests/**/*.mjs"]},
-    "apps/api":{"entry":["src/main.mjs","src/openapi.mjs","src/otp-worker.mjs","*.test.mjs"],"project":["**/*.mjs"]},
+    "apps/api":{"entry":["src/main.mjs","src/openapi.mjs","src/otp-worker.mjs","*.test.mjs","test-support/*.mjs"],"project":["**/*.mjs"]},
     "apps/mobile":{"entry":["app/**/*.jsx"],"project":["app/**/*.jsx"]},
     "packages/database":{"entry":["migrate.mjs","integration.test.mjs","drizzle.config.ts"],"project":["**/*.{mjs,ts}"]},
     "packages/api-client":{"entry":["src/generated.ts"],"project":["src/**/*.ts"]},
