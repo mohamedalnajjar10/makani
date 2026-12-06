@@ -4,6 +4,7 @@
     "apps/api":{"entry":["src/main.mjs","src/openapi.mjs","health.test.mjs"],"project":["**/*.mjs"]},
     "apps/mobile":{"entry":["app/**/*.jsx"],"project":["app/**/*.jsx"]},
     "packages/database":{"entry":["migrate.mjs","integration.test.mjs","drizzle.config.ts"],"project":["**/*.{mjs,ts}"]},
-    "packages/api-client":{"entry":["src/generated.ts"],"project":["src/**/*.ts"]}
+    "packages/api-client":{"entry":["src/generated.ts"],"project":["src/**/*.ts"]},
+    "packages/validation":{"entry":["index.mjs","*.test.mjs"],"project":["*.mjs"]}
   }
 }

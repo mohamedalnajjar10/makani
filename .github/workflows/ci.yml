@@ -25,6 +25,7 @@ jobs:
       - run: pnpm boundaries
       - run: pnpm test:runtime
       - run: pnpm --filter @makani/api test
+      - run: pnpm --filter @makani/validation test
       - run: pnpm --filter @makani/database test:int
       - run: pnpm --filter @makani/api api:openapi
       - name: Check compatibility with the base API
