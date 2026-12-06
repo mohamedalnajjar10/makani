@@ -1,13 +1,12 @@
-/* global __DEV__ */
 import {useEffect, useState} from 'react';
-import {FlatList, Platform, Pressable, StyleSheet, Text, View} from 'react-native';
+import {FlatList, Pressable, StyleSheet, Text, View} from 'react-native';
+import {Link} from 'expo-router';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {getGovernorates} from '@makani/api-client';
 import messages from '@makani/i18n/messages.json';
+import {baseUrl} from '../src/api.mjs';
 
 const copy = messages.ar;
-const localHost = Platform.OS === 'android' ? '10.0.2.2' : '127.0.0.1';
-const baseUrl = process.env.EXPO_PUBLIC_API_URL || (__DEV__ ? `http://${localHost}:3002` : undefined);
 
 export default function Home() {
   const [governorates, setGovernorates] = useState(/** @type {import('@makani/api-client').GetGovernorates200Item[]} */ ([]));
@@ -34,6 +33,7 @@ export default function Home() {
 
   return (
     <SafeAreaView style={styles.screen}>
+      <Link href="/sign-in" style={styles.retry}>{copy.identity.account}</Link>
       <Text accessibilityRole="header" style={styles.heading}>{copy.governorates}</Text>
       {status === 'loading' && <Text style={styles.label}>{copy.loadingGovernorates}</Text>}
       {status === 'error' && (
