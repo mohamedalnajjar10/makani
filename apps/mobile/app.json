@@ -2,9 +2,18 @@
   "expo": {
     "name": "مكاني",
     "slug": "makani",
+    "owner": "mohamedalnajjar10s-team",
     "scheme": "makani",
+    "android": {
+      "package": "com.mohamedalnajjar10.makani"
+    },
     "plugins": [
       "expo-router"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "3899102b-3f03-4f6a-832a-1dff1230474c"
+      }
+    }
   }
 }
