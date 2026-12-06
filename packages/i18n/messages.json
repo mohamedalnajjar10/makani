@@ -1,1 +1,18 @@
-{"ar":{"web":"مكاني","admin":"إدارة مكاني"},"en":{"web":"Makani","admin":"Makani administration"}}
+{
+  "ar": {
+    "web": "مكاني",
+    "admin": "إدارة مكاني",
+    "governorates": "المحافظات",
+    "loadingGovernorates": "جارٍ تحميل المحافظات",
+    "governoratesError": "تعذّر تحميل المحافظات",
+    "retry": "إعادة المحاولة"
+  },
+  "en": {
+    "web": "Makani",
+    "admin": "Makani administration",
+    "governorates": "Governorates",
+    "loadingGovernorates": "Loading governorates",
+    "governoratesError": "Could not load governorates",
+    "retry": "Retry"
+  }
+}

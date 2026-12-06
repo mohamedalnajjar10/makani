@@ -1,6 +1,7 @@
 {
   "name": "@makani/api-client",
   "private": true,
+  "exports": "./src/generated.ts",
   "scripts": {
     "generate": "orval --config orval.config.mjs",
     "lint": "eslint .",

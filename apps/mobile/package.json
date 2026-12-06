@@ -17,6 +17,7 @@
     "react-native": "0.88.1",
     "react-dom": "19.3.0",
     "@makani/i18n": "workspace:*",
+    "@makani/api-client": "workspace:*",
     "@expo/metro-runtime": "~58.0.18"
   },
   "main": "expo-router/entry"
