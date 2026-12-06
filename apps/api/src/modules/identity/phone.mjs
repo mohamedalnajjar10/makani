@@ -91,12 +91,39 @@ export class PhoneVerification {
     }
   }
 
-  /** @param {import('pg').QueryResultRow} account @param {'OWNER' | 'BROKER' | 'DEVELOPER'} type */
-  async upgrade(account, type) {
+  /**
+   * @param {import('pg').QueryResultRow} account
+   * @param {'OWNER' | 'BROKER' | 'DEVELOPER'} type
+   * @param {string} [idempotency]
+   * @param {Uint8Array} [signingKey]
+   */
+  async upgrade(account, type, idempotency, signingKey) {
+    const keyHash = idempotency && signingKey
+      ? createHmac('sha256', signingKey).update(`${account.id}:${idempotency}`).digest('hex') : null;
+    const requestHash = idempotency && signingKey
+      ? createHmac('sha256', signingKey).update(JSON.stringify({listerType: type})).digest('hex') : null;
     return transact(this.pool, async client => {
       const current = await lockAccount(client, account);
-      if (!current.phone_verified_at) throw new ConflictException();
-      if (current.role === 'LISTER' && current.lister_type === type) return current;
+      if (keyHash && requestHash) {
+        await client.query("DELETE FROM idempotency_records WHERE scope = 'upgrade-to-lister' AND key_hash = $1 AND expires_at <= now()", [keyHash]);
+        const {rows: [previous]} = await client.query(`
+          SELECT request_hash FROM idempotency_records WHERE scope = 'upgrade-to-lister' AND key_hash = $1
+        `, [keyHash]);
+        if (previous) {
+          if (previous.request_hash !== requestHash) throw new ConflictException({code: 'IDEMPOTENCY_CONFLICT'});
+          return current;
+        }
+      }
+      if (!current.phone_verified_at) throw new ConflictException({code: 'PHONE_NOT_VERIFIED'});
+      if (current.role === 'LISTER' && current.lister_type === type) {
+        if (keyHash && requestHash) {
+          await client.query(`
+            INSERT INTO idempotency_records (scope, key_hash, request_hash, resource_id, expires_at)
+            VALUES ('upgrade-to-lister', $1, $2, $3, now() + interval '24 hours') ON CONFLICT DO NOTHING
+          `, [keyHash, requestHash, account.id]);
+        }
+        return current;
+      }
       if (current.role !== 'SEEKER') throw new ConflictException();
       const {rows: [upgraded]} = await client.query(`
         UPDATE users SET role = 'LISTER', lister_type = $1, token_version = token_version + 1, updated_at = now()
@@ -104,6 +131,12 @@ export class PhoneVerification {
       `, [type, account.id]);
       await client.query('INSERT INTO lister_profiles (user_id, display_name) VALUES ($1, $2)', [account.id, current.full_name]);
       await client.query("INSERT INTO lister_upgrade_requests (user_id, lister_type, status) VALUES ($1, $2, 'APPROVED')", [account.id, type]);
+      if (keyHash && requestHash) {
+        await client.query(`
+          INSERT INTO idempotency_records (scope, key_hash, request_hash, resource_id, expires_at)
+          VALUES ('upgrade-to-lister', $1, $2, $3, now() + interval '24 hours')
+        `, [keyHash, requestHash, account.id]);
+      }
       await client.query("INSERT INTO audit_logs (actor_id, event, resource_id) VALUES ($1, 'identity.lister_upgraded', $1::uuid)", [account.id]);
       return upgraded;
     });

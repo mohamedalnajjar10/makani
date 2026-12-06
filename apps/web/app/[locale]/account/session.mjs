@@ -44,7 +44,7 @@ export async function renew() {
   const value = jar.get('makani_refresh')?.value;
   if (!value) return false;
   const response = await refresh({refreshToken: value}, apiOptions);
-  if (Number(response.status) === 200) {
+  if (response.status === 200) {
     await writeTokens(response.data);
     return true;
   }
@@ -57,5 +57,5 @@ export async function account() {
   const jar = await cookies();
   if (!jar.has('makani_access')) return null;
   const response = await getMe(await authenticatedOptions()).catch(() => null);
-  return Number(response?.status) === 200 ? response?.data : null;
+  return response?.status === 200 ? response.data : null;
 }

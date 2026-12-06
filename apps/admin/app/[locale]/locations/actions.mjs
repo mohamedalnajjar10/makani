@@ -23,9 +23,9 @@ export async function locationAction(previous, form) {
   try {
     if (action === 'login') {
       const session = await login({email: value(form, 'email'), password: value(form, 'password'), platform: 'WEB'}, api);
-      if (Number(session.status) !== 200) return {status: 'error'};
+      if (session.status !== 200) return {status: 'error'};
       const profile = await getMe({...api, headers: {authorization: `Bearer ${session.data.accessToken}`}});
-      if (Number(profile.status) !== 200 || profile.data.role !== 'ADMIN') {
+      if (profile.status !== 200 || profile.data.role !== 'ADMIN') {
         await logout({refreshToken: session.data.refreshToken}, api);
         return {status: 'error'};
       }
@@ -56,7 +56,7 @@ export async function locationAction(previous, form) {
       if (!input.success || !id.success) return {status: 'error'};
       const result = await putAdminLocation(input.data.kind, String(id.data), input.data,
         {...api, headers: {authorization: `Bearer ${token}`}});
-      if (Number(result.status) !== 200) return {status: 'error'};
+      if (result.status !== 200) return {status: 'error'};
     } else {
       return {status: 'error'};
     }

@@ -32,7 +32,9 @@ test('only an admin can maintain reference locations and each edit is audited', 
       return api.inject({method: 'PUT', url: `/v1/admin/locations/district/${district}`, headers: {authorization: `Bearer ${token}`},
         payload: {slug, nameAr: 'حي للاختبار', nameEn: slug, parentId: 17, active, center: null}});
     }
-    assert.equal((await put(await signIn(), true)).statusCode, 401);
+    assert.equal((await api.inject({method: 'PUT', url: `/v1/admin/locations/district/${district}`,
+      payload: {slug, nameAr: 'حي للاختبار', nameEn: slug, parentId: 17, active: true, center: null}})).statusCode, 401);
+    assert.equal((await put(await signIn(), true)).statusCode, 403);
     await pool.query("UPDATE users SET role = 'ADMIN', token_version = token_version + 1 WHERE email = $1", [email]);
     const admin = await signIn();
     assert.equal((await put(admin, true)).statusCode, 200);

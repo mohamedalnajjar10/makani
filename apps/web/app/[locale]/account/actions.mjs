@@ -32,7 +32,7 @@ export async function accountAction(previous, form) {
       case 'login': {
         const result = await login({email: value(form, 'email'), password: value(form, 'password'), platform: 'WEB'},
           {...apiOptions, headers: await forwardedHeaders()});
-        if (Number(result.status) !== 200) return {status: 'error'};
+        if (result.status !== 200) return {status: 'error'};
         jar.delete('makani_phone_challenge');
         await writeTokens(result.data);
         break;
@@ -52,7 +52,7 @@ export async function accountAction(previous, form) {
       case 'requestPhone': {
         const turnstile = value(form, 'cf-turnstile-response');
         const result = await requestPhone({phone: value(form, 'phone'), ...(turnstile && {turnstile})}, await authenticatedOptions());
-        if (Number(result.status) !== 202) return {status: 'error'};
+        if (result.status !== 202) return {status: 'error'};
         jar.set('makani_phone_challenge', result.data.challengeId, {...cookieOptions, maxAge: 300});
         break;
       }
@@ -60,15 +60,17 @@ export async function accountAction(previous, form) {
         const challengeId = jar.get('makani_phone_challenge')?.value;
         if (!challengeId) return {status: 'error'};
         const result = await verifyPhone({challengeId, code: value(form, 'code')}, await authenticatedOptions());
-        if (Number(result.status) !== 200) return {status: 'error'};
+        if (result.status !== 200) return {status: 'error'};
         jar.delete('makani_phone_challenge');
         break;
       }
       case 'upgrade': {
         const input = listerUpgradeInput.safeParse({listerType: value(form, 'listerType')});
         if (!input.success) return {status: 'error'};
-        const result = await upgrade(input.data, await authenticatedOptions());
-        if (Number(result.status) !== 200 || !await renew()) return {status: 'error'};
+        const options = await authenticatedOptions();
+        options.headers.set('Idempotency-Key', value(form, 'key') || randomUUID());
+        const result = await upgrade(input.data, options);
+        if (result.status !== 200 || !await renew()) return {status: 'error'};
         break;
       }
       default:

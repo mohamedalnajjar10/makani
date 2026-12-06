@@ -28,10 +28,12 @@ test('local registration, outbox OTP and concurrent lister upgrade work end to e
     const login = await api.inject({method: 'POST', url: '/v1/auth/login', remoteAddress, payload: {email, password}});
     const {accessToken, refreshToken} = login.json();
 
-    /** @param {string} url @param {object} payload */
-    const post = (url, payload) => api.inject({method: 'POST', url, remoteAddress,
-      payload, headers: {authorization: `Bearer ${accessToken}`}});
-    const upgrade = () => post('/v1/me/upgrade-to-lister', {listerType: 'OWNER'});
+    /** @param {string} url @param {object} payload @param {Record<string, string>} [extraHeaders] */
+    const post = (url, payload, extraHeaders = {}) => api.inject({method: 'POST', url, remoteAddress,
+      payload, headers: {authorization: `Bearer ${accessToken}`, ...extraHeaders}});
+    const upgradeKey = randomUUID();
+    const upgrade = (key = upgradeKey, listerType = 'OWNER') =>
+      post('/v1/me/upgrade-to-lister', {listerType}, {'idempotency-key': key});
     assert.equal((await upgrade()).statusCode, 409);
 
     const phone = `+2010${randomInt(100000000).toString().padStart(8, '0')}`;
@@ -94,10 +96,15 @@ test('local registration, outbox OTP and concurrent lister upgrade work end to e
     assert(upgrades.every(response => response.statusCode === 200 || response.statusCode === 401));
     const audit = await pool.query("SELECT event FROM audit_logs WHERE actor_id = $1 AND event = 'identity.lister_upgraded'", [userId]);
     assert.equal(audit.rowCount, 1);
+    assert.equal((await upgrade(upgradeKey, 'BROKER')).statusCode, 401);
     const updatedSession = await api.inject({method: 'POST', url: '/v1/auth/refresh', remoteAddress, payload: {refreshToken}});
     assert.equal(updatedSession.statusCode, 200);
+    const refreshedAccess = updatedSession.json().accessToken;
+    const conflictUpgrade = await api.inject({method: 'POST', url: '/v1/me/upgrade-to-lister', remoteAddress,
+      payload: {listerType: 'BROKER'}, headers: {authorization: `Bearer ${refreshedAccess}`, 'idempotency-key': upgradeKey}});
+    assert.equal(conflictUpgrade.statusCode, 409);
     const me = await api.inject({method: 'GET', url: '/v1/me',
-      headers: {authorization: `Bearer ${updatedSession.json().accessToken}`}});
+      headers: {authorization: `Bearer ${refreshedAccess}`}});
     assert.equal(me.json().role, 'LISTER');
   } finally {
     await app.close();

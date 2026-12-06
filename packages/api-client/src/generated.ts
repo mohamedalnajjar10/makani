@@ -119,6 +119,28 @@ export type GetCategoryAttributes200 = {
   rent: GetCategoryAttributes200Rent;
 };
 
+export type GetCategoryAttributes400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetCategoryAttributes404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 /**
  * @nullable
  */
@@ -161,6 +183,28 @@ export type GetCities200Item = {
   center: GetCities200ItemCenter;
 };
 
+export type GetCities400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetCities404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 /**
  * @nullable
  */
@@ -182,6 +226,28 @@ export type GetDistricts200Item = {
   center: GetDistricts200ItemCenter;
 };
 
+export type GetDistricts400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetDistricts404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 /**
  * @nullable
  */
@@ -201,6 +267,28 @@ export type GetCompounds200Item = {
   nameEn: string;
   /** @nullable */
   center: GetCompounds200ItemCenter;
+};
+
+export type GetCompounds400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetCompounds404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
 };
 
 export type ResolveLocationParams = {
@@ -239,6 +327,28 @@ export type ResolveLocation200Item = {
   type: ResolveLocation200ItemType;
 };
 
+export type ResolveLocation400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ResolveLocation404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type AutocompleteLocationsParams = {
   q: string;
 };
@@ -273,6 +383,28 @@ export type AutocompleteLocations200Item = {
   /** @nullable */
   center: AutocompleteLocations200ItemCenter;
   type: AutocompleteLocations200ItemType;
+};
+
+export type AutocompleteLocations400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type AutocompleteLocations404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
 };
 
 export type PutAdminLocationBody = {
@@ -480,6 +612,50 @@ export type PutAdminLocation200 = {
   id: number;
 };
 
+export type PutAdminLocation400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PutAdminLocation401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PutAdminLocation403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PutAdminLocation409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type RegisterBody = {
   /**
      * @maxLength 254
@@ -516,6 +692,39 @@ export type Register201 = {
   phoneVerified: boolean;
 };
 
+export type Register400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Register409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Register429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type LoginBodyPlatform = typeof LoginBodyPlatform[keyof typeof LoginBodyPlatform];
 
 
@@ -544,6 +753,39 @@ export type Login200 = {
   refreshToken: string;
 };
 
+export type Login400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Login401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Login429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type RefreshBody = {
   /** @pattern ^[A-Za-z0-9_-]{43}$ */
   refreshToken: string;
@@ -554,9 +796,64 @@ export type Refresh200 = {
   refreshToken: string;
 };
 
+export type Refresh400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Refresh401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Refresh429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type LogoutBody = {
   /** @pattern ^[A-Za-z0-9_-]{43}$ */
   refreshToken: string;
+};
+
+export type Logout400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Logout429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
 };
 
 export type GetMe200Role = typeof GetMe200Role[keyof typeof GetMe200Role];
@@ -577,6 +874,17 @@ export type GetMe200 = {
   phoneVerified: boolean;
 };
 
+export type GetMe401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type RequestPhoneBody = {
   /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
   phone: string;
@@ -592,6 +900,72 @@ export type RequestPhone202 = {
   challengeId: string;
   /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
   expiresAt: string;
+};
+
+export type RequestPhone400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RequestPhone401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RequestPhone429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RequestPhone503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type WhatsappWebhook401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type WhatsappWebhook503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
 };
 
 export type VerifyPhoneBody = {
@@ -617,6 +991,61 @@ export type VerifyPhone200 = {
   fullName: string;
   role: VerifyPhone200Role;
   phoneVerified: boolean;
+};
+
+export type VerifyPhone400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type VerifyPhone401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type VerifyPhone404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type VerifyPhone409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type VerifyPhone429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
 };
 
 export type UpgradeBodyListerType = typeof UpgradeBodyListerType[keyof typeof UpgradeBodyListerType];
@@ -650,6 +1079,39 @@ export type Upgrade200 = {
   phoneVerified: boolean;
 };
 
+export type Upgrade400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Upgrade401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Upgrade409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type OauthChallengeBodyProvider = typeof OauthChallengeBodyProvider[keyof typeof OauthChallengeBodyProvider];
 
 
@@ -665,6 +1127,39 @@ export type OauthChallengeBody = {
 export type OauthChallenge200 = {
   /** @pattern ^[A-Za-z0-9_-]{43}$ */
   nonce: string;
+};
+
+export type OauthChallenge400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type OauthChallenge429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type OauthChallenge503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
 };
 
 export type GoogleBodyPlatform = typeof GoogleBodyPlatform[keyof typeof GoogleBodyPlatform];
@@ -697,6 +1192,61 @@ export type Google200 = {
   refreshToken: string;
 };
 
+export type Google400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Google401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Google409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Google429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Google503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type AppleBodyPlatform = typeof AppleBodyPlatform[keyof typeof AppleBodyPlatform];
 
 
@@ -727,6 +1277,61 @@ export type Apple200 = {
   refreshToken: string;
 };
 
+export type Apple400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Apple401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Apple409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Apple429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type Apple503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type ListSessionsParams = {
   cursor?: string;
 };
@@ -754,6 +1359,61 @@ export type ListSessions200 = {
   items: ListSessions200ItemsItem[];
   /** @nullable */
   nextCursor: string | null;
+};
+
+export type ListSessions400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListSessions401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevokeSession401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevokeSession404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type LogoutAll401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
 };
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
@@ -1118,12 +1778,24 @@ export type getCategoryAttributesResponse200 = {
   status: 200
 }
 
+export type getCategoryAttributesResponse400 = {
+  data: GetCategoryAttributes400
+  status: 400
+}
+
+export type getCategoryAttributesResponse404 = {
+  data: GetCategoryAttributes404
+  status: 404
+}
+
 export type getCategoryAttributesResponseSuccess = (getCategoryAttributesResponse200) & {
   headers: Headers;
 };
-;
+export type getCategoryAttributesResponseError = (getCategoryAttributesResponse400 | getCategoryAttributesResponse404) & {
+  headers: Headers;
+};
 
-export type getCategoryAttributesResponse = (getCategoryAttributesResponseSuccess)
+export type getCategoryAttributesResponse = (getCategoryAttributesResponseSuccess | getCategoryAttributesResponseError)
 
 export const getGetCategoryAttributesUrl = (slug: string,) => {
 
@@ -1155,7 +1827,7 @@ export const getGetCategoryAttributesQueryKey = (slug: string,) => {
     }
 
 
-export const getGetCategoryAttributesQueryOptions = <TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = unknown>(slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryAttributes>>, TError, TData>>, request?: SecondParameter<typeof request>}
+export const getGetCategoryAttributesQueryOptions = <TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = GetCategoryAttributes400 | GetCategoryAttributes404>(slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryAttributes>>, TError, TData>>, request?: SecondParameter<typeof request>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -1174,10 +1846,10 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type GetCategoryAttributesQueryResult = NonNullable<Awaited<ReturnType<typeof getCategoryAttributes>>>
-export type GetCategoryAttributesQueryError = unknown
+export type GetCategoryAttributesQueryError = GetCategoryAttributes400 | GetCategoryAttributes404
 
 
-export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = unknown>(
+export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = GetCategoryAttributes400 | GetCategoryAttributes404>(
  slug: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryAttributes>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getCategoryAttributes>>,
@@ -1187,7 +1859,7 @@ export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCa
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = unknown>(
+export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = GetCategoryAttributes400 | GetCategoryAttributes404>(
  slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryAttributes>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getCategoryAttributes>>,
@@ -1197,11 +1869,11 @@ export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCa
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = unknown>(
+export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = GetCategoryAttributes400 | GetCategoryAttributes404>(
  slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryAttributes>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = unknown>(
+export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = GetCategoryAttributes400 | GetCategoryAttributes404>(
  slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryAttributes>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
@@ -1330,12 +2002,24 @@ export type getCitiesResponse200 = {
   status: 200
 }
 
+export type getCitiesResponse400 = {
+  data: GetCities400
+  status: 400
+}
+
+export type getCitiesResponse404 = {
+  data: GetCities404
+  status: 404
+}
+
 export type getCitiesResponseSuccess = (getCitiesResponse200) & {
   headers: Headers;
 };
-;
+export type getCitiesResponseError = (getCitiesResponse400 | getCitiesResponse404) & {
+  headers: Headers;
+};
 
-export type getCitiesResponse = (getCitiesResponseSuccess)
+export type getCitiesResponse = (getCitiesResponseSuccess | getCitiesResponseError)
 
 export const getGetCitiesUrl = (slug: string,) => {
 
@@ -1367,7 +2051,7 @@ export const getGetCitiesQueryKey = (slug: string,) => {
     }
 
 
-export const getGetCitiesQueryOptions = <TData = Awaited<ReturnType<typeof getCities>>, TError = unknown>(slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCities>>, TError, TData>>, request?: SecondParameter<typeof request>}
+export const getGetCitiesQueryOptions = <TData = Awaited<ReturnType<typeof getCities>>, TError = GetCities400 | GetCities404>(slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCities>>, TError, TData>>, request?: SecondParameter<typeof request>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -1386,10 +2070,10 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type GetCitiesQueryResult = NonNullable<Awaited<ReturnType<typeof getCities>>>
-export type GetCitiesQueryError = unknown
+export type GetCitiesQueryError = GetCities400 | GetCities404
 
 
-export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TError = unknown>(
+export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TError = GetCities400 | GetCities404>(
  slug: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCities>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getCities>>,
@@ -1399,7 +2083,7 @@ export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TErr
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TError = unknown>(
+export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TError = GetCities400 | GetCities404>(
  slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCities>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getCities>>,
@@ -1409,11 +2093,11 @@ export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TErr
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TError = unknown>(
+export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TError = GetCities400 | GetCities404>(
  slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCities>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TError = unknown>(
+export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TError = GetCities400 | GetCities404>(
  slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCities>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
@@ -1436,12 +2120,24 @@ export type getDistrictsResponse200 = {
   status: 200
 }
 
+export type getDistrictsResponse400 = {
+  data: GetDistricts400
+  status: 400
+}
+
+export type getDistrictsResponse404 = {
+  data: GetDistricts404
+  status: 404
+}
+
 export type getDistrictsResponseSuccess = (getDistrictsResponse200) & {
   headers: Headers;
 };
-;
+export type getDistrictsResponseError = (getDistrictsResponse400 | getDistrictsResponse404) & {
+  headers: Headers;
+};
 
-export type getDistrictsResponse = (getDistrictsResponseSuccess)
+export type getDistrictsResponse = (getDistrictsResponseSuccess | getDistrictsResponseError)
 
 export const getGetDistrictsUrl = (id: string,) => {
 
@@ -1473,7 +2169,7 @@ export const getGetDistrictsQueryKey = (id: string,) => {
     }
 
 
-export const getGetDistrictsQueryOptions = <TData = Awaited<ReturnType<typeof getDistricts>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDistricts>>, TError, TData>>, request?: SecondParameter<typeof request>}
+export const getGetDistrictsQueryOptions = <TData = Awaited<ReturnType<typeof getDistricts>>, TError = GetDistricts400 | GetDistricts404>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDistricts>>, TError, TData>>, request?: SecondParameter<typeof request>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -1492,10 +2188,10 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type GetDistrictsQueryResult = NonNullable<Awaited<ReturnType<typeof getDistricts>>>
-export type GetDistrictsQueryError = unknown
+export type GetDistrictsQueryError = GetDistricts400 | GetDistricts404
 
 
-export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>, TError = unknown>(
+export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>, TError = GetDistricts400 | GetDistricts404>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDistricts>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getDistricts>>,
@@ -1505,7 +2201,7 @@ export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>, TError = unknown>(
+export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>, TError = GetDistricts400 | GetDistricts404>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDistricts>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getDistricts>>,
@@ -1515,11 +2211,11 @@ export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>, TError = unknown>(
+export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>, TError = GetDistricts400 | GetDistricts404>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDistricts>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>, TError = unknown>(
+export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>, TError = GetDistricts400 | GetDistricts404>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDistricts>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
@@ -1542,12 +2238,24 @@ export type getCompoundsResponse200 = {
   status: 200
 }
 
+export type getCompoundsResponse400 = {
+  data: GetCompounds400
+  status: 400
+}
+
+export type getCompoundsResponse404 = {
+  data: GetCompounds404
+  status: 404
+}
+
 export type getCompoundsResponseSuccess = (getCompoundsResponse200) & {
   headers: Headers;
 };
-;
+export type getCompoundsResponseError = (getCompoundsResponse400 | getCompoundsResponse404) & {
+  headers: Headers;
+};
 
-export type getCompoundsResponse = (getCompoundsResponseSuccess)
+export type getCompoundsResponse = (getCompoundsResponseSuccess | getCompoundsResponseError)
 
 export const getGetCompoundsUrl = (id: string,) => {
 
@@ -1579,7 +2287,7 @@ export const getGetCompoundsQueryKey = (id: string,) => {
     }
 
 
-export const getGetCompoundsQueryOptions = <TData = Awaited<ReturnType<typeof getCompounds>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompounds>>, TError, TData>>, request?: SecondParameter<typeof request>}
+export const getGetCompoundsQueryOptions = <TData = Awaited<ReturnType<typeof getCompounds>>, TError = GetCompounds400 | GetCompounds404>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompounds>>, TError, TData>>, request?: SecondParameter<typeof request>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -1598,10 +2306,10 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type GetCompoundsQueryResult = NonNullable<Awaited<ReturnType<typeof getCompounds>>>
-export type GetCompoundsQueryError = unknown
+export type GetCompoundsQueryError = GetCompounds400 | GetCompounds404
 
 
-export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>, TError = unknown>(
+export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>, TError = GetCompounds400 | GetCompounds404>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompounds>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getCompounds>>,
@@ -1611,7 +2319,7 @@ export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>, TError = unknown>(
+export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>, TError = GetCompounds400 | GetCompounds404>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompounds>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getCompounds>>,
@@ -1621,11 +2329,11 @@ export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>, TError = unknown>(
+export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>, TError = GetCompounds400 | GetCompounds404>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompounds>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>, TError = unknown>(
+export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>, TError = GetCompounds400 | GetCompounds404>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompounds>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
@@ -1648,12 +2356,24 @@ export type resolveLocationResponse200 = {
   status: 200
 }
 
+export type resolveLocationResponse400 = {
+  data: ResolveLocation400
+  status: 400
+}
+
+export type resolveLocationResponse404 = {
+  data: ResolveLocation404
+  status: 404
+}
+
 export type resolveLocationResponseSuccess = (resolveLocationResponse200) & {
   headers: Headers;
 };
-;
+export type resolveLocationResponseError = (resolveLocationResponse400 | resolveLocationResponse404) & {
+  headers: Headers;
+};
 
-export type resolveLocationResponse = (resolveLocationResponseSuccess)
+export type resolveLocationResponse = (resolveLocationResponseSuccess | resolveLocationResponseError)
 
 export const getResolveLocationUrl = (params: ResolveLocationParams,) => {
   const normalizedParams = new URLSearchParams();
@@ -1692,7 +2412,7 @@ export const getResolveLocationQueryKey = (params?: ResolveLocationParams,) => {
     }
 
 
-export const getResolveLocationQueryOptions = <TData = Awaited<ReturnType<typeof resolveLocation>>, TError = unknown>(params: ResolveLocationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof resolveLocation>>, TError, TData>>, request?: SecondParameter<typeof request>}
+export const getResolveLocationQueryOptions = <TData = Awaited<ReturnType<typeof resolveLocation>>, TError = ResolveLocation400 | ResolveLocation404>(params: ResolveLocationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof resolveLocation>>, TError, TData>>, request?: SecondParameter<typeof request>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -1711,10 +2431,10 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type ResolveLocationQueryResult = NonNullable<Awaited<ReturnType<typeof resolveLocation>>>
-export type ResolveLocationQueryError = unknown
+export type ResolveLocationQueryError = ResolveLocation400 | ResolveLocation404
 
 
-export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLocation>>, TError = unknown>(
+export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLocation>>, TError = ResolveLocation400 | ResolveLocation404>(
  params: ResolveLocationParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof resolveLocation>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof resolveLocation>>,
@@ -1724,7 +2444,7 @@ export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLoca
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLocation>>, TError = unknown>(
+export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLocation>>, TError = ResolveLocation400 | ResolveLocation404>(
  params: ResolveLocationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof resolveLocation>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof resolveLocation>>,
@@ -1734,11 +2454,11 @@ export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLoca
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLocation>>, TError = unknown>(
+export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLocation>>, TError = ResolveLocation400 | ResolveLocation404>(
  params: ResolveLocationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof resolveLocation>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLocation>>, TError = unknown>(
+export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLocation>>, TError = ResolveLocation400 | ResolveLocation404>(
  params: ResolveLocationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof resolveLocation>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
@@ -1761,12 +2481,24 @@ export type autocompleteLocationsResponse200 = {
   status: 200
 }
 
+export type autocompleteLocationsResponse400 = {
+  data: AutocompleteLocations400
+  status: 400
+}
+
+export type autocompleteLocationsResponse404 = {
+  data: AutocompleteLocations404
+  status: 404
+}
+
 export type autocompleteLocationsResponseSuccess = (autocompleteLocationsResponse200) & {
   headers: Headers;
 };
-;
+export type autocompleteLocationsResponseError = (autocompleteLocationsResponse400 | autocompleteLocationsResponse404) & {
+  headers: Headers;
+};
 
-export type autocompleteLocationsResponse = (autocompleteLocationsResponseSuccess)
+export type autocompleteLocationsResponse = (autocompleteLocationsResponseSuccess | autocompleteLocationsResponseError)
 
 export const getAutocompleteLocationsUrl = (params: AutocompleteLocationsParams,) => {
   const normalizedParams = new URLSearchParams();
@@ -1805,7 +2537,7 @@ export const getAutocompleteLocationsQueryKey = (params?: AutocompleteLocationsP
     }
 
 
-export const getAutocompleteLocationsQueryOptions = <TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = unknown>(params: AutocompleteLocationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof autocompleteLocations>>, TError, TData>>, request?: SecondParameter<typeof request>}
+export const getAutocompleteLocationsQueryOptions = <TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = AutocompleteLocations400 | AutocompleteLocations404>(params: AutocompleteLocationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof autocompleteLocations>>, TError, TData>>, request?: SecondParameter<typeof request>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -1824,10 +2556,10 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type AutocompleteLocationsQueryResult = NonNullable<Awaited<ReturnType<typeof autocompleteLocations>>>
-export type AutocompleteLocationsQueryError = unknown
+export type AutocompleteLocationsQueryError = AutocompleteLocations400 | AutocompleteLocations404
 
 
-export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = unknown>(
+export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = AutocompleteLocations400 | AutocompleteLocations404>(
  params: AutocompleteLocationsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof autocompleteLocations>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof autocompleteLocations>>,
@@ -1837,7 +2569,7 @@ export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autoc
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = unknown>(
+export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = AutocompleteLocations400 | AutocompleteLocations404>(
  params: AutocompleteLocationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof autocompleteLocations>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof autocompleteLocations>>,
@@ -1847,11 +2579,11 @@ export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autoc
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = unknown>(
+export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = AutocompleteLocations400 | AutocompleteLocations404>(
  params: AutocompleteLocationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof autocompleteLocations>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = unknown>(
+export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = AutocompleteLocations400 | AutocompleteLocations404>(
  params: AutocompleteLocationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof autocompleteLocations>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
@@ -1874,12 +2606,34 @@ export type putAdminLocationResponse200 = {
   status: 200
 }
 
+export type putAdminLocationResponse400 = {
+  data: PutAdminLocation400
+  status: 400
+}
+
+export type putAdminLocationResponse401 = {
+  data: PutAdminLocation401
+  status: 401
+}
+
+export type putAdminLocationResponse403 = {
+  data: PutAdminLocation403
+  status: 403
+}
+
+export type putAdminLocationResponse409 = {
+  data: PutAdminLocation409
+  status: 409
+}
+
 export type putAdminLocationResponseSuccess = (putAdminLocationResponse200) & {
   headers: Headers;
 };
-;
+export type putAdminLocationResponseError = (putAdminLocationResponse400 | putAdminLocationResponse401 | putAdminLocationResponse403 | putAdminLocationResponse409) & {
+  headers: Headers;
+};
 
-export type putAdminLocationResponse = (putAdminLocationResponseSuccess)
+export type putAdminLocationResponse = (putAdminLocationResponseSuccess | putAdminLocationResponseError)
 
 export const getPutAdminLocationUrl = (kind: string,
     id: string,) => {
@@ -1909,7 +2663,7 @@ export const putAdminLocation = async (kind: string,
 
 export const getPutAdminLocationMutationKey = () => ['putAdminLocation'] as const;
 
-export const getPutAdminLocationMutationOptions = <TError = unknown,
+export const getPutAdminLocationMutationOptions = <TError = PutAdminLocation400 | PutAdminLocation401 | PutAdminLocation403 | PutAdminLocation409,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putAdminLocation>>, TError,PutAdminLocationMutationVariables, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof putAdminLocation>>, TError,PutAdminLocationMutationVariables, TContext> => {
 
@@ -1938,10 +2692,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PutAdminLocationMutationResult = NonNullable<Awaited<ReturnType<typeof putAdminLocation>>>
     export type PutAdminLocationMutationBody = PutAdminLocationBody
-    export type PutAdminLocationMutationError = unknown
+    export type PutAdminLocationMutationError = PutAdminLocation400 | PutAdminLocation401 | PutAdminLocation403 | PutAdminLocation409
     export type PutAdminLocationMutationVariables = {kind: string;id: string;data: PutAdminLocationBody}
 
-    export const usePutAdminLocation = <TError = unknown,
+    export const usePutAdminLocation = <TError = PutAdminLocation400 | PutAdminLocation401 | PutAdminLocation403 | PutAdminLocation409,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putAdminLocation>>, TError,PutAdminLocationMutationVariables, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof putAdminLocation>>,
@@ -1957,12 +2711,29 @@ export type registerResponse201 = {
   status: 201
 }
 
+export type registerResponse400 = {
+  data: Register400
+  status: 400
+}
+
+export type registerResponse409 = {
+  data: Register409
+  status: 409
+}
+
+export type registerResponse429 = {
+  data: Register429
+  status: 429
+}
+
 export type registerResponseSuccess = (registerResponse201) & {
   headers: Headers;
 };
-;
+export type registerResponseError = (registerResponse400 | registerResponse409 | registerResponse429) & {
+  headers: Headers;
+};
 
-export type registerResponse = (registerResponseSuccess)
+export type registerResponse = (registerResponseSuccess | registerResponseError)
 
 export const getRegisterUrl = () => {
 
@@ -1989,7 +2760,7 @@ export const register = async (registerBody: RegisterBody, options?: Parameters<
 
 export const getRegisterMutationKey = () => ['register'] as const;
 
-export const getRegisterMutationOptions = <TError = unknown,
+export const getRegisterMutationOptions = <TError = Register400 | Register409 | Register429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext> => {
 
@@ -2018,10 +2789,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type RegisterMutationResult = NonNullable<Awaited<ReturnType<typeof register>>>
     export type RegisterMutationBody = RegisterBody
-    export type RegisterMutationError = unknown
+    export type RegisterMutationError = Register400 | Register409 | Register429
     export type RegisterMutationVariables = {data: RegisterBody}
 
-    export const useRegister = <TError = unknown,
+    export const useRegister = <TError = Register400 | Register409 | Register429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof register>>, TError,RegisterMutationVariables, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof register>>,
@@ -2037,12 +2808,29 @@ export type loginResponse200 = {
   status: 200
 }
 
+export type loginResponse400 = {
+  data: Login400
+  status: 400
+}
+
+export type loginResponse401 = {
+  data: Login401
+  status: 401
+}
+
+export type loginResponse429 = {
+  data: Login429
+  status: 429
+}
+
 export type loginResponseSuccess = (loginResponse200) & {
   headers: Headers;
 };
-;
+export type loginResponseError = (loginResponse400 | loginResponse401 | loginResponse429) & {
+  headers: Headers;
+};
 
-export type loginResponse = (loginResponseSuccess)
+export type loginResponse = (loginResponseSuccess | loginResponseError)
 
 export const getLoginUrl = () => {
 
@@ -2069,7 +2857,7 @@ export const login = async (loginBody: LoginBody, options?: Parameters<typeof re
 
 export const getLoginMutationKey = () => ['login'] as const;
 
-export const getLoginMutationOptions = <TError = unknown,
+export const getLoginMutationOptions = <TError = Login400 | Login401 | Login429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext> => {
 
@@ -2098,10 +2886,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type LoginMutationResult = NonNullable<Awaited<ReturnType<typeof login>>>
     export type LoginMutationBody = LoginBody
-    export type LoginMutationError = unknown
+    export type LoginMutationError = Login400 | Login401 | Login429
     export type LoginMutationVariables = {data: LoginBody}
 
-    export const useLogin = <TError = unknown,
+    export const useLogin = <TError = Login400 | Login401 | Login429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof login>>, TError,LoginMutationVariables, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof login>>,
@@ -2117,12 +2905,29 @@ export type refreshResponse200 = {
   status: 200
 }
 
+export type refreshResponse400 = {
+  data: Refresh400
+  status: 400
+}
+
+export type refreshResponse401 = {
+  data: Refresh401
+  status: 401
+}
+
+export type refreshResponse429 = {
+  data: Refresh429
+  status: 429
+}
+
 export type refreshResponseSuccess = (refreshResponse200) & {
   headers: Headers;
 };
-;
+export type refreshResponseError = (refreshResponse400 | refreshResponse401 | refreshResponse429) & {
+  headers: Headers;
+};
 
-export type refreshResponse = (refreshResponseSuccess)
+export type refreshResponse = (refreshResponseSuccess | refreshResponseError)
 
 export const getRefreshUrl = () => {
 
@@ -2149,7 +2954,7 @@ export const refresh = async (refreshBody: RefreshBody, options?: Parameters<typ
 
 export const getRefreshMutationKey = () => ['refresh'] as const;
 
-export const getRefreshMutationOptions = <TError = unknown,
+export const getRefreshMutationOptions = <TError = Refresh400 | Refresh401 | Refresh429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof refresh>>, TError,RefreshMutationVariables, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof refresh>>, TError,RefreshMutationVariables, TContext> => {
 
@@ -2178,10 +2983,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type RefreshMutationResult = NonNullable<Awaited<ReturnType<typeof refresh>>>
     export type RefreshMutationBody = RefreshBody
-    export type RefreshMutationError = unknown
+    export type RefreshMutationError = Refresh400 | Refresh401 | Refresh429
     export type RefreshMutationVariables = {data: RefreshBody}
 
-    export const useRefresh = <TError = unknown,
+    export const useRefresh = <TError = Refresh400 | Refresh401 | Refresh429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof refresh>>, TError,RefreshMutationVariables, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof refresh>>,
@@ -2197,12 +3002,24 @@ export type logoutResponse204 = {
   status: 204
 }
 
+export type logoutResponse400 = {
+  data: Logout400
+  status: 400
+}
+
+export type logoutResponse429 = {
+  data: Logout429
+  status: 429
+}
+
 export type logoutResponseSuccess = (logoutResponse204) & {
   headers: Headers;
 };
-;
+export type logoutResponseError = (logoutResponse400 | logoutResponse429) & {
+  headers: Headers;
+};
 
-export type logoutResponse = (logoutResponseSuccess)
+export type logoutResponse = (logoutResponseSuccess | logoutResponseError)
 
 export const getLogoutUrl = () => {
 
@@ -2229,7 +3046,7 @@ export const logout = async (logoutBody: LogoutBody, options?: Parameters<typeof
 
 export const getLogoutMutationKey = () => ['logout'] as const;
 
-export const getLogoutMutationOptions = <TError = unknown,
+export const getLogoutMutationOptions = <TError = Logout400 | Logout429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,LogoutMutationVariables, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,LogoutMutationVariables, TContext> => {
 
@@ -2258,10 +3075,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type LogoutMutationResult = NonNullable<Awaited<ReturnType<typeof logout>>>
     export type LogoutMutationBody = LogoutBody
-    export type LogoutMutationError = unknown
+    export type LogoutMutationError = Logout400 | Logout429
     export type LogoutMutationVariables = {data: LogoutBody}
 
-    export const useLogout = <TError = unknown,
+    export const useLogout = <TError = Logout400 | Logout429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logout>>, TError,LogoutMutationVariables, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof logout>>,
@@ -2277,12 +3094,19 @@ export type getMeResponse200 = {
   status: 200
 }
 
+export type getMeResponse401 = {
+  data: GetMe401
+  status: 401
+}
+
 export type getMeResponseSuccess = (getMeResponse200) & {
   headers: Headers;
 };
-;
+export type getMeResponseError = (getMeResponse401) & {
+  headers: Headers;
+};
 
-export type getMeResponse = (getMeResponseSuccess)
+export type getMeResponse = (getMeResponseSuccess | getMeResponseError)
 
 export const getGetMeUrl = () => {
 
@@ -2314,7 +3138,7 @@ export const getGetMeQueryKey = () => {
     }
 
 
-export const getGetMeQueryOptions = <TData = Awaited<ReturnType<typeof getMe>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>>, request?: SecondParameter<typeof request>}
+export const getGetMeQueryOptions = <TData = Awaited<ReturnType<typeof getMe>>, TError = GetMe401>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>>, request?: SecondParameter<typeof request>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -2333,10 +3157,10 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type GetMeQueryResult = NonNullable<Awaited<ReturnType<typeof getMe>>>
-export type GetMeQueryError = unknown
+export type GetMeQueryError = GetMe401
 
 
-export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = unknown>(
+export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = GetMe401>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getMe>>,
@@ -2346,7 +3170,7 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = unk
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = unknown>(
+export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = GetMe401>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getMe>>,
@@ -2356,11 +3180,11 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = unk
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = unknown>(
+export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = GetMe401>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = unknown>(
+export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = GetMe401>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMe>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
@@ -2383,12 +3207,34 @@ export type requestPhoneResponse202 = {
   status: 202
 }
 
+export type requestPhoneResponse400 = {
+  data: RequestPhone400
+  status: 400
+}
+
+export type requestPhoneResponse401 = {
+  data: RequestPhone401
+  status: 401
+}
+
+export type requestPhoneResponse429 = {
+  data: RequestPhone429
+  status: 429
+}
+
+export type requestPhoneResponse503 = {
+  data: RequestPhone503
+  status: 503
+}
+
 export type requestPhoneResponseSuccess = (requestPhoneResponse202) & {
   headers: Headers;
 };
-;
+export type requestPhoneResponseError = (requestPhoneResponse400 | requestPhoneResponse401 | requestPhoneResponse429 | requestPhoneResponse503) & {
+  headers: Headers;
+};
 
-export type requestPhoneResponse = (requestPhoneResponseSuccess)
+export type requestPhoneResponse = (requestPhoneResponseSuccess | requestPhoneResponseError)
 
 export const getRequestPhoneUrl = () => {
 
@@ -2415,7 +3261,7 @@ export const requestPhone = async (requestPhoneBody: RequestPhoneBody, options?:
 
 export const getRequestPhoneMutationKey = () => ['requestPhone'] as const;
 
-export const getRequestPhoneMutationOptions = <TError = unknown,
+export const getRequestPhoneMutationOptions = <TError = RequestPhone400 | RequestPhone401 | RequestPhone429 | RequestPhone503,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestPhone>>, TError,RequestPhoneMutationVariables, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof requestPhone>>, TError,RequestPhoneMutationVariables, TContext> => {
 
@@ -2444,10 +3290,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type RequestPhoneMutationResult = NonNullable<Awaited<ReturnType<typeof requestPhone>>>
     export type RequestPhoneMutationBody = RequestPhoneBody
-    export type RequestPhoneMutationError = unknown
+    export type RequestPhoneMutationError = RequestPhone400 | RequestPhone401 | RequestPhone429 | RequestPhone503
     export type RequestPhoneMutationVariables = {data: RequestPhoneBody}
 
-    export const useRequestPhone = <TError = unknown,
+    export const useRequestPhone = <TError = RequestPhone400 | RequestPhone401 | RequestPhone429 | RequestPhone503,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestPhone>>, TError,RequestPhoneMutationVariables, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof requestPhone>>,
@@ -2463,12 +3309,24 @@ export type whatsappWebhookResponse204 = {
   status: 204
 }
 
+export type whatsappWebhookResponse401 = {
+  data: WhatsappWebhook401
+  status: 401
+}
+
+export type whatsappWebhookResponse503 = {
+  data: WhatsappWebhook503
+  status: 503
+}
+
 export type whatsappWebhookResponseSuccess = (whatsappWebhookResponse204) & {
   headers: Headers;
 };
-;
+export type whatsappWebhookResponseError = (whatsappWebhookResponse401 | whatsappWebhookResponse503) & {
+  headers: Headers;
+};
 
-export type whatsappWebhookResponse = (whatsappWebhookResponseSuccess)
+export type whatsappWebhookResponse = (whatsappWebhookResponseSuccess | whatsappWebhookResponseError)
 
 export const getWhatsappWebhookUrl = () => {
 
@@ -2495,7 +3353,7 @@ export const whatsappWebhook = async ( options?: Parameters<typeof request>[1]):
 
 export const getWhatsappWebhookMutationKey = () => ['whatsappWebhook'] as const;
 
-export const getWhatsappWebhookMutationOptions = <TError = unknown,
+export const getWhatsappWebhookMutationOptions = <TError = WhatsappWebhook401 | WhatsappWebhook503,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof whatsappWebhook>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof whatsappWebhook>>, TError,void, TContext> => {
 
@@ -2524,10 +3382,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type WhatsappWebhookMutationResult = NonNullable<Awaited<ReturnType<typeof whatsappWebhook>>>
 
-    export type WhatsappWebhookMutationError = unknown
+    export type WhatsappWebhookMutationError = WhatsappWebhook401 | WhatsappWebhook503
 
 
-    export const useWhatsappWebhook = <TError = unknown,
+    export const useWhatsappWebhook = <TError = WhatsappWebhook401 | WhatsappWebhook503,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof whatsappWebhook>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof whatsappWebhook>>,
@@ -2543,12 +3401,39 @@ export type verifyPhoneResponse200 = {
   status: 200
 }
 
+export type verifyPhoneResponse400 = {
+  data: VerifyPhone400
+  status: 400
+}
+
+export type verifyPhoneResponse401 = {
+  data: VerifyPhone401
+  status: 401
+}
+
+export type verifyPhoneResponse404 = {
+  data: VerifyPhone404
+  status: 404
+}
+
+export type verifyPhoneResponse409 = {
+  data: VerifyPhone409
+  status: 409
+}
+
+export type verifyPhoneResponse429 = {
+  data: VerifyPhone429
+  status: 429
+}
+
 export type verifyPhoneResponseSuccess = (verifyPhoneResponse200) & {
   headers: Headers;
 };
-;
+export type verifyPhoneResponseError = (verifyPhoneResponse400 | verifyPhoneResponse401 | verifyPhoneResponse404 | verifyPhoneResponse409 | verifyPhoneResponse429) & {
+  headers: Headers;
+};
 
-export type verifyPhoneResponse = (verifyPhoneResponseSuccess)
+export type verifyPhoneResponse = (verifyPhoneResponseSuccess | verifyPhoneResponseError)
 
 export const getVerifyPhoneUrl = () => {
 
@@ -2575,7 +3460,7 @@ export const verifyPhone = async (verifyPhoneBody: VerifyPhoneBody, options?: Pa
 
 export const getVerifyPhoneMutationKey = () => ['verifyPhone'] as const;
 
-export const getVerifyPhoneMutationOptions = <TError = unknown,
+export const getVerifyPhoneMutationOptions = <TError = VerifyPhone400 | VerifyPhone401 | VerifyPhone404 | VerifyPhone409 | VerifyPhone429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyPhone>>, TError,VerifyPhoneMutationVariables, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof verifyPhone>>, TError,VerifyPhoneMutationVariables, TContext> => {
 
@@ -2604,10 +3489,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type VerifyPhoneMutationResult = NonNullable<Awaited<ReturnType<typeof verifyPhone>>>
     export type VerifyPhoneMutationBody = VerifyPhoneBody
-    export type VerifyPhoneMutationError = unknown
+    export type VerifyPhoneMutationError = VerifyPhone400 | VerifyPhone401 | VerifyPhone404 | VerifyPhone409 | VerifyPhone429
     export type VerifyPhoneMutationVariables = {data: VerifyPhoneBody}
 
-    export const useVerifyPhone = <TError = unknown,
+    export const useVerifyPhone = <TError = VerifyPhone400 | VerifyPhone401 | VerifyPhone404 | VerifyPhone409 | VerifyPhone429,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyPhone>>, TError,VerifyPhoneMutationVariables, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof verifyPhone>>,
@@ -2623,12 +3508,29 @@ export type upgradeResponse200 = {
   status: 200
 }
 
+export type upgradeResponse400 = {
+  data: Upgrade400
+  status: 400
+}
+
+export type upgradeResponse401 = {
+  data: Upgrade401
+  status: 401
+}
+
+export type upgradeResponse409 = {
+  data: Upgrade409
+  status: 409
+}
+
 export type upgradeResponseSuccess = (upgradeResponse200) & {
   headers: Headers;
 };
-;
+export type upgradeResponseError = (upgradeResponse400 | upgradeResponse401 | upgradeResponse409) & {
+  headers: Headers;
+};
 
-export type upgradeResponse = (upgradeResponseSuccess)
+export type upgradeResponse = (upgradeResponseSuccess | upgradeResponseError)
 
 export const getUpgradeUrl = () => {
 
@@ -2655,7 +3557,7 @@ export const upgrade = async (upgradeBody: UpgradeBody, options?: Parameters<typ
 
 export const getUpgradeMutationKey = () => ['upgrade'] as const;
 
-export const getUpgradeMutationOptions = <TError = unknown,
+export const getUpgradeMutationOptions = <TError = Upgrade400 | Upgrade401 | Upgrade409,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upgrade>>, TError,UpgradeMutationVariables, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof upgrade>>, TError,UpgradeMutationVariables, TContext> => {
 
@@ -2684,10 +3586,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type UpgradeMutationResult = NonNullable<Awaited<ReturnType<typeof upgrade>>>
     export type UpgradeMutationBody = UpgradeBody
-    export type UpgradeMutationError = unknown
+    export type UpgradeMutationError = Upgrade400 | Upgrade401 | Upgrade409
     export type UpgradeMutationVariables = {data: UpgradeBody}
 
-    export const useUpgrade = <TError = unknown,
+    export const useUpgrade = <TError = Upgrade400 | Upgrade401 | Upgrade409,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upgrade>>, TError,UpgradeMutationVariables, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof upgrade>>,
@@ -2703,12 +3605,29 @@ export type oauthChallengeResponse200 = {
   status: 200
 }
 
+export type oauthChallengeResponse400 = {
+  data: OauthChallenge400
+  status: 400
+}
+
+export type oauthChallengeResponse429 = {
+  data: OauthChallenge429
+  status: 429
+}
+
+export type oauthChallengeResponse503 = {
+  data: OauthChallenge503
+  status: 503
+}
+
 export type oauthChallengeResponseSuccess = (oauthChallengeResponse200) & {
   headers: Headers;
 };
-;
+export type oauthChallengeResponseError = (oauthChallengeResponse400 | oauthChallengeResponse429 | oauthChallengeResponse503) & {
+  headers: Headers;
+};
 
-export type oauthChallengeResponse = (oauthChallengeResponseSuccess)
+export type oauthChallengeResponse = (oauthChallengeResponseSuccess | oauthChallengeResponseError)
 
 export const getOauthChallengeUrl = () => {
 
@@ -2735,7 +3654,7 @@ export const oauthChallenge = async (oauthChallengeBody: OauthChallengeBody, opt
 
 export const getOauthChallengeMutationKey = () => ['oauthChallenge'] as const;
 
-export const getOauthChallengeMutationOptions = <TError = unknown,
+export const getOauthChallengeMutationOptions = <TError = OauthChallenge400 | OauthChallenge429 | OauthChallenge503,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof oauthChallenge>>, TError,OauthChallengeMutationVariables, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof oauthChallenge>>, TError,OauthChallengeMutationVariables, TContext> => {
 
@@ -2764,10 +3683,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type OauthChallengeMutationResult = NonNullable<Awaited<ReturnType<typeof oauthChallenge>>>
     export type OauthChallengeMutationBody = OauthChallengeBody
-    export type OauthChallengeMutationError = unknown
+    export type OauthChallengeMutationError = OauthChallenge400 | OauthChallenge429 | OauthChallenge503
     export type OauthChallengeMutationVariables = {data: OauthChallengeBody}
 
-    export const useOauthChallenge = <TError = unknown,
+    export const useOauthChallenge = <TError = OauthChallenge400 | OauthChallenge429 | OauthChallenge503,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof oauthChallenge>>, TError,OauthChallengeMutationVariables, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof oauthChallenge>>,
@@ -2783,12 +3702,39 @@ export type googleResponse200 = {
   status: 200
 }
 
+export type googleResponse400 = {
+  data: Google400
+  status: 400
+}
+
+export type googleResponse401 = {
+  data: Google401
+  status: 401
+}
+
+export type googleResponse409 = {
+  data: Google409
+  status: 409
+}
+
+export type googleResponse429 = {
+  data: Google429
+  status: 429
+}
+
+export type googleResponse503 = {
+  data: Google503
+  status: 503
+}
+
 export type googleResponseSuccess = (googleResponse200) & {
   headers: Headers;
 };
-;
+export type googleResponseError = (googleResponse400 | googleResponse401 | googleResponse409 | googleResponse429 | googleResponse503) & {
+  headers: Headers;
+};
 
-export type googleResponse = (googleResponseSuccess)
+export type googleResponse = (googleResponseSuccess | googleResponseError)
 
 export const getGoogleUrl = () => {
 
@@ -2815,7 +3761,7 @@ export const google = async (googleBody: GoogleBody, options?: Parameters<typeof
 
 export const getGoogleMutationKey = () => ['google'] as const;
 
-export const getGoogleMutationOptions = <TError = unknown,
+export const getGoogleMutationOptions = <TError = Google400 | Google401 | Google409 | Google429 | Google503,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof google>>, TError,GoogleMutationVariables, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof google>>, TError,GoogleMutationVariables, TContext> => {
 
@@ -2844,10 +3790,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type GoogleMutationResult = NonNullable<Awaited<ReturnType<typeof google>>>
     export type GoogleMutationBody = GoogleBody
-    export type GoogleMutationError = unknown
+    export type GoogleMutationError = Google400 | Google401 | Google409 | Google429 | Google503
     export type GoogleMutationVariables = {data: GoogleBody}
 
-    export const useGoogle = <TError = unknown,
+    export const useGoogle = <TError = Google400 | Google401 | Google409 | Google429 | Google503,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof google>>, TError,GoogleMutationVariables, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof google>>,
@@ -2863,12 +3809,39 @@ export type appleResponse200 = {
   status: 200
 }
 
+export type appleResponse400 = {
+  data: Apple400
+  status: 400
+}
+
+export type appleResponse401 = {
+  data: Apple401
+  status: 401
+}
+
+export type appleResponse409 = {
+  data: Apple409
+  status: 409
+}
+
+export type appleResponse429 = {
+  data: Apple429
+  status: 429
+}
+
+export type appleResponse503 = {
+  data: Apple503
+  status: 503
+}
+
 export type appleResponseSuccess = (appleResponse200) & {
   headers: Headers;
 };
-;
+export type appleResponseError = (appleResponse400 | appleResponse401 | appleResponse409 | appleResponse429 | appleResponse503) & {
+  headers: Headers;
+};
 
-export type appleResponse = (appleResponseSuccess)
+export type appleResponse = (appleResponseSuccess | appleResponseError)
 
 export const getAppleUrl = () => {
 
@@ -2895,7 +3868,7 @@ export const apple = async (appleBody: AppleBody, options?: Parameters<typeof re
 
 export const getAppleMutationKey = () => ['apple'] as const;
 
-export const getAppleMutationOptions = <TError = unknown,
+export const getAppleMutationOptions = <TError = Apple400 | Apple401 | Apple409 | Apple429 | Apple503,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof apple>>, TError,AppleMutationVariables, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof apple>>, TError,AppleMutationVariables, TContext> => {
 
@@ -2924,10 +3897,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type AppleMutationResult = NonNullable<Awaited<ReturnType<typeof apple>>>
     export type AppleMutationBody = AppleBody
-    export type AppleMutationError = unknown
+    export type AppleMutationError = Apple400 | Apple401 | Apple409 | Apple429 | Apple503
     export type AppleMutationVariables = {data: AppleBody}
 
-    export const useApple = <TError = unknown,
+    export const useApple = <TError = Apple400 | Apple401 | Apple409 | Apple429 | Apple503,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof apple>>, TError,AppleMutationVariables, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof apple>>,
@@ -2943,12 +3916,24 @@ export type listSessionsResponse200 = {
   status: 200
 }
 
+export type listSessionsResponse400 = {
+  data: ListSessions400
+  status: 400
+}
+
+export type listSessionsResponse401 = {
+  data: ListSessions401
+  status: 401
+}
+
 export type listSessionsResponseSuccess = (listSessionsResponse200) & {
   headers: Headers;
 };
-;
+export type listSessionsResponseError = (listSessionsResponse400 | listSessionsResponse401) & {
+  headers: Headers;
+};
 
-export type listSessionsResponse = (listSessionsResponseSuccess)
+export type listSessionsResponse = (listSessionsResponseSuccess | listSessionsResponseError)
 
 export const getListSessionsUrl = (params?: ListSessionsParams,) => {
   const normalizedParams = new URLSearchParams();
@@ -2987,7 +3972,7 @@ export const getListSessionsQueryKey = (params?: ListSessionsParams,) => {
     }
 
 
-export const getListSessionsQueryOptions = <TData = Awaited<ReturnType<typeof listSessions>>, TError = unknown>(params?: ListSessionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSessions>>, TError, TData>>, request?: SecondParameter<typeof request>}
+export const getListSessionsQueryOptions = <TData = Awaited<ReturnType<typeof listSessions>>, TError = ListSessions400 | ListSessions401>(params?: ListSessionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSessions>>, TError, TData>>, request?: SecondParameter<typeof request>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -3006,10 +3991,10 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type ListSessionsQueryResult = NonNullable<Awaited<ReturnType<typeof listSessions>>>
-export type ListSessionsQueryError = unknown
+export type ListSessionsQueryError = ListSessions400 | ListSessions401
 
 
-export function useListSessions<TData = Awaited<ReturnType<typeof listSessions>>, TError = unknown>(
+export function useListSessions<TData = Awaited<ReturnType<typeof listSessions>>, TError = ListSessions400 | ListSessions401>(
  params: undefined |  ListSessionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSessions>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof listSessions>>,
@@ -3019,7 +4004,7 @@ export function useListSessions<TData = Awaited<ReturnType<typeof listSessions>>
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useListSessions<TData = Awaited<ReturnType<typeof listSessions>>, TError = unknown>(
+export function useListSessions<TData = Awaited<ReturnType<typeof listSessions>>, TError = ListSessions400 | ListSessions401>(
  params?: ListSessionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSessions>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof listSessions>>,
@@ -3029,11 +4014,11 @@ export function useListSessions<TData = Awaited<ReturnType<typeof listSessions>>
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useListSessions<TData = Awaited<ReturnType<typeof listSessions>>, TError = unknown>(
+export function useListSessions<TData = Awaited<ReturnType<typeof listSessions>>, TError = ListSessions400 | ListSessions401>(
  params?: ListSessionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSessions>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useListSessions<TData = Awaited<ReturnType<typeof listSessions>>, TError = unknown>(
+export function useListSessions<TData = Awaited<ReturnType<typeof listSessions>>, TError = ListSessions400 | ListSessions401>(
  params?: ListSessionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSessions>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
@@ -3056,12 +4041,24 @@ export type revokeSessionResponse204 = {
   status: 204
 }
 
+export type revokeSessionResponse401 = {
+  data: RevokeSession401
+  status: 401
+}
+
+export type revokeSessionResponse404 = {
+  data: RevokeSession404
+  status: 404
+}
+
 export type revokeSessionResponseSuccess = (revokeSessionResponse204) & {
   headers: Headers;
 };
-;
+export type revokeSessionResponseError = (revokeSessionResponse401 | revokeSessionResponse404) & {
+  headers: Headers;
+};
 
-export type revokeSessionResponse = (revokeSessionResponseSuccess)
+export type revokeSessionResponse = (revokeSessionResponseSuccess | revokeSessionResponseError)
 
 export const getRevokeSessionUrl = (id: string,) => {
 
@@ -3088,7 +4085,7 @@ export const revokeSession = async (id: string, options?: Parameters<typeof requ
 
 export const getRevokeSessionMutationKey = () => ['revokeSession'] as const;
 
-export const getRevokeSessionMutationOptions = <TError = unknown,
+export const getRevokeSessionMutationOptions = <TError = RevokeSession401 | RevokeSession404,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof revokeSession>>, TError,RevokeSessionMutationVariables, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof revokeSession>>, TError,RevokeSessionMutationVariables, TContext> => {
 
@@ -3117,10 +4114,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type RevokeSessionMutationResult = NonNullable<Awaited<ReturnType<typeof revokeSession>>>
 
-    export type RevokeSessionMutationError = unknown
+    export type RevokeSessionMutationError = RevokeSession401 | RevokeSession404
     export type RevokeSessionMutationVariables = {id: string}
 
-    export const useRevokeSession = <TError = unknown,
+    export const useRevokeSession = <TError = RevokeSession401 | RevokeSession404,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof revokeSession>>, TError,RevokeSessionMutationVariables, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof revokeSession>>,
@@ -3136,12 +4133,19 @@ export type logoutAllResponse204 = {
   status: 204
 }
 
+export type logoutAllResponse401 = {
+  data: LogoutAll401
+  status: 401
+}
+
 export type logoutAllResponseSuccess = (logoutAllResponse204) & {
   headers: Headers;
 };
-;
+export type logoutAllResponseError = (logoutAllResponse401) & {
+  headers: Headers;
+};
 
-export type logoutAllResponse = (logoutAllResponseSuccess)
+export type logoutAllResponse = (logoutAllResponseSuccess | logoutAllResponseError)
 
 export const getLogoutAllUrl = () => {
 
@@ -3168,7 +4172,7 @@ export const logoutAll = async ( options?: Parameters<typeof request>[1]): Promi
 
 export const getLogoutAllMutationKey = () => ['logoutAll'] as const;
 
-export const getLogoutAllMutationOptions = <TError = unknown,
+export const getLogoutAllMutationOptions = <TError = LogoutAll401,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logoutAll>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
 ): UseMutationOptions<Awaited<ReturnType<typeof logoutAll>>, TError,void, TContext> => {
 
@@ -3197,10 +4201,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type LogoutAllMutationResult = NonNullable<Awaited<ReturnType<typeof logoutAll>>>
 
-    export type LogoutAllMutationError = unknown
+    export type LogoutAllMutationError = LogoutAll401
 
 
-    export const useLogoutAll = <TError = unknown,
+    export const useLogoutAll = <TError = LogoutAll401,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof logoutAll>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof logoutAll>>,

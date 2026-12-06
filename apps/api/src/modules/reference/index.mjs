@@ -1,13 +1,14 @@
 import {Controller, Get, Inject, Module, Param, Query} from '@nestjs/common';
-import {ApiOkResponse, ApiOperation, ApiParam, ApiQuery} from '@nestjs/swagger';
-import {ForbiddenError, createMongoAbility} from '@casl/ability';
+import {ApiOkResponse, ApiOperation, ApiParam, ApiQuery, ApiResponse} from '@nestjs/swagger';
+import {ForbiddenError} from '@casl/ability';
 import {z} from 'zod';
 import {amenitiesResponse, attributesResponse, categoriesResponse, locationList, locationMatches} from '@makani/validation';
+import {defineAbilityFor, problemSchema} from '../identity/index.mjs';
 import {ReferenceRepository} from './repository.mjs';
 import {ReferenceService} from './service.mjs';
 import {AdminLocationController} from './admin.mjs';
 
-const publicAbility = createMongoAbility([{action: 'read', subject: ['Location', 'Category']}]);
+const publicAbility = defineAbilityFor(null);
 
 class ReferenceController {
   /** @param {ReferenceService} service */
@@ -58,6 +59,9 @@ function publicRead(method, path, operationId, subject, response, input) {
   ApiOkResponse({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (schema)})(prototype, method, descriptor);
   if (!input) return;
 
+  for (const status of [400, 404]) {
+    ApiResponse({status, content: {'application/problem+json': {schema: problemSchema}}})(prototype, method, descriptor);
+  }
   const decorator = input.query ? Query : Param;
   const documentation = input.query ? ApiQuery : ApiParam;
   decorator(input.name)(prototype, method, 0);

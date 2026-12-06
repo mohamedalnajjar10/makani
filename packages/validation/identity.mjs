@@ -40,3 +40,9 @@ export const sessionList = z.object({
     createdAt: z.iso.datetime(), expiresAt: z.iso.datetime()})),
   nextCursor: z.string().nullable(),
 });
+export const problemDetails = z.object({
+  type: z.string(),
+  title: z.string(),
+  status: z.number().int(),
+  code: z.string(),
+});

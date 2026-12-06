@@ -1,9 +1,9 @@
-import {BadRequestException, ConflictException, Controller, Inject, Put, Req, UnauthorizedException, UseFilters} from '@nestjs/common';
-import {ApiBody, ApiOperation, ApiOkResponse, ApiParam} from '@nestjs/swagger';
-import {createMongoAbility} from '@casl/ability';
+import {BadRequestException, ConflictException, Controller, Inject, Put, Req, UnauthorizedException} from '@nestjs/common';
+import {ApiBody, ApiOperation, ApiOkResponse, ApiParam, ApiResponse} from '@nestjs/swagger';
+import {ForbiddenError} from '@casl/ability';
 import {z} from 'zod';
 import {adminLocationInput, adminLocationResult, locationKind, normalizeLocation, referenceId} from '@makani/validation';
-import {authenticate, IdentityProblems} from '../identity/index.mjs';
+import {authenticate, defineAbilityFor, problemSchema} from '../identity/index.mjs';
 import {ReferenceRepository} from './repository.mjs';
 
 const relations = {
@@ -12,7 +12,6 @@ const relations = {
   district: {table: 'districts', parent: 'city_id'},
   compound: {table: 'compounds', parent: 'city_id'},
 };
-const adminAbility = createMongoAbility([{action: 'manage', subject: 'Location'}]);
 
 /** @typedef {z.output<typeof adminLocationInput>} LocationInput */
 
@@ -35,9 +34,10 @@ class AdminLocationService {
     const client = await this.repository.pool.connect();
     try {
       await client.query('BEGIN');
-      const {rows: [account]} = await client.query("SELECT role FROM users WHERE id = $1 AND status = 'ACTIVE' AND token_version = $2 FOR UPDATE",
+      const {rows: [account]} = await client.query("SELECT id, role, status FROM users WHERE id = $1 AND status = 'ACTIVE' AND token_version = $2 FOR UPDATE",
         [actor.id, actor.token_version]);
-      if (!account || account.role !== 'ADMIN' || !adminAbility.can('manage', 'Location')) throw new UnauthorizedException();
+      if (!account) throw new UnauthorizedException();
+      ForbiddenError.from(defineAbilityFor(account)).throwUnlessCan('manage', 'Location');
       await client.query(`
         INSERT INTO ${table} (id, slug, name_ar, name_en, is_active, ${parent}, center${extra})
         VALUES ($1, $2, $3, $4, $5, $6, ST_SetSRID(ST_MakePoint($7,$8),4326)::geography${extraBind})
@@ -75,7 +75,7 @@ export class AdminLocationController {
   /** @param {{headers: {authorization?: string}, params: {kind: string, id: string}, body: unknown}} request */
   async put(request) {
     const actor = await authenticate(request.headers.authorization, this.repository.pool);
-    if (actor.role !== 'ADMIN' || !adminAbility.can('manage', 'Location')) throw new UnauthorizedException();
+    ForbiddenError.from(defineAbilityFor(actor)).throwUnlessCan('manage', 'Location');
     const kind = locationKind.safeParse(request.params.kind);
     const id = referenceId.safeParse(request.params.id);
     if (!kind.success || !id.success || typeof request.body !== 'object' || !request.body) throw new BadRequestException();
@@ -86,7 +86,6 @@ export class AdminLocationController {
 }
 
 Controller('v1/admin/locations')(AdminLocationController);
-UseFilters(IdentityProblems)(AdminLocationController);
 Inject(ReferenceRepository)(AdminLocationController, undefined, 0);
 const descriptor = Object.getOwnPropertyDescriptor(AdminLocationController.prototype, 'put');
 if (!descriptor) throw new Error('Missing location mutation handler');
@@ -100,3 +99,6 @@ const {$schema, ...result} = z.toJSONSchema(adminLocationResult, {target: 'opena
 const {$schema: SchemaInput, ...body} = z.toJSONSchema(adminLocationInput, {target: 'openapi-3.0'});
 ApiBody({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (body)})(AdminLocationController.prototype, 'put', descriptor);
 ApiOkResponse({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (result)})(AdminLocationController.prototype, 'put', descriptor);
+for (const status of [400, 401, 403, 409]) {
+  ApiResponse({status, content: {'application/problem+json': {schema: problemSchema}}})(AdminLocationController.prototype, 'put', descriptor);
+}

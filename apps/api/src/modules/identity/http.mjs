@@ -1,16 +1,17 @@
 import {
   BadRequestException, Controller, Delete, Header, HttpCode, Inject, Module, Param, Post, Get, Query, Req,
-  UnauthorizedException, UseFilters,
+  UnauthorizedException,
 } from '@nestjs/common';
 import {ApiBody, ApiHeader, ApiOperation, ApiParam, ApiQuery, ApiResponse} from '@nestjs/swagger';
-import {createMongoAbility, ForbiddenError, subject} from '@casl/ability';
+import {ForbiddenError, subject} from '@casl/ability';
 import pg from 'pg';
 import {z} from 'zod';
 import {accountResponse, idempotencyKey, listerUpgradeInput, loginInput, oauthChallengeInput, oauthChallengeResponse, oauthInput,
   phoneChallengeInput, phoneChallengeResponse, phoneVerificationInput, refreshInput, registrationInput, sessionList, sessionResponse} from '@makani/validation';
 import {authenticate, identityKey, issueAccess} from './access.mjs';
+import {defineAbilityFor} from './ability.mjs';
 import {Accounts} from './accounts.mjs';
-import {IdentityProblems} from './problems.mjs';
+import {problemSchema} from './problems.mjs';
 import {Sessions} from './sessions.mjs';
 import {SessionManagement} from './session-management.mjs';
 import {PhoneVerification} from './phone.mjs';
@@ -21,10 +22,7 @@ import {
 import {recordWhatsappDeliveryStatus} from './otp-delivery.mjs';
 import {IdentityThrottle, resolveClientIp} from './throttle.mjs';
 
-const anonymous = createMongoAbility([
-  {action: ['register', 'login', 'refresh', 'logout'], subject: 'Session'},
-  {action: 'update', subject: 'OtpDelivery'},
-]);
+const anonymous = defineAbilityFor(null);
 
 class IdentityDatabase {
   pool = new pg.Pool({connectionString: process.env.DATABASE_URL ||
@@ -98,8 +96,7 @@ class IdentityController {
   /** @param {Request} request */
   async me(request) {
     const account = await authenticate(request.headers.authorization, this.database.pool);
-    const ability = createMongoAbility([{action: 'read', subject: 'User', conditions: {id: account.id}}]);
-    ForbiddenError.from(ability).throwUnlessCan('read', subject('User', {id: account.id}));
+    ForbiddenError.from(defineAbilityFor(account)).throwUnlessCan('read', subject('User', {id: account.id}));
     return publicAccount(account);
   }
 
@@ -138,7 +135,8 @@ class IdentityController {
   /** @param {Request} request */
   async upgrade(request) {
     const account = await this.ownAccount(request);
-    return publicAccount(await this.phone.upgrade(account, parse(listerUpgradeInput, request.body).listerType));
+    const key = parse(idempotencyKey, request.headers['idempotency-key']);
+    return publicAccount(await this.phone.upgrade(account, parse(listerUpgradeInput, request.body).listerType, key, identityKey()));
   }
 
   /** @param {Request} request */
@@ -165,8 +163,7 @@ class IdentityController {
   /** @param {Request} request */
   async ownAccount(request) {
     const account = await authenticate(request.headers.authorization, this.database.pool);
-    const ability = createMongoAbility([{action: 'update', subject: 'User', conditions: {id: account.id}}]);
-    ForbiddenError.from(ability).throwUnlessCan('update', subject('User', {id: account.id}));
+    ForbiddenError.from(defineAbilityFor(account)).throwUnlessCan('update', subject('User', {id: account.id}));
     return account;
   }
 
@@ -196,7 +193,6 @@ class IdentityController {
 }
 
 Controller('v1')(IdentityController);
-UseFilters(IdentityProblems)(IdentityController);
 Inject(IdentityDatabase)(IdentityController, undefined, 0);
 Inject(IdentityThrottle)(IdentityController, undefined, 1);
 
@@ -213,8 +209,9 @@ function schema(value, io) {
  * @param {z.ZodType} [output]
  * @param {string} [path]
  * @param {'GET' | 'POST' | 'DELETE'} [verb]
+ * @param {number[]} [problemStatuses]
  */
-function route(method, status, body, output, path = body ? `auth/${method}` : method, verb = body ? 'POST' : 'GET') {
+function route(method, status, body, output, path = body ? `auth/${method}` : method, verb = body ? 'POST' : 'GET', problemStatuses = [400, 401, 429]) {
   const prototype = IdentityController.prototype;
   const descriptor = Object.getOwnPropertyDescriptor(prototype, method);
   if (!descriptor) throw new Error('Missing identity handler');
@@ -225,8 +222,11 @@ function route(method, status, body, output, path = body ? `auth/${method}` : me
   Header('Cache-Control', 'no-store')(prototype, method, descriptor);
   ApiOperation({operationId: method === 'me' ? 'getMe' : method})(prototype, method, descriptor);
   ApiResponse({status, ...(output && {schema: schema(output, 'output')})})(prototype, method, descriptor);
+  for (const problemStatus of problemStatuses) {
+    ApiResponse({status: problemStatus, content: {'application/problem+json': {schema: problemSchema}}})(prototype, method, descriptor);
+  }
   if (body) ApiBody({schema: schema(body, 'input')})(prototype, method, descriptor);
-  if (method === 'register') ApiHeader({name: 'Idempotency-Key', required: true})(prototype, method, descriptor);
+  if (method === 'register' || method === 'upgrade') ApiHeader({name: 'Idempotency-Key', required: true})(prototype, method, descriptor);
   if (method === 'listSessions') {
     Query('cursor')(prototype, method, 1);
     ApiQuery({name: 'cursor', type: String, required: false})(prototype, method, descriptor);
@@ -237,21 +237,21 @@ function route(method, status, body, output, path = body ? `auth/${method}` : me
   }
 }
 
-route('register', 201, registrationInput, accountResponse);
-route('login', 200, loginInput, sessionResponse);
-route('refresh', 200, refreshInput, sessionResponse);
-route('logout', 204, refreshInput);
-route('me', 200, undefined, accountResponse);
-route('requestPhone', 202, phoneChallengeInput, phoneChallengeResponse, 'auth/otp/request');
-route('verifyPhone', 200, phoneVerificationInput, accountResponse, 'auth/otp/verify');
-route('upgrade', 200, listerUpgradeInput, accountResponse, 'me/upgrade-to-lister');
-route('oauthChallenge', 200, oauthChallengeInput, oauthChallengeResponse, 'auth/oauth/challenge');
-route('google', 200, oauthInput, sessionResponse, 'auth/oauth/google');
-route('apple', 200, oauthInput, sessionResponse, 'auth/oauth/apple');
-route('listSessions', 200, undefined, sessionList, 'me/sessions');
-route('revokeSession', 204, undefined, undefined, 'me/sessions/:id', 'DELETE');
-route('logoutAll', 204, undefined, undefined, 'auth/logout-all', 'POST');
-route('whatsappWebhook', 204, undefined, undefined, 'webhooks/whatsapp', 'POST');
+route('register', 201, registrationInput, accountResponse, undefined, 'POST', [400, 409, 429]);
+route('login', 200, loginInput, sessionResponse, undefined, 'POST', [400, 401, 429]);
+route('refresh', 200, refreshInput, sessionResponse, undefined, 'POST', [400, 401, 429]);
+route('logout', 204, refreshInput, undefined, undefined, 'POST', [400, 429]);
+route('me', 200, undefined, accountResponse, undefined, 'GET', [401]);
+route('requestPhone', 202, phoneChallengeInput, phoneChallengeResponse, 'auth/otp/request', 'POST', [400, 401, 429, 503]);
+route('verifyPhone', 200, phoneVerificationInput, accountResponse, 'auth/otp/verify', 'POST', [400, 401, 404, 409, 429]);
+route('upgrade', 200, listerUpgradeInput, accountResponse, 'me/upgrade-to-lister', 'POST', [400, 401, 409]);
+route('oauthChallenge', 200, oauthChallengeInput, oauthChallengeResponse, 'auth/oauth/challenge', 'POST', [400, 429, 503]);
+route('google', 200, oauthInput, sessionResponse, 'auth/oauth/google', 'POST', [400, 401, 409, 429, 503]);
+route('apple', 200, oauthInput, sessionResponse, 'auth/oauth/apple', 'POST', [400, 401, 409, 429, 503]);
+route('listSessions', 200, undefined, sessionList, 'me/sessions', 'GET', [400, 401]);
+route('revokeSession', 204, undefined, undefined, 'me/sessions/:id', 'DELETE', [401, 404]);
+route('logoutAll', 204, undefined, undefined, 'auth/logout-all', 'POST', [401]);
+route('whatsappWebhook', 204, undefined, undefined, 'webhooks/whatsapp', 'POST', [401, 503]);
 
 export class IdentityModule {}
 Module({controllers: [IdentityController], providers: [IdentityDatabase, IdentityThrottle]})(IdentityModule);

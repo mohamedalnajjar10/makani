@@ -49,6 +49,7 @@ export default async function AccountPage({params}) {
         </AccountForm>}
       </>}
       {user.phoneVerified && user.role === 'SEEKER' && <AccountForm locale={locale} action="upgrade" label={copy.upgrade}>
+        <input type="hidden" name="key" value={randomUUID()} />
         <label>{copy.listerType}<select name="listerType" className={field}>
           <option value="OWNER">{copy.owner}</option>
           <option value="BROKER">{copy.broker}</option>

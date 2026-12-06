@@ -14,7 +14,7 @@ const platform = Platform.OS === 'ios' ? 'IOS' : 'ANDROID';
 async function storeSession(tokens) {
   await setItemAsync(refreshKey, tokens.refreshToken);
   const profile = await getMe({baseUrl, headers: {authorization: `Bearer ${tokens.accessToken}`}});
-  if (Number(profile.status) !== 200) throw new Error();
+  if (profile.status !== 200) throw new Error();
   return profile.data.fullName;
 }
 
@@ -26,11 +26,11 @@ function resume() {
     const token = await getItemAsync(refreshKey);
     if (!token || !baseUrl) return null;
     const result = await refresh({refreshToken: token}, {baseUrl});
-    if (Number(result.status) === 401) {
+    if (result.status === 401) {
       await deleteItemAsync(refreshKey);
       return null;
     }
-    if (Number(result.status) !== 200) throw new Error();
+    if (result.status !== 200) throw new Error();
     return storeSession(result.data);
   })().finally(() => { loading = undefined; });
   return loading;
@@ -67,7 +67,7 @@ export default function SignIn() {
         setFullName(null);
       } else {
         const result = await login({email: email.trim(), password, platform}, {baseUrl});
-        if (Number(result.status) !== 200) throw new Error();
+        if (result.status !== 200) throw new Error();
         setFullName(await storeSession(result.data));
         setPassword('');
       }

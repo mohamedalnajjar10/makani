@@ -12,7 +12,7 @@ export default async function Locations({params}) {
   const token = (await cookies()).get('makani_admin_access')?.value;
   const baseUrl = process.env.MAKANI_API_URL || 'http://127.0.0.1:3002';
   const profile = token ? await getMe({baseUrl, cache: 'no-store', headers: {authorization: `Bearer ${token}`}}).catch(() => null) : null;
-  const authorized = Number(profile?.status) === 200 && profile?.data.role === 'ADMIN';
+  const authorized = profile?.status === 200 && profile.data.role === 'ADMIN';
   return <main className="mx-auto grid max-w-2xl gap-4 px-4 py-10">
     <h1 className="text-3xl font-bold text-teal-900">{messages[locale].locationAdmin.title}</h1>
     <LocationForm key={String(authorized)} locale={locale} authorized={authorized} />
