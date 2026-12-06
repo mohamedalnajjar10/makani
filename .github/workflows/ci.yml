@@ -59,6 +59,7 @@ jobs:
       - run: pnpm exec lhci autorun
         env:
           CHROME_PATH: /usr/bin/google-chrome
+      - run: pnpm --filter @makani/mobile exec expo install --check
       - run: pnpm --filter @makani/mobile exec expo export --platform android --max-workers 2 --output-dir dist
       - name: Check API health
         run: |
