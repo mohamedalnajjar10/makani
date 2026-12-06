@@ -1,6 +1,6 @@
 import {randomBytes} from 'node:crypto';
 import {ConflictException, ServiceUnavailableException, UnauthorizedException} from '@nestjs/common';
-import {createRemoteJWKSet, jwtVerify} from 'jose';
+import {createLocalJWKSet, createRemoteJWKSet, jwtVerify} from 'jose';
 import {transact} from './accounts.mjs';
 
 const providers = {
@@ -21,6 +21,14 @@ function clientIds(provider) {
   return ids;
 }
 
+/** @param {Provider} provider */
+function providerKeys(provider) {
+  if (process.env.NODE_ENV === 'test' && process.env.OAUTH_TEST_JWKS) {
+    return createLocalJWKSet(JSON.parse(process.env.OAUTH_TEST_JWKS));
+  }
+  return providers[provider].keys;
+}
+
 /**
  * @param {Provider} provider
  * @param {string} token
@@ -28,7 +36,7 @@ function clientIds(provider) {
  * @param {string[]} audience
  * @param {import('jose').JWTVerifyGetKey} [keys]
  */
-export async function verifyProviderToken(provider, token, nonce, audience, keys = providers[provider].keys) {
+export async function verifyProviderToken(provider, token, nonce, audience, keys = providerKeys(provider)) {
   const {payload} = await jwtVerify(token, keys, {
     algorithms: ['RS256'], issuer: providers[provider].issuer, audience,
     requiredClaims: ['iss', 'aud', 'sub', 'iat', 'exp', 'nonce'], maxTokenAge: '10m',

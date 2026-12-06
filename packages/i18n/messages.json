@@ -20,7 +20,8 @@
       "phone": "رقم الهاتف المصري", "sendCode": "إرسال رمز التوثيق", "code": "رمز التوثيق", "verifyPhone": "توثيق الهاتف",
       "upgrade": "الترقية إلى مُعلن", "listerType": "نوع المُعلن", "owner": "مالك", "broker": "وسيط", "developer": "مطور",
       "lister": "مُعلن", "seeker": "باحث عن عقار", "error": "تعذّر إتمام الطلب. تحقّق من البيانات وحاول مجددًا",
-      "success": "تم حفظ التغيير"
+      "success": "تم حفظ التغيير", "continueWithGoogle": "المتابعة باستخدام Google",
+      "continueWithApple": "المتابعة باستخدام Apple", "oauthPending": "تسجيل الدخول بهذا المزوّد غير مفعّل في هذه البيئة بعد"
     },
     "apiProblems": {"400": "الطلب غير صالح", "401": "تعذّر التحقق من بيانات الدخول", "403": "ليست لديك صلاحية لتنفيذ هذا الإجراء", "404": "المورد غير موجود", "405": "طريقة الطلب غير مسموح بها", "409": "يتعارض الطلب مع البيانات الحالية", "429": "طلبات كثيرة. حاول لاحقًا", "500": "حدث خطأ داخلي", "503": "الخدمة غير متاحة مؤقتًا"}
   },
@@ -45,7 +46,8 @@
       "phone": "Egyptian mobile number", "sendCode": "Send verification code", "code": "Verification code", "verifyPhone": "Verify phone",
       "upgrade": "Become a lister", "listerType": "Lister type", "owner": "Owner", "broker": "Broker", "developer": "Developer",
       "lister": "Lister", "seeker": "Property seeker", "error": "The request failed. Check your details and try again",
-      "success": "Change saved"
+      "success": "Change saved", "continueWithGoogle": "Continue with Google",
+      "continueWithApple": "Continue with Apple", "oauthPending": "Sign in with this provider is not enabled in this environment yet"
     },
     "apiProblems": {"400": "Invalid request", "401": "Authentication failed", "403": "Forbidden", "404": "Resource not found", "405": "Method not allowed", "409": "Request conflict", "429": "Too many requests. Try again later", "500": "Internal server error", "503": "Service temporarily unavailable"}
   }

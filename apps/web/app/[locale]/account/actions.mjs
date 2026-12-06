@@ -3,8 +3,8 @@
 import {randomUUID} from 'node:crypto';
 import {cookies} from 'next/headers';
 import {revalidatePath} from 'next/cache';
-import {login, logout, register, requestPhone, upgrade, verifyPhone} from '@makani/api-client';
-import {listerUpgradeInput} from '@makani/validation';
+import {apple, google, login, logout, oauthChallenge, register, requestPhone, upgrade, verifyPhone} from '@makani/api-client';
+import {listerUpgradeInput, oauthChallengeInput, oauthInput} from '@makani/validation';
 import {
   apiOptions, authenticatedOptions, cookieOptions, forwardedHeaders, protectOrigin, renew, writeTokens,
 } from './session.mjs';
@@ -76,6 +76,46 @@ export async function accountAction(previous, form) {
       default:
         return {status: 'error'};
     }
+    revalidatePath(`/${locale}/account`);
+    return {status: 'success'};
+  } catch {
+    return {status: 'error'};
+  }
+}
+
+/** @param {'google' | 'apple'} provider */
+export async function requestOAuthChallenge(provider) {
+  if (!await protectOrigin()) return {status: 'error', nonce: null};
+  const parsed = oauthChallengeInput.safeParse({provider});
+  if (!parsed.success) return {status: 'error', nonce: null};
+  try {
+    const result = await oauthChallenge(parsed.data, {...apiOptions, headers: await forwardedHeaders()});
+    if (result.status !== 200) return {status: 'error', nonce: null};
+    return {status: 'ready', nonce: result.data.nonce};
+  } catch {
+    return {status: 'error', nonce: null};
+  }
+}
+
+/** @param {{locale: 'ar' | 'en', provider: 'google' | 'apple', idToken: string, nonce: string, fullName?: string}} payload */
+export async function completeOAuthSignIn(payload) {
+  if (!await protectOrigin()) return {status: 'error'};
+  const locale = payload.locale === 'en' ? 'en' : 'ar';
+  const providerCheck = oauthChallengeInput.safeParse({provider: payload.provider});
+  const input = oauthInput.safeParse({
+    idToken: payload.idToken,
+    nonce: payload.nonce,
+    platform: 'WEB',
+    ...(payload.fullName ? {fullName: payload.fullName} : {}),
+  });
+  if (!providerCheck.success || !input.success) return {status: 'error'};
+  try {
+    const exchange = providerCheck.data.provider === 'google' ? google : apple;
+    const result = await exchange(input.data, {...apiOptions, headers: await forwardedHeaders()});
+    if (result.status !== 200) return {status: 'error'};
+    const jar = await cookies();
+    jar.delete('makani_phone_challenge');
+    await writeTokens(result.data);
     revalidatePath(`/${locale}/account`);
     return {status: 'success'};
   } catch {
