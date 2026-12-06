@@ -5,6 +5,7 @@ import pg from 'pg';
 import {drizzle} from 'drizzle-orm/node-postgres';
 import {migrate} from 'drizzle-orm/node-postgres/migrator';
 import {seedCategories} from './seed-categories.mjs';
+import {importEgyptLocations, normalizeLocation} from './import-locations.mjs';
 
 test('extensions migration supports a fresh database and retry', async () => {
   const container = await new PostgreSqlContainer('postgis/postgis:18-3.6').start();
@@ -25,6 +26,21 @@ test('extensions migration supports a fresh database and retry', async () => {
       assert.deepEqual((await client.query('SELECT * FROM categories ORDER BY id')).rows, initial.rows);
       assert.equal(initial.rowCount, 11);
       assert.equal((await client.query('SELECT id FROM amenities')).rowCount, 9);
+      await importEgyptLocations(client);
+      const locations = await client.query('SELECT id, governorate_id, slug FROM cities ORDER BY id');
+      assert.equal(locations.rowCount, 396);
+      assert.equal((await client.query('SELECT id FROM governorates')).rowCount, 27);
+      const aliases = await client.query('SELECT count(*)::int AS total FROM location_aliases');
+      await importEgyptLocations(client);
+      assert.deepEqual((await client.query('SELECT id, governorate_id, slug FROM cities ORDER BY id')).rows, locations.rows);
+      assert.deepEqual((await client.query('SELECT count(*)::int AS total FROM location_aliases')).rows, aliases.rows);
+      assert.equal(normalizeLocation('أَلْقَاهِرَة'), 'القاهره');
+      const near = await client.query(`
+        SELECT slug FROM cities
+        WHERE ST_DWithin(center, ST_SetSRID(ST_MakePoint(31.47, 30.03), 4326)::geography, 1000)
+      `);
+      assert.deepEqual(near.rows, [{slug: 'new-cairo'}]);
+      assert.equal((await client.query('SELECT count(*)::int AS total FROM cities WHERE center IS NULL')).rows[0].total, 395);
     } finally {
       client.release();
     }
