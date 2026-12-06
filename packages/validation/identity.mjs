@@ -9,6 +9,13 @@ export const registrationInput = z.strictObject({email, password, fullName: z.st
 export const loginInput = z.strictObject({email, password: z.string().min(1).max(128), platform});
 export const refreshInput = z.strictObject({refreshToken: z.string().regex(/^[A-Za-z0-9_-]{43}$/)});
 export const idempotencyKey = z.string().regex(/^[A-Za-z0-9_-]{16,128}$/);
+export const phoneChallengeInput = z.strictObject({
+  phone: z.string().regex(/^[+]20(?:10|11|12|15)[0-9]{8}$/),
+  turnstile: z.string().min(1).max(2048).optional(),
+});
+export const phoneVerificationInput = z.strictObject({challengeId: z.uuid(), code: z.string().regex(/^[0-9]{6}$/)});
+export const phoneChallengeResponse = z.object({challengeId: z.uuid(), expiresAt: z.iso.datetime()});
+export const listerUpgradeInput = z.strictObject({listerType: z.enum(['OWNER', 'BROKER', 'DEVELOPER'])});
 
 export const accountResponse = z.object({
   id: z.uuid(), fullName: z.string(), role, phoneVerified: z.boolean(),

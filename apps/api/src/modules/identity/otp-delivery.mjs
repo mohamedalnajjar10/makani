@@ -1,0 +1,27 @@
+import {transact} from './accounts.mjs';
+import {challengeCode} from './phone.mjs';
+
+/** @typedef {{send(message: {challengeId: string, phone: string, code: string}): Promise<void>}} OtpSender */
+
+/**
+ * Processes one outbox event. The injected sender stays outside the HTTP handler.
+ * @param {import('pg').Pool} pool
+ * @param {OtpSender} sender
+ */
+export function deliverNextOtp(pool, sender) {
+  return transact(pool, async client => {
+    const {rows: [event]} = await client.query(`
+      SELECT e.id, e.aggregate_id AS challenge_id, c.phone_e164, c.expires_at > now()
+        AND c.consumed_at IS NULL AS deliverable
+      FROM outbox_events e LEFT JOIN otp_challenges c ON e.aggregate_id = c.id
+      WHERE e.event = 'identity.otp_requested' AND e.processed_at IS NULL
+      ORDER BY e.created_at, e.id LIMIT 1 FOR UPDATE OF e SKIP LOCKED
+    `);
+    if (!event) return false;
+    if (event.deliverable) {
+      await sender.send({challengeId: event.challenge_id, phone: event.phone_e164, code: challengeCode(event.challenge_id)});
+    }
+    await client.query('UPDATE outbox_events SET processed_at = now() WHERE id = $1', [event.id]);
+    return true;
+  });
+}

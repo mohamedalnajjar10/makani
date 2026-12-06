@@ -17,3 +17,6 @@
 | `POST /v1/auth/refresh` | Holder of refresh token | Bound session | CASL refresh Session and owned hashed token | `apps/api/email-auth.test.mjs` |
 | `POST /v1/auth/logout` | Holder of refresh token | Bound session family | CASL logout Session and owned hashed token | `apps/api/email-auth.test.mjs` |
 | `GET /v1/me` | Authenticated | Own account | CASL read User constrained by account id | `apps/api/email-auth.test.mjs` |
+| `POST /v1/auth/otp/request` | Authenticated | Own phone challenge | CASL update User and active owned account lock | `apps/api/phone-flow.test.mjs` |
+| `POST /v1/auth/otp/verify` | Authenticated | Own phone challenge | CASL update User and owned challenge predicate | `apps/api/phone-flow.test.mjs` |
+| `POST /v1/me/upgrade-to-lister` | Phone-verified account | Own profile | CASL update User and active owned account lock | `apps/api/phone-flow.test.mjs` |

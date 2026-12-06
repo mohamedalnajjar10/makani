@@ -372,6 +372,79 @@ export type GetMe200 = {
   phoneVerified: boolean;
 };
 
+export type RequestPhoneBody = {
+  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
+  phone: string;
+  /**
+     * @minLength 1
+     * @maxLength 2048
+     */
+  turnstile?: string;
+};
+
+export type RequestPhone202 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  challengeId: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  expiresAt: string;
+};
+
+export type VerifyPhoneBody = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  challengeId: string;
+  /** @pattern ^[0-9]{6}$ */
+  code: string;
+};
+
+export type VerifyPhone200Role = typeof VerifyPhone200Role[keyof typeof VerifyPhone200Role];
+
+
+export const VerifyPhone200Role = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+  MODERATOR: 'MODERATOR',
+  ADMIN: 'ADMIN',
+} as const;
+
+export type VerifyPhone200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  fullName: string;
+  role: VerifyPhone200Role;
+  phoneVerified: boolean;
+};
+
+export type UpgradeBodyListerType = typeof UpgradeBodyListerType[keyof typeof UpgradeBodyListerType];
+
+
+export const UpgradeBodyListerType = {
+  OWNER: 'OWNER',
+  BROKER: 'BROKER',
+  DEVELOPER: 'DEVELOPER',
+} as const;
+
+export type UpgradeBody = {
+  listerType: UpgradeBodyListerType;
+};
+
+export type Upgrade200Role = typeof Upgrade200Role[keyof typeof Upgrade200Role];
+
+
+export const Upgrade200Role = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+  MODERATOR: 'MODERATOR',
+  ADMIN: 'ADMIN',
+} as const;
+
+export type Upgrade200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  fullName: string;
+  role: Upgrade200Role;
+  phoneVerified: boolean;
+};
+
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
@@ -1904,3 +1977,249 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = unk
 
   return withQueryKey(query, queryOptions.queryKey);
 }
+
+
+
+
+
+
+
+export type requestPhoneResponse202 = {
+  data: RequestPhone202
+  status: 202
+}
+
+export type requestPhoneResponseSuccess = (requestPhoneResponse202) & {
+  headers: Headers;
+};
+;
+
+export type requestPhoneResponse = (requestPhoneResponseSuccess)
+
+export const getRequestPhoneUrl = () => {
+
+
+
+
+  return `/v1/auth/otp/request`
+}
+
+export const requestPhone = async (requestPhoneBody: RequestPhoneBody, options?: Parameters<typeof request>[1]): Promise<requestPhoneResponse> => {
+
+  return request<requestPhoneResponse>(getRequestPhoneUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(requestPhoneBody)
+  }
+);}
+
+
+
+
+
+export const getRequestPhoneMutationKey = () => ['requestPhone'] as const;
+
+export const getRequestPhoneMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestPhone>>, TError,RequestPhoneMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof requestPhone>>, TError,RequestPhoneMutationVariables, TContext> => {
+
+const mutationKey = getRequestPhoneMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof requestPhone>>, RequestPhoneMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  requestPhone(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RequestPhoneMutationResult = NonNullable<Awaited<ReturnType<typeof requestPhone>>>
+    export type RequestPhoneMutationBody = RequestPhoneBody
+    export type RequestPhoneMutationError = unknown
+    export type RequestPhoneMutationVariables = {data: RequestPhoneBody}
+
+    export const useRequestPhone = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestPhone>>, TError,RequestPhoneMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof requestPhone>>,
+        TError,
+        RequestPhoneMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRequestPhoneMutationOptions(options), queryClient);
+    }
+
+export type verifyPhoneResponse200 = {
+  data: VerifyPhone200
+  status: 200
+}
+
+export type verifyPhoneResponseSuccess = (verifyPhoneResponse200) & {
+  headers: Headers;
+};
+;
+
+export type verifyPhoneResponse = (verifyPhoneResponseSuccess)
+
+export const getVerifyPhoneUrl = () => {
+
+
+
+
+  return `/v1/auth/otp/verify`
+}
+
+export const verifyPhone = async (verifyPhoneBody: VerifyPhoneBody, options?: Parameters<typeof request>[1]): Promise<verifyPhoneResponse> => {
+
+  return request<verifyPhoneResponse>(getVerifyPhoneUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(verifyPhoneBody)
+  }
+);}
+
+
+
+
+
+export const getVerifyPhoneMutationKey = () => ['verifyPhone'] as const;
+
+export const getVerifyPhoneMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyPhone>>, TError,VerifyPhoneMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof verifyPhone>>, TError,VerifyPhoneMutationVariables, TContext> => {
+
+const mutationKey = getVerifyPhoneMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyPhone>>, VerifyPhoneMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  verifyPhone(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type VerifyPhoneMutationResult = NonNullable<Awaited<ReturnType<typeof verifyPhone>>>
+    export type VerifyPhoneMutationBody = VerifyPhoneBody
+    export type VerifyPhoneMutationError = unknown
+    export type VerifyPhoneMutationVariables = {data: VerifyPhoneBody}
+
+    export const useVerifyPhone = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyPhone>>, TError,VerifyPhoneMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof verifyPhone>>,
+        TError,
+        VerifyPhoneMutationVariables,
+        TContext
+      > => {
+      return useMutation(getVerifyPhoneMutationOptions(options), queryClient);
+    }
+
+export type upgradeResponse200 = {
+  data: Upgrade200
+  status: 200
+}
+
+export type upgradeResponseSuccess = (upgradeResponse200) & {
+  headers: Headers;
+};
+;
+
+export type upgradeResponse = (upgradeResponseSuccess)
+
+export const getUpgradeUrl = () => {
+
+
+
+
+  return `/v1/me/upgrade-to-lister`
+}
+
+export const upgrade = async (upgradeBody: UpgradeBody, options?: Parameters<typeof request>[1]): Promise<upgradeResponse> => {
+
+  return request<upgradeResponse>(getUpgradeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(upgradeBody)
+  }
+);}
+
+
+
+
+
+export const getUpgradeMutationKey = () => ['upgrade'] as const;
+
+export const getUpgradeMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upgrade>>, TError,UpgradeMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof upgrade>>, TError,UpgradeMutationVariables, TContext> => {
+
+const mutationKey = getUpgradeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof upgrade>>, UpgradeMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  upgrade(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpgradeMutationResult = NonNullable<Awaited<ReturnType<typeof upgrade>>>
+    export type UpgradeMutationBody = UpgradeBody
+    export type UpgradeMutationError = unknown
+    export type UpgradeMutationVariables = {data: UpgradeBody}
+
+    export const useUpgrade = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upgrade>>, TError,UpgradeMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof upgrade>>,
+        TError,
+        UpgradeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpgradeMutationOptions(options), queryClient);
+    }

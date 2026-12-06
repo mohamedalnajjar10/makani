@@ -1,15 +1,18 @@
 import {
-  BadRequestException, Controller, Header, HttpCode, Inject, Module, Post, Get, Req, UnauthorizedException, UseFilters,
+  BadRequestException, Controller, Header, HttpCode, Inject, Module, Post, Get, Req, ServiceUnavailableException,
+  UnauthorizedException, UseFilters,
 } from '@nestjs/common';
 import {ApiBody, ApiHeader, ApiOperation, ApiResponse} from '@nestjs/swagger';
 import {createMongoAbility, ForbiddenError, subject} from '@casl/ability';
 import pg from 'pg';
 import {z} from 'zod';
-import {accountResponse, idempotencyKey, loginInput, refreshInput, registrationInput, sessionResponse} from '@makani/validation';
+import {accountResponse, idempotencyKey, listerUpgradeInput, loginInput, phoneChallengeInput, phoneChallengeResponse,
+  phoneVerificationInput, refreshInput, registrationInput, sessionResponse} from '@makani/validation';
 import {authenticate, identityKey, issueAccess} from './access.mjs';
 import {Accounts} from './accounts.mjs';
 import {IdentityProblems} from './problems.mjs';
 import {Sessions} from './sessions.mjs';
+import {PhoneVerification} from './phone.mjs';
 import {IdentityThrottle} from './throttle.mjs';
 
 const anonymous = createMongoAbility([{action: ['register', 'login', 'refresh', 'logout'], subject: 'Session'}]);
@@ -48,6 +51,7 @@ class IdentityController {
     this.throttle = throttle;
     this.sessions = new Sessions(database.pool);
     this.accounts = new Accounts(database.pool, this.sessions);
+    this.phone = new PhoneVerification(database.pool);
   }
 
   /** @param {Request} request */
@@ -88,6 +92,39 @@ class IdentityController {
     return publicAccount(account);
   }
 
+  /** @param {Request} request */
+  async requestPhone(request) {
+    if (process.env.NODE_ENV === 'production' || process.env.OTP_LOCAL_ENABLED !== '1') throw new ServiceUnavailableException();
+    const account = await this.ownAccount(request);
+    const input = parse(phoneChallengeInput, request.body);
+    await this.throttle.check('otp-ip', request.ip, 10, 3600);
+    await this.throttle.check('otp-phone-hour', input.phone, 5, 3600);
+    await this.throttle.check('otp-phone-minute', input.phone, 1);
+    return phoneChallengeResponse.parse(await this.phone.request(account, input.phone));
+  }
+
+  /** @param {Request} request */
+  async verifyPhone(request) {
+    const account = await this.ownAccount(request);
+    await this.throttle.check('otp-verify', account.id, 20);
+    const {challengeId, code} = parse(phoneVerificationInput, request.body);
+    return publicAccount(await this.phone.verify(account, challengeId, code));
+  }
+
+  /** @param {Request} request */
+  async upgrade(request) {
+    const account = await this.ownAccount(request);
+    return publicAccount(await this.phone.upgrade(account, parse(listerUpgradeInput, request.body).listerType));
+  }
+
+  /** @param {Request} request */
+  async ownAccount(request) {
+    const account = await authenticate(request.headers.authorization, this.database.pool);
+    const ability = createMongoAbility([{action: 'update', subject: 'User', conditions: {id: account.id}}]);
+    ForbiddenError.from(ability).throwUnlessCan('update', subject('User', {id: account.id}));
+    return account;
+  }
+
   /** @param {Request} request @param {string} action @param {number} limit */
   async allow(request, action, limit) {
     ForbiddenError.from(anonymous).throwUnlessCan(action, 'Session');
@@ -107,16 +144,17 @@ function schema(value, io) {
 }
 
 /**
- * @param {'register' | 'login' | 'refresh' | 'logout' | 'me'} method
+ * @param {'register' | 'login' | 'refresh' | 'logout' | 'me' | 'requestPhone' | 'verifyPhone' | 'upgrade'} method
  * @param {number} status
  * @param {z.ZodType} [body]
  * @param {z.ZodType} [output]
+ * @param {string} [path]
  */
-function route(method, status, body, output) {
+function route(method, status, body, output, path = body ? `auth/${method}` : method) {
   const prototype = IdentityController.prototype;
   const descriptor = Object.getOwnPropertyDescriptor(prototype, method);
   if (!descriptor) throw new Error('Missing identity handler');
-  const mapping = body ? Post(`auth/${method}`) : Get(method);
+  const mapping = body ? Post(path) : Get(path);
   mapping(prototype, method, descriptor);
   Req()(prototype, method, 0);
   HttpCode(status)(prototype, method, descriptor);
@@ -132,6 +170,9 @@ route('login', 200, loginInput, sessionResponse);
 route('refresh', 200, refreshInput, sessionResponse);
 route('logout', 204, refreshInput);
 route('me', 200, undefined, accountResponse);
+route('requestPhone', 202, phoneChallengeInput, phoneChallengeResponse, 'auth/otp/request');
+route('verifyPhone', 200, phoneVerificationInput, accountResponse, 'auth/otp/verify');
+route('upgrade', 200, listerUpgradeInput, accountResponse, 'me/upgrade-to-lister');
 
 export class IdentityModule {}
 Module({controllers: [IdentityController], providers: [IdentityDatabase, IdentityThrottle]})(IdentityModule);
