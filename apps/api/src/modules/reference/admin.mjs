@@ -97,6 +97,6 @@ ApiParam({name: 'kind', type: String})(AdminLocationController.prototype, 'put',
 ApiParam({name: 'id', type: String})(AdminLocationController.prototype, 'put', descriptor);
 
 const {$schema, ...result} = z.toJSONSchema(adminLocationResult, {target: 'openapi-3.0'});
-const {$schema: $schemaInput, ...body} = z.toJSONSchema(adminLocationInput, {target: 'openapi-3.0'});
+const {$schema: SchemaInput, ...body} = z.toJSONSchema(adminLocationInput, {target: 'openapi-3.0'});
 ApiBody({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (body)})(AdminLocationController.prototype, 'put', descriptor);
 ApiOkResponse({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (result)})(AdminLocationController.prototype, 'put', descriptor);
