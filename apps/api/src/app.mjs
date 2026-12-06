@@ -29,4 +29,4 @@ ApiOkResponse({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (sc
 
 class AppModule {}
 Module({imports:[ReferenceModule,IdentityModule],controllers:[HealthController]})(AppModule);
-export const createApp = () => NestFactory.create(AppModule,new FastifyAdapter({logger:true,disableRequestLogging:true}));
+export const createApp = () => NestFactory.create(AppModule,new FastifyAdapter({logger:true,disableRequestLogging:true}),{rawBody:true});

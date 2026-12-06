@@ -15,10 +15,16 @@ import {Sessions} from './sessions.mjs';
 import {SessionManagement} from './session-management.mjs';
 import {PhoneVerification} from './phone.mjs';
 import {OAuth} from './oauth.mjs';
-import {requireOtpDelivery} from './otp-providers.mjs';
-import {IdentityThrottle} from './throttle.mjs';
+import {
+  extractWhatsappStatuses, requireOtpDelivery, verifyWhatsappWebhookSignature,
+} from './otp-providers.mjs';
+import {recordWhatsappDeliveryStatus} from './otp-delivery.mjs';
+import {IdentityThrottle, resolveClientIp} from './throttle.mjs';
 
-const anonymous = createMongoAbility([{action: ['register', 'login', 'refresh', 'logout'], subject: 'Session'}]);
+const anonymous = createMongoAbility([
+  {action: ['register', 'login', 'refresh', 'logout'], subject: 'Session'},
+  {action: 'update', subject: 'OtpDelivery'},
+]);
 
 class IdentityDatabase {
   pool = new pg.Pool({connectionString: process.env.DATABASE_URL ||
@@ -45,7 +51,7 @@ async function publicSession(account, session) {
   return sessionResponse.parse({accessToken: await issueAccess(account, session.familyId), refreshToken: session.refreshToken});
 }
 
-/** @typedef {{ip: string, headers: Record<string, string | undefined>, body: unknown}} Request */
+/** @typedef {{ip: string, headers: Record<string, string | undefined>, body: unknown, rawBody?: Buffer}} Request */
 
 class IdentityController {
   /** @param {IdentityDatabase} database @param {IdentityThrottle} throttle */
@@ -101,11 +107,24 @@ class IdentityController {
   async requestPhone(request) {
     const account = await this.ownAccount(request);
     const input = parse(phoneChallengeInput, request.body);
-    await this.throttle.check('otp-ip', request.ip, 10, 3600);
+    const clientIp = resolveClientIp(request);
+    await this.throttle.check('otp-ip', clientIp, 10, 3600);
+    await this.throttle.check('otp-account-hour', account.id, 5, 3600);
+    await this.throttle.check('otp-prefix-hour', input.phone.slice(0, 7), 20, 3600);
     await this.throttle.check('otp-phone-hour', input.phone, 5, 3600);
     await this.throttle.check('otp-phone-minute', input.phone, 1);
     await requireOtpDelivery(input.turnstile);
     return phoneChallengeResponse.parse(await this.phone.request(account, input.phone));
+  }
+
+  /** @param {Request} request */
+  async whatsappWebhook(request) {
+    ForbiddenError.from(anonymous).throwUnlessCan('update', 'OtpDelivery');
+    const raw = request.rawBody ?? (request.body ? Buffer.from(JSON.stringify(request.body)) : undefined);
+    verifyWhatsappWebhookSignature(raw, request.headers['x-hub-signature-256']);
+    for (const status of extractWhatsappStatuses(request.body)) {
+      await recordWhatsappDeliveryStatus(this.database.pool, status);
+    }
   }
 
   /** @param {Request} request */
@@ -172,7 +191,7 @@ class IdentityController {
   /** @param {Request} request @param {string} action @param {number} limit */
   async allow(request, action, limit) {
     ForbiddenError.from(anonymous).throwUnlessCan(action, 'Session');
-    await this.throttle.check(action, request.ip, limit);
+    await this.throttle.check(action, resolveClientIp(request), limit);
   }
 }
 
@@ -232,6 +251,7 @@ route('apple', 200, oauthInput, sessionResponse, 'auth/oauth/apple');
 route('listSessions', 200, undefined, sessionList, 'me/sessions');
 route('revokeSession', 204, undefined, undefined, 'me/sessions/:id', 'DELETE');
 route('logoutAll', 204, undefined, undefined, 'auth/logout-all', 'POST');
+route('whatsappWebhook', 204, undefined, undefined, 'webhooks/whatsapp', 'POST');
 
 export class IdentityModule {}
 Module({controllers: [IdentityController], providers: [IdentityDatabase, IdentityThrottle]})(IdentityModule);

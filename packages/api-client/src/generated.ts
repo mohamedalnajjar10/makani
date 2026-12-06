@@ -2458,6 +2458,86 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       return useMutation(getRequestPhoneMutationOptions(options), queryClient);
     }
 
+export type whatsappWebhookResponse204 = {
+  data: void
+  status: 204
+}
+
+export type whatsappWebhookResponseSuccess = (whatsappWebhookResponse204) & {
+  headers: Headers;
+};
+;
+
+export type whatsappWebhookResponse = (whatsappWebhookResponseSuccess)
+
+export const getWhatsappWebhookUrl = () => {
+
+
+
+
+  return `/v1/webhooks/whatsapp`
+}
+
+export const whatsappWebhook = async ( options?: Parameters<typeof request>[1]): Promise<whatsappWebhookResponse> => {
+
+  return request<whatsappWebhookResponse>(getWhatsappWebhookUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getWhatsappWebhookMutationKey = () => ['whatsappWebhook'] as const;
+
+export const getWhatsappWebhookMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof whatsappWebhook>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof whatsappWebhook>>, TError,void, TContext> => {
+
+const mutationKey = getWhatsappWebhookMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof whatsappWebhook>>, void> = () => {
+
+
+          return  whatsappWebhook(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type WhatsappWebhookMutationResult = NonNullable<Awaited<ReturnType<typeof whatsappWebhook>>>
+
+    export type WhatsappWebhookMutationError = unknown
+
+
+    export const useWhatsappWebhook = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof whatsappWebhook>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof whatsappWebhook>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getWhatsappWebhookMutationOptions(options), queryClient);
+    }
+
 export type verifyPhoneResponse200 = {
   data: VerifyPhone200
   status: 200

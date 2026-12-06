@@ -1479,6 +1479,21 @@
         ]
       }
     },
+    "/v1/webhooks/whatsapp": {
+      "post": {
+        "operationId": "whatsappWebhook",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "summary": "",
+        "tags": [
+          "Identity"
+        ]
+      }
+    },
     "/v1/auth/otp/verify": {
       "post": {
         "operationId": "verifyPhone",

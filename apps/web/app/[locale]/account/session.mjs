@@ -22,9 +22,19 @@ export async function writeTokens(tokens) {
   jar.set('makani_refresh', tokens.refreshToken, {...cookieOptions, maxAge: 30 * 24 * 60 * 60});
 }
 
+export async function forwardedHeaders(extra = {}) {
+  const incoming = await headers();
+  const requestHeaders = new Headers(extra);
+  const cfIp = incoming.get('cf-connecting-ip');
+  const forwarded = incoming.get('x-forwarded-for');
+  if (cfIp) requestHeaders.set('cf-connecting-ip', cfIp);
+  if (forwarded) requestHeaders.set('x-forwarded-for', forwarded);
+  return requestHeaders;
+}
+
 export async function authenticatedOptions() {
   const token = (await cookies()).get('makani_access')?.value;
-  const requestHeaders = new Headers();
+  const requestHeaders = await forwardedHeaders();
   if (token) requestHeaders.set('authorization', `Bearer ${token}`);
   return {...apiOptions, headers: requestHeaders};
 }

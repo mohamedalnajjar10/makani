@@ -5,7 +5,9 @@ import {cookies} from 'next/headers';
 import {revalidatePath} from 'next/cache';
 import {login, logout, register, requestPhone, upgrade, verifyPhone} from '@makani/api-client';
 import {listerUpgradeInput} from '@makani/validation';
-import {apiOptions, authenticatedOptions, cookieOptions, protectOrigin, renew, writeTokens} from './session.mjs';
+import {
+  apiOptions, authenticatedOptions, cookieOptions, forwardedHeaders, protectOrigin, renew, writeTokens,
+} from './session.mjs';
 
 /** @param {FormData} form @param {string} field */
 const value = (form, field) => String(form.get(field) ?? '');
@@ -21,13 +23,15 @@ export async function accountAction(previous, form) {
   try {
     switch (action) {
       case 'register': {
+        const requestHeaders = await forwardedHeaders({'Idempotency-Key': value(form, 'key') || randomUUID()});
         const result = await register({email: value(form, 'email'), password: value(form, 'password'),
-          fullName: value(form, 'fullName')}, {...apiOptions, headers: {'Idempotency-Key': value(form, 'key') || randomUUID()}});
+          fullName: value(form, 'fullName')}, {...apiOptions, headers: requestHeaders});
         if (Number(result.status) !== 201) return {status: 'error'};
         break;
       }
       case 'login': {
-        const result = await login({email: value(form, 'email'), password: value(form, 'password'), platform: 'WEB'}, apiOptions);
+        const result = await login({email: value(form, 'email'), password: value(form, 'password'), platform: 'WEB'},
+          {...apiOptions, headers: await forwardedHeaders()});
         if (Number(result.status) !== 200) return {status: 'error'};
         jar.delete('makani_phone_challenge');
         await writeTokens(result.data);

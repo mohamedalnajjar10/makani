@@ -1,13 +1,15 @@
 import {setTimeout as delay} from 'node:timers/promises';
 import pg from 'pg';
-import {configuredOtpSender, deliverNextOtp} from './modules/identity/index.mjs';
+import {
+  configuredOtpAdapters, deliverNextOtp, deliverNextSmsFallback, escalateTimedOutWhatsappOtps,
+} from './modules/identity/index.mjs';
 
 if (process.env.OTP_DELIVERY_ENABLED !== '1' || !process.env.DATABASE_URL ||
   !/^[a-fA-F0-9]{64}$/.test(process.env.AUTH_SIGNING_KEY ?? '')) {
   throw new Error('OTP worker configuration is incomplete');
 }
 
-const sender = configuredOtpSender();
+const adapters = configuredOtpAdapters();
 const pool = new pg.Pool({connectionString: process.env.DATABASE_URL});
 let running = true;
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => { running = false; });
@@ -15,7 +17,10 @@ for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => { running
 try {
   while (running) {
     try {
-      if (!await deliverNextOtp(pool, sender)) await delay(1000);
+      const processedPrimary = await deliverNextOtp(pool, adapters);
+      const escalated = adapters.sms ? await escalateTimedOutWhatsappOtps(pool, {timeoutSeconds: 30}) : 0;
+      const processedFallback = adapters.sms ? await deliverNextSmsFallback(pool, adapters.sms) : false;
+      if (!processedPrimary && !escalated && !processedFallback) await delay(1000);
     } catch {
       process.stderr.write('OTP outbox database operation failed\n');
       await delay(5000);
