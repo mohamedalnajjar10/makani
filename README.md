@@ -36,3 +36,5 @@ docker compose -f infra/docker/compose.dev.yml down
 نجح [بناء Android التجريبي على EAS](https://expo.dev/accounts/mohamedalnajjar10s-team/projects/makani/builds/1a73c3c9-21c2-4bdd-89c2-a8519f07d1fa)، وظهرت شاشة «مكاني» عند تشغيل ملف APK على محاكي Android API 35. اختبار Expo المحلي يصدّر حزمة Android إلى `apps/mobile/dist`. إذا كان منفذ Expo الافتراضي `8081` مشغولًا، استخدم المنفذ البديل الذي يعرضه Expo.
 
 تتضمن [مواصفة المرحلة 0](specs/000-foundation/spec.md) حالة التحقق والبنود الخارجية المؤجلة.
+
+تحتاج شاشة المحافظات إلى تشغيل خادم الـAPI بعد `pnpm setup:dev`. في وضع التطوير تتصل الشاشة بالمنفذ 3002 على المضيف من محاكي Android أو iOS. اضبط `EXPO_PUBLIC_API_URL` عند استخدام عنوان مختلف يمكن للجهاز الوصول إليه.
