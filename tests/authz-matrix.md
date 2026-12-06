@@ -23,3 +23,6 @@
 | `POST /v1/auth/oauth/challenge` | Anonymous | Short-lived nonce | CASL login Session and Valkey nonce expiry | Provider live test pending |
 | `POST /v1/auth/oauth/google` | Google identity holder | Bound provider account | CASL login Session, provider subject, claims and single-use nonce | `apps/api/oauth.test.mjs` verifies signed claims |
 | `POST /v1/auth/oauth/apple` | Apple identity holder | Bound provider account | CASL login Session, provider subject, claims and single-use nonce | `apps/api/oauth.test.mjs` verifies signed claims |
+| `GET /v1/me/sessions` | Authenticated | Active owned sessions | CASL own User and user-scoped keyset query | `apps/api/email-auth.test.mjs` |
+| `DELETE /v1/me/sessions/:id` | Authenticated | Owned session family | CASL own User and user-scoped family update, foreign family returns 404 | `apps/api/email-auth.test.mjs` |
+| `POST /v1/auth/logout-all` | Authenticated | All owned sessions | CASL own User and atomic owned-session revocation | `apps/api/email-auth.test.mjs` |

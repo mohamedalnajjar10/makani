@@ -7,6 +7,7 @@ import {createApp} from './src/app.mjs';
 test('email registration and refresh connect CASL, PostgreSQL and Valkey', async () => {
   process.env.AUTH_SIGNING_KEY = randomBytes(32).toString('hex');
   const email = `${randomUUID()}@example.test`;
+  const otherEmail = `${randomUUID()}@example.test`;
   const password = randomBytes(24).toString('base64url');
   const key = randomUUID();
   const app = await createApp();
@@ -41,6 +42,30 @@ test('email registration and refresh connect CASL, PostgreSQL and Valkey', async
     assert.match(guest.headers['content-type'], /^application\/problem\+json/);
     assert.equal(guest.headers['content-language'], 'ar');
 
+    const list = (/** @type {string} */ token, suffix = '') => api.inject({
+      method: 'GET', url: '/v1/me/sessions' + suffix, headers: {authorization: `Bearer ${token}`},
+    });
+    const own = await list(first.accessToken);
+    assert.equal(own.statusCode, 200);
+    assert.equal(own.json().items.length, 1);
+    const sessionId = own.json().items[0].sessionId;
+    await pool.query(`
+      INSERT INTO users (full_name, email, password_hash)
+      SELECT 'Second test account', $2, password_hash FROM users WHERE email = $1
+    `, [email, otherEmail]);
+    const second = await api.inject({method: 'POST', url: '/v1/auth/login', remoteAddress, payload: {email: otherEmail, password}});
+    assert.equal(second.statusCode, 200);
+    const other = second.json();
+    assert.equal((await list(other.accessToken)).json().items.some(
+      (/** @type {{sessionId:string}} */ item) => item.sessionId === sessionId), false);
+    const foreign = await api.inject({method: 'DELETE', url: '/v1/me/sessions/' + sessionId,
+      headers: {authorization: `Bearer ${other.accessToken}`}});
+    assert.equal(foreign.statusCode, 404);
+    assert.equal((await api.inject({method: 'POST', url: '/v1/auth/logout-all',
+      headers: {authorization: `Bearer ${other.accessToken}`}})).statusCode, 204);
+    assert.equal((await me(other.accessToken)).statusCode, 401);
+    assert.equal((await list(first.accessToken, '?cursor=invalid')).statusCode, 400);
+
     const refresh = await api.inject({method: 'POST', url: '/v1/auth/refresh', payload: {refreshToken: first.refreshToken}});
     assert.equal(refresh.statusCode, 200);
     const rotated = refresh.json();
@@ -49,7 +74,7 @@ test('email registration and refresh connect CASL, PostgreSQL and Valkey', async
     assert.equal((await me(rotated.accessToken)).statusCode, 401);
   } finally {
     await app.close();
-    await pool.query('DELETE FROM users WHERE email = $1', [email]);
+    await pool.query('DELETE FROM users WHERE email IN ($1, $2)', [email, otherEmail]);
     await pool.end();
   }
 });

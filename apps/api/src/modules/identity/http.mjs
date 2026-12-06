@@ -1,17 +1,18 @@
 import {
-  BadRequestException, Controller, Header, HttpCode, Inject, Module, Post, Get, Req,
+  BadRequestException, Controller, Delete, Header, HttpCode, Inject, Module, Param, Post, Get, Query, Req,
   UnauthorizedException, UseFilters,
 } from '@nestjs/common';
-import {ApiBody, ApiHeader, ApiOperation, ApiResponse} from '@nestjs/swagger';
+import {ApiBody, ApiHeader, ApiOperation, ApiParam, ApiQuery, ApiResponse} from '@nestjs/swagger';
 import {createMongoAbility, ForbiddenError, subject} from '@casl/ability';
 import pg from 'pg';
 import {z} from 'zod';
 import {accountResponse, idempotencyKey, listerUpgradeInput, loginInput, oauthChallengeInput, oauthChallengeResponse, oauthInput,
-  phoneChallengeInput, phoneChallengeResponse, phoneVerificationInput, refreshInput, registrationInput, sessionResponse} from '@makani/validation';
+  phoneChallengeInput, phoneChallengeResponse, phoneVerificationInput, refreshInput, registrationInput, sessionList, sessionResponse} from '@makani/validation';
 import {authenticate, identityKey, issueAccess} from './access.mjs';
 import {Accounts} from './accounts.mjs';
 import {IdentityProblems} from './problems.mjs';
 import {Sessions} from './sessions.mjs';
+import {SessionManagement} from './session-management.mjs';
 import {PhoneVerification} from './phone.mjs';
 import {OAuth} from './oauth.mjs';
 import {requireOtpDelivery} from './otp-providers.mjs';
@@ -55,6 +56,7 @@ class IdentityController {
     this.accounts = new Accounts(database.pool, this.sessions);
     this.phone = new PhoneVerification(database.pool);
     this.oauth = new OAuth(database.pool, this.sessions, throttle.redis);
+    this.sessionManagement = new SessionManagement(database.pool);
   }
 
   /** @param {Request} request */
@@ -149,6 +151,24 @@ class IdentityController {
     return account;
   }
 
+  /** @param {Request} request @param {string | undefined} cursor */
+  async listSessions(request, cursor) {
+    const account = await this.ownAccount(request);
+    return this.sessionManagement.list(account.id, cursor);
+  }
+
+  /** @param {Request} request @param {string} id */
+  async revokeSession(request, id) {
+    const account = await this.ownAccount(request);
+    await this.sessionManagement.revoke(account, id);
+  }
+
+  /** @param {Request} request */
+  async logoutAll(request) {
+    const account = await this.ownAccount(request);
+    await this.sessionManagement.revokeAll(account);
+  }
+
   /** @param {Request} request @param {string} action @param {number} limit */
   async allow(request, action, limit) {
     ForbiddenError.from(anonymous).throwUnlessCan(action, 'Session');
@@ -168,17 +188,18 @@ function schema(value, io) {
 }
 
 /**
- * @param {'register' | 'login' | 'refresh' | 'logout' | 'me' | 'requestPhone' | 'verifyPhone' | 'upgrade' | 'oauthChallenge' | 'google' | 'apple'} method
+ * @param {keyof IdentityController} method
  * @param {number} status
  * @param {z.ZodType} [body]
  * @param {z.ZodType} [output]
  * @param {string} [path]
+ * @param {'GET' | 'POST' | 'DELETE'} [verb]
  */
-function route(method, status, body, output, path = body ? `auth/${method}` : method) {
+function route(method, status, body, output, path = body ? `auth/${method}` : method, verb = body ? 'POST' : 'GET') {
   const prototype = IdentityController.prototype;
   const descriptor = Object.getOwnPropertyDescriptor(prototype, method);
   if (!descriptor) throw new Error('Missing identity handler');
-  const mapping = body ? Post(path) : Get(path);
+  const mapping = {GET: Get, POST: Post, DELETE: Delete}[verb](path);
   mapping(prototype, method, descriptor);
   Req()(prototype, method, 0);
   HttpCode(status)(prototype, method, descriptor);
@@ -187,6 +208,14 @@ function route(method, status, body, output, path = body ? `auth/${method}` : me
   ApiResponse({status, ...(output && {schema: schema(output, 'output')})})(prototype, method, descriptor);
   if (body) ApiBody({schema: schema(body, 'input')})(prototype, method, descriptor);
   if (method === 'register') ApiHeader({name: 'Idempotency-Key', required: true})(prototype, method, descriptor);
+  if (method === 'listSessions') {
+    Query('cursor')(prototype, method, 1);
+    ApiQuery({name: 'cursor', type: String, required: false})(prototype, method, descriptor);
+  }
+  if (method === 'revokeSession') {
+    Param('id')(prototype, method, 1);
+    ApiParam({name: 'id', type: String})(prototype, method, descriptor);
+  }
 }
 
 route('register', 201, registrationInput, accountResponse);
@@ -200,6 +229,9 @@ route('upgrade', 200, listerUpgradeInput, accountResponse, 'me/upgrade-to-lister
 route('oauthChallenge', 200, oauthChallengeInput, oauthChallengeResponse, 'auth/oauth/challenge');
 route('google', 200, oauthInput, sessionResponse, 'auth/oauth/google');
 route('apple', 200, oauthInput, sessionResponse, 'auth/oauth/apple');
+route('listSessions', 200, undefined, sessionList, 'me/sessions');
+route('revokeSession', 204, undefined, undefined, 'me/sessions/:id', 'DELETE');
+route('logoutAll', 204, undefined, undefined, 'auth/logout-all', 'POST');
 
 export class IdentityModule {}
 Module({controllers: [IdentityController], providers: [IdentityDatabase, IdentityThrottle]})(IdentityModule);

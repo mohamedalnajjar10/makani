@@ -30,3 +30,13 @@ export const sessionResponse = z.object({accessToken: z.string(), refreshToken: 
 export const accessClaims = z.object({
   sub: z.uuid(), sid: z.uuid(), role, tv: z.number().int().nonnegative(), pv: z.boolean(),
 });
+export const sessionId = z.uuid();
+export const sessionCursor = z.string().max(100).refine(value => {
+  const parts = value.split('~');
+  return parts.length === 2 && z.iso.datetime().safeParse(parts[0]).success && sessionId.safeParse(parts[1]).success;
+}).optional();
+export const sessionList = z.object({
+  items: z.array(z.object({sessionId, platform: z.enum(['WEB', 'IOS', 'ANDROID']),
+    createdAt: z.iso.datetime(), expiresAt: z.iso.datetime()})),
+  nextCursor: z.string().nullable(),
+});
