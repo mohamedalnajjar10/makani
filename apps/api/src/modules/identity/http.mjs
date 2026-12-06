@@ -1,5 +1,5 @@
 import {
-  BadRequestException, Controller, Header, HttpCode, Inject, Module, Post, Get, Req, ServiceUnavailableException,
+  BadRequestException, Controller, Header, HttpCode, Inject, Module, Post, Get, Req,
   UnauthorizedException, UseFilters,
 } from '@nestjs/common';
 import {ApiBody, ApiHeader, ApiOperation, ApiResponse} from '@nestjs/swagger';
@@ -14,6 +14,7 @@ import {IdentityProblems} from './problems.mjs';
 import {Sessions} from './sessions.mjs';
 import {PhoneVerification} from './phone.mjs';
 import {OAuth} from './oauth.mjs';
+import {requireOtpDelivery} from './otp-providers.mjs';
 import {IdentityThrottle} from './throttle.mjs';
 
 const anonymous = createMongoAbility([{action: ['register', 'login', 'refresh', 'logout'], subject: 'Session'}]);
@@ -96,12 +97,12 @@ class IdentityController {
 
   /** @param {Request} request */
   async requestPhone(request) {
-    if (process.env.NODE_ENV === 'production' || process.env.OTP_LOCAL_ENABLED !== '1') throw new ServiceUnavailableException();
     const account = await this.ownAccount(request);
     const input = parse(phoneChallengeInput, request.body);
     await this.throttle.check('otp-ip', request.ip, 10, 3600);
     await this.throttle.check('otp-phone-hour', input.phone, 5, 3600);
     await this.throttle.check('otp-phone-minute', input.phone, 1);
+    await requireOtpDelivery(input.turnstile);
     return phoneChallengeResponse.parse(await this.phone.request(account, input.phone));
   }
 

@@ -18,10 +18,19 @@ export function deliverNextOtp(pool, sender) {
       ORDER BY e.created_at, e.id LIMIT 1 FOR UPDATE OF e SKIP LOCKED
     `);
     if (!event) return false;
+    let result = 'obsolete';
     if (event.deliverable) {
-      await sender.send({challengeId: event.challenge_id, phone: event.phone_e164, code: challengeCode(event.challenge_id)});
+      const code = challengeCode(event.challenge_id);
+      try {
+        await sender.send({challengeId: event.challenge_id, phone: event.phone_e164, code});
+        result = 'submitted';
+      } catch {
+        result = 'failed';
+      }
     }
-    await client.query('UPDATE outbox_events SET processed_at = now() WHERE id = $1', [event.id]);
+    await client.query(`
+      UPDATE outbox_events SET processed_at = now(), payload = jsonb_build_object('result', $2::text) WHERE id = $1
+    `, [event.id, result]);
     return true;
   });
 }

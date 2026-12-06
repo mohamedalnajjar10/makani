@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "node --watch src/main.mjs",
     "start": "node src/main.mjs",
+    "otp:worker": "node src/otp-worker.mjs",
     "test": "node --test",
     "api:openapi": "node src/openapi.mjs",
     "lint": "eslint .",
