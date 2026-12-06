@@ -7,6 +7,14 @@
     "governoratesError": "تعذّر تحميل المحافظات",
     "retry": "إعادة المحاولة",
     "otpSms": "رمز توثيق هاتفك في مكاني: {code}",
+    "identity": {
+      "account": "حسابي", "login": "تسجيل الدخول", "register": "إنشاء حساب", "logout": "تسجيل الخروج",
+      "refresh": "استئناف الجلسة", "email": "البريد الإلكتروني", "password": "كلمة المرور", "fullName": "الاسم الكامل",
+      "phone": "رقم الهاتف المصري", "sendCode": "إرسال رمز التوثيق", "code": "رمز التوثيق", "verifyPhone": "توثيق الهاتف",
+      "upgrade": "الترقية إلى مُعلن", "listerType": "نوع المُعلن", "owner": "مالك", "broker": "وسيط", "developer": "مطور",
+      "lister": "مُعلن", "seeker": "باحث عن عقار", "error": "تعذّر إتمام الطلب. تحقّق من البيانات وحاول مجددًا",
+      "success": "تم حفظ التغيير"
+    },
     "apiProblems": {"400": "الطلب غير صالح", "401": "تعذّر التحقق من بيانات الدخول", "404": "المورد غير موجود", "409": "يتعارض الطلب مع البيانات الحالية", "429": "طلبات كثيرة. حاول لاحقًا", "500": "حدث خطأ داخلي", "503": "الخدمة غير متاحة مؤقتًا"}
   },
   "en": {
@@ -17,6 +25,14 @@
     "governoratesError": "Could not load governorates",
     "retry": "Retry",
     "otpSms": "Your Makani phone verification code: {code}",
+    "identity": {
+      "account": "My account", "login": "Sign in", "register": "Create account", "logout": "Sign out",
+      "refresh": "Resume session", "email": "Email", "password": "Password", "fullName": "Full name",
+      "phone": "Egyptian mobile number", "sendCode": "Send verification code", "code": "Verification code", "verifyPhone": "Verify phone",
+      "upgrade": "Become a lister", "listerType": "Lister type", "owner": "Owner", "broker": "Broker", "developer": "Developer",
+      "lister": "Lister", "seeker": "Property seeker", "error": "The request failed. Check your details and try again",
+      "success": "Change saved"
+    },
     "apiProblems": {"400": "Invalid request", "401": "Authentication failed", "404": "Resource not found", "409": "Request conflict", "429": "Too many requests. Try again later", "500": "Internal server error", "503": "Service temporarily unavailable"}
   }
 }
