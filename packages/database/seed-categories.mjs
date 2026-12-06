@@ -7,7 +7,7 @@ export async function seedCategories(client) {
     for (const group of categoryGroups) {
       await client.query(`
         INSERT INTO category_groups (id, slug, name_ar, name_en, sort_order)
-        VALUES ($1, $2, $3, $4, $1)
+        VALUES ($1, $2, $3, $4, $1::smallint)
         ON CONFLICT (id) DO UPDATE SET slug = EXCLUDED.slug, name_ar = EXCLUDED.name_ar,
           name_en = EXCLUDED.name_en, sort_order = EXCLUDED.sort_order
       `, [group.id, group.slug, group.nameAr, group.nameEn]);
