@@ -135,7 +135,8 @@ class IdentityController {
   /** @param {Request} request */
   async upgrade(request) {
     const account = await this.ownAccount(request);
-    const key = parse(idempotencyKey, request.headers['idempotency-key']);
+    const rawKey = request.headers['idempotency-key'];
+    const key = rawKey !== undefined ? parse(idempotencyKey, rawKey) : undefined;
     return publicAccount(await this.phone.upgrade(account, parse(listerUpgradeInput, request.body).listerType, key, identityKey()));
   }
 
@@ -226,7 +227,8 @@ function route(method, status, body, output, path = body ? `auth/${method}` : me
     ApiResponse({status: problemStatus, content: {'application/problem+json': {schema: problemSchema}}})(prototype, method, descriptor);
   }
   if (body) ApiBody({schema: schema(body, 'input')})(prototype, method, descriptor);
-  if (method === 'register' || method === 'upgrade') ApiHeader({name: 'Idempotency-Key', required: true})(prototype, method, descriptor);
+  if (method === 'register') ApiHeader({name: 'Idempotency-Key', required: true})(prototype, method, descriptor);
+  if (method === 'upgrade') ApiHeader({name: 'Idempotency-Key', required: false})(prototype, method, descriptor);
   if (method === 'listSessions') {
     Query('cursor')(prototype, method, 1);
     ApiQuery({name: 'cursor', type: String, required: false})(prototype, method, descriptor);
