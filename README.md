@@ -33,4 +33,6 @@ docker compose -f infra/docker/compose.dev.yml down
 
 المستودع البعيد لـ«مكاني» عام بقرار مالك المشروع، والفرع الأساسي هو `main`. افتح طلب دمج لأي تغيير وتابع نتيجة مسار `Foundation` في GitHub Actions. يعيّن `CODEOWNERS` حساب `@mohamedalnajjar10` لمراجعة تغييرات المشروع. عند تفعيل مراجعة Codex على المستودع يمكن طلبها من صفحة طلب الدمج.
 
-خطوات الحسابات الخارجية واختبار صورة بناء EAS مؤجلة حسب قرار مالك المشروع. اختبار Expo المحلي يصدّر حزمة Android إلى `apps/mobile/dist`.
+نجح [بناء Android التجريبي على EAS](https://expo.dev/accounts/mohamedalnajjar10s-team/projects/makani/builds/1a73c3c9-21c2-4bdd-89c2-a8519f07d1fa)، وظهرت شاشة «مكاني» عند تشغيل ملف APK على محاكي Android API 35. اختبار Expo المحلي يصدّر حزمة Android إلى `apps/mobile/dist`. إذا كان منفذ Expo الافتراضي `8081` مشغولًا، استخدم المنفذ البديل الذي يعرضه Expo.
+
+تتضمن [مواصفة المرحلة 0](specs/000-foundation/spec.md) حالة التحقق والبنود الخارجية المؤجلة.
