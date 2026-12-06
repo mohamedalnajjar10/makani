@@ -30,6 +30,246 @@ export type GetHealth200 = {
   status: GetHealth200Status;
 };
 
+export type GetCategories200ItemAllowedPurposesItem = typeof GetCategories200ItemAllowedPurposesItem[keyof typeof GetCategories200ItemAllowedPurposesItem];
+
+
+export const GetCategories200ItemAllowedPurposesItem = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type GetCategories200ItemAllowedRentPeriodsItem = typeof GetCategories200ItemAllowedRentPeriodsItem[keyof typeof GetCategories200ItemAllowedRentPeriodsItem];
+
+
+export const GetCategories200ItemAllowedRentPeriodsItem = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type GetCategories200Item = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  slug: string;
+  nameAr: string;
+  nameEn: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  groupId: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  version: number;
+  icon: string;
+  allowedPurposes: GetCategories200ItemAllowedPurposesItem[];
+  allowedRentPeriods: GetCategories200ItemAllowedRentPeriodsItem[];
+};
+
+export type GetAmenities200Item = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  slug: string;
+  nameAr: string;
+  nameEn: string;
+  /**
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  categoryIds: number[];
+};
+
+export type GetCategoryAttributes200Draft = {
+  type: string;
+  [key: string]: unknown;
+};
+
+export type GetCategoryAttributes200Sale = {
+  type: string;
+  [key: string]: unknown;
+};
+
+export type GetCategoryAttributes200Rent = {
+  type: string;
+  [key: string]: unknown;
+};
+
+export type GetCategoryAttributes200 = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  version: number;
+  draft: GetCategoryAttributes200Draft;
+  sale: GetCategoryAttributes200Sale;
+  rent: GetCategoryAttributes200Rent;
+};
+
+/**
+ * @nullable
+ */
+export type GetGovernorates200ItemCenter = {
+  latitude: number;
+  longitude: number;
+} | null;
+
+export type GetGovernorates200Item = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  slug: string;
+  nameAr: string;
+  nameEn: string;
+  /** @nullable */
+  center: GetGovernorates200ItemCenter;
+};
+
+/**
+ * @nullable
+ */
+export type GetCities200ItemCenter = {
+  latitude: number;
+  longitude: number;
+} | null;
+
+export type GetCities200Item = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  slug: string;
+  nameAr: string;
+  nameEn: string;
+  /** @nullable */
+  center: GetCities200ItemCenter;
+};
+
+/**
+ * @nullable
+ */
+export type GetDistricts200ItemCenter = {
+  latitude: number;
+  longitude: number;
+} | null;
+
+export type GetDistricts200Item = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  slug: string;
+  nameAr: string;
+  nameEn: string;
+  /** @nullable */
+  center: GetDistricts200ItemCenter;
+};
+
+/**
+ * @nullable
+ */
+export type GetCompounds200ItemCenter = {
+  latitude: number;
+  longitude: number;
+} | null;
+
+export type GetCompounds200Item = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  slug: string;
+  nameAr: string;
+  nameEn: string;
+  /** @nullable */
+  center: GetCompounds200ItemCenter;
+};
+
+export type ResolveLocationParams = {
+  path: string;
+};
+
+/**
+ * @nullable
+ */
+export type ResolveLocation200ItemCenter = {
+  latitude: number;
+  longitude: number;
+} | null;
+
+export type ResolveLocation200ItemType = typeof ResolveLocation200ItemType[keyof typeof ResolveLocation200ItemType];
+
+
+export const ResolveLocation200ItemType = {
+  GOVERNORATE: 'GOVERNORATE',
+  CITY: 'CITY',
+  DISTRICT: 'DISTRICT',
+  COMPOUND: 'COMPOUND',
+} as const;
+
+export type ResolveLocation200Item = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  slug: string;
+  nameAr: string;
+  nameEn: string;
+  /** @nullable */
+  center: ResolveLocation200ItemCenter;
+  type: ResolveLocation200ItemType;
+};
+
+export type AutocompleteLocationsParams = {
+  q: string;
+};
+
+/**
+ * @nullable
+ */
+export type AutocompleteLocations200ItemCenter = {
+  latitude: number;
+  longitude: number;
+} | null;
+
+export type AutocompleteLocations200ItemType = typeof AutocompleteLocations200ItemType[keyof typeof AutocompleteLocations200ItemType];
+
+
+export const AutocompleteLocations200ItemType = {
+  GOVERNORATE: 'GOVERNORATE',
+  CITY: 'CITY',
+  DISTRICT: 'DISTRICT',
+  COMPOUND: 'COMPOUND',
+} as const;
+
+export type AutocompleteLocations200Item = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  slug: string;
+  nameAr: string;
+  nameEn: string;
+  /** @nullable */
+  center: AutocompleteLocations200ItemCenter;
+  type: AutocompleteLocations200ItemType;
+};
+
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
   const result = { queryKey } as T & { queryKey: K };
   for (const key of Object.keys(query)) {
@@ -146,6 +386,1037 @@ export function useGetHealth<TData = Awaited<ReturnType<typeof getHealth>>, TErr
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetHealthQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getCategoriesResponse200 = {
+  data: GetCategories200Item[]
+  status: 200
+}
+
+export type getCategoriesResponseSuccess = (getCategoriesResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getCategoriesResponse = (getCategoriesResponseSuccess)
+
+export const getGetCategoriesUrl = () => {
+
+
+
+
+  return `/v1/categories`
+}
+
+export const getCategories = async ( options?: RequestInit): Promise<getCategoriesResponse> => {
+
+  const res = await fetch(getGetCategoriesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getCategoriesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getCategoriesResponse
+}
+
+
+
+
+
+export const getGetCategoriesQueryKey = () => {
+    return [
+    `/v1/categories`
+    ] as const;
+    }
+
+
+export const getGetCategoriesQueryOptions = <TData = Awaited<ReturnType<typeof getCategories>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCategoriesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCategories>>> = ({ signal }) => getCategories({ signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCategoriesQueryResult = NonNullable<Awaited<ReturnType<typeof getCategories>>>
+export type GetCategoriesQueryError = unknown
+
+
+export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCategories>>,
+          TError,
+          Awaited<ReturnType<typeof getCategories>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCategories>>,
+          TError,
+          Awaited<ReturnType<typeof getCategories>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCategories<TData = Awaited<ReturnType<typeof getCategories>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategories>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetCategoriesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getAmenitiesResponse200 = {
+  data: GetAmenities200Item[]
+  status: 200
+}
+
+export type getAmenitiesResponseSuccess = (getAmenitiesResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getAmenitiesResponse = (getAmenitiesResponseSuccess)
+
+export const getGetAmenitiesUrl = () => {
+
+
+
+
+  return `/v1/amenities`
+}
+
+export const getAmenities = async ( options?: RequestInit): Promise<getAmenitiesResponse> => {
+
+  const res = await fetch(getGetAmenitiesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getAmenitiesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getAmenitiesResponse
+}
+
+
+
+
+
+export const getGetAmenitiesQueryKey = () => {
+    return [
+    `/v1/amenities`
+    ] as const;
+    }
+
+
+export const getGetAmenitiesQueryOptions = <TData = Awaited<ReturnType<typeof getAmenities>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAmenities>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAmenitiesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAmenities>>> = ({ signal }) => getAmenities({ signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAmenities>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAmenitiesQueryResult = NonNullable<Awaited<ReturnType<typeof getAmenities>>>
+export type GetAmenitiesQueryError = unknown
+
+
+export function useGetAmenities<TData = Awaited<ReturnType<typeof getAmenities>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAmenities>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAmenities>>,
+          TError,
+          Awaited<ReturnType<typeof getAmenities>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAmenities<TData = Awaited<ReturnType<typeof getAmenities>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAmenities>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAmenities>>,
+          TError,
+          Awaited<ReturnType<typeof getAmenities>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAmenities<TData = Awaited<ReturnType<typeof getAmenities>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAmenities>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAmenities<TData = Awaited<ReturnType<typeof getAmenities>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAmenities>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAmenitiesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getCategoryAttributesResponse200 = {
+  data: GetCategoryAttributes200
+  status: 200
+}
+
+export type getCategoryAttributesResponseSuccess = (getCategoryAttributesResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getCategoryAttributesResponse = (getCategoryAttributesResponseSuccess)
+
+export const getGetCategoryAttributesUrl = (slug: string,) => {
+
+
+
+
+  return `/v1/categories/${slug}/attributes-schema`
+}
+
+export const getCategoryAttributes = async (slug: string, options?: RequestInit): Promise<getCategoryAttributesResponse> => {
+
+  const res = await fetch(getGetCategoryAttributesUrl(slug),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getCategoryAttributesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getCategoryAttributesResponse
+}
+
+
+
+
+
+export const getGetCategoryAttributesQueryKey = (slug: string,) => {
+    return [
+    `/v1/categories/${slug}/attributes-schema`
+    ] as const;
+    }
+
+
+export const getGetCategoryAttributesQueryOptions = <TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = unknown>(slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryAttributes>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCategoryAttributesQueryKey(slug);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCategoryAttributes>>> = ({ signal }) => getCategoryAttributes(slug, { signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: slug !== null && slug !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCategoryAttributes>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCategoryAttributesQueryResult = NonNullable<Awaited<ReturnType<typeof getCategoryAttributes>>>
+export type GetCategoryAttributesQueryError = unknown
+
+
+export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = unknown>(
+ slug: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryAttributes>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCategoryAttributes>>,
+          TError,
+          Awaited<ReturnType<typeof getCategoryAttributes>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = unknown>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryAttributes>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCategoryAttributes>>,
+          TError,
+          Awaited<ReturnType<typeof getCategoryAttributes>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = unknown>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryAttributes>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCategoryAttributes<TData = Awaited<ReturnType<typeof getCategoryAttributes>>, TError = unknown>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCategoryAttributes>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetCategoryAttributesQueryOptions(slug,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getGovernoratesResponse200 = {
+  data: GetGovernorates200Item[]
+  status: 200
+}
+
+export type getGovernoratesResponseSuccess = (getGovernoratesResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getGovernoratesResponse = (getGovernoratesResponseSuccess)
+
+export const getGetGovernoratesUrl = () => {
+
+
+
+
+  return `/v1/locations/governorates`
+}
+
+export const getGovernorates = async ( options?: RequestInit): Promise<getGovernoratesResponse> => {
+
+  const res = await fetch(getGetGovernoratesUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getGovernoratesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getGovernoratesResponse
+}
+
+
+
+
+
+export const getGetGovernoratesQueryKey = () => {
+    return [
+    `/v1/locations/governorates`
+    ] as const;
+    }
+
+
+export const getGetGovernoratesQueryOptions = <TData = Awaited<ReturnType<typeof getGovernorates>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGovernorates>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetGovernoratesQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getGovernorates>>> = ({ signal }) => getGovernorates({ signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getGovernorates>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetGovernoratesQueryResult = NonNullable<Awaited<ReturnType<typeof getGovernorates>>>
+export type GetGovernoratesQueryError = unknown
+
+
+export function useGetGovernorates<TData = Awaited<ReturnType<typeof getGovernorates>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGovernorates>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGovernorates>>,
+          TError,
+          Awaited<ReturnType<typeof getGovernorates>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetGovernorates<TData = Awaited<ReturnType<typeof getGovernorates>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGovernorates>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getGovernorates>>,
+          TError,
+          Awaited<ReturnType<typeof getGovernorates>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetGovernorates<TData = Awaited<ReturnType<typeof getGovernorates>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGovernorates>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetGovernorates<TData = Awaited<ReturnType<typeof getGovernorates>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getGovernorates>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetGovernoratesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getCitiesResponse200 = {
+  data: GetCities200Item[]
+  status: 200
+}
+
+export type getCitiesResponseSuccess = (getCitiesResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getCitiesResponse = (getCitiesResponseSuccess)
+
+export const getGetCitiesUrl = (slug: string,) => {
+
+
+
+
+  return `/v1/locations/governorates/${slug}/cities`
+}
+
+export const getCities = async (slug: string, options?: RequestInit): Promise<getCitiesResponse> => {
+
+  const res = await fetch(getGetCitiesUrl(slug),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getCitiesResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getCitiesResponse
+}
+
+
+
+
+
+export const getGetCitiesQueryKey = (slug: string,) => {
+    return [
+    `/v1/locations/governorates/${slug}/cities`
+    ] as const;
+    }
+
+
+export const getGetCitiesQueryOptions = <TData = Awaited<ReturnType<typeof getCities>>, TError = unknown>(slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCities>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCitiesQueryKey(slug);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCities>>> = ({ signal }) => getCities(slug, { signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: slug !== null && slug !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCities>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCitiesQueryResult = NonNullable<Awaited<ReturnType<typeof getCities>>>
+export type GetCitiesQueryError = unknown
+
+
+export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TError = unknown>(
+ slug: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCities>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCities>>,
+          TError,
+          Awaited<ReturnType<typeof getCities>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TError = unknown>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCities>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCities>>,
+          TError,
+          Awaited<ReturnType<typeof getCities>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TError = unknown>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCities>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCities<TData = Awaited<ReturnType<typeof getCities>>, TError = unknown>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCities>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetCitiesQueryOptions(slug,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getDistrictsResponse200 = {
+  data: GetDistricts200Item[]
+  status: 200
+}
+
+export type getDistrictsResponseSuccess = (getDistrictsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getDistrictsResponse = (getDistrictsResponseSuccess)
+
+export const getGetDistrictsUrl = (id: string,) => {
+
+
+
+
+  return `/v1/locations/cities/${id}/districts`
+}
+
+export const getDistricts = async (id: string, options?: RequestInit): Promise<getDistrictsResponse> => {
+
+  const res = await fetch(getGetDistrictsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getDistrictsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getDistrictsResponse
+}
+
+
+
+
+
+export const getGetDistrictsQueryKey = (id: string,) => {
+    return [
+    `/v1/locations/cities/${id}/districts`
+    ] as const;
+    }
+
+
+export const getGetDistrictsQueryOptions = <TData = Awaited<ReturnType<typeof getDistricts>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDistricts>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetDistrictsQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getDistricts>>> = ({ signal }) => getDistricts(id, { signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getDistricts>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetDistrictsQueryResult = NonNullable<Awaited<ReturnType<typeof getDistricts>>>
+export type GetDistrictsQueryError = unknown
+
+
+export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDistricts>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDistricts>>,
+          TError,
+          Awaited<ReturnType<typeof getDistricts>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDistricts>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getDistricts>>,
+          TError,
+          Awaited<ReturnType<typeof getDistricts>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDistricts>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetDistricts<TData = Awaited<ReturnType<typeof getDistricts>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDistricts>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetDistrictsQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getCompoundsResponse200 = {
+  data: GetCompounds200Item[]
+  status: 200
+}
+
+export type getCompoundsResponseSuccess = (getCompoundsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getCompoundsResponse = (getCompoundsResponseSuccess)
+
+export const getGetCompoundsUrl = (id: string,) => {
+
+
+
+
+  return `/v1/locations/cities/${id}/compounds`
+}
+
+export const getCompounds = async (id: string, options?: RequestInit): Promise<getCompoundsResponse> => {
+
+  const res = await fetch(getGetCompoundsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getCompoundsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getCompoundsResponse
+}
+
+
+
+
+
+export const getGetCompoundsQueryKey = (id: string,) => {
+    return [
+    `/v1/locations/cities/${id}/compounds`
+    ] as const;
+    }
+
+
+export const getGetCompoundsQueryOptions = <TData = Awaited<ReturnType<typeof getCompounds>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompounds>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCompoundsQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCompounds>>> = ({ signal }) => getCompounds(id, { signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCompounds>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCompoundsQueryResult = NonNullable<Awaited<ReturnType<typeof getCompounds>>>
+export type GetCompoundsQueryError = unknown
+
+
+export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompounds>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCompounds>>,
+          TError,
+          Awaited<ReturnType<typeof getCompounds>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompounds>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCompounds>>,
+          TError,
+          Awaited<ReturnType<typeof getCompounds>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompounds>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCompounds<TData = Awaited<ReturnType<typeof getCompounds>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompounds>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetCompoundsQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type resolveLocationResponse200 = {
+  data: ResolveLocation200Item[]
+  status: 200
+}
+
+export type resolveLocationResponseSuccess = (resolveLocationResponse200) & {
+  headers: Headers;
+};
+;
+
+export type resolveLocationResponse = (resolveLocationResponseSuccess)
+
+export const getResolveLocationUrl = (params: ResolveLocationParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/locations/resolve?${stringifiedParams}` : `/v1/locations/resolve`
+}
+
+export const resolveLocation = async (params: ResolveLocationParams, options?: RequestInit): Promise<resolveLocationResponse> => {
+
+  const res = await fetch(getResolveLocationUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: resolveLocationResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as resolveLocationResponse
+}
+
+
+
+
+
+export const getResolveLocationQueryKey = (params?: ResolveLocationParams,) => {
+    return [
+    `/v1/locations/resolve`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getResolveLocationQueryOptions = <TData = Awaited<ReturnType<typeof resolveLocation>>, TError = unknown>(params: ResolveLocationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof resolveLocation>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getResolveLocationQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof resolveLocation>>> = ({ signal }) => resolveLocation(params, { signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof resolveLocation>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ResolveLocationQueryResult = NonNullable<Awaited<ReturnType<typeof resolveLocation>>>
+export type ResolveLocationQueryError = unknown
+
+
+export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLocation>>, TError = unknown>(
+ params: ResolveLocationParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof resolveLocation>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof resolveLocation>>,
+          TError,
+          Awaited<ReturnType<typeof resolveLocation>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLocation>>, TError = unknown>(
+ params: ResolveLocationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof resolveLocation>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof resolveLocation>>,
+          TError,
+          Awaited<ReturnType<typeof resolveLocation>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLocation>>, TError = unknown>(
+ params: ResolveLocationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof resolveLocation>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useResolveLocation<TData = Awaited<ReturnType<typeof resolveLocation>>, TError = unknown>(
+ params: ResolveLocationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof resolveLocation>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getResolveLocationQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type autocompleteLocationsResponse200 = {
+  data: AutocompleteLocations200Item[]
+  status: 200
+}
+
+export type autocompleteLocationsResponseSuccess = (autocompleteLocationsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type autocompleteLocationsResponse = (autocompleteLocationsResponseSuccess)
+
+export const getAutocompleteLocationsUrl = (params: AutocompleteLocationsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/locations/autocomplete?${stringifiedParams}` : `/v1/locations/autocomplete`
+}
+
+export const autocompleteLocations = async (params: AutocompleteLocationsParams, options?: RequestInit): Promise<autocompleteLocationsResponse> => {
+
+  const res = await fetch(getAutocompleteLocationsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: autocompleteLocationsResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as autocompleteLocationsResponse
+}
+
+
+
+
+
+export const getAutocompleteLocationsQueryKey = (params?: AutocompleteLocationsParams,) => {
+    return [
+    `/v1/locations/autocomplete`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getAutocompleteLocationsQueryOptions = <TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = unknown>(params: AutocompleteLocationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof autocompleteLocations>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getAutocompleteLocationsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof autocompleteLocations>>> = ({ signal }) => autocompleteLocations(params, { signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof autocompleteLocations>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type AutocompleteLocationsQueryResult = NonNullable<Awaited<ReturnType<typeof autocompleteLocations>>>
+export type AutocompleteLocationsQueryError = unknown
+
+
+export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = unknown>(
+ params: AutocompleteLocationsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof autocompleteLocations>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof autocompleteLocations>>,
+          TError,
+          Awaited<ReturnType<typeof autocompleteLocations>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = unknown>(
+ params: AutocompleteLocationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof autocompleteLocations>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof autocompleteLocations>>,
+          TError,
+          Awaited<ReturnType<typeof autocompleteLocations>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = unknown>(
+ params: AutocompleteLocationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof autocompleteLocations>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useAutocompleteLocations<TData = Awaited<ReturnType<typeof autocompleteLocations>>, TError = unknown>(
+ params: AutocompleteLocationsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof autocompleteLocations>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getAutocompleteLocationsQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

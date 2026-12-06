@@ -7,6 +7,7 @@ import {ApiOkResponse, ApiOperation} from '@nestjs/swagger';
 import {ForbiddenError, createMongoAbility} from '@casl/ability';
 import {z} from 'zod';
 import {healthResponse} from '@makani/validation';
+import {ReferenceModule} from './modules/reference/index.mjs';
 
 const healthAbility = createMongoAbility([{action: 'read', subject: 'Health'}]);
 
@@ -26,5 +27,5 @@ const {$schema, ...schema} = z.toJSONSchema(healthResponse, {target:'openapi-3.0
 ApiOkResponse({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (schema)})(HealthController.prototype,'health',descriptor);
 
 class AppModule {}
-Module({controllers:[HealthController]})(AppModule);
+Module({imports:[ReferenceModule],controllers:[HealthController]})(AppModule);
 export const createApp = () => NestFactory.create(AppModule,new FastifyAdapter({logger:true}));
