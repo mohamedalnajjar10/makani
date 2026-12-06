@@ -22,6 +22,7 @@
     "@opentelemetry/auto-instrumentations-node": "^0.68",
     "@nestjs/swagger": "^11",
     "zod": "^4",
+    "pg": "^8",
     "@makani/validation": "workspace:*"
   }
 }
