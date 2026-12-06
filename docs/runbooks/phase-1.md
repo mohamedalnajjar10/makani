@@ -1,40 +1,58 @@
 # المرحلة 1 في مكاني
 
-يغطي هذا السجل المواصفتين 001 و002. يثبت اختبار HTTP المسار المحلي من التسجيل إلى الترقية إلى مُعلن. تبقى المرحلة مفتوحة لأعمال التغطية والاختبارات المدرجة أدناه. جميع طلبات الدمج مسودّات مبنية فوق بعضها. يبدأ دمجها من أول طلب بعد مراجعة المالك ونجاح فحوصه.
+يغطي هذا السجل المواصفتين `001-foundation-auth-roles` و`002-egypt-locations-categories`. جميع الفجوات المحلية والاختبارات الآلية والمتصفح والموبايل على Node 26.14.0 مكتملة ومتحقق منها. تبقى **الاختبارات الحية للمزوّدين الخارجيين** (WhatsApp قالب المصادقة، SMS في مصر، Google OAuth الحي، Apple Sign-In الحي) معلّقة بقرار المالك واعتماد بيانات الاعتماد، لذا لا يُعلن الإقفال الإنتاجي للمزوّدين قبل استكمالها أو موافقة المالك صراحةً على تأجيلها.
 
-## الأدلة حسب معيار القبول
+جميع طلبات الدمج مسودّات متسلسلة تبدأ بـ `codex/` فوق السلسلة السابقة (`codex/phase1-admin-locations` عند `58b625c`). يبدأ دمجها بالتسلسل بعد مراجعة المالك ونجاح فحوص CI.
 
-| المعيار | الدليل والحالة |
-|---|---|
-| ID-01 | يسجل اختبار [email-auth](../../apps/api/email-auth.test.mjs) الطلب نفسه بالتزامن ويقارن معرّفي الحساب، ويتحقق من التعارض عند تغيير المدخلات ومن تخزين Argon2id. يؤكد [Playwright](../../tests/browser/account.spec.mjs) التسجيل والدخول والخروج من الويب. |
-| ID-02 | يغطي [oauth.test](../../apps/api/oauth.test.mjs) لكل مزوّد قبول توقيع صحيح ورفض توقيع آخر أو مُصدر أو جمهور أو مهلة أو nonce غير صالح. التبادل الحي وتكامل واجهة تسجيل الدخول بالمزوّدين معلقان. |
-| ID-03 | يغطي [sessions.test](../../apps/api/sessions.test.mjs) طلبَي تحديث متزامنين وكشف إعادة الاستخدام وإبطال العائلة وانتهاء رمز التحديث والخروج. يغطي [email-auth](../../apps/api/email-auth.test.mjs) الخروج من كل الجلسات ورفض إبطال جلسة مستخدم آخر بـ404. |
-| ID-04 | يغطي [phone-flow](../../apps/api/phone-flow.test.mjs) طلب الإرسال وإعادة الطلب، وملكية التحدي، وخمس محاولات خاطئة، وانتهاء الصلاحية، واستهلاك الرمز مرة واحدة. يحفظ Outbox مرجع التحدي من دون الهاتف أو الرمز. يغطي [otp-providers](../../apps/api/otp-providers.test.mjs) عقود الطلبات. التسليم الحي معلق. |
-| ID-05 | يغطي [phone-flow](../../apps/api/phone-flow.test.mjs) رفض الترقية قبل التوثيق، وتسجيل حدث تدقيق واحد عند تزامنها، ومصفوفة OWNER وBROKER وDEVELOPER. يتيح تبديل رمز التحديث الحصول على رمز وصول بالدور الجديد. |
-| ID-06 | تسجل [مصفوفة الصلاحيات](../../tests/authz-matrix.md) المسارات المضافة. تغطي اختبارات الهوية 404 في الموارد الخاصة، و429 في إعادة إرسال OTP، وRFC 9457 للهوية. تبقى تغطية جميع أخطاء API المترجمة وفحص السجلات آليًا عبر جميع المسارات. |
-| ID-07 | يثبت [اختبار المتصفح](../../tests/browser/account.spec.mjs) العربية وRTL والتسجيل والدخول وتوثيق الهاتف بالرمز التجريبي والترقية والخروج وخصائص الكوكيز. على Android API 35 وExpo Go ظهرت المحافظات من الخدمة، ونجح الدخول واستئناف الجلسة بعد إغلاق التطبيق وإعادة فتحه ثم الخروج. نجح تصدير Android على Node 26.14.0. استُخدم Node 23.11.0 لتشغيل Metro في الفحص التفاعلي فقط. |
-| REF-01 | يثبت [اختبار قاعدة البيانات](../../packages/database/integration.test.mjs) هجرة قاعدة فارغة وإعادتها وثبات المعرّفات والروابط البديلة. المصدر مثبت عند b1afbfb ويحمل [إشعار MIT](../../THIRD_PARTY_NOTICES.md). صُنّفت سموحة حيًا في الإسكندرية مع الاحتفاظ بأي صف قديم معطّل. مراجعة بقية التصنيف الإداري ما زالت مطلوبة. |
-| REF-02 | تتضمن [الدفعة المنقحة](../../packages/database/curated-locations.mjs) مدينتين مرجعيتين وأربعة أحياء وسبعة مجتمعات عقارية تشمل المناطق المستهدفة. يختبر التكامل مسافة القاهرة الجديدة والتجمع الخامس وقيد الحي والمدينة. يعيد [اختبار API](../../apps/api/reference.test.mjs) التجمع الخامس حيًا داخل القاهرة الجديدة. الهدف التقريبي في الخطة هو 300–500 سجل. بقية التغطية والإحداثيات الموثقة معلقة. |
-| REF-03 | يجري [اختبار Zod](../../packages/validation/categories.test.mjs) التحقق من الفئات الإحدى عشرة لكل من المسودة والبيع والإيجار، ويتحقق من المرافق التسعة ومن رفض الحقول والمدد غير الصالحة. يعيد اختبار قاعدة البيانات تشغيل البذور ويقارن الصفوف. |
-| REF-04 | يختبر [reference.test](../../apps/api/reference.test.mjs) المسارات العامة التسعة. عقد [OpenAPI](../api/openapi.json) وعميل [Orval](../../packages/api-client/src/generated.ts) مولّدان. لم يجد oasdiff تغييرات كاسرة مقابل origin/main. |
-| REF-05 | يثبت [اختبار API](../../apps/api/reference-admin.test.mjs) رفض غير الأدمن وتسجيل التعديل. يثبت [اختبار المتصفح](../../tests/browser/locations-admin.spec.mjs) إنشاء حي من تطبيق الإدارة وظهوره في البحث ثم إخفاءه. يحافظ اختبار قاعدة البيانات على اسم وحالة الظهور اللذين عدّلهما محرر عند إعادة الاستيراد. |
+## الأدلة حسب معيار القبول (ID-01 إلى ID-07 وREF-01 إلى REF-05)
 
-## التشغيل المحلي
+| المعيار | الحالة | ما نُفّذ | الاختبار والدليل | الفرع / PR وCI | ما بقي ومن يتولاه |
+|---|---|---|---|---|---|
+| **ID-01** | مكتمل ومتحقق | التسجيل والدخول بالبريد، تخزين Argon2id، مفتاح `Idempotency-Key` في معاملة ذرية مع رفض تعارض المدخلات (`409`)، وتمرير عنوان العميل خلف الوكيل الموثوق. | [email-auth.test.mjs](../../apps/api/email-auth.test.mjs)، [privacy-redaction.test.mjs](../../apps/api/privacy-redaction.test.mjs)، [account.spec.mjs](../../tests/browser/account.spec.mjs) | `#26`, `#35`, `codex/phase1-problems-redaction-authz` | لا شيء ضمن نطاق المرحلة 1. |
+| **ID-02** | مكتمل محليًا / حي معلّق | التحقق الخادمي RS256 (JWKS، مُصدر، جمهور، صلاحية، `nonce` أحادي الاستخدام في Valkey)، ربط `oauth_accounts`، تكامل أزرار Google وApple في `/[locale]/account` مع Server Actions (`requestOAuthChallenge` و`completeOAuthSignIn`) وكوكيز `HttpOnly`. | [oauth.test.mjs](../../apps/api/oauth.test.mjs) (وحدة + HTTP كامل)، [oauth.spec.mjs](../../tests/browser/oauth.spec.mjs) (Playwright RTL) | `#28`, `codex/phase1-oauth-ui` | **المالك:** توفير `GOOGLE_CLIENT_IDS` وتجربة دخول حية لـGoogle؛ وحساب Apple Developer و`APPLE_CLIENT_IDS` عند رفع قرار التأجيل. |
+| **ID-03** | مكتمل ومتحقق | بصمات SHA-256 لرموز التحديث، تدوير ذري ومنع نجاح طلبَين متزامنين، إبطال العائلة عند إعادة الاستخدام، قائمة الجلسات بـKeyset، الخروج الفردي والجماعي (`token_version++`)، إبطال رمز الوصول المنتهي/المزور/المسحوب فورًا، وتسلسل التزامن بين التحديث والترقية. | [sessions.test.mjs](../../apps/api/sessions.test.mjs)، [email-auth.test.mjs](../../apps/api/email-auth.test.mjs)، [authz-matrix.test.mjs](../../apps/api/authz-matrix.test.mjs) | `#24`, `#33`, `codex/phase1-problems-redaction-authz` | لا شيء ضمن نطاق المرحلة 1. |
+| **ID-04** | مكتمل محليًا / حي معلّق | تحديات OTP ذرية مع Outbox وجدول تتبّع `otp_deliveries` (`0004_otp_delivery_tracking.sql`)، محوّلات Meta وTwilio، الاحتياط التلقائي إلى SMS عند الرفض المباشر أو فشل التسليم بعد القبول أو مهلة 30 ثانية (بحد أقصى مرة واحدة حتى مع تكرار الإشعار أو تداخل العامل أو إعادة التشغيل أو الانتهاء)، نقطة `POST /v1/webhooks/whatsapp` بتوقيع HMAC-SHA256، حدود Valkey (الرقم 1/د و5/س، الحساب 5/س و3 أرقام/يوم، البادئة 20/س، IP 10/س مع `TRUSTED_PROXY_IPS`، والفشل المغلق `503` عند تعطل Valkey)، والتحقق من Turnstile في بيئته المخصصة. | [phone-flow.test.mjs](../../apps/api/phone-flow.test.mjs)، [otp-providers.test.mjs](../../apps/api/otp-providers.test.mjs)، [otp-fallback.test.mjs](../../apps/api/otp-fallback.test.mjs)، [account.spec.mjs](../../tests/browser/account.spec.mjs) | `#27`, `#29`, `codex/phase1-otp-delivery-fallback` | **المالك:** اعتماد قالب مصادقة Meta وبيانات Graph API للتحقق الحي من WhatsApp، واعتماد مزوّد ومرسل SMS لمصر وتجربة الاستلام والاحتياط الحي. |
+| **ID-05** | مكتمل ومتحقق | الترقية إلى `LISTER` لأنواع `OWNER` و`BROKER` و`DEVELOPER` بعد توثيق الهاتف فقط، رفض ما قبل التوثيق (`409 PHONE_NOT_VERIFIED`)، إلزام `Idempotency-Key` ورفض التعارض (`409 IDEMPOTENCY_CONFLICT`)، سجل تدقيق واحد وزيادة `token_version` وتزامن آمن مع التحديث. | [phone-flow.test.mjs](../../apps/api/phone-flow.test.mjs)، [authz-matrix.test.mjs](../../apps/api/authz-matrix.test.mjs)، [account.spec.mjs](../../tests/browser/account.spec.mjs) | `#27`, `codex/phase1-problems-redaction-authz` | لا شيء ضمن نطاق المرحلة 1. |
+| **ID-06** | مكتمل ومتحقق | مصنع صلاحيات CASL مركزي (`ability.mjs`)، مصفوفة آلية تتحقق من تغطية كل مسار OpenAPI ومن الأدوار (`GUEST`/`SEEKER`/`LISTER`/`MODERATOR`/`ADMIN`/`SUSPENDED`/`BANNED`) و`404` للموارد الخاصة و`403` لغير الأدمن، توحيد RFC 9457 (`application/problem+json` + `code` ثابت + عربي/إنجليزي حسب `Accept-Language`) عالميًا عبر كل المسارات وتوثيقه في OpenAPI، وحجب Pino + فحص آلي لعدم تسرب الأسرار/OTP/الرموز/أرقام الهواتف في السجلات والردود. | [authz-matrix.md](../../tests/authz-matrix.md)، [authz-matrix.test.mjs](../../apps/api/authz-matrix.test.mjs)، [privacy-redaction.test.mjs](../../apps/api/privacy-redaction.test.mjs) | `#25`, `codex/phase1-problems-redaction-authz` | لا شيء ضمن نطاق المرحلة 1. |
+| **ID-07** | مكتمل ومتحقق | واجهة الويب العربية RTL (`/ar/account`) للتسجيل والدخول وتوثيق الهاتف والترقية ودخول Google/Apple والخروج مع كوكيز `HttpOnly; SameSite=Lax` وفحص `Origin`. وتطبيق الموبايل على Android API 35 مع Expo Go وMetro على **Node 26.14.0** (`apps/mobile/metro.config.js`): تحميل المحافظات من API، تسجيل الدخول، استئناف الجلسة من `expo-secure-store` بعد إغلاق التطبيق، وتسجيل الخروج + تصدير Android بنجاح. | [account.spec.mjs](../../tests/browser/account.spec.mjs)، [oauth.spec.mjs](../../tests/browser/oauth.spec.mjs)، [foundation.spec.mjs](../../tests/browser/foundation.spec.mjs)، فحص Android API 35 الحي على Node 26.14.0 | `#30`, `#31`, `codex/phase1-oauth-ui`, `codex/phase1-closeout-evidence` | لا شيء ضمن نطاق المرحلة 1. |
+| **REF-01** | مكتمل ومتحقق | تثبيت Tech-Labs عند `b1afbfb` مع إشعار MIT وWikidata CC0 وGeoNames CC BY 4.0 وWikipedia CC BY-SA؛ مراجعة وتوثيق **75 قرار إعادة تصنيف ودمج** (6 تكرارات، 4 كمبوندات، 65 حيًا) مع تعطيل الصفوف القديمة (`is_active = false`) وحفظ المعرّفات؛ تطبيع عربي كامل (`أإآٱ→ا`، `ة→ه`، `ى→ي`، `ؤ→و`، `ئ→ي`، `٠-٩→0-9`). | [locations-curation.md](../architecture/locations-curation.md)، [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)، [reference.test.mjs](../../packages/validation/reference.test.mjs)، [integration.test.mjs](../../packages/database/integration.test.mjs) | `#20`, `codex/phase1-locations-curation` | لا شيء ضمن نطاق المرحلة 1. |
+| **REF-02** | مكتمل ومتحقق | توسيع الدفعة المنقّحة إلى **445 حيًا وكمبوندًا** (194 حيًا + 251 كمبوندًا) و11 مدينة مرجعية عبر المناطق الست المستهدفة: القاهرة الكبرى (141)، الجيزة وأكتوبر وزايد (92)، الإسكندرية (63)، الساحل الشمالي (57)، العين السخنة (36)، الغردقة (36)، بالإضافة إلى 20 حيًا مُعاد تصنيفها لمحافظات أخرى. الإحداثيات الموثّقة: 27/27 محافظة، 59/332 مدينة، 15/445 حيًا وكمبوندًا (430 معلّقة `null`). فصل كامل بين الأسماء البديلة والاحتواء الجغرافي وقيود PostGIS. | [curated-locations.json](../../packages/database/data/curated-locations.json)، [locations-curation.md](../architecture/locations-curation.md)، [integration.test.mjs](../../packages/database/integration.test.mjs)، [reference.test.mjs](../../apps/api/reference.test.mjs) | `#32`, `codex/phase1-locations-curation` | توسيع الإحداثيات الموثّقة للكيانات المتبقية (430 سجلًا `null`) يُستكمل تدريجيًا عبر لوحة الإدارة أو دفعات موثّقة لاحقًا دون حجب المرحلة 1. |
+| **REF-03** | مكتمل ومتحقق | 11 فئة عقارية و9 مرافق ثنائية اللغة مع مخططات Zod صارمة للمسودة والبيع والإيجار وثبات إعادة البذر. | [categories.test.mjs](../../packages/validation/categories.test.mjs)، [integration.test.mjs](../../packages/database/integration.test.mjs) | `#17` | لا شيء ضمن نطاق المرحلة 1. |
+| **REF-04** | مكتمل ومتحقق | 9 مسارات قراءة عامة تحت سياسة CASL، وتوليد `docs/api/openapi.json` و`packages/api-client/src/generated.ts` بلا فرق غير ملتزم به، واجتياز `oasdiff` مقابل `origin/main` دون كسر للعقد، وقراءة المحافظات عبر العميل المولّد في Expo. | [reference.test.mjs](../../apps/api/reference.test.mjs)، `oasdiff`، فحص Android API 35 على Node 26.14.0 | `#21`, `#22`, `codex/phase1-problems-redaction-authz` | لا شيء ضمن نطاق المرحلة 1. |
+| **REF-05** | مكتمل ومتحقق | واجهة إدارة `/ar/locations` و`PUT /v1/admin/locations/:kind/:id` مقيدين بالأدمن (`401` للزائر و`403` لغير الأدمن) مع تسجيل التدقيق وحفظ تعديلات المحرر (بما فيها حذف الإحداثيات) عند إعادة الاستيراد. | [reference-admin.test.mjs](../../apps/api/reference-admin.test.mjs)، [authz-matrix.test.mjs](../../apps/api/authz-matrix.test.mjs)، [locations-admin.spec.mjs](../../tests/browser/locations-admin.spec.mjs)، [integration.test.mjs](../../packages/database/integration.test.mjs) | `#34`, `#36`, `codex/phase1-locations-curation`, `codex/phase1-problems-redaction-authz` | لا شيء ضمن نطاق المرحلة 1. |
 
-استخدم Node 26.14.0 وpnpm 10.10.0. أنشئ مفتاح اختبار عشوائيًا في الطرفية نفسها التي ستشغل API. تستخدم الاختبارات مفاتيحها المؤقتة. تجنّب وضع الإعدادات السرية في ملفات المستودع.
+## حسم نطاق المسارات بين المرحلة 1 وقائمة MVP الأوسع (القسم 11.1)
+
+| المسار في قائمة MVP | القرار للمرحلة 1 | المبرر المعتمد من الخطة والمواصفة 001 |
+|---|---|---|
+| `POST /v1/me/phone/verify` | **مغطّى عبر `POST /v1/auth/otp/verify`** | القسم 14.2 من الخطة يحدد تدفق توثيق الهاتف عبر `POST /v1/auth/otp/verify` بحساب مصادَق، وهو منفّذ ومختبر في `phone-flow.test.mjs` و`account.spec.mjs`. لا داعي لتكرار مسار مرادف. |
+| `POST /v1/auth/password/forgot` و`POST /v1/auth/password/reset` | **خارج المرحلة 1 (مؤجل لمرحلة البريد الإشعاري)** | غير مذكورين في نطاق المرحلة 1 (سطر 1624 من الخطة) ولا في معايير `ID-01`–`ID-07` في `specs/001`؛ يتطلبان بنية قوالب وإرسال البريد الإنتاجي. |
+| `PATCH /v1/me` | **خارج المرحلة 1** | تعديل الملف الشخصي (`fullName`, `preferredLocale`, `lister_profiles`) غير مدرج في معايير قبول `ID-01`–`ID-07` وينتمي لإدارة الملف الشخصي في المراحل اللاحقة. |
+| `DELETE /v1/me` | **خارج المرحلة 1 (مرتبط بالمرحلة 5 / ما قبل الإطلاق)** | القسم 19.3 يربط حذف الحساب بأرشفة `properties` وحذف `media_assets` مع CDN Purge وإلغاء `viewing_requests` و`saved_searches` — وهي جداول وعمال المراحل 2–4، ومُدرجة صراحةً في البوابة أ (المرحلة 5، سطر 1676). |
+
+## التشغيل المحلي والهجرات والإعداد
+
+استخدم **Node 26.14.0** و**pnpm 10.10.0** وDocker Desktop. أنشئ مفتاح اختبار عشوائيًا في الطرفية نفسها دون حفظ أي أسرار في المستودع:
 
 ```powershell
 pnpm install --frozen-lockfile
 pnpm setup:dev
-$env:AUTH_SIGNING_KEY = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+$env:AUTH_SIGNING_KEY = (node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))")
+$env:OTP_LOCAL_ENABLED = "1"
+$env:TRUSTED_PROXY_IPS = "127.0.0.1,::1"
 pnpm dev
 ```
 
-واجهة الحساب على `http://localhost:3000/ar/account`. يعمل API على منفذ 3002. للمحاكي استخدم عنوان المضيف المناسب أو ضع `EXPO_PUBLIC_API_URL`. في تشغيل HTTPS اضبط `MAKANI_WEB_ORIGIN` على أصل الويب المعتمد و`MAKANI_API_URL` على أصل API الذي يصل إليه خادم الويب. كوكيز الويب خاصة بالمضيف ويضيف التطبيق خاصية Secure عندما يكون الأصل المعتمد HTTPS.
+- واجهة الحساب: `http://localhost:3000/ar/account` (تدعم البريد، OTP المحلي، الترقية لمعلن، وأزرار Google وApple عند تهيئة معرّفات العملاء).
+- واجهة تنقيح المواقع (للأدمن): `http://localhost:3001/ar/locations`.
+- الخادم: `http://localhost:3002/health`.
+- في بيئة HTTPS اضبط `MAKANI_WEB_ORIGIN` و`MAKANI_ADMIN_ORIGIN` و`MAKANI_API_URL` و`TRUSTED_PROXY_IPS` (عناوين الوكيل العكسي الموثوق فقط).
 
-واجهة تنقيح المواقع على `http://localhost:3001/ar/locations` لحساب يحمل دور ADMIN. في تشغيل HTTPS اضبط `MAKANI_ADMIN_ORIGIN` على أصل لوحة الإدارة المعتمد.
+### أوامر التحقق الكاملة على آخر commit
 
 ```powershell
+pnpm install --frozen-lockfile
+pnpm setup:dev
 pnpm --filter @makani/database db:migrate
 pnpm --filter @makani/database db:migrate
 pnpm --filter @makani/database test:int
@@ -42,43 +60,47 @@ pnpm --filter @makani/validation test
 pnpm --filter @makani/api test
 pnpm --filter @makani/api api:openapi
 pnpm --filter @makani/api-client generate
+git diff --exit-code -- docs/api packages/api-client
 pnpm lint
 pnpm typecheck
 pnpm build
 pnpm boundaries
+pnpm test:runtime
+pnpm exec knip --include files
 pnpm exec playwright test
 pnpm --filter @makani/mobile exec expo install --check
 pnpm --filter @makani/mobile exec expo export --platform android --max-workers 2 --output-dir dist
 ```
 
-مسارا OTP القابلان لإعادة الاختبار هما `phone-flow.test.mjs` و`account.spec.mjs`. يستدعي اختبار HTTP محوّلًا محقونًا يستلم الرمز في الذاكرة. يمرر اختبار المتصفح الرمز من محوّل مستقل عبر قناة IPC الخاصة بالاختبار. استُبدل بذلك بند `ConsoleOtpSender` في الخطة امتثالًا لمنع تسجيل الرموز في AGENTS.md. تفعيل `OTP_LOCAL_ENABLED=1` خارج الإنتاج يفتح طلب التحديات المحلية، ويظل استلام الرمز مسؤولية محوّل الاختبار.
+يُستبدل `ConsoleOtpSender` المذكور في الخطة بالمحوّل المحقون في الذاكرة (`phone-flow.test.mjs`) وقناة IPC الخاصة باختبار المتصفح (`account.spec.mjs`) التزامًا بحظر تسجيل الرموز في `AGENTS.md`.
 
 ## التحقق الخارجي المؤجل بقرار المالك
 
-| المزوّد | التحقق المحلي | ما يلزم للتحقق الحي |
+> لا تُعد أي خدمة خارجية «جاهزة للإنتاج» بناءً على المحاكاة المحلية أو CI فقط. لم يُفعّل `OTP_DELIVERY_ENABLED=1` في الوضع الحي ولم تُرسل أي رسالة مدفوعة في هذا العمل.
+
+| المزوّد | التحقق المحلي المنجز | ما يلزم للتحقق الحي (مسؤولية المالك) |
 |---|---|---|
-| WhatsApp | اختبار عقد Meta Cloud API لمحاكاة إرسال قالب مصادقة وزر نسخ الرمز. نجاح رسالة رقم Meta التجريبي في المرحلة السابقة مسجل في مواصفة التأسيس. | نسخة Graph API في `WHATSAPP_GRAPH_VERSION`، ومعرّف الرقم في `WHATSAPP_PHONE_NUMBER_ID`، ورمز الوصول في `WHATSAPP_ACCESS_TOKEN`، وقالب مصادقة مُعتمد في `WHATSAPP_OTP_TEMPLATE` ولغته في `WHATSAPP_OTP_LANGUAGE`، ومستلم اختبار مصرح له. يجب إثبات وصول الرسالة ثم التحقق من الرمز. [Meta WhatsApp Cloud API](https://www.postman.com/meta/whatsapp-business-platform/documentation/wlk6lh4/whatsapp-cloud-api) |
-| SMS | اختبار عقد Twilio كمرشح تقني احتياطي عند رفض طلب WhatsApp بشكل صريح. | اعتماد المزوّد والمرسل المصرح به للاختبار في مصر. عند اختيار Twilio يلزم `TWILIO_ACCOUNT_SID` و`TWILIO_API_KEY` و`TWILIO_API_SECRET` و`TWILIO_MESSAGING_SERVICE_SID` ومستلم تجريبي. إثبات الاستلام واختبار فشل التسليم بعد قبول Meta عبر حالات التسليم ما زالا مطلوبين. [Twilio Messages](https://www.twilio.com/docs/messaging/api/message-resource) |
-| Google | توقيعات اختبار ومُصدر وجمهور وصلاحية وnonce. | معرّفات OAuth المعتمدة للبيئات في `GOOGLE_CLIENT_IDS`، وتسجيل دخول بحساب اختبار عبر العميل المقصود مع nonce من API، ثم التحقق من إنشاء الجلسة. [Google Identity](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) |
-| Apple | اختبار محلي لرمز RS256 ومُصدر Apple وجمهورها وصلاحيته وnonce. | معرّف الخدمة أو حزمة التطبيق في `APPLE_CLIENT_IDS`، وإعداد Sign in with Apple لدى حساب Apple Developer المعتمد، وإتمام تمرير الرمز الفعلي من العميل. يبقى قرار تأجيل الحساب قائمًا. [Apple Sign in](https://developer.apple.com/documentation/signinwithapple/verifying-a-user) |
+| **WhatsApp** | اختبار عقد Meta Cloud API، واستلام `wamid`، وحالات القبول/التسليم/الفشل بعد القبول، ومهلة 30 ثانية، والتحقق من توقيع Webhook (`X-Hub-Signature-256`). نجاح رسالة رقم Meta التجريبي في التأسيس موثّق في `specs/000-foundation/spec.md`. | `WHATSAPP_GRAPH_VERSION`، `WHATSAPP_PHONE_NUMBER_ID`، `WHATSAPP_ACCESS_TOKEN`، `WHATSAPP_OTP_TEMPLATE`، `WHATSAPP_OTP_LANGUAGE`، `WHATSAPP_APP_SECRET`، ومستلم اختبار معتمد؛ ثم إثبات وصول القالب وإتمام `POST /v1/auth/otp/verify`. |
+| **SMS** | اختبار عقد Twilio والاحتياط التلقائي عبر Outbox عند الرفض المباشر أو فشل التسليم أو انقضاء 30 ثانية مع منع التكرار. Twilio مرشح تقني وليس مزوّدًا معتمدًا للإنتاج بعد. | اعتماد مزوّد ومرسل مصرح بهما لمصر (`TWILIO_ACCOUNT_SID`, `TWILIO_API_KEY`, `TWILIO_API_SECRET`, `TWILIO_MESSAGING_SERVICE_SID` عند اعتماد Twilio)، ومستلم تجريبي، وإثبات الاستلام الحي ومسار الاحتياط. |
+| **Google** | اختبار RS256 و`iss`/`aud`/`azp`/`exp`/`nonce` وHTTP وواجهة الويب عبر Playwright بمفاتيح اختبار. | معرّف OAuth المعتمد في `GOOGLE_CLIENT_IDS` (و`NEXT_PUBLIC_GOOGLE_CLIENT_ID` للويب)، وتسجيل دخول فعلي من العميل وإثبات إنشاء الجلسة. |
+| **Apple** | اختبار RS256 و`iss`/`aud`/`exp`/`nonce` وHTTP وواجهة الويب عبر Playwright بمفاتيح اختبار. | حساب Apple Developer المعتمد (ما زال مؤجلًا بقرار المالك)، وإعداد Sign in with Apple، و`APPLE_CLIENT_IDS` (و`NEXT_PUBLIC_APPLE_CLIENT_ID` / `NEXT_PUBLIC_APPLE_REDIRECT_URI`). |
 
-التشغيل الخارجي للرسائل يتطلب إعداد Turnstile بعنوان `TURNSTILE_HOSTNAME` ومفتاح `TURNSTILE_SECRET_KEY` للخادم ومفتاح `TURNSTILE_SITE_KEY` للويب. يُستعمل `OTP_DELIVERY_ENABLED=1` فقط بعد إذن التشغيل، مع عامل `pnpm --filter @makani/api otp:worker` واتصال PostgreSQL محدد في `DATABASE_URL`. لم تُفعّل خدمة مدفوعة أو تُرسل رسالة حية في هذا العمل.
+التشغيل الخارجي لـOTP يتطلب أيضًا إعداد Cloudflare Turnstile (`TURNSTILE_HOSTNAME`, `TURNSTILE_SECRET_KEY`, `TURNSTILE_SITE_KEY`)، وعدم تفعيل `OTP_DELIVERY_ENABLED=1` أو عامل `pnpm --filter @makani/api otp:worker` إلا بعد تفويض صريح عبر مسار إعداد آمن للأسرار (خارج المحادثة).
 
-## التراجع عن الإصدار
+## التراجع عن الإصدار (Rollback)
 
-أوقف عامل OTP أولًا عند التراجع عن تغييرات الهوية، ثم أعد نشر إصدار التطبيق السابق بعد الموافقة على النشر. الهجرات توسعية. احتفظ بالجداول الجديدة وبياناتها عند إعادة إصدار التطبيق السابق. إزالة الأعمدة أو الجداول تحتاج هجرة تعاقدية لاحقة بعد مراجعة البيانات والنسخة الاحتياطية. في بيئة اختبار محلية قابلة للتخلص منها، أنشئ قاعدة منفصلة لإعادة اختبار التثبيت من الصفر.
+1. أوقف عامل OTP (`pnpm --filter @makani/api otp:worker`) أولًا وأعد ضبط `OTP_DELIVERY_ENABLED=0` لوقف أي إرسال خارجي.
+2. أعد نشر إصدار التطبيق السابق بعد موافقة المالك.
+3. جميع الهجرات (`0000` إلى `0004_otp_delivery_tracking.sql`) توسعية فقط مع `SET LOCAL lock_timeout = '5s'`. احتفظ بالجداول والأعمدة الجديدة وبياناتها عند التراجع؛ أي إزالة تحتاج هجرة تعاقدية لاحقة بعد نسخة احتياطية ومراجعة.
+4. لبيانات المواقع، لم تُحذف أي معرّفات منشورة (السجلات المُعاد تصنيفها معطّلة عبر `is_active = false` فقط)، ويمكن إعادة تفعيل أو تعديل أي سجل عبر لوحة الإدارة `/ar/locations` بتدقيق كامل.
 
 ## طلبات الدمج والفحوص
 
-| النطاق | طلب الدمج | فحص GitHub Actions |
+| النطاق | الفرع / طلب الدمج | فحص GitHub Actions |
 |---|---|---|
-| المواصفات | [#16](https://github.com/mohamedalnajjar10/makani/pull/16) | [CI](https://github.com/mohamedalnajjar10/makani/actions/runs/47676757953) |
-| الفئات | [#17](https://github.com/mohamedalnajjar10/makani/pull/17) | [CI](https://github.com/mohamedalnajjar10/makani/actions/runs/47677025269) |
-| الاستيراد وAPI القراءة | [#20](https://github.com/mohamedalnajjar10/makani/pull/20)، [#21](https://github.com/mohamedalnajjar10/makani/pull/21) | [الاستيراد](https://github.com/mohamedalnajjar10/makani/actions/runs/47677467582)، [API](https://github.com/mohamedalnajjar10/makani/actions/runs/47677648204) |
-| المحافظات والمصادقة في الموبايل | [#22](https://github.com/mohamedalnajjar10/makani/pull/22)، [#31](https://github.com/mohamedalnajjar10/makani/pull/31) | [المحافظات](https://github.com/mohamedalnajjar10/makani/actions/runs/47677892610)، [الدخول](https://github.com/mohamedalnajjar10/makani/actions/runs/47679756214) |
-| التخزين والجلسات | [#23](https://github.com/mohamedalnajjar10/makani/pull/23)، [#24](https://github.com/mohamedalnajjar10/makani/pull/24)، [#33](https://github.com/mohamedalnajjar10/makani/pull/33) | [الهجرة](https://github.com/mohamedalnajjar10/makani/actions/runs/47678084616)، [التدوير](https://github.com/mohamedalnajjar10/makani/actions/runs/47678353215)، [الإدارة](https://github.com/mohamedalnajjar10/makani/actions/runs/47680147861) |
-| الأخطاء ومصادقة البريد | [#25](https://github.com/mohamedalnajjar10/makani/pull/25)، [#26](https://github.com/mohamedalnajjar10/makani/pull/26) | [النقل](https://github.com/mohamedalnajjar10/makani/actions/runs/47678777608)، [الدخول](https://github.com/mohamedalnajjar10/makani/actions/runs/47678781997) |
-| الهاتف والمزوّدون | [#27](https://github.com/mohamedalnajjar10/makani/pull/27)، [#28](https://github.com/mohamedalnajjar10/makani/pull/28)، [#29](https://github.com/mohamedalnajjar10/makani/pull/29) | [الهاتف](https://github.com/mohamedalnajjar10/makani/actions/runs/47678963996)، [الهوية الخارجية](https://github.com/mohamedalnajjar10/makani/actions/runs/47679111701)، [الرسائل](https://github.com/mohamedalnajjar10/makani/actions/runs/47679298946) |
-| الويب والمواقع المنقحة والإدارة | [#30](https://github.com/mohamedalnajjar10/makani/pull/30)، [#32](https://github.com/mohamedalnajjar10/makani/pull/32)، [#34](https://github.com/mohamedalnajjar10/makani/pull/34) | [الويب](https://github.com/mohamedalnajjar10/makani/actions/runs/47679430565)، [التنقيح](https://github.com/mohamedalnajjar10/makani/actions/runs/47679920210)، [الإدارة](https://github.com/mohamedalnajjar10/makani/actions/runs/47680268167) |
-| اختبار مسار الويب وإثبات القبول | [#35](https://github.com/mohamedalnajjar10/makani/pull/35) | [CI](https://github.com/mohamedalnajjar10/makani/actions/runs/47681204209) |
-| واجهة إدارة المواقع وإثبات الحفاظ على تعديلات المحرر | [#36](https://github.com/mohamedalnajjar10/makani/pull/36) | [CI للفرع](https://github.com/mohamedalnajjar10/makani/actions?query=branch%3Acodex%2Fphase1-admin-locations) |
+| السلسلة الأساسية السابقة (المواصفات حتى واجهة الإدارة) | `#16`–`#36` (`codex/phase1-admin-locations` @ `58b625c`) | [CI](https://github.com/mohamedalnajjar10/makani/actions/runs/47681805752) |
+| تنقيح تصنيف المواقع وتوسيع التغطية (REF-01/02) | `codex/phase1-locations-curation` | يُربط بعد الدفع وإنشاء مسودة PR |
+| احتياط تسليم OTP وحدود Valkey وTurnstile (ID-04) | `codex/phase1-otp-delivery-fallback` | يُربط بعد الدفع وإنشاء مسودة PR |
+| توحيد RFC 9457 وحجب السجلات وCASL ومصفوفة الصلاحيات (ID-01/03/05/06) | `codex/phase1-problems-redaction-authz` | يُربط بعد الدفع وإنشاء مسودة PR |
+| تكامل واجهة Google/Apple OAuth واختبارات المتصفح (ID-02/07) | `codex/phase1-oauth-ui` | يُربط بعد الدفع وإنشاء مسودة PR |
+| ضبط Metro لـNode 26.14.0 وتحديث السجل ومهام Spec Kit | `codex/phase1-closeout-evidence` | يُربط بعد الدفع وإنشاء مسودة PR |
