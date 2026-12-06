@@ -19,7 +19,7 @@
     "@commitlint/cli": "^20",
     "@commitlint/config-conventional": "^20",
     "dependency-cruiser": "^17",
-    "sharp": "^0.34",
+    "sharp": "^0.35.0",
     "@node-rs/argon2": "^2",
     "bullmq": "^5",
     "orval": "^8",
