@@ -17,7 +17,7 @@ export const phoneVerificationInput = z.strictObject({challengeId: z.uuid(), cod
 export const phoneChallengeResponse = z.object({challengeId: z.uuid(), expiresAt: z.iso.datetime()});
 export const listerUpgradeInput = z.strictObject({listerType: z.enum(['OWNER', 'BROKER', 'DEVELOPER'])});
 const nonce = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
-export const oauthChallengeInput = z.strictObject({provider: z.enum(['google', 'apple'])});
+export const oauthChallengeInput = z.strictObject({provider: z.literal('google')});
 export const oauthChallengeResponse = z.object({nonce});
 export const oauthInput = z.strictObject({
   idToken: z.string().min(1).max(16384), nonce, platform, fullName: z.string().trim().min(2).max(120).optional(),
@@ -40,6 +40,12 @@ export const sessionList = z.object({
     createdAt: z.iso.datetime(), expiresAt: z.iso.datetime()})),
   nextCursor: z.string().nullable(),
 });
+export const whatsappWebhookQuery = z.object({
+  'hub.mode': z.literal('subscribe'),
+  'hub.verify_token': z.string().min(1).max(256),
+  'hub.challenge': z.string().regex(/^\d{1,32}$/),
+});
+
 export const problemDetails = z.object({
   type: z.string(),
   title: z.string(),

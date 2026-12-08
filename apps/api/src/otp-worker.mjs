@@ -4,7 +4,7 @@ import {
   configuredOtpAdapters, deliverNextOtp, deliverNextSmsFallback, escalateTimedOutWhatsappOtps,
 } from './modules/identity/index.mjs';
 
-if (process.env.OTP_DELIVERY_ENABLED !== '1' || !process.env.DATABASE_URL ||
+if (process.env.OTP_DELIVERY_ENABLED !== '1' || process.env.OTP_LOCAL_ENABLED === '1' || !process.env.DATABASE_URL ||
   !/^[a-fA-F0-9]{64}$/.test(process.env.AUTH_SIGNING_KEY ?? '')) {
   throw new Error('OTP worker configuration is incomplete');
 }

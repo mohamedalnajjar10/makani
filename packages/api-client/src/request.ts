@@ -5,7 +5,7 @@ export async function request<Result>(path: string, options: ApiRequestOptions =
   const response = await fetch(baseUrl ? new URL(path, baseUrl).toString() : path, init);
   const body = await response.text();
   return {
-    data: body ? JSON.parse(body) : {},
+    data: response.headers.get('content-type')?.startsWith('text/plain') ? body : body ? JSON.parse(body) : {},
     status: response.status,
     headers: response.headers,
   } as Result;

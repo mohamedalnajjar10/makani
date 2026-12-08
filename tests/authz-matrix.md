@@ -22,9 +22,9 @@
 | `POST /v1/me/upgrade-to-lister` | Phone-verified account | Own profile | CASL update User, active owned account lock, and `Idempotency-Key` conflict check | `apps/api/phone-flow.test.mjs`, `apps/api/authz-matrix.test.mjs` |
 | `POST /v1/auth/oauth/challenge` | Anonymous | Short-lived nonce | CASL login Session and Valkey nonce expiry | `apps/api/oauth.test.mjs` (live provider pending) |
 | `POST /v1/auth/oauth/google` | Google identity holder | Bound provider account | CASL login Session, provider subject, claims and single-use nonce | `apps/api/oauth.test.mjs` |
-| `POST /v1/auth/oauth/apple` | Apple identity holder | Bound provider account | CASL login Session, provider subject, claims and single-use nonce | `apps/api/oauth.test.mjs` |
 | `GET /v1/me/sessions` | Authenticated | Active owned sessions | CASL own User and user-scoped keyset query | `apps/api/email-auth.test.mjs`, `apps/api/authz-matrix.test.mjs` |
 | `DELETE /v1/me/sessions/:id` | Authenticated | Owned session family | CASL own User and user-scoped family update, foreign family returns 404 | `apps/api/email-auth.test.mjs`, `apps/api/authz-matrix.test.mjs` |
 | `POST /v1/auth/logout-all` | Authenticated | All owned sessions | CASL own User and atomic owned-session revocation | `apps/api/email-auth.test.mjs`, `apps/api/authz-matrix.test.mjs` |
 | `POST /v1/webhooks/whatsapp` | Meta Cloud API webhook | OTP delivery status | CASL `update OtpDelivery` and HMAC-SHA256 `X-Hub-Signature-256` verification | `apps/api/otp-fallback.test.mjs` |
+| `GET /v1/webhooks/whatsapp` | Meta Cloud API setup | Webhook subscription challenge | CASL `verify WhatsappWebhook`, shared verification token, and no database access | `apps/api/otp-providers.test.mjs` |
 | `PUT /v1/admin/locations/:kind/:id` | Admin | Public location catalog | CASL `manage Location` (401 guest, 403 non-admin) with locked admin actor and geographic parent constraints | `apps/api/reference-admin.test.mjs`, `apps/api/authz-matrix.test.mjs` |

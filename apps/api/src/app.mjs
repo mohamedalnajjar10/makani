@@ -22,6 +22,7 @@ const sensitivePaths = [
 /** @param {string} value */
 export function scrubSensitiveText(value) {
   return value
+    .replace(/(\/v1\/webhooks\/whatsapp)\?[^\s]*/g, '$1')
     .replace(/\+20(?:10|11|12|15)\d{8}\b/g, '[REDACTED_PHONE]')
     .replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[REDACTED_JWT]')
     .replace(/Bearer\s+\S+/gi, 'Bearer [REDACTED]');

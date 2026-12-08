@@ -3,46 +3,35 @@ import {ConflictException, ServiceUnavailableException, UnauthorizedException} f
 import {createLocalJWKSet, createRemoteJWKSet, jwtVerify} from 'jose';
 import {transact} from './accounts.mjs';
 
-const providers = {
-  google: {issuer: ['https://accounts.google.com', 'accounts.google.com'],
-    keys: createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs')),
-    audiences: () => process.env.GOOGLE_CLIENT_IDS},
-  apple: {issuer: ['https://appleid.apple.com'],
-    keys: createRemoteJWKSet(new URL('https://appleid.apple.com/auth/keys')),
-    audiences: () => process.env.APPLE_CLIENT_IDS},
-};
+const googleIssuer = ['https://accounts.google.com', 'accounts.google.com'];
+const googleKeys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
 
-/** @typedef {'google' | 'apple'} Provider */
-
-/** @param {Provider} provider */
-function clientIds(provider) {
-  const ids = providers[provider].audiences()?.split(',').map(value => value.trim()).filter(Boolean);
+function clientIds() {
+  const ids = process.env.GOOGLE_CLIENT_IDS?.split(',').map(value => value.trim()).filter(Boolean);
   if (!ids?.length) throw new ServiceUnavailableException();
   return ids;
 }
 
-/** @param {Provider} provider */
-function providerKeys(provider) {
+function providerKeys() {
   if (process.env.NODE_ENV === 'test' && process.env.OAUTH_TEST_JWKS) {
     return createLocalJWKSet(JSON.parse(process.env.OAUTH_TEST_JWKS));
   }
-  return providers[provider].keys;
+  return googleKeys;
 }
 
 /**
- * @param {Provider} provider
  * @param {string} token
  * @param {string} nonce
  * @param {string[]} audience
  * @param {import('jose').JWTVerifyGetKey} [keys]
  */
-export async function verifyProviderToken(provider, token, nonce, audience, keys = providerKeys(provider)) {
+export async function verifyGoogleToken(token, nonce, audience, keys = providerKeys()) {
   const {payload} = await jwtVerify(token, keys, {
-    algorithms: ['RS256'], issuer: providers[provider].issuer, audience,
+    algorithms: ['RS256'], issuer: googleIssuer, audience,
     requiredClaims: ['iss', 'aud', 'sub', 'iat', 'exp', 'nonce'], maxTokenAge: '10m',
   }).catch(() => { throw new UnauthorizedException(); });
   if (payload.nonce !== nonce || !payload.sub || payload.sub.length > 255) throw new UnauthorizedException();
-  if (provider === 'google' && (Array.isArray(payload.aud) || payload.azp !== undefined) &&
+  if ((Array.isArray(payload.aud) || payload.azp !== undefined) &&
     (typeof payload.azp !== 'string' || !audience.includes(payload.azp))) throw new UnauthorizedException();
   return payload;
 }
@@ -55,25 +44,24 @@ export class OAuth {
     this.redis = redis;
   }
 
-  /** @param {Provider} provider */
-  async challenge(provider) {
-    clientIds(provider);
+  async challenge() {
+    clientIds();
     const nonce = randomBytes(32).toString('base64url');
-    await this.redis.set(`makani:oauth:${provider}:${nonce}`, '1', 'EX', 600)
+    await this.redis.set(`makani:oauth:google:${nonce}`, '1', 'EX', 600)
       .catch(() => { throw new ServiceUnavailableException(); });
     return {nonce};
   }
 
-  /** @param {Provider} provider @param {import('zod').output<typeof import('@makani/validation').oauthInput>} input */
-  async signIn(provider, input) {
-    const identity = await verifyProviderToken(provider, input.idToken, input.nonce, clientIds(provider));
-    const unused = await this.redis.getdel(`makani:oauth:${provider}:${input.nonce}`)
+  /** @param {import('zod').output<typeof import('@makani/validation').oauthInput>} input */
+  async signIn(input) {
+    const identity = await verifyGoogleToken(input.idToken, input.nonce, clientIds());
+    const unused = await this.redis.getdel(`makani:oauth:google:${input.nonce}`)
       .catch(() => { throw new ServiceUnavailableException(); });
     if (!unused) throw new UnauthorizedException();
 
-    const providerName = provider.toUpperCase();
+    const providerName = 'GOOGLE';
     const email = typeof identity.email === 'string' && identity.email.length <= 254 &&
-      (identity.email_verified === true || (provider === 'apple' && identity.email_verified === 'true'))
+      identity.email_verified === true
       ? identity.email : null;
     const displayName = typeof identity.name === 'string' ? identity.name.trim().slice(0, 120) : input.fullName;
     const fullName = displayName || email?.split('@')[0]?.slice(0, 120);

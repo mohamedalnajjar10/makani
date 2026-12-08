@@ -30,8 +30,8 @@ export class PhoneVerification {
   /** @param {import('pg').Pool} pool */
   constructor(pool) { this.pool = pool; }
 
-  /** @param {import('pg').QueryResultRow} account @param {string} phone */
-  async request(account, phone) {
+  /** @param {import('pg').QueryResultRow} account @param {string} phone @param {'local' | 'live'} delivery */
+  async request(account, phone, delivery) {
     const id = randomUUID();
     return transact(this.pool, async client => {
       const current = await lockAccount(client, account);
@@ -50,9 +50,8 @@ export class PhoneVerification {
         VALUES ($1, $2, $3, 'VERIFY_PHONE', 'WHATSAPP', $4, now() + interval '5 minutes') RETURNING expires_at
       `, [id, account.id, phone, codeDigest(id, challengeCode(id)).toString('hex')]);
       await client.query('INSERT INTO otp_deliveries (challenge_id) VALUES ($1)', [id]);
-      await client.query(`
-        INSERT INTO outbox_events (event, aggregate_id, payload) VALUES ('identity.otp_requested', $1, '{}'::jsonb)
-      `, [id]);
+      const event = delivery === 'local' ? 'identity.otp_local_requested' : 'identity.otp_live_requested';
+      await client.query("INSERT INTO outbox_events (event, aggregate_id, payload) VALUES ($1, $2, '{}'::jsonb)", [event, id]);
       return {challengeId: id, expiresAt: result.rows[0].expires_at.toISOString()};
     });
   }

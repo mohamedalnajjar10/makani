@@ -21,7 +21,6 @@ export default defineConfig({
         OTP_LOCAL_ENABLED: '1', NODE_ENV: 'test',
         TRUSTED_PROXY_IPS: '127.0.0.1,::1',
         GOOGLE_CLIENT_IDS: 'makani.browser.google',
-        APPLE_CLIENT_IDS: 'makani.browser.apple',
         OAUTH_TEST_JWKS: process.env.MAKANI_BROWSER_OAUTH_PUBLIC_JWKS,
       }},
     ...['web', 'admin'].map((name, index) => ({
@@ -30,8 +29,8 @@ export default defineConfig({
       env: {
         MAKANI_API_URL: api,
         ...(name === 'web' ? {
+          MAKANI_WEB_ORIGIN: 'http://127.0.0.1:3100',
           GOOGLE_CLIENT_IDS: 'makani.browser.google',
-          APPLE_CLIENT_IDS: 'makani.browser.apple',
         } : {}),
       },
     })),

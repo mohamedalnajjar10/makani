@@ -156,7 +156,7 @@ export function extractWhatsappStatuses(payload) {
  * @param {typeof fetch} [verifyFetch]
  */
 export async function requireOtpDelivery(token, verifyFetch = fetch) {
-  if (process.env.NODE_ENV !== 'production' && process.env.OTP_LOCAL_ENABLED === '1') return;
+  if (process.env.NODE_ENV !== 'production' && process.env.OTP_LOCAL_ENABLED === '1') return 'local';
   const {OTP_DELIVERY_ENABLED, TURNSTILE_SECRET_KEY, TURNSTILE_HOSTNAME} = process.env;
   if (OTP_DELIVERY_ENABLED !== '1' || !TURNSTILE_SECRET_KEY || !TURNSTILE_HOSTNAME) throw new ServiceUnavailableException();
   if (!token) throw new UnauthorizedException();
@@ -170,4 +170,5 @@ export async function requireOtpDelivery(token, verifyFetch = fetch) {
   if (!result?.success || result.hostname !== TURNSTILE_HOSTNAME || result.action !== 'verify-phone') {
     throw new UnauthorizedException();
   }
+  return 'live';
 }

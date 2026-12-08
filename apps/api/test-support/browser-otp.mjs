@@ -1,5 +1,5 @@
 import pg from 'pg';
-import {deliverNextOtp} from '../src/modules/identity/index.mjs';
+import {takeNextLocalOtp} from '../src/modules/identity/index.mjs';
 
 if (!process.send || !process.env.MAKANI_BROWSER_TEST_KEY) throw new Error('Browser fixture requires a private test channel');
 process.env.AUTH_SIGNING_KEY = process.env.MAKANI_BROWSER_TEST_KEY;
@@ -9,8 +9,7 @@ const challengeId = process.argv[2];
 if (!challengeId) throw new Error('Missing browser challenge');
 
 try {
-  let code;
-  await deliverNextOtp(pool, {async send(message) { code = message.code; }}, challengeId);
+  const {code} = await takeNextLocalOtp(pool, challengeId) ?? {};
   if (!code) throw new Error('Browser challenge did not produce a code');
   process.send({code});
 } finally {

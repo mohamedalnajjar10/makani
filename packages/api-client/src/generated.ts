@@ -946,6 +946,57 @@ export type RequestPhone503 = {
   code: string;
 };
 
+export type VerifyWhatsappWebhookParams = {
+  'hub.mode': VerifyWhatsappWebhookHubMode;
+  /**
+   * @minLength 1
+   * @maxLength 256
+   */
+  'hub.verify_token': string;
+  /** @pattern ^\d{1,32}$ */
+  'hub.challenge': string;
+};
+
+export type VerifyWhatsappWebhookHubMode = typeof VerifyWhatsappWebhookHubMode[keyof typeof VerifyWhatsappWebhookHubMode];
+
+
+export const VerifyWhatsappWebhookHubMode = {
+  subscribe: 'subscribe',
+} as const;
+
+export type VerifyWhatsappWebhook400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type VerifyWhatsappWebhook401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type VerifyWhatsappWebhook503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type WhatsappWebhook401 = {
   type: string;
   title: string;
@@ -1117,7 +1168,6 @@ export type OauthChallengeBodyProvider = typeof OauthChallengeBodyProvider[keyof
 
 export const OauthChallengeBodyProvider = {
   google: 'google',
-  apple: 'apple',
 } as const;
 
 export type OauthChallengeBody = {
@@ -1237,91 +1287,6 @@ export type Google429 = {
 };
 
 export type Google503 = {
-  type: string;
-  title: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  status: number;
-  code: string;
-};
-
-export type AppleBodyPlatform = typeof AppleBodyPlatform[keyof typeof AppleBodyPlatform];
-
-
-export const AppleBodyPlatform = {
-  WEB: 'WEB',
-  IOS: 'IOS',
-  ANDROID: 'ANDROID',
-} as const;
-
-export type AppleBody = {
-  /**
-     * @minLength 1
-     * @maxLength 16384
-     */
-  idToken: string;
-  /** @pattern ^[A-Za-z0-9_-]{43}$ */
-  nonce: string;
-  platform?: AppleBodyPlatform;
-  /**
-     * @minLength 2
-     * @maxLength 120
-     */
-  fullName?: string;
-};
-
-export type Apple200 = {
-  accessToken: string;
-  refreshToken: string;
-};
-
-export type Apple400 = {
-  type: string;
-  title: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  status: number;
-  code: string;
-};
-
-export type Apple401 = {
-  type: string;
-  title: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  status: number;
-  code: string;
-};
-
-export type Apple409 = {
-  type: string;
-  title: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  status: number;
-  code: string;
-};
-
-export type Apple429 = {
-  type: string;
-  title: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  status: number;
-  code: string;
-};
-
-export type Apple503 = {
   type: string;
   title: string;
   /**
@@ -3304,6 +3269,136 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       return useMutation(getRequestPhoneMutationOptions(options), queryClient);
     }
 
+export type verifyWhatsappWebhookResponse200 = {
+  data: string
+  status: 200
+}
+
+export type verifyWhatsappWebhookResponse400 = {
+  data: VerifyWhatsappWebhook400
+  status: 400
+}
+
+export type verifyWhatsappWebhookResponse401 = {
+  data: VerifyWhatsappWebhook401
+  status: 401
+}
+
+export type verifyWhatsappWebhookResponse503 = {
+  data: VerifyWhatsappWebhook503
+  status: 503
+}
+
+export type verifyWhatsappWebhookResponseSuccess = (verifyWhatsappWebhookResponse200) & {
+  headers: Headers;
+};
+export type verifyWhatsappWebhookResponseError = (verifyWhatsappWebhookResponse400 | verifyWhatsappWebhookResponse401 | verifyWhatsappWebhookResponse503) & {
+  headers: Headers;
+};
+
+export type verifyWhatsappWebhookResponse = (verifyWhatsappWebhookResponseSuccess | verifyWhatsappWebhookResponseError)
+
+export const getVerifyWhatsappWebhookUrl = (params: VerifyWhatsappWebhookParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/webhooks/whatsapp?${stringifiedParams}` : `/v1/webhooks/whatsapp`
+}
+
+export const verifyWhatsappWebhook = async (params: VerifyWhatsappWebhookParams, options?: Parameters<typeof request>[1]): Promise<verifyWhatsappWebhookResponse> => {
+
+  return request<verifyWhatsappWebhookResponse>(getVerifyWhatsappWebhookUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getVerifyWhatsappWebhookQueryKey = (params?: VerifyWhatsappWebhookParams,) => {
+    return [
+    `/v1/webhooks/whatsapp`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getVerifyWhatsappWebhookQueryOptions = <TData = Awaited<ReturnType<typeof verifyWhatsappWebhook>>, TError = VerifyWhatsappWebhook400 | VerifyWhatsappWebhook401 | VerifyWhatsappWebhook503>(params: VerifyWhatsappWebhookParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof verifyWhatsappWebhook>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getVerifyWhatsappWebhookQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof verifyWhatsappWebhook>>> = ({ signal }) => verifyWhatsappWebhook(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof verifyWhatsappWebhook>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type VerifyWhatsappWebhookQueryResult = NonNullable<Awaited<ReturnType<typeof verifyWhatsappWebhook>>>
+export type VerifyWhatsappWebhookQueryError = VerifyWhatsappWebhook400 | VerifyWhatsappWebhook401 | VerifyWhatsappWebhook503
+
+
+export function useVerifyWhatsappWebhook<TData = Awaited<ReturnType<typeof verifyWhatsappWebhook>>, TError = VerifyWhatsappWebhook400 | VerifyWhatsappWebhook401 | VerifyWhatsappWebhook503>(
+ params: VerifyWhatsappWebhookParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof verifyWhatsappWebhook>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof verifyWhatsappWebhook>>,
+          TError,
+          Awaited<ReturnType<typeof verifyWhatsappWebhook>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useVerifyWhatsappWebhook<TData = Awaited<ReturnType<typeof verifyWhatsappWebhook>>, TError = VerifyWhatsappWebhook400 | VerifyWhatsappWebhook401 | VerifyWhatsappWebhook503>(
+ params: VerifyWhatsappWebhookParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof verifyWhatsappWebhook>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof verifyWhatsappWebhook>>,
+          TError,
+          Awaited<ReturnType<typeof verifyWhatsappWebhook>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useVerifyWhatsappWebhook<TData = Awaited<ReturnType<typeof verifyWhatsappWebhook>>, TError = VerifyWhatsappWebhook400 | VerifyWhatsappWebhook401 | VerifyWhatsappWebhook503>(
+ params: VerifyWhatsappWebhookParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof verifyWhatsappWebhook>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useVerifyWhatsappWebhook<TData = Awaited<ReturnType<typeof verifyWhatsappWebhook>>, TError = VerifyWhatsappWebhook400 | VerifyWhatsappWebhook401 | VerifyWhatsappWebhook503>(
+ params: VerifyWhatsappWebhookParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof verifyWhatsappWebhook>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getVerifyWhatsappWebhookQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export type whatsappWebhookResponse204 = {
   data: void
   status: 204
@@ -3802,113 +3897,6 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getGoogleMutationOptions(options), queryClient);
-    }
-
-export type appleResponse200 = {
-  data: Apple200
-  status: 200
-}
-
-export type appleResponse400 = {
-  data: Apple400
-  status: 400
-}
-
-export type appleResponse401 = {
-  data: Apple401
-  status: 401
-}
-
-export type appleResponse409 = {
-  data: Apple409
-  status: 409
-}
-
-export type appleResponse429 = {
-  data: Apple429
-  status: 429
-}
-
-export type appleResponse503 = {
-  data: Apple503
-  status: 503
-}
-
-export type appleResponseSuccess = (appleResponse200) & {
-  headers: Headers;
-};
-export type appleResponseError = (appleResponse400 | appleResponse401 | appleResponse409 | appleResponse429 | appleResponse503) & {
-  headers: Headers;
-};
-
-export type appleResponse = (appleResponseSuccess | appleResponseError)
-
-export const getAppleUrl = () => {
-
-
-
-
-  return `/v1/auth/oauth/apple`
-}
-
-export const apple = async (appleBody: AppleBody, options?: Parameters<typeof request>[1]): Promise<appleResponse> => {
-
-  return request<appleResponse>(getAppleUrl(),
-  {
-    ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(appleBody)
-  }
-);}
-
-
-
-
-
-export const getAppleMutationKey = () => ['apple'] as const;
-
-export const getAppleMutationOptions = <TError = Apple400 | Apple401 | Apple409 | Apple429 | Apple503,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof apple>>, TError,AppleMutationVariables, TContext>, request?: SecondParameter<typeof request>}
-): UseMutationOptions<Awaited<ReturnType<typeof apple>>, TError,AppleMutationVariables, TContext> => {
-
-const mutationKey = getAppleMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof apple>>, AppleMutationVariables> = (props) => {
-          const {data} = props ?? {};
-
-          return  apple(data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type AppleMutationResult = NonNullable<Awaited<ReturnType<typeof apple>>>
-    export type AppleMutationBody = AppleBody
-    export type AppleMutationError = Apple400 | Apple401 | Apple409 | Apple429 | Apple503
-    export type AppleMutationVariables = {data: AppleBody}
-
-    export const useApple = <TError = Apple400 | Apple401 | Apple409 | Apple429 | Apple503,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof apple>>, TError,AppleMutationVariables, TContext>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof apple>>,
-        TError,
-        AppleMutationVariables,
-        TContext
-      > => {
-      return useMutation(getAppleMutationOptions(options), queryClient);
     }
 
 export type listSessionsResponse200 = {

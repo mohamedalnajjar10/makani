@@ -41,7 +41,7 @@ test('OTP delivery state machine handles direct rejection, post-acceptance failu
     const {rows: [user]} = await pool.query("INSERT INTO users (full_name) VALUES ('OTP Fallback Fixture') RETURNING id, token_version");
     userIds.push(user.id);
     const phone = `+2010${randomInt(100000000).toString().padStart(8, '0')}`;
-    const challenge = await phoneService.request(user, phone);
+    const challenge = await phoneService.request(user, phone, 'live');
     challengeIds.push(challenge.challengeId);
     return {user, phone, challengeId: challenge.challengeId};
   }

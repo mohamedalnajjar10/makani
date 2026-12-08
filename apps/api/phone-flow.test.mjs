@@ -3,7 +3,7 @@ import {randomBytes, randomInt, randomUUID} from 'node:crypto';
 import {test} from 'node:test';
 import pg from 'pg';
 import {createApp} from './src/app.mjs';
-import {deliverNextOtp} from './src/modules/identity/index.mjs';
+import {deliverNextOtp, takeNextLocalOtp} from './src/modules/identity/index.mjs';
 import {PhoneVerification} from './src/modules/identity/phone.mjs';
 
 test('local registration, outbox OTP and concurrent lister upgrade work end to end', async () => {
@@ -46,10 +46,10 @@ test('local registration, outbox OTP and concurrent lister upgrade work end to e
     const events = await pool.query('SELECT payload FROM outbox_events WHERE aggregate_id = $1', [challengeId]);
     assert.deepEqual(events.rows, [{payload: {}}]);
 
-    const received = new Map();
-    await deliverNextOtp(pool, {async send(message) { received.set(message.challengeId, message); }}, challengeId);
-    const delivered = received.get(challengeId);
-    assert.equal(delivered?.phone, phone);
+    assert.equal(await deliverNextOtp(pool, {async send() { assert.fail('Local OTP reached a live provider'); }}, challengeId), false);
+    const delivered = await takeNextLocalOtp(pool, challengeId);
+    assert(delivered);
+    assert.equal(await takeNextLocalOtp(pool, challengeId), null);
     assert.match(delivered?.code, /^[0-9]{6}$/);
     const other = await api.inject({method: 'POST', url: '/v1/auth/otp/verify', payload: {challengeId, code: delivered.code}});
     assert.equal(other.statusCode, 401);
@@ -76,10 +76,9 @@ test('local registration, outbox OTP and concurrent lister upgrade work end to e
       assert.equal(response.statusCode, 202);
       const id = response.json().challengeId;
       challenges.push(id);
-      await deliverNextOtp(pool, {async send(message) { received.set(message.challengeId, message); }}, id);
-      const code = received.get(id)?.code;
-      assert.equal(typeof code, 'string');
-      return {challengeId: id, code};
+      const message = await takeNextLocalOtp(pool, id);
+      assert(message);
+      return {challengeId: id, code: message.code};
     }
     const locked = await anotherChallenge();
     const wrongCode = locked.code === '000000' ? '111111' : '000000';

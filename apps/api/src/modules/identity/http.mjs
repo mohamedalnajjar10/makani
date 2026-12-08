@@ -1,13 +1,15 @@
 import {
   BadRequestException, Controller, Delete, Header, HttpCode, Inject, Module, Param, Post, Get, Query, Req,
-  UnauthorizedException,
+  ServiceUnavailableException, UnauthorizedException,
 } from '@nestjs/common';
+import {createHash, timingSafeEqual} from 'node:crypto';
 import {ApiBody, ApiHeader, ApiOperation, ApiParam, ApiQuery, ApiResponse} from '@nestjs/swagger';
 import {ForbiddenError, subject} from '@casl/ability';
 import pg from 'pg';
 import {z} from 'zod';
 import {accountResponse, idempotencyKey, listerUpgradeInput, loginInput, oauthChallengeInput, oauthChallengeResponse, oauthInput,
-  phoneChallengeInput, phoneChallengeResponse, phoneVerificationInput, refreshInput, registrationInput, sessionList, sessionResponse} from '@makani/validation';
+  phoneChallengeInput, phoneChallengeResponse, phoneVerificationInput, refreshInput, registrationInput, sessionList, sessionResponse,
+  whatsappWebhookQuery} from '@makani/validation';
 import {authenticate, identityKey, issueAccess} from './access.mjs';
 import {defineAbilityFor} from './ability.mjs';
 import {Accounts} from './accounts.mjs';
@@ -110,8 +112,19 @@ class IdentityController {
     await this.throttle.check('otp-prefix-hour', input.phone.slice(0, 7), 20, 3600);
     await this.throttle.check('otp-phone-hour', input.phone, 5, 3600);
     await this.throttle.check('otp-phone-minute', input.phone, 1);
-    await requireOtpDelivery(input.turnstile);
-    return phoneChallengeResponse.parse(await this.phone.request(account, input.phone));
+    const delivery = await requireOtpDelivery(input.turnstile);
+    return phoneChallengeResponse.parse(await this.phone.request(account, input.phone, delivery));
+  }
+
+  /** @param {Request & {query: unknown}} request */
+  verifyWhatsappWebhook(request) {
+    ForbiddenError.from(anonymous).throwUnlessCan('verify', 'WhatsappWebhook');
+    const query = parse(whatsappWebhookQuery, request.query);
+    const expected = process.env.WHATSAPP_WEBHOOK_VERIFY_TOKEN;
+    if (!expected) throw new ServiceUnavailableException();
+    const digest = (/** @type {string} */ value) => createHash('sha256').update(value).digest();
+    if (!timingSafeEqual(digest(expected), digest(query['hub.verify_token']))) throw new UnauthorizedException();
+    return query['hub.challenge'];
   }
 
   /** @param {Request} request */
@@ -143,21 +156,15 @@ class IdentityController {
   /** @param {Request} request */
   async oauthChallenge(request) {
     await this.allow(request, 'login', 10);
-    const {provider} = parse(oauthChallengeInput, request.body);
-    return oauthChallengeResponse.parse(await this.oauth.challenge(provider));
+    parse(oauthChallengeInput, request.body);
+    return oauthChallengeResponse.parse(await this.oauth.challenge());
   }
 
   /** @param {Request} request */
-  google(request) { return this.providerLogin('google', request); }
-
-  /** @param {Request} request */
-  apple(request) { return this.providerLogin('apple', request); }
-
-  /** @param {'google' | 'apple'} provider @param {Request} request */
-  async providerLogin(provider, request) {
+  async google(request) {
     await this.allow(request, 'login', 10);
     identityKey();
-    const {session, account} = await this.oauth.signIn(provider, parse(oauthInput, request.body));
+    const {session, account} = await this.oauth.signIn(parse(oauthInput, request.body));
     return publicSession(account, session);
   }
 
@@ -222,7 +229,15 @@ function route(method, status, body, output, path = body ? `auth/${method}` : me
   HttpCode(status)(prototype, method, descriptor);
   Header('Cache-Control', 'no-store')(prototype, method, descriptor);
   ApiOperation({operationId: method === 'me' ? 'getMe' : method})(prototype, method, descriptor);
-  ApiResponse({status, ...(output && {schema: schema(output, 'output')})})(prototype, method, descriptor);
+  if (method === 'verifyWhatsappWebhook') {
+    Header('Content-Type', 'text/plain; charset=utf-8')(prototype, method, descriptor);
+    ApiResponse({status, content: {'text/plain': {schema: schema(whatsappWebhookQuery.shape['hub.challenge'], 'output')}}})(prototype, method, descriptor);
+    for (const [name, validator] of Object.entries(whatsappWebhookQuery.shape)) {
+      ApiQuery({name, required: true, schema: schema(validator, 'input')})(prototype, method, descriptor);
+    }
+  } else {
+    ApiResponse({status, ...(output && {schema: schema(output, 'output')})})(prototype, method, descriptor);
+  }
   for (const problemStatus of problemStatuses) {
     ApiResponse({status: problemStatus, content: {'application/problem+json': {schema: problemSchema}}})(prototype, method, descriptor);
   }
@@ -249,11 +264,11 @@ route('verifyPhone', 200, phoneVerificationInput, accountResponse, 'auth/otp/ver
 route('upgrade', 200, listerUpgradeInput, accountResponse, 'me/upgrade-to-lister', 'POST', [400, 401, 409]);
 route('oauthChallenge', 200, oauthChallengeInput, oauthChallengeResponse, 'auth/oauth/challenge', 'POST', [400, 429, 503]);
 route('google', 200, oauthInput, sessionResponse, 'auth/oauth/google', 'POST', [400, 401, 409, 429, 503]);
-route('apple', 200, oauthInput, sessionResponse, 'auth/oauth/apple', 'POST', [400, 401, 409, 429, 503]);
 route('listSessions', 200, undefined, sessionList, 'me/sessions', 'GET', [400, 401]);
 route('revokeSession', 204, undefined, undefined, 'me/sessions/:id', 'DELETE', [401, 404]);
 route('logoutAll', 204, undefined, undefined, 'auth/logout-all', 'POST', [401]);
 route('whatsappWebhook', 204, undefined, undefined, 'webhooks/whatsapp', 'POST', [401, 503]);
+route('verifyWhatsappWebhook', 200, undefined, undefined, 'webhooks/whatsapp', 'GET', [400, 401, 503]);
 
 export class IdentityModule {}
 Module({controllers: [IdentityController], providers: [IdentityDatabase, IdentityThrottle]})(IdentityModule);

@@ -24,7 +24,7 @@ export function deliverNextOtp(pool, senderOrAdapters, challengeId) {
       SELECT e.id, e.aggregate_id AS challenge_id, c.phone_e164, c.expires_at > now()
         AND c.consumed_at IS NULL AS deliverable
       FROM outbox_events e LEFT JOIN otp_challenges c ON e.aggregate_id = c.id
-      WHERE e.event = 'identity.otp_requested' AND e.processed_at IS NULL
+      WHERE e.event = 'identity.otp_live_requested' AND e.processed_at IS NULL
         AND ($1::uuid IS NULL OR e.aggregate_id = $1)
       ORDER BY e.created_at, e.id LIMIT 1 FOR UPDATE OF e SKIP LOCKED
     `, [challengeId ?? null]);
@@ -88,6 +88,25 @@ export function deliverNextOtp(pool, senderOrAdapters, challengeId) {
       UPDATE outbox_events SET processed_at = now(), payload = jsonb_build_object('result', $2::text) WHERE id = $1
     `, [event.id, result]);
     return true;
+  });
+}
+
+/** @param {import('pg').Pool} pool @param {string} [challengeId] */
+export function takeNextLocalOtp(pool, challengeId) {
+  return transact(pool, async client => {
+    const {rows: [event]} = await client.query(`
+      SELECT e.id, c.id AS challenge_id, c.expires_at,
+        c.consumed_at IS NULL AND c.expires_at > now() AS active
+      FROM outbox_events e LEFT JOIN otp_challenges c ON c.id = e.aggregate_id
+      WHERE e.event = 'identity.otp_local_requested' AND e.processed_at IS NULL
+        AND ($1::uuid IS NULL OR e.aggregate_id = $1)
+      ORDER BY e.created_at, e.id LIMIT 1 FOR UPDATE OF e SKIP LOCKED
+    `, [challengeId ?? null]);
+    if (!event) return null;
+    await client.query(`
+      UPDATE outbox_events SET processed_at = now(), payload = jsonb_build_object('result', $2::text) WHERE id = $1
+    `, [event.id, event.active ? 'collected' : 'obsolete']);
+    return event.active ? {code: challengeCode(event.challenge_id), expiresAt: event.expires_at.toISOString()} : null;
   });
 }
 

@@ -19,14 +19,12 @@ export default async function AccountPage({params}) {
   const jar = await cookies();
   const siteKey = process.env.TURNSTILE_SITE_KEY;
   const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || process.env.GOOGLE_CLIENT_IDS?.split(',')[0]?.trim();
-  const appleClientId = process.env.NEXT_PUBLIC_APPLE_CLIENT_ID || process.env.APPLE_CLIENT_IDS?.split(',')[0]?.trim();
-  const appleRedirectUri = process.env.NEXT_PUBLIC_APPLE_REDIRECT_URI;
 
   return <main className="mx-auto grid max-w-2xl gap-5 px-4 py-10">
     <h1 className="text-3xl font-bold text-teal-900">{copy.account}</h1>
     {!user && <>
       {jar.has('makani_refresh') && <AccountForm locale={locale} action="refresh" label={copy.refresh} />}
-      <OAuthButtons locale={locale} googleClientId={googleClientId} appleClientId={appleClientId} appleRedirectUri={appleRedirectUri} />
+      <OAuthButtons locale={locale} googleClientId={googleClientId} />
       <AccountForm locale={locale} action="login" label={copy.login}>
         <label>{copy.email}<input type="email" name="email" required autoComplete="email" className={field} /></label>
         <label>{copy.password}<input type="password" name="password" required autoComplete="current-password" className={field} /></label>

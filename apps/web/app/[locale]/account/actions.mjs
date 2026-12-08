@@ -3,7 +3,7 @@
 import {randomUUID} from 'node:crypto';
 import {cookies} from 'next/headers';
 import {revalidatePath} from 'next/cache';
-import {apple, google, login, logout, oauthChallenge, register, requestPhone, upgrade, verifyPhone} from '@makani/api-client';
+import {google, login, logout, oauthChallenge, register, requestPhone, upgrade, verifyPhone} from '@makani/api-client';
 import {listerUpgradeInput, oauthChallengeInput, oauthInput} from '@makani/validation';
 import {
   apiOptions, authenticatedOptions, cookieOptions, forwardedHeaders, protectOrigin, renew, writeTokens,
@@ -83,10 +83,9 @@ export async function accountAction(previous, form) {
   }
 }
 
-/** @param {'google' | 'apple'} provider */
-export async function requestOAuthChallenge(provider) {
+export async function requestOAuthChallenge() {
   if (!await protectOrigin()) return {status: 'error', nonce: null};
-  const parsed = oauthChallengeInput.safeParse({provider});
+  const parsed = oauthChallengeInput.safeParse({provider: 'google'});
   if (!parsed.success) return {status: 'error', nonce: null};
   try {
     const result = await oauthChallenge(parsed.data, {...apiOptions, headers: await forwardedHeaders()});
@@ -97,21 +96,18 @@ export async function requestOAuthChallenge(provider) {
   }
 }
 
-/** @param {{locale: 'ar' | 'en', provider: 'google' | 'apple', idToken: string, nonce: string, fullName?: string}} payload */
+/** @param {{locale: 'ar' | 'en', idToken: string, nonce: string}} payload */
 export async function completeOAuthSignIn(payload) {
   if (!await protectOrigin()) return {status: 'error'};
   const locale = payload.locale === 'en' ? 'en' : 'ar';
-  const providerCheck = oauthChallengeInput.safeParse({provider: payload.provider});
   const input = oauthInput.safeParse({
     idToken: payload.idToken,
     nonce: payload.nonce,
     platform: 'WEB',
-    ...(payload.fullName ? {fullName: payload.fullName} : {}),
   });
-  if (!providerCheck.success || !input.success) return {status: 'error'};
+  if (!input.success) return {status: 'error'};
   try {
-    const exchange = providerCheck.data.provider === 'google' ? google : apple;
-    const result = await exchange(input.data, {...apiOptions, headers: await forwardedHeaders()});
+    const result = await google(input.data, {...apiOptions, headers: await forwardedHeaders()});
     if (result.status !== 200) return {status: 'error'};
     const jar = await cookies();
     jar.delete('makani_phone_challenge');

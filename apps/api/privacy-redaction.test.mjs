@@ -4,7 +4,7 @@ import {Writable} from 'node:stream';
 import {test} from 'node:test';
 import pg from 'pg';
 import {createApp} from './src/app.mjs';
-import {deliverNextOtp} from './src/modules/identity/index.mjs';
+import {takeNextLocalOtp} from './src/modules/identity/index.mjs';
 import {twilioSender, whatsappSender} from './src/modules/identity/otp-providers.mjs';
 
 test('logs and error responses never leak passwords, OTPs, tokens, provider secrets or full phone numbers', async () => {
@@ -85,8 +85,7 @@ test('logs and error responses never leak passwords, OTPs, tokens, provider secr
     observedErrorBodies.push(limited.body);
 
     /** @type {string | undefined} */
-    let otpCode;
-    await deliverNextOtp(pool, {async send(msg) { otpCode = msg.code; }}, challengeId);
+    const otpCode = (await takeNextLocalOtp(pool, challengeId))?.code;
     assert(otpCode && /^[0-9]{6}$/.test(otpCode));
     const deliveredCode = otpCode;
     secretsToCheck.push(deliveredCode);

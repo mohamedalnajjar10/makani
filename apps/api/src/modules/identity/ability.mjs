@@ -11,6 +11,7 @@ export function defineAbilityFor(user) {
   can('read', ['Health', 'Location', 'Category']);
   can(['register', 'login', 'refresh', 'logout'], 'Session');
   can('update', 'OtpDelivery');
+  can('verify', 'WhatsappWebhook');
 
   if (!user || (user.status && user.status !== 'ACTIVE')) return build();
 
