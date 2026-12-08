@@ -12,7 +12,9 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "next-intl": "^4",
+    "@makani/api-client": "workspace:*",
     "@makani/i18n": "workspace:*",
+    "@makani/validation": "workspace:*",
     "@makani/ui": "workspace:*",
     "tailwindcss": "^4",
     "@tailwindcss/postcss": "^4"

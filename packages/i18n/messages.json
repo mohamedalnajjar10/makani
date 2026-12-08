@@ -1,1 +1,70 @@
-{"ar":{"web":"مكاني","admin":"إدارة مكاني"},"en":{"web":"Makani","admin":"Makani administration"}}
+{
+  "ar": {
+    "web": "مكاني",
+    "admin": "إدارة مكاني",
+    "governorates": "المحافظات",
+    "loadingGovernorates": "جارٍ تحميل المحافظات",
+    "governoratesError": "تعذّر تحميل المحافظات",
+    "retry": "إعادة المحاولة",
+    "otpSms": "رمز توثيق هاتفك في مكاني: {code}",
+    "otpTerminal": {
+      "waiting": "في انتظار رمز توثيق محلي",
+      "expires": "ينتهي في {time}",
+      "close": "اضغط Ctrl+C للإغلاق",
+      "invalidConfig": "يتطلب عرض الرمز طرفية تفاعلية ومفتاح توقيع ووضع إرسال محلي فقط",
+      "localDatabase": "يتطلب عرض الرمز قاعدة بيانات على الجهاز المحلي",
+      "readFailed": "تعذّرت قراءة طلبات التوثيق. تحقق من اتصال قاعدة البيانات المحلية"
+    },
+    "locationAdmin": {
+      "title": "إدارة المواقع", "kind": "نوع الموقع", "governorate": "محافظة", "city": "مدينة", "district": "حي",
+      "compound": "كمبوند", "id": "معرّف السجل", "slug": "معرّف الرابط", "nameAr": "الاسم بالعربية",
+      "nameEn": "الاسم بالإنجليزية", "sortOrder": "ترتيب الظهور", "parentId": "معرّف الموقع التابع له",
+      "districtId": "معرّف الحي (اختياري)", "latitude": "خط العرض", "longitude": "خط الطول",
+      "visibility": "الظهور", "active": "مفعّل", "inactive": "مخفي", "save": "حفظ الموقع"
+    },
+    "identity": {
+      "account": "حسابي", "login": "تسجيل الدخول", "register": "إنشاء حساب", "logout": "تسجيل الخروج",
+      "refresh": "استئناف الجلسة", "email": "البريد الإلكتروني", "password": "كلمة المرور", "fullName": "الاسم الكامل",
+      "phone": "رقم الهاتف المصري", "sendCode": "إرسال رمز التوثيق", "code": "رمز التوثيق", "verifyPhone": "توثيق الهاتف",
+      "upgrade": "الترقية إلى مُعلن", "listerType": "نوع المُعلن", "owner": "مالك", "broker": "وسيط", "developer": "مطور",
+      "lister": "مُعلن", "seeker": "باحث عن عقار", "error": "تعذّر إتمام الطلب. تحقّق من البيانات وحاول مجددًا",
+      "success": "تم حفظ التغيير", "continueWithGoogle": "المتابعة باستخدام Google",
+      "oauthPending": "تسجيل الدخول بهذا المزوّد غير مفعّل في هذه البيئة بعد"
+    },
+    "apiProblems": {"400": "الطلب غير صالح", "401": "تعذّر التحقق من بيانات الدخول", "403": "ليست لديك صلاحية لتنفيذ هذا الإجراء", "404": "المورد غير موجود", "405": "طريقة الطلب غير مسموح بها", "409": "يتعارض الطلب مع البيانات الحالية", "429": "طلبات كثيرة. حاول لاحقًا", "500": "حدث خطأ داخلي", "503": "الخدمة غير متاحة مؤقتًا"}
+  },
+  "en": {
+    "web": "Makani",
+    "admin": "Makani administration",
+    "governorates": "Governorates",
+    "loadingGovernorates": "Loading governorates",
+    "governoratesError": "Could not load governorates",
+    "retry": "Retry",
+    "otpSms": "Your Makani phone verification code: {code}",
+    "otpTerminal": {
+      "waiting": "Waiting for a local verification code",
+      "expires": "Expires at {time}",
+      "close": "Press Ctrl+C to close",
+      "invalidConfig": "Displaying a code requires an interactive terminal, a signing key, and local-only delivery",
+      "localDatabase": "Displaying a code requires a local database",
+      "readFailed": "Could not read verification requests. Check the local database connection"
+    },
+    "locationAdmin": {
+      "title": "Manage locations", "kind": "Location type", "governorate": "Governorate", "city": "City", "district": "District",
+      "compound": "Compound", "id": "Record ID", "slug": "URL slug", "nameAr": "Arabic name",
+      "nameEn": "English name", "sortOrder": "Display order", "parentId": "Parent location ID",
+      "districtId": "District ID (optional)", "latitude": "Latitude", "longitude": "Longitude",
+      "visibility": "Visibility", "active": "Active", "inactive": "Hidden", "save": "Save location"
+    },
+    "identity": {
+      "account": "My account", "login": "Sign in", "register": "Create account", "logout": "Sign out",
+      "refresh": "Resume session", "email": "Email", "password": "Password", "fullName": "Full name",
+      "phone": "Egyptian mobile number", "sendCode": "Send verification code", "code": "Verification code", "verifyPhone": "Verify phone",
+      "upgrade": "Become a lister", "listerType": "Lister type", "owner": "Owner", "broker": "Broker", "developer": "Developer",
+      "lister": "Lister", "seeker": "Property seeker", "error": "The request failed. Check your details and try again",
+      "success": "Change saved", "continueWithGoogle": "Continue with Google",
+      "oauthPending": "Sign in with this provider is not enabled in this environment yet"
+    },
+    "apiProblems": {"400": "Invalid request", "401": "Authentication failed", "403": "Forbidden", "404": "Resource not found", "405": "Method not allowed", "409": "Request conflict", "429": "Too many requests. Try again later", "500": "Internal server error", "503": "Service temporarily unavailable"}
+  }
+}

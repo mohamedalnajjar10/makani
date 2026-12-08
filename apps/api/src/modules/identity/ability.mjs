@@ -1,0 +1,28 @@
+import {AbilityBuilder, createMongoAbility} from '@casl/ability';
+
+/**
+ * Centralized CASL ability factory aligned with Makani master plan section 10.2.
+ * @param {{id: string, role: string, status?: string, phone_verified_at?: unknown} | null} [user]
+ */
+export function defineAbilityFor(user) {
+  const {can, cannot, build} = new AbilityBuilder(createMongoAbility);
+
+  // Public / anonymous abilities
+  can('read', ['Health', 'Location', 'Category']);
+  can(['register', 'login', 'refresh', 'logout'], 'Session');
+  can('update', 'OtpDelivery');
+  can('verify', 'WhatsappWebhook');
+
+  if (!user || (user.status && user.status !== 'ACTIVE')) return build();
+
+  // Authenticated active account (SEEKER and above)
+  can(['read', 'update'], 'User', {id: user.id});
+  cannot('update', 'User', ['role', 'status', 'isVerifiedBadge', 'trustedPublisher']);
+  can(['read', 'delete'], 'Session', {userId: user.id});
+
+  if (user.role === 'ADMIN') {
+    can('manage', 'all');
+  }
+
+  return build();
+}

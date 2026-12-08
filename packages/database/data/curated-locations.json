@@ -1,0 +1,6222 @@
+{
+  "sources": {
+    "techLabs": {
+      "name": "Tech-Labs/egypt-governorates-and-cities-db",
+      "commit": "b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT"
+    },
+    "wikidata": {
+      "name": "Wikidata Egyptian administrative & geographic entities",
+      "url": "https://www.wikidata.org/",
+      "license": "CC0-1.0"
+    },
+    "geonames": {
+      "name": "GeoNames (New Cairo)",
+      "url": "https://www.geonames.org/7799991/new-cairo.html",
+      "license": "CC-BY-4.0"
+    },
+    "wikipedia": {
+      "name": "Wikipedia (Fifth Settlement)",
+      "url": "https://en.wikipedia.org/wiki/Fifth_Settlement",
+      "license": "CC-BY-SA"
+    },
+    "editorial": {
+      "name": "Makani curated Egyptian real-estate taxonomy (unverified entity coordinates remain null)",
+      "license": "Editorial-Fact"
+    }
+  },
+  "governorateCoordinates": {
+    "1": {
+      "latitude": 30.023,
+      "longitude": 31.551,
+      "source": "https://www.wikidata.org/entity/Q30805",
+      "license": "CC0-1.0"
+    },
+    "2": {
+      "latitude": 29.26,
+      "longitude": 29.67,
+      "source": "https://www.wikidata.org/entity/Q30832",
+      "license": "CC0-1.0"
+    },
+    "3": {
+      "latitude": 31.2,
+      "longitude": 29.91667,
+      "source": "https://www.wikidata.org/entity/Q29943",
+      "license": "CC0-1.0"
+    },
+    "4": {
+      "latitude": 31.05,
+      "longitude": 31.3833,
+      "source": "https://www.wikidata.org/entity/Q31068",
+      "license": "CC0-1.0"
+    },
+    "5": {
+      "latitude": 25.53361,
+      "longitude": 33.43833,
+      "source": "https://www.wikidata.org/entity/Q30831",
+      "license": "CC0-1.0"
+    },
+    "6": {
+      "latitude": 30.61,
+      "longitude": 30.43,
+      "source": "https://www.wikidata.org/entity/Q30630",
+      "license": "CC0-1.0"
+    },
+    "7": {
+      "latitude": 29.36333,
+      "longitude": 30.74583,
+      "source": "https://www.wikidata.org/entity/Q30656",
+      "license": "CC0-1.0"
+    },
+    "8": {
+      "latitude": 30.88111,
+      "longitude": 31.06,
+      "source": "https://www.wikidata.org/entity/Q30835",
+      "license": "CC0-1.0"
+    },
+    "9": {
+      "latitude": 30.6,
+      "longitude": 32.28333,
+      "source": "https://www.wikidata.org/entity/Q31067",
+      "license": "CC0-1.0"
+    },
+    "10": {
+      "latitude": 30.52,
+      "longitude": 30.99,
+      "source": "https://www.wikidata.org/entity/Q30786",
+      "license": "CC0-1.0"
+    },
+    "11": {
+      "latitude": 28.11,
+      "longitude": 30.11,
+      "source": "https://www.wikidata.org/entity/Q30675",
+      "license": "CC0-1.0"
+    },
+    "12": {
+      "latitude": 30.41,
+      "longitude": 31.21,
+      "source": "https://www.wikidata.org/entity/Q31075",
+      "license": "CC0-1.0"
+    },
+    "13": {
+      "latitude": 24.54556,
+      "longitude": 27.17333,
+      "source": "https://www.wikidata.org/entity/Q30650",
+      "license": "CC0-1.0"
+    },
+    "14": {
+      "latitude": 29.98333,
+      "longitude": 32.55,
+      "source": "https://www.wikidata.org/entity/Q31070",
+      "license": "CC0-1.0"
+    },
+    "15": {
+      "latitude": 23.59,
+      "longitude": 32.82,
+      "source": "https://www.wikidata.org/entity/Q29937",
+      "license": "CC0-1.0"
+    },
+    "16": {
+      "latitude": 27.25194,
+      "longitude": 31.09,
+      "source": "https://www.wikidata.org/entity/Q29965",
+      "license": "CC0-1.0"
+    },
+    "17": {
+      "latitude": 28.88,
+      "longitude": 30.68,
+      "source": "https://www.wikidata.org/entity/Q30683",
+      "license": "CC0-1.0"
+    },
+    "18": {
+      "latitude": 31.26667,
+      "longitude": 32.3,
+      "source": "https://www.wikidata.org/entity/Q31079",
+      "license": "CC0-1.0"
+    },
+    "19": {
+      "latitude": 31.4,
+      "longitude": 31.72,
+      "source": "https://www.wikidata.org/entity/Q30644",
+      "license": "CC0-1.0"
+    },
+    "20": {
+      "latitude": 30.7,
+      "longitude": 31.63,
+      "source": "https://www.wikidata.org/entity/Q31074",
+      "license": "CC0-1.0"
+    },
+    "21": {
+      "latitude": 29.05,
+      "longitude": 33.83,
+      "source": "https://www.wikidata.org/entity/Q30815",
+      "license": "CC0-1.0"
+    },
+    "22": {
+      "latitude": 31.3,
+      "longitude": 30.93,
+      "source": "https://www.wikidata.org/entity/Q30946",
+      "license": "CC0-1.0"
+    },
+    "23": {
+      "latitude": 29.82,
+      "longitude": 27.15,
+      "source": "https://www.wikidata.org/entity/Q30682",
+      "license": "CC0-1.0"
+    },
+    "24": {
+      "latitude": 25.68333,
+      "longitude": 32.65,
+      "source": "https://www.wikidata.org/entity/Q30797",
+      "license": "CC0-1.0"
+    },
+    "25": {
+      "latitude": 26.143,
+      "longitude": 32.728,
+      "source": "https://www.wikidata.org/entity/Q31065",
+      "license": "CC0-1.0"
+    },
+    "26": {
+      "latitude": 30.5,
+      "longitude": 33.6,
+      "source": "https://www.wikidata.org/entity/Q30662",
+      "license": "CC0-1.0"
+    },
+    "27": {
+      "latitude": 26.56,
+      "longitude": 31.7,
+      "source": "https://www.wikidata.org/entity/Q30669",
+      "license": "CC0-1.0"
+    }
+  },
+  "cityCoordinates": {
+    "14": {
+      "latitude": 30.1448,
+      "longitude": 31.6296,
+      "source": "https://www.wikidata.org/entity/Q12188944",
+      "license": "CC0-1.0"
+    },
+    "17": {
+      "latitude": 30.03,
+      "longitude": 31.47,
+      "source": "https://www.geonames.org/7799991/new-cairo.html",
+      "license": "CC-BY-4.0"
+    },
+    "21": {
+      "latitude": 29.9675,
+      "longitude": 31.25,
+      "source": "https://www.wikidata.org/entity/Q589934",
+      "license": "CC0-1.0"
+    },
+    "23": {
+      "latitude": 30.0148,
+      "longitude": 31.2826,
+      "source": "https://www.wikidata.org/entity/Q11010032",
+      "license": "CC0-1.0"
+    },
+    "26": {
+      "latitude": 30.10461,
+      "longitude": 31.33791,
+      "source": "https://www.wikidata.org/entity/Q4166466",
+      "license": "CC0-1.0"
+    },
+    "30": {
+      "latitude": 30.0353,
+      "longitude": 31.2311,
+      "source": "https://www.wikidata.org/entity/Q3269057",
+      "license": "CC0-1.0"
+    },
+    "32": {
+      "latitude": 29.8493,
+      "longitude": 31.3327,
+      "source": "https://www.wikidata.org/entity/Q771345",
+      "license": "CC0-1.0"
+    },
+    "39": {
+      "latitude": 30.05194,
+      "longitude": 31.35694,
+      "source": "https://www.wikidata.org/entity/Q1309979",
+      "license": "CC0-1.0"
+    },
+    "40": {
+      "latitude": 30.13333,
+      "longitude": 31.3,
+      "source": "https://www.wikidata.org/entity/Q2739389",
+      "license": "CC0-1.0"
+    },
+    "43": {
+      "latitude": 30.136,
+      "longitude": 31.715,
+      "source": "https://www.wikidata.org/entity/Q12197650",
+      "license": "CC0-1.0"
+    },
+    "45": {
+      "latitude": 30.0475,
+      "longitude": 31.2383,
+      "source": "https://www.wikidata.org/entity/Q2933230",
+      "license": "CC0-1.0"
+    },
+    "46": {
+      "latitude": 30.06194,
+      "longitude": 31.22056,
+      "source": "https://www.wikidata.org/entity/Q145356",
+      "license": "CC0-1.0"
+    },
+    "56": {
+      "latitude": 30.1281,
+      "longitude": 31.36052,
+      "source": "https://www.wikidata.org/entity/Q12194331",
+      "license": "CC0-1.0"
+    },
+    "58": {
+      "latitude": 29.987,
+      "longitude": 31.2118,
+      "source": "https://www.wikidata.org/entity/Q81788",
+      "license": "CC0-1.0"
+    },
+    "59": {
+      "latitude": 29.93611,
+      "longitude": 30.92694,
+      "source": "https://www.wikidata.org/entity/Q335708",
+      "license": "CC0-1.0"
+    },
+    "60": {
+      "latitude": 30.02,
+      "longitude": 31,
+      "source": "https://www.wikidata.org/entity/Q4165945",
+      "license": "CC0-1.0"
+    },
+    "73": {
+      "latitude": 30.03806,
+      "longitude": 31.21111,
+      "source": "https://www.wikidata.org/entity/Q4166076",
+      "license": "CC0-1.0"
+    },
+    "74": {
+      "latitude": 30.0522,
+      "longitude": 31.2156,
+      "source": "https://www.wikidata.org/entity/Q4120192",
+      "license": "CC0-1.0"
+    },
+    "107": {
+      "latitude": 30.91667,
+      "longitude": 29.53333,
+      "source": "https://www.wikidata.org/entity/Q1043090",
+      "license": "CC0-1.0"
+    },
+    "137": {
+      "latitude": 31.05,
+      "longitude": 31.38333,
+      "source": "https://www.wikidata.org/entity/Q223587",
+      "license": "CC0-1.0"
+    },
+    "156": {
+      "latitude": 27.25778,
+      "longitude": 33.81167,
+      "source": "https://www.wikidata.org/entity/Q187284",
+      "license": "CC0-1.0"
+    },
+    "158": {
+      "latitude": 26.75167,
+      "longitude": 33.93444,
+      "source": "https://www.wikidata.org/entity/Q986325",
+      "license": "CC0-1.0"
+    },
+    "164": {
+      "latitude": 31.05,
+      "longitude": 30.46667,
+      "source": "https://www.wikidata.org/entity/Q328153",
+      "license": "CC0-1.0"
+    },
+    "181": {
+      "latitude": 29.3,
+      "longitude": 30.83333,
+      "source": "https://www.wikidata.org/entity/Q203299",
+      "license": "CC0-1.0"
+    },
+    "182": {
+      "latitude": 29.22381,
+      "longitude": 30.89653,
+      "source": "https://www.wikidata.org/entity/Q12191078",
+      "license": "CC0-1.0"
+    },
+    "192": {
+      "latitude": 30.78333,
+      "longitude": 31,
+      "source": "https://www.wikidata.org/entity/Q271771",
+      "license": "CC0-1.0"
+    },
+    "200": {
+      "latitude": 30.58333,
+      "longitude": 32.26667,
+      "source": "https://www.wikidata.org/entity/Q217156",
+      "license": "CC0-1.0"
+    },
+    "219": {
+      "latitude": 28.08333,
+      "longitude": 30.75,
+      "source": "https://www.wikidata.org/entity/Q310117",
+      "license": "CC0-1.0"
+    },
+    "220": {
+      "latitude": 28.08639,
+      "longitude": 30.81464,
+      "source": "https://www.wikidata.org/entity/Q12193973",
+      "license": "CC0-1.0"
+    },
+    "239": {
+      "latitude": 30.205,
+      "longitude": 31.4575,
+      "source": "https://www.wikidata.org/entity/Q4120190",
+      "license": "CC0-1.0"
+    },
+    "243": {
+      "latitude": 25.45056,
+      "longitude": 30.54525,
+      "source": "https://www.wikidata.org/entity/Q4063326",
+      "license": "CC0-1.0"
+    },
+    "249": {
+      "latitude": 29.96667,
+      "longitude": 32.53333,
+      "source": "https://www.wikidata.org/entity/Q134514",
+      "license": "CC0-1.0"
+    },
+    "252": {
+      "latitude": 29.645,
+      "longitude": 32.33444,
+      "source": "https://www.wikidata.org/entity/Q405881",
+      "license": "CC0-1.0"
+    },
+    "254": {
+      "latitude": 24.08892,
+      "longitude": 32.89973,
+      "source": "https://www.wikidata.org/entity/Q29888",
+      "license": "CC0-1.0"
+    },
+    "255": {
+      "latitude": 24.19481,
+      "longitude": 32.84817,
+      "source": "https://www.wikidata.org/entity/Q7005391",
+      "license": "CC0-1.0"
+    },
+    "266": {
+      "latitude": 27.18694,
+      "longitude": 31.17139,
+      "source": "https://www.wikidata.org/entity/Q29962",
+      "license": "CC0-1.0"
+    },
+    "277": {
+      "latitude": 29.06667,
+      "longitude": 31.08333,
+      "source": "https://www.wikidata.org/entity/Q394080",
+      "license": "CC0-1.0"
+    },
+    "278": {
+      "latitude": 29.04356,
+      "longitude": 31.1198,
+      "source": "https://www.wikidata.org/entity/Q12199525",
+      "license": "CC0-1.0"
+    },
+    "287": {
+      "latitude": 31.2625,
+      "longitude": 32.30611,
+      "source": "https://www.wikidata.org/entity/Q134509",
+      "license": "CC0-1.0"
+    },
+    "295": {
+      "latitude": 31.41667,
+      "longitude": 31.82139,
+      "source": "https://www.wikidata.org/entity/Q189383",
+      "license": "CC0-1.0"
+    },
+    "296": {
+      "latitude": 31.43879,
+      "longitude": 31.67367,
+      "source": "https://www.wikidata.org/entity/Q12211943",
+      "license": "CC0-1.0"
+    },
+    "306": {
+      "latitude": 30.56667,
+      "longitude": 31.5,
+      "source": "https://www.wikidata.org/entity/Q140304",
+      "license": "CC0-1.0"
+    },
+    "334": {
+      "latitude": 31.11188,
+      "longitude": 30.93612,
+      "source": "https://www.wikidata.org/entity/Q31915580",
+      "license": "CC0-1.0"
+    },
+    "348": {
+      "latitude": 31.35182,
+      "longitude": 27.23545,
+      "source": "https://www.wikidata.org/entity/Q31924775",
+      "license": "CC0-1.0"
+    },
+    "350": {
+      "latitude": 30.83333,
+      "longitude": 28.95,
+      "source": "https://www.wikidata.org/entity/Q204439",
+      "license": "CC0-1.0"
+    },
+    "351": {
+      "latitude": 31.03333,
+      "longitude": 28.43333,
+      "source": "https://www.wikidata.org/entity/Q3136983",
+      "license": "CC0-1.0"
+    },
+    "358": {
+      "latitude": 25.69667,
+      "longitude": 32.64444,
+      "source": "https://www.wikidata.org/entity/Q130514",
+      "license": "CC0-1.0"
+    },
+    "359": {
+      "latitude": 25.60978,
+      "longitude": 32.63281,
+      "source": "https://www.wikidata.org/entity/Q22928988",
+      "license": "CC0-1.0"
+    },
+    "367": {
+      "latitude": 26.16667,
+      "longitude": 32.71667,
+      "source": "https://www.wikidata.org/entity/Q336661",
+      "license": "CC0-1.0"
+    },
+    "368": {
+      "latitude": 26.23181,
+      "longitude": 32.73911,
+      "source": "https://www.wikidata.org/entity/Q12233558",
+      "license": "CC0-1.0"
+    },
+    "377": {
+      "latitude": 31.13333,
+      "longitude": 33.8,
+      "source": "https://www.wikidata.org/entity/Q238452",
+      "license": "CC0-1.0"
+    },
+    "383": {
+      "latitude": 26.56056,
+      "longitude": 31.69167,
+      "source": "https://www.wikidata.org/entity/Q388108",
+      "license": "CC0-1.0"
+    },
+    "384": {
+      "latitude": 26.4382,
+      "longitude": 31.66566,
+      "source": "https://www.wikidata.org/entity/Q12217454",
+      "license": "CC0-1.0"
+    }
+  },
+  "cityExtraAliases": {
+    "14": [
+      "El Shorouk",
+      "الشروق"
+    ],
+    "17": [
+      "New Cairo City",
+      "التجمعات"
+    ],
+    "40": [
+      "Heliopolis",
+      "هليوبوليس"
+    ],
+    "43": [
+      "Badr",
+      "بدر"
+    ],
+    "57": [
+      "New Administrative Capital",
+      "NAC",
+      "العاصمة الإدارية الجديدة"
+    ],
+    "59": [
+      "6 October",
+      "6th of October City",
+      "٦ أكتوبر",
+      "اكتوبر"
+    ],
+    "60": [
+      "Sheikh Zayed",
+      "Sheikh Zayed City",
+      "زايد"
+    ],
+    "156": [
+      "الغردقه"
+    ],
+    "185": [
+      "Atsa",
+      "اطسا"
+    ],
+    "239": [
+      "Obour City",
+      "مدينة العبور"
+    ],
+    "252": [
+      "El Ain El Sokhna",
+      "Sokhna",
+      "السخنة"
+    ],
+    "307": [
+      "10th of Ramadan City",
+      "10th of Ramadan"
+    ],
+    "350": [
+      "El Alamein"
+    ],
+    "357": [
+      "Sahel",
+      "North Coast/sahel",
+      "الساحل",
+      "الساحل الشمالي"
+    ]
+  },
+  "reclassifiedCities": [
+    {
+      "techLabsId": 44,
+      "legacySlug": "obour-city",
+      "action": "duplicate_merged",
+      "targetType": "city",
+      "targetId": 239
+    },
+    {
+      "techLabsId": 48,
+      "legacySlug": "rehab",
+      "action": "moved_to_compound",
+      "targetType": "compound",
+      "targetId": 1008,
+      "targetCityId": 17
+    },
+    {
+      "techLabsId": 49,
+      "legacySlug": "katameya",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1056,
+      "targetCityId": 17
+    },
+    {
+      "techLabsId": 50,
+      "legacySlug": "madinty",
+      "action": "moved_to_compound",
+      "targetType": "compound",
+      "targetId": 1009,
+      "targetCityId": 17
+    },
+    {
+      "techLabsId": 52,
+      "legacySlug": "sheraton",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1092,
+      "targetCityId": 26
+    },
+    {
+      "techLabsId": 54,
+      "legacySlug": "10th-of-ramadan-city",
+      "action": "duplicate_merged",
+      "targetType": "city",
+      "targetId": 307
+    },
+    {
+      "techLabsId": 87,
+      "legacySlug": "hadayek-alahram",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1142,
+      "targetCityId": 75
+    },
+    {
+      "techLabsId": 91,
+      "legacySlug": "smart-village",
+      "action": "moved_to_compound",
+      "targetType": "compound",
+      "targetId": 1088,
+      "targetCityId": 59
+    },
+    {
+      "techLabsId": 93,
+      "legacySlug": "abu-qir",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1005,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 94,
+      "legacySlug": "al-ibrahimeyah",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1006,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 95,
+      "legacySlug": "azarita",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1007,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 96,
+      "legacySlug": "anfoushi",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1008,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 97,
+      "legacySlug": "dekheila",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1009,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 98,
+      "legacySlug": "el-soyof",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1010,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 99,
+      "legacySlug": "ameria",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1011,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 100,
+      "legacySlug": "el-labban",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1012,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 101,
+      "legacySlug": "al-mafrouza",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1013,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 102,
+      "legacySlug": "el-montaza",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1014,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 103,
+      "legacySlug": "mansheya",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1015,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 104,
+      "legacySlug": "naseria",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1016,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 105,
+      "legacySlug": "ambrozo",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1017,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 106,
+      "legacySlug": "bab-sharq",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1018,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 108,
+      "legacySlug": "stanley",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1019,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 109,
+      "legacySlug": "smouha",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1002,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 110,
+      "legacySlug": "sidi-bishr",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1020,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 111,
+      "legacySlug": "shads",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1021,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 112,
+      "legacySlug": "gheet-alenab",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1022,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 113,
+      "legacySlug": "fleming",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1023,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 114,
+      "legacySlug": "victoria",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1024,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 115,
+      "legacySlug": "camp-shizar",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1025,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 116,
+      "legacySlug": "karmooz",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1026,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 117,
+      "legacySlug": "mahta-alraml",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1027,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 118,
+      "legacySlug": "mina-el-basal",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1028,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 119,
+      "legacySlug": "asafra",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1029,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 120,
+      "legacySlug": "agamy",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1030,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 121,
+      "legacySlug": "bakos",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1031,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 122,
+      "legacySlug": "boulkly",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1032,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 123,
+      "legacySlug": "cleopatra",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1033,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 124,
+      "legacySlug": "glim",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1004,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 125,
+      "legacySlug": "al-mamurah",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1034,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 126,
+      "legacySlug": "al-mandara",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1035,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 127,
+      "legacySlug": "moharam-bek",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1036,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 128,
+      "legacySlug": "elshatby",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1037,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 129,
+      "legacySlug": "sidi-gaber",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1038,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 130,
+      "legacySlug": "north-coast-sahel",
+      "action": "duplicate_merged",
+      "targetType": "city",
+      "targetId": 357
+    },
+    {
+      "techLabsId": 131,
+      "legacySlug": "alhadra",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1039,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 132,
+      "legacySlug": "alattarin",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1040,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 133,
+      "legacySlug": "sidi-kerir",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1041,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 134,
+      "legacySlug": "elgomrok",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1042,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 135,
+      "legacySlug": "al-max",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1043,
+      "targetCityId": 1001
+    },
+    {
+      "techLabsId": 136,
+      "legacySlug": "marina",
+      "action": "duplicate_merged",
+      "targetType": "compound",
+      "targetId": 1154
+    },
+    {
+      "techLabsId": 163,
+      "legacySlug": "aldahar",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1160,
+      "targetCityId": 156
+    },
+    {
+      "techLabsId": 188,
+      "legacySlug": "hadqa",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1175,
+      "targetCityId": 181
+    },
+    {
+      "techLabsId": 189,
+      "legacySlug": "atsa",
+      "action": "duplicate_merged",
+      "targetType": "city",
+      "targetId": 185
+    },
+    {
+      "techLabsId": 190,
+      "legacySlug": "algamaa",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1176,
+      "targetCityId": 181
+    },
+    {
+      "techLabsId": 191,
+      "legacySlug": "sayala",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1177,
+      "targetCityId": 181
+    },
+    {
+      "techLabsId": 208,
+      "legacySlug": "sheikh-zayed",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1178,
+      "targetCityId": 200
+    },
+    {
+      "techLabsId": 230,
+      "legacySlug": "ard-sultan",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1179,
+      "targetCityId": 219
+    },
+    {
+      "techLabsId": 242,
+      "legacySlug": "mostorod",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1180,
+      "targetCityId": 233
+    },
+    {
+      "techLabsId": 250,
+      "legacySlug": "alganayen",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1181,
+      "targetCityId": 249
+    },
+    {
+      "techLabsId": 251,
+      "legacySlug": "ataqah",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1182,
+      "targetCityId": 249
+    },
+    {
+      "techLabsId": 253,
+      "legacySlug": "faysal",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1183,
+      "targetCityId": 249
+    },
+    {
+      "techLabsId": 265,
+      "legacySlug": "marsa-alam",
+      "action": "duplicate_merged",
+      "targetType": "city",
+      "targetId": 160
+    },
+    {
+      "techLabsId": 285,
+      "legacySlug": "alabbaseri",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1184,
+      "targetCityId": 277
+    },
+    {
+      "techLabsId": 286,
+      "legacySlug": "mokbel",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1185,
+      "targetCityId": 277
+    },
+    {
+      "techLabsId": 289,
+      "legacySlug": "alarab",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1186,
+      "targetCityId": 287
+    },
+    {
+      "techLabsId": 290,
+      "legacySlug": "zohour",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1187,
+      "targetCityId": 287
+    },
+    {
+      "techLabsId": 291,
+      "legacySlug": "alsharq",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1188,
+      "targetCityId": 287
+    },
+    {
+      "techLabsId": 292,
+      "legacySlug": "aldawahi",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1189,
+      "targetCityId": 287
+    },
+    {
+      "techLabsId": 293,
+      "legacySlug": "almanakh",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1190,
+      "targetCityId": 287
+    },
+    {
+      "techLabsId": 294,
+      "legacySlug": "mubarak",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1191,
+      "targetCityId": 287
+    },
+    {
+      "techLabsId": 335,
+      "legacySlug": "kafr-el-sheikh-downtown",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1192,
+      "targetCityId": 334
+    },
+    {
+      "techLabsId": 341,
+      "legacySlug": "masief-baltim",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1193,
+      "targetCityId": 340
+    },
+    {
+      "techLabsId": 356,
+      "legacySlug": "marina",
+      "action": "moved_to_compound",
+      "targetType": "compound",
+      "targetId": 1154,
+      "targetCityId": 350
+    },
+    {
+      "techLabsId": 396,
+      "legacySlug": "alkawthar",
+      "action": "moved_to_district",
+      "targetType": "district",
+      "targetId": 1194,
+      "targetCityId": 385
+    }
+  ],
+  "curatedCities": [
+    {
+      "id": 1001,
+      "governorateId": 3,
+      "slug": "alexandria-city",
+      "nameAr": "الإسكندرية",
+      "nameEn": "Alexandria",
+      "region": "alexandria",
+      "latitude": 31.1975,
+      "longitude": 29.8925,
+      "source": "https://www.wikidata.org/entity/Q87",
+      "license": "CC0-1.0",
+      "extraAliases": [
+        "اسكندرية",
+        "Alex"
+      ]
+    },
+    {
+      "id": 1002,
+      "governorateId": 23,
+      "slug": "sidi-abdel-rahman",
+      "nameAr": "سيدي عبد الرحمن",
+      "nameEn": "Sidi Abdel Rahman",
+      "region": "north-coast",
+      "latitude": 30.96667,
+      "longitude": 28.73333,
+      "source": "https://www.wikidata.org/entity/Q4115955",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 1003,
+      "governorateId": 3,
+      "slug": "new-borg-el-arab",
+      "nameAr": "برج العرب الجديدة",
+      "nameEn": "New Borg El Arab",
+      "region": "alexandria",
+      "latitude": 30.88169,
+      "longitude": 29.57774,
+      "source": "https://www.wikidata.org/entity/Q12197874",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 1004,
+      "governorateId": 1,
+      "slug": "mostakbal-city",
+      "nameAr": "مدينة المستقبل",
+      "nameEn": "Mostakbal City",
+      "region": "greater-cairo",
+      "source": "https://mostakbalcity.com/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "مستقبل سيتي",
+        "Future City"
+      ]
+    },
+    {
+      "id": 1005,
+      "governorateId": 1,
+      "slug": "new-heliopolis-city",
+      "nameAr": "هليوبوليس الجديدة",
+      "nameEn": "New Heliopolis City",
+      "region": "greater-cairo",
+      "latitude": 30.13451,
+      "longitude": 31.67282,
+      "source": "https://www.wikidata.org/entity/Q7008623",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 1006,
+      "governorateId": 12,
+      "slug": "new-obour",
+      "nameAr": "العبور الجديدة",
+      "nameEn": "New Obour City",
+      "region": "greater-cairo",
+      "latitude": 30.27275,
+      "longitude": 31.52519,
+      "source": "https://www.wikidata.org/entity/Q108750045",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 1007,
+      "governorateId": 2,
+      "slug": "new-sheikh-zayed",
+      "nameAr": "الشيخ زايد الجديدة",
+      "nameEn": "New Sheikh Zayed",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "زايد الجديدة",
+        "New Zayed"
+      ]
+    },
+    {
+      "id": 1008,
+      "governorateId": 2,
+      "slug": "new-october",
+      "nameAr": "أكتوبر الجديدة",
+      "nameEn": "New October City",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "6 أكتوبر الجديدة"
+      ]
+    },
+    {
+      "id": 1009,
+      "governorateId": 23,
+      "slug": "new-alamein",
+      "nameAr": "العلمين الجديدة",
+      "nameEn": "New Alamein",
+      "region": "north-coast",
+      "latitude": 30.856,
+      "longitude": 28.9056,
+      "source": "https://www.wikidata.org/entity/Q96395299",
+      "license": "CC0-1.0",
+      "extraAliases": [
+        "New Alamein City"
+      ]
+    },
+    {
+      "id": 1010,
+      "governorateId": 23,
+      "slug": "ras-el-hekma",
+      "nameAr": "رأس الحكمة",
+      "nameEn": "Ras El Hekma",
+      "region": "north-coast",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "Ras El Hikma",
+        "راس الحكمة"
+      ]
+    },
+    {
+      "id": 1011,
+      "governorateId": 23,
+      "slug": "sidi-heneish",
+      "nameAr": "سيدي حنيش",
+      "nameEn": "Sidi Heneish",
+      "region": "north-coast",
+      "source": "https://www.experienceegypt.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "Sidi Hneish"
+      ]
+    }
+  ],
+  "curatedDistricts": [
+    {
+      "id": 1001,
+      "cityId": 17,
+      "slug": "fifth-settlement",
+      "nameAr": "التجمع الخامس",
+      "nameEn": "Fifth Settlement",
+      "region": "greater-cairo",
+      "latitude": 30.00472,
+      "longitude": 31.43417,
+      "source": "https://en.wikipedia.org/wiki/Fifth_Settlement",
+      "license": "CC-BY-SA",
+      "extraAliases": [
+        "5th Settlement",
+        "التجمع"
+      ]
+    },
+    {
+      "id": 1002,
+      "cityId": 1001,
+      "slug": "smouha",
+      "nameAr": "سموحة",
+      "nameEn": "Smouha",
+      "region": "alexandria",
+      "source": "https://www.experienceegypt.eg/files/Alexandria-Eng.pdf",
+      "license": "Editorial-Fact",
+      "reclassifiedFromCityId": 109
+    },
+    {
+      "id": 1003,
+      "cityId": 1001,
+      "slug": "san-stefano",
+      "nameAr": "سان ستيفانو",
+      "nameEn": "San Stefano",
+      "region": "alexandria",
+      "latitude": 31.2467,
+      "longitude": 29.9699,
+      "source": "https://www.wikidata.org/entity/Q2943543",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 1004,
+      "cityId": 1001,
+      "slug": "gleem",
+      "nameAr": "جليم",
+      "nameEn": "Gleem",
+      "region": "alexandria",
+      "source": "https://www.experienceegypt.eg/files/Alexandria-Eng.pdf",
+      "license": "Editorial-Fact",
+      "reclassifiedFromCityId": 124,
+      "extraAliases": [
+        "Glim"
+      ]
+    },
+    {
+      "id": 1005,
+      "cityId": 1001,
+      "slug": "abu-qir",
+      "nameAr": "ابو قير",
+      "nameEn": "Abu Qir",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 93
+    },
+    {
+      "id": 1006,
+      "cityId": 1001,
+      "slug": "al-ibrahimeyah",
+      "nameAr": "الابراهيمية",
+      "nameEn": "Al Ibrahimeyah",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 94
+    },
+    {
+      "id": 1007,
+      "cityId": 1001,
+      "slug": "azarita",
+      "nameAr": "الأزاريطة",
+      "nameEn": "Azarita",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 95
+    },
+    {
+      "id": 1008,
+      "cityId": 1001,
+      "slug": "anfoushi",
+      "nameAr": "الانفوشى",
+      "nameEn": "Anfoushi",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 96
+    },
+    {
+      "id": 1009,
+      "cityId": 1001,
+      "slug": "dekheila",
+      "nameAr": "الدخيلة",
+      "nameEn": "Dekheila",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 97
+    },
+    {
+      "id": 1010,
+      "cityId": 1001,
+      "slug": "el-soyof",
+      "nameAr": "السيوف",
+      "nameEn": "El Soyof",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 98
+    },
+    {
+      "id": 1011,
+      "cityId": 1001,
+      "slug": "ameria",
+      "nameAr": "العامرية",
+      "nameEn": "Ameria",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 99
+    },
+    {
+      "id": 1012,
+      "cityId": 1001,
+      "slug": "el-labban",
+      "nameAr": "اللبان",
+      "nameEn": "El Labban",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 100
+    },
+    {
+      "id": 1013,
+      "cityId": 1001,
+      "slug": "al-mafrouza",
+      "nameAr": "المفروزة",
+      "nameEn": "Al Mafrouza",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 101
+    },
+    {
+      "id": 1014,
+      "cityId": 1001,
+      "slug": "el-montaza",
+      "nameAr": "المنتزه",
+      "nameEn": "El Montaza",
+      "region": "alexandria",
+      "latitude": 31.28256,
+      "longitude": 30.02136,
+      "source": "https://www.wikidata.org/entity/Q12209472",
+      "license": "CC0-1.0",
+      "reclassifiedFromCityId": 102
+    },
+    {
+      "id": 1015,
+      "cityId": 1001,
+      "slug": "mansheya",
+      "nameAr": "المنشية",
+      "nameEn": "Mansheya",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 103
+    },
+    {
+      "id": 1016,
+      "cityId": 1001,
+      "slug": "naseria",
+      "nameAr": "الناصرية",
+      "nameEn": "Naseria",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 104
+    },
+    {
+      "id": 1017,
+      "cityId": 1001,
+      "slug": "ambrozo",
+      "nameAr": "امبروزو",
+      "nameEn": "Ambrozo",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 105
+    },
+    {
+      "id": 1018,
+      "cityId": 1001,
+      "slug": "bab-sharq",
+      "nameAr": "باب شرق",
+      "nameEn": "Bab Sharq",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 106
+    },
+    {
+      "id": 1019,
+      "cityId": 1001,
+      "slug": "stanley",
+      "nameAr": "ستانلى",
+      "nameEn": "Stanley",
+      "region": "alexandria",
+      "latitude": 31.2343,
+      "longitude": 29.9465,
+      "source": "https://www.wikidata.org/entity/Q4518923",
+      "license": "CC0-1.0",
+      "reclassifiedFromCityId": 108
+    },
+    {
+      "id": 1020,
+      "cityId": 1001,
+      "slug": "sidi-bishr",
+      "nameAr": "سيدى بشر",
+      "nameEn": "Sidi Bishr",
+      "region": "alexandria",
+      "latitude": 31.25658,
+      "longitude": 29.99264,
+      "source": "https://www.wikidata.org/entity/Q4518983",
+      "license": "CC0-1.0",
+      "reclassifiedFromCityId": 110
+    },
+    {
+      "id": 1021,
+      "cityId": 1001,
+      "slug": "shads",
+      "nameAr": "شدس",
+      "nameEn": "Shads",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 111
+    },
+    {
+      "id": 1022,
+      "cityId": 1001,
+      "slug": "gheet-alenab",
+      "nameAr": "غيط العنب",
+      "nameEn": "Gheet Alenab",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 112
+    },
+    {
+      "id": 1023,
+      "cityId": 1001,
+      "slug": "fleming",
+      "nameAr": "فلمينج",
+      "nameEn": "Fleming",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 113
+    },
+    {
+      "id": 1024,
+      "cityId": 1001,
+      "slug": "victoria",
+      "nameAr": "فيكتوريا",
+      "nameEn": "Victoria",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 114
+    },
+    {
+      "id": 1025,
+      "cityId": 1001,
+      "slug": "camp-shizar",
+      "nameAr": "كامب شيزار",
+      "nameEn": "Camp Shizar",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 115
+    },
+    {
+      "id": 1026,
+      "cityId": 1001,
+      "slug": "karmooz",
+      "nameAr": "كرموز",
+      "nameEn": "Karmooz",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 116
+    },
+    {
+      "id": 1027,
+      "cityId": 1001,
+      "slug": "mahta-alraml",
+      "nameAr": "محطة الرمل",
+      "nameEn": "Mahta Alraml",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 117
+    },
+    {
+      "id": 1028,
+      "cityId": 1001,
+      "slug": "mina-el-basal",
+      "nameAr": "مينا البصل",
+      "nameEn": "Mina El-Basal",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 118
+    },
+    {
+      "id": 1029,
+      "cityId": 1001,
+      "slug": "asafra",
+      "nameAr": "العصافرة",
+      "nameEn": "Asafra",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 119
+    },
+    {
+      "id": 1030,
+      "cityId": 1001,
+      "slug": "agamy",
+      "nameAr": "العجمي",
+      "nameEn": "Agamy",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 120
+    },
+    {
+      "id": 1031,
+      "cityId": 1001,
+      "slug": "bakos",
+      "nameAr": "بكوس",
+      "nameEn": "Bakos",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 121
+    },
+    {
+      "id": 1032,
+      "cityId": 1001,
+      "slug": "boulkly",
+      "nameAr": "بولكلي",
+      "nameEn": "Boulkly",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 122
+    },
+    {
+      "id": 1033,
+      "cityId": 1001,
+      "slug": "cleopatra",
+      "nameAr": "كليوباترا",
+      "nameEn": "Cleopatra",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 123
+    },
+    {
+      "id": 1034,
+      "cityId": 1001,
+      "slug": "al-mamurah",
+      "nameAr": "المعمورة",
+      "nameEn": "Al Mamurah",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 125
+    },
+    {
+      "id": 1035,
+      "cityId": 1001,
+      "slug": "al-mandara",
+      "nameAr": "المندرة",
+      "nameEn": "Al Mandara",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 126
+    },
+    {
+      "id": 1036,
+      "cityId": 1001,
+      "slug": "moharam-bek",
+      "nameAr": "محرم بك",
+      "nameEn": "Moharam Bek",
+      "region": "alexandria",
+      "latitude": 31.19144,
+      "longitude": 29.91297,
+      "source": "https://www.wikidata.org/entity/Q4518873",
+      "license": "CC0-1.0",
+      "reclassifiedFromCityId": 127
+    },
+    {
+      "id": 1037,
+      "cityId": 1001,
+      "slug": "elshatby",
+      "nameAr": "الشاطبي",
+      "nameEn": "Elshatby",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 128
+    },
+    {
+      "id": 1038,
+      "cityId": 1001,
+      "slug": "sidi-gaber",
+      "nameAr": "سيدي جابر",
+      "nameEn": "Sidi Gaber",
+      "region": "alexandria",
+      "latitude": 31.2212,
+      "longitude": 29.9381,
+      "source": "https://www.wikidata.org/entity/Q2169497",
+      "license": "CC0-1.0",
+      "reclassifiedFromCityId": 129
+    },
+    {
+      "id": 1039,
+      "cityId": 1001,
+      "slug": "alhadra",
+      "nameAr": "الحضرة",
+      "nameEn": "Alhadra",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 131
+    },
+    {
+      "id": 1040,
+      "cityId": 1001,
+      "slug": "alattarin",
+      "nameAr": "العطارين",
+      "nameEn": "Alattarin",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 132
+    },
+    {
+      "id": 1041,
+      "cityId": 1001,
+      "slug": "sidi-kerir",
+      "nameAr": "سيدي كرير",
+      "nameEn": "Sidi Kerir",
+      "region": "alexandria",
+      "latitude": 31.1,
+      "longitude": 29.61667,
+      "source": "https://www.wikidata.org/entity/Q111386512",
+      "license": "CC0-1.0",
+      "reclassifiedFromCityId": 133
+    },
+    {
+      "id": 1042,
+      "cityId": 1001,
+      "slug": "elgomrok",
+      "nameAr": "الجمرك",
+      "nameEn": "Elgomrok",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 134
+    },
+    {
+      "id": 1043,
+      "cityId": 1001,
+      "slug": "al-max",
+      "nameAr": "المكس",
+      "nameEn": "Al Max",
+      "region": "alexandria",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 135
+    },
+    {
+      "id": 1044,
+      "cityId": 1001,
+      "slug": "kafr-abdo",
+      "nameAr": "كفر عبده",
+      "nameEn": "Kafr Abdo",
+      "region": "alexandria",
+      "source": "https://www.experienceegypt.eg/files/Alexandria-Eng.pdf",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1045,
+      "cityId": 1001,
+      "slug": "roushdy",
+      "nameAr": "رشدي",
+      "nameEn": "Roushdy",
+      "region": "alexandria",
+      "source": "https://www.experienceegypt.eg/files/Alexandria-Eng.pdf",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1046,
+      "cityId": 1001,
+      "slug": "louran",
+      "nameAr": "لوران",
+      "nameEn": "Louran",
+      "region": "alexandria",
+      "source": "https://www.experienceegypt.eg/files/Alexandria-Eng.pdf",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1047,
+      "cityId": 1001,
+      "slug": "zizinia",
+      "nameAr": "زيزينيا",
+      "nameEn": "Zizinia",
+      "region": "alexandria",
+      "source": "https://www.experienceegypt.eg/files/Alexandria-Eng.pdf",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1048,
+      "cityId": 1001,
+      "slug": "saba-pasha",
+      "nameAr": "سابا باشا",
+      "nameEn": "Saba Pasha",
+      "region": "alexandria",
+      "source": "https://www.experienceegypt.eg/files/Alexandria-Eng.pdf",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1049,
+      "cityId": 1001,
+      "slug": "mostafa-kamel",
+      "nameAr": "مصطفى كامل",
+      "nameEn": "Mostafa Kamel",
+      "region": "alexandria",
+      "source": "https://www.experienceegypt.eg/files/Alexandria-Eng.pdf",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1050,
+      "cityId": 1001,
+      "slug": "miami",
+      "nameAr": "ميامي",
+      "nameEn": "Miami",
+      "region": "alexandria",
+      "source": "https://www.experienceegypt.eg/files/Alexandria-Eng.pdf",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1051,
+      "cityId": 1001,
+      "slug": "bietash",
+      "nameAr": "البيطاش",
+      "nameEn": "Bietash",
+      "region": "alexandria",
+      "source": "https://www.experienceegypt.eg/files/Alexandria-Eng.pdf",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1052,
+      "cityId": 1001,
+      "slug": "hanoville",
+      "nameAr": "الهانوفيل",
+      "nameEn": "Hanoville",
+      "region": "alexandria",
+      "source": "https://www.experienceegypt.eg/files/Alexandria-Eng.pdf",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1053,
+      "cityId": 1001,
+      "slug": "king-mariout",
+      "nameAr": "كينج مريوط",
+      "nameEn": "King Mariout",
+      "region": "alexandria",
+      "source": "https://www.experienceegypt.eg/files/Alexandria-Eng.pdf",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1054,
+      "cityId": 17,
+      "slug": "first-settlement",
+      "nameAr": "التجمع الأول",
+      "nameEn": "First Settlement",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "1st Settlement"
+      ]
+    },
+    {
+      "id": 1055,
+      "cityId": 17,
+      "slug": "third-settlement",
+      "nameAr": "التجمع الثالث",
+      "nameEn": "Third Settlement",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "3rd Settlement"
+      ]
+    },
+    {
+      "id": 1056,
+      "cityId": 17,
+      "slug": "katameya",
+      "nameAr": "القطامية",
+      "nameEn": "Katameya",
+      "region": "greater-cairo",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 49
+    },
+    {
+      "id": 1057,
+      "cityId": 17,
+      "slug": "lotus",
+      "nameAr": "اللوتس",
+      "nameEn": "Lotus",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "اللوتس الجديدة",
+        "North Lotus",
+        "South Lotus"
+      ]
+    },
+    {
+      "id": 1058,
+      "cityId": 17,
+      "slug": "andalus",
+      "nameAr": "الأندلس",
+      "nameEn": "Al Andalus",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1059,
+      "cityId": 17,
+      "slug": "beit-el-watan",
+      "nameAr": "بيت الوطن",
+      "nameEn": "Beit El Watan",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1060,
+      "cityId": 17,
+      "slug": "el-narges",
+      "nameAr": "النرجس",
+      "nameEn": "El Narges",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "النرجس الجديدة"
+      ]
+    },
+    {
+      "id": 1061,
+      "cityId": 17,
+      "slug": "el-yasmin",
+      "nameAr": "الياسمين",
+      "nameEn": "El Yasmin",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1062,
+      "cityId": 17,
+      "slug": "el-banafseg",
+      "nameAr": "البنفسج",
+      "nameEn": "El Banafseg",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1063,
+      "cityId": 17,
+      "slug": "el-choueifat",
+      "nameAr": "الشويفات",
+      "nameEn": "El Choueifat",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1064,
+      "cityId": 17,
+      "slug": "south-investors",
+      "nameAr": "المستثمرين الجنوبية",
+      "nameEn": "South Investors",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1065,
+      "cityId": 17,
+      "slug": "north-investors",
+      "nameAr": "المستثمرين الشمالية",
+      "nameEn": "North Investors",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1066,
+      "cityId": 17,
+      "slug": "el-koronfol",
+      "nameAr": "القرنفل",
+      "nameEn": "El Koronfol",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1067,
+      "cityId": 17,
+      "slug": "west-golf",
+      "nameAr": "غرب الجولف",
+      "nameEn": "West Golf",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1068,
+      "cityId": 17,
+      "slug": "south-academy",
+      "nameAr": "جنوب الأكاديمية",
+      "nameEn": "South Academy",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1069,
+      "cityId": 17,
+      "slug": "north-house",
+      "nameAr": "نورث هاوس",
+      "nameEn": "North House",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1070,
+      "cityId": 17,
+      "slug": "investors-extension",
+      "nameAr": "امتداد المستثمرين",
+      "nameEn": "Investors Extension",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1071,
+      "cityId": 17,
+      "slug": "gardenia-heights",
+      "nameAr": "جاردينيا هايتس",
+      "nameEn": "Gardenia Heights",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1072,
+      "cityId": 17,
+      "slug": "el-diplomasiyin",
+      "nameAr": "حي الدبلوماسيين",
+      "nameEn": "Diplomats District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1073,
+      "cityId": 21,
+      "slug": "degla-maadi",
+      "nameAr": "دجلة المعادي",
+      "nameEn": "Degla Maadi",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1074,
+      "cityId": 21,
+      "slug": "zahraa-el-maadi",
+      "nameAr": "زهراء المعادي",
+      "nameEn": "Zahraa El Maadi",
+      "region": "greater-cairo",
+      "latitude": 29.9614,
+      "longitude": 31.3076,
+      "source": "https://www.wikidata.org/entity/Q30081012",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 1075,
+      "cityId": 21,
+      "slug": "sarayat-el-maadi",
+      "nameAr": "سرايات المعادي",
+      "nameEn": "Sarayat El Maadi",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1076,
+      "cityId": 21,
+      "slug": "new-maadi",
+      "nameAr": "المعادي الجديدة",
+      "nameEn": "New Maadi",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1077,
+      "cityId": 21,
+      "slug": "maadi-corniche",
+      "nameAr": "كورنيش المعادي",
+      "nameEn": "Maadi Corniche",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1078,
+      "cityId": 39,
+      "slug": "nasr-city-first-district",
+      "nameAr": "الحي الأول",
+      "nameEn": "First District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1079,
+      "cityId": 39,
+      "slug": "nasr-city-sixth-district",
+      "nameAr": "الحي السادس",
+      "nameEn": "Sixth District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1080,
+      "cityId": 39,
+      "slug": "nasr-city-seventh-district",
+      "nameAr": "الحي السابع",
+      "nameEn": "Seventh District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1081,
+      "cityId": 39,
+      "slug": "nasr-city-eighth-district",
+      "nameAr": "الحي الثامن",
+      "nameEn": "Eighth District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1082,
+      "cityId": 39,
+      "slug": "nasr-city-tenth-district",
+      "nameAr": "الحي العاشر",
+      "nameEn": "Tenth District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1083,
+      "cityId": 39,
+      "slug": "abbas-el-akkad",
+      "nameAr": "عباس العقاد",
+      "nameEn": "Abbas El Akkad",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1084,
+      "cityId": 39,
+      "slug": "makram-ebeid",
+      "nameAr": "مكرم عبيد",
+      "nameEn": "Makram Ebeid",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1085,
+      "cityId": 39,
+      "slug": "golf-land",
+      "nameAr": "أرض الجولف",
+      "nameEn": "Ard El Golf",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1086,
+      "cityId": 39,
+      "slug": "al-waha",
+      "nameAr": "الواحة",
+      "nameEn": "Al Waha",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1087,
+      "cityId": 40,
+      "slug": "korba",
+      "nameAr": "الكوربة",
+      "nameEn": "Korba",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1088,
+      "cityId": 40,
+      "slug": "roxy",
+      "nameAr": "روكسي",
+      "nameEn": "Roxy",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1089,
+      "cityId": 40,
+      "slug": "almaza",
+      "nameAr": "ألماظة",
+      "nameEn": "Almaza",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1090,
+      "cityId": 40,
+      "slug": "maryland",
+      "nameAr": "الميريلاند",
+      "nameEn": "Maryland",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1091,
+      "cityId": 40,
+      "slug": "heliopolis-square",
+      "nameAr": "ميدان هليوبوليس",
+      "nameEn": "Heliopolis Square",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1092,
+      "cityId": 26,
+      "slug": "sheraton",
+      "nameAr": "شيراتون",
+      "nameEn": "Sheraton",
+      "region": "greater-cairo",
+      "latitude": 30.1033,
+      "longitude": 31.37438,
+      "source": "https://www.wikidata.org/entity/Q6856504",
+      "license": "CC0-1.0",
+      "extraAliases": [
+        "شيراتون المطار",
+        "Sheraton Heliopolis"
+      ],
+      "reclassifiedFromCityId": 52
+    },
+    {
+      "id": 1093,
+      "cityId": 23,
+      "slug": "al-hadaba-al-olya",
+      "nameAr": "الهضبة العليا",
+      "nameEn": "Al Hadaba Al Olya",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1094,
+      "cityId": 23,
+      "slug": "al-hadaba-al-wosta",
+      "nameAr": "الهضبة الوسطى",
+      "nameEn": "Al Hadaba Al Wosta",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1095,
+      "cityId": 23,
+      "slug": "al-hadaba-al-sofla",
+      "nameAr": "الهضبة السفلى",
+      "nameEn": "Al Hadaba Al Sofla",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1096,
+      "cityId": 57,
+      "slug": "r1",
+      "nameAr": "الحي السكني R1",
+      "nameEn": "Residential District R1",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "R1"
+      ]
+    },
+    {
+      "id": 1097,
+      "cityId": 57,
+      "slug": "r2",
+      "nameAr": "الحي السكني R2",
+      "nameEn": "Residential District R2",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "R2"
+      ]
+    },
+    {
+      "id": 1098,
+      "cityId": 57,
+      "slug": "r3",
+      "nameAr": "الحي السكني R3",
+      "nameEn": "Residential District R3",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "R3"
+      ]
+    },
+    {
+      "id": 1099,
+      "cityId": 57,
+      "slug": "r5",
+      "nameAr": "الحي السكني R5",
+      "nameEn": "Residential District R5",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "R5",
+        "جاردن سيتي الجديدة"
+      ]
+    },
+    {
+      "id": 1100,
+      "cityId": 57,
+      "slug": "r7",
+      "nameAr": "الحي السكني R7",
+      "nameEn": "Residential District R7",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "R7"
+      ]
+    },
+    {
+      "id": 1101,
+      "cityId": 57,
+      "slug": "r8",
+      "nameAr": "الحي السكني R8",
+      "nameEn": "Residential District R8",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "R8"
+      ]
+    },
+    {
+      "id": 1102,
+      "cityId": 57,
+      "slug": "mu23",
+      "nameAr": "منطقة MU23",
+      "nameEn": "MU23 Mixed-Use District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "MU23"
+      ]
+    },
+    {
+      "id": 1103,
+      "cityId": 57,
+      "slug": "downtown-new-capital",
+      "nameAr": "داون تاون العاصمة الإدارية",
+      "nameEn": "Downtown New Capital",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1104,
+      "cityId": 57,
+      "slug": "financial-district",
+      "nameAr": "حي المال والأعمال",
+      "nameEn": "Financial & Business District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1105,
+      "cityId": 57,
+      "slug": "diplomatic-quarter",
+      "nameAr": "الحي الدبلوماسي",
+      "nameEn": "Diplomatic Quarter",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1106,
+      "cityId": 14,
+      "slug": "shorouk-1st-district",
+      "nameAr": "الحي الأول الشروق",
+      "nameEn": "Shorouk First District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1107,
+      "cityId": 14,
+      "slug": "shorouk-2nd-district",
+      "nameAr": "الحي الثاني الشروق",
+      "nameEn": "Shorouk Second District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1108,
+      "cityId": 14,
+      "slug": "shorouk-3rd-district",
+      "nameAr": "الحي الثالث الشروق",
+      "nameEn": "Shorouk Third District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1109,
+      "cityId": 14,
+      "slug": "shorouk-panoramic",
+      "nameAr": "بانوراما الشروق",
+      "nameEn": "Panorama Shorouk",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1110,
+      "cityId": 239,
+      "slug": "obour-1st-district",
+      "nameAr": "الحي الأول العبور",
+      "nameEn": "Obour First District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1111,
+      "cityId": 239,
+      "slug": "obour-5th-district",
+      "nameAr": "الحي الخامس العبور",
+      "nameEn": "Obour Fifth District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1112,
+      "cityId": 239,
+      "slug": "obour-9th-district",
+      "nameAr": "الحي التاسع العبور",
+      "nameEn": "Obour Ninth District",
+      "region": "greater-cairo",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1113,
+      "cityId": 59,
+      "slug": "october-1st-district",
+      "nameAr": "الحي الأول أكتوبر",
+      "nameEn": "6th of October 1st District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1114,
+      "cityId": 59,
+      "slug": "october-2nd-district",
+      "nameAr": "الحي الثاني أكتوبر",
+      "nameEn": "6th of October 2nd District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1115,
+      "cityId": 59,
+      "slug": "october-3rd-district",
+      "nameAr": "الحي الثالث أكتوبر",
+      "nameEn": "6th of October 3rd District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1116,
+      "cityId": 59,
+      "slug": "october-4th-district",
+      "nameAr": "الحي الرابع أكتوبر",
+      "nameEn": "6th of October 4th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1117,
+      "cityId": 59,
+      "slug": "october-5th-district",
+      "nameAr": "الحي الخامس أكتوبر",
+      "nameEn": "6th of October 5th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1118,
+      "cityId": 59,
+      "slug": "october-6th-district",
+      "nameAr": "الحي السادس أكتوبر",
+      "nameEn": "6th of October 6th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1119,
+      "cityId": 59,
+      "slug": "october-7th-district",
+      "nameAr": "الحي السابع أكتوبر",
+      "nameEn": "6th of October 7th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1120,
+      "cityId": 59,
+      "slug": "october-8th-district",
+      "nameAr": "الحي الثامن أكتوبر",
+      "nameEn": "6th of October 8th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1121,
+      "cityId": 59,
+      "slug": "october-11th-district",
+      "nameAr": "الحي الحادي عشر أكتوبر",
+      "nameEn": "6th of October 11th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1122,
+      "cityId": 59,
+      "slug": "october-12th-district",
+      "nameAr": "الحي الثاني عشر أكتوبر",
+      "nameEn": "6th of October 12th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1123,
+      "cityId": 59,
+      "slug": "al-motamayez",
+      "nameAr": "الحي المتميز",
+      "nameEn": "Al Motamayez District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1124,
+      "cityId": 59,
+      "slug": "west-somid",
+      "nameAr": "غرب سوميد",
+      "nameEn": "West Somid",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1125,
+      "cityId": 59,
+      "slug": "northern-expansions",
+      "nameAr": "التوسعات الشمالية",
+      "nameEn": "Northern Expansions",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1126,
+      "cityId": 59,
+      "slug": "touristic-zones",
+      "nameAr": "القرى السياحية",
+      "nameEn": "Touristic Zones",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1127,
+      "cityId": 59,
+      "slug": "central-axis",
+      "nameAr": "المحور المركزي",
+      "nameEn": "Central Axis",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1128,
+      "cityId": 60,
+      "slug": "zayed-1st-district",
+      "nameAr": "الحي الأول الشيخ زايد",
+      "nameEn": "Sheikh Zayed 1st District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1129,
+      "cityId": 60,
+      "slug": "zayed-2nd-district",
+      "nameAr": "الحي الثاني الشيخ زايد",
+      "nameEn": "Sheikh Zayed 2nd District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1130,
+      "cityId": 60,
+      "slug": "zayed-3rd-district",
+      "nameAr": "الحي الثالث الشيخ زايد",
+      "nameEn": "Sheikh Zayed 3rd District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1131,
+      "cityId": 60,
+      "slug": "zayed-4th-district",
+      "nameAr": "الحي الرابع الشيخ زايد",
+      "nameEn": "Sheikh Zayed 4th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1132,
+      "cityId": 60,
+      "slug": "zayed-7th-district",
+      "nameAr": "الحي السابع الشيخ زايد",
+      "nameEn": "Sheikh Zayed 7th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1133,
+      "cityId": 60,
+      "slug": "zayed-8th-district",
+      "nameAr": "الحي الثامن الشيخ زايد",
+      "nameEn": "Sheikh Zayed 8th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1134,
+      "cityId": 60,
+      "slug": "zayed-9th-district",
+      "nameAr": "الحي التاسع الشيخ زايد",
+      "nameEn": "Sheikh Zayed 9th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1135,
+      "cityId": 60,
+      "slug": "zayed-10th-district",
+      "nameAr": "الحي العاشر الشيخ زايد",
+      "nameEn": "Sheikh Zayed 10th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1136,
+      "cityId": 60,
+      "slug": "zayed-11th-district",
+      "nameAr": "الحي الحادي عشر الشيخ زايد",
+      "nameEn": "Sheikh Zayed 11th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1137,
+      "cityId": 60,
+      "slug": "zayed-12th-district",
+      "nameAr": "الحي الثاني عشر الشيخ زايد",
+      "nameEn": "Sheikh Zayed 12th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1138,
+      "cityId": 60,
+      "slug": "zayed-13th-district",
+      "nameAr": "الحي الثالث عشر الشيخ زايد",
+      "nameEn": "Sheikh Zayed 13th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1139,
+      "cityId": 60,
+      "slug": "zayed-16th-district",
+      "nameAr": "الحي السادس عشر الشيخ زايد",
+      "nameEn": "Sheikh Zayed 16th District",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1140,
+      "cityId": 60,
+      "slug": "al-thawra-al-khadra",
+      "nameAr": "الثورة الخضراء",
+      "nameEn": "Al Thawra Al Khadra",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1141,
+      "cityId": 1007,
+      "slug": "green-belt-zayed",
+      "nameAr": "الحزام الأخضر",
+      "nameEn": "Green Belt New Zayed",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1142,
+      "cityId": 75,
+      "slug": "hadayek-el-ahram",
+      "nameAr": "حدائق الأهرام",
+      "nameEn": "Hadayek El Ahram",
+      "region": "giza-october-zayed",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "extraAliases": [
+        "Hadayek Alahram",
+        "هضبة الأهرام"
+      ],
+      "reclassifiedFromCityId": 87
+    },
+    {
+      "id": 1143,
+      "cityId": 84,
+      "slug": "lebanon-square",
+      "nameAr": "ميدان لبنان",
+      "nameEn": "Lebanon Square",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1144,
+      "cityId": 84,
+      "slug": "sphinx-square",
+      "nameAr": "ميدان سفنكس",
+      "nameEn": "Sphinx Square",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1145,
+      "cityId": 84,
+      "slug": "gameat-el-dowal",
+      "nameAr": "جامعة الدول العربية",
+      "nameEn": "Gameat El Dowal",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1146,
+      "cityId": 73,
+      "slug": "mesaha-square",
+      "nameAr": "ميدان المساحة",
+      "nameEn": "Mesaha Square",
+      "region": "giza-october-zayed",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1147,
+      "cityId": 350,
+      "slug": "marina-el-alamein",
+      "nameAr": "مارينا العلمين",
+      "nameEn": "Marina El Alamein",
+      "region": "north-coast",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "مارينا",
+        "Marina"
+      ]
+    },
+    {
+      "id": 1148,
+      "cityId": 1009,
+      "slug": "latin-quarter-alamein",
+      "nameAr": "الحي اللاتيني العلمين الجديدة",
+      "nameEn": "Latin Quarter New Alamein",
+      "region": "north-coast",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1149,
+      "cityId": 1009,
+      "slug": "alamein-towers-district",
+      "nameAr": "منطقة أبراج العلمين",
+      "nameEn": "New Alamein Towers Area",
+      "region": "north-coast",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1150,
+      "cityId": 1009,
+      "slug": "heritage-city-alamein",
+      "nameAr": "المدينة التراثية العلمين",
+      "nameEn": "Heritage City New Alamein",
+      "region": "north-coast",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1151,
+      "cityId": 1002,
+      "slug": "ghazala-bay-area",
+      "nameAr": "خليج غزالة",
+      "nameEn": "Ghazala Bay Area",
+      "region": "north-coast",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1152,
+      "cityId": 1010,
+      "slug": "fouka-area",
+      "nameAr": "فوكة",
+      "nameEn": "Fouka",
+      "region": "north-coast",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1153,
+      "cityId": 351,
+      "slug": "dabaa-coastal-strip",
+      "nameAr": "ساحل الضبعة",
+      "nameEn": "El Dabaa Coast",
+      "region": "north-coast",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1154,
+      "cityId": 349,
+      "slug": "el-hamam-sahel",
+      "nameAr": "ساحل الحمام",
+      "nameEn": "El Hamam Coast",
+      "region": "north-coast",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1155,
+      "cityId": 252,
+      "slug": "el-galala",
+      "nameAr": "الجلالة",
+      "nameEn": "El Galala",
+      "region": "ain-sokhna",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "مدينة الجلالة",
+        "Galala City"
+      ]
+    },
+    {
+      "id": 1156,
+      "cityId": 252,
+      "slug": "zaafarana-road",
+      "nameAr": "طريق الزعفرانة",
+      "nameEn": "Zaafarana Road",
+      "region": "ain-sokhna",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1157,
+      "cityId": 252,
+      "slug": "suez-sokhna-road",
+      "nameAr": "طريق السويس السخنة",
+      "nameEn": "Suez-Sokhna Road",
+      "region": "ain-sokhna",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1158,
+      "cityId": 252,
+      "slug": "sokhna-port-area",
+      "nameAr": "منطقة ميناء السخنة",
+      "nameEn": "Sokhna Port Area",
+      "region": "ain-sokhna",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1159,
+      "cityId": 252,
+      "slug": "galala-plateau",
+      "nameAr": "هضبة الجلالة",
+      "nameEn": "Galala Plateau",
+      "region": "ain-sokhna",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1160,
+      "cityId": 156,
+      "slug": "el-dahar",
+      "nameAr": "الدهار",
+      "nameEn": "El Dahar",
+      "region": "hurghada",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "extraAliases": [
+        "Aldahar"
+      ],
+      "reclassifiedFromCityId": 163
+    },
+    {
+      "id": 1161,
+      "cityId": 156,
+      "slug": "el-gouna",
+      "nameAr": "الجونة",
+      "nameEn": "El Gouna",
+      "region": "hurghada",
+      "latitude": 27.385,
+      "longitude": 33.67917,
+      "source": "https://www.wikidata.org/entity/Q286510",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 1162,
+      "cityId": 156,
+      "slug": "el-mamsha",
+      "nameAr": "الممشى السياحي",
+      "nameEn": "El Mamsha",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1163,
+      "cityId": 156,
+      "slug": "el-kawther",
+      "nameAr": "الكوثر الغردقة",
+      "nameEn": "El Kawther",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1164,
+      "cityId": 156,
+      "slug": "el-hadaba",
+      "nameAr": "الهضبة",
+      "nameEn": "El Hadaba",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1165,
+      "cityId": 156,
+      "slug": "sakala",
+      "nameAr": "السقالة",
+      "nameEn": "Sakala",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1166,
+      "cityId": 156,
+      "slug": "al-ahyaa",
+      "nameAr": "الأحياء",
+      "nameEn": "Al Ahyaa",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1167,
+      "cityId": 156,
+      "slug": "intercontinental-hurghada",
+      "nameAr": "إنتركونتيننتال",
+      "nameEn": "Intercontinental",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1168,
+      "cityId": 156,
+      "slug": "magawish",
+      "nameAr": "مجاويش",
+      "nameEn": "Magawish",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1169,
+      "cityId": 156,
+      "slug": "mubarak-2",
+      "nameAr": "مبارك 2",
+      "nameEn": "Mubarak 2",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1170,
+      "cityId": 156,
+      "slug": "mubarak-5",
+      "nameAr": "مبارك 5",
+      "nameEn": "Mubarak 5",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1171,
+      "cityId": 156,
+      "slug": "mubarak-6",
+      "nameAr": "مبارك 6",
+      "nameEn": "Mubarak 6",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1172,
+      "cityId": 156,
+      "slug": "mubarak-7",
+      "nameAr": "مبارك 7",
+      "nameEn": "Mubarak 7",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1173,
+      "cityId": 156,
+      "slug": "arabia-hurghada",
+      "nameAr": "عربية",
+      "nameEn": "Arabia",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1174,
+      "cityId": 156,
+      "slug": "sherry-street",
+      "nameAr": "شارع شيري",
+      "nameEn": "Sherry Street",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1175,
+      "cityId": 181,
+      "slug": "hadqa",
+      "nameAr": "الحادقة",
+      "nameEn": "Hadqa",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 188
+    },
+    {
+      "id": 1176,
+      "cityId": 181,
+      "slug": "algamaa",
+      "nameAr": "الجامعة",
+      "nameEn": "Algamaa",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 190
+    },
+    {
+      "id": 1177,
+      "cityId": 181,
+      "slug": "sayala",
+      "nameAr": "السيالة",
+      "nameEn": "Sayala",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 191
+    },
+    {
+      "id": 1178,
+      "cityId": 200,
+      "slug": "sheikh-zayed",
+      "nameAr": "الشيخ زايد",
+      "nameEn": "Sheikh Zayed",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 208
+    },
+    {
+      "id": 1179,
+      "cityId": 219,
+      "slug": "ard-sultan",
+      "nameAr": "ارض سلطان",
+      "nameEn": "Ard Sultan",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 230
+    },
+    {
+      "id": 1180,
+      "cityId": 233,
+      "slug": "mostorod",
+      "nameAr": "مسطرد",
+      "nameEn": "Mostorod",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 242
+    },
+    {
+      "id": 1181,
+      "cityId": 249,
+      "slug": "alganayen",
+      "nameAr": "الجناين",
+      "nameEn": "Alganayen",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 250
+    },
+    {
+      "id": 1182,
+      "cityId": 249,
+      "slug": "ataqah",
+      "nameAr": "عتاقة",
+      "nameEn": "Ataqah",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 251
+    },
+    {
+      "id": 1183,
+      "cityId": 249,
+      "slug": "faysal",
+      "nameAr": "فيصل",
+      "nameEn": "Faysal",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 253
+    },
+    {
+      "id": 1184,
+      "cityId": 277,
+      "slug": "alabbaseri",
+      "nameAr": "الاباصيرى",
+      "nameEn": "Alabbaseri",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 285
+    },
+    {
+      "id": 1185,
+      "cityId": 277,
+      "slug": "mokbel",
+      "nameAr": "مقبل",
+      "nameEn": "Mokbel",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 286
+    },
+    {
+      "id": 1186,
+      "cityId": 287,
+      "slug": "alarab",
+      "nameAr": "العرب",
+      "nameEn": "Alarab",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 289
+    },
+    {
+      "id": 1187,
+      "cityId": 287,
+      "slug": "zohour",
+      "nameAr": "حى الزهور",
+      "nameEn": "Zohour",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 290
+    },
+    {
+      "id": 1188,
+      "cityId": 287,
+      "slug": "alsharq",
+      "nameAr": "حى الشرق",
+      "nameEn": "Alsharq",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 291
+    },
+    {
+      "id": 1189,
+      "cityId": 287,
+      "slug": "aldawahi",
+      "nameAr": "حى الضواحى",
+      "nameEn": "Aldawahi",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 292
+    },
+    {
+      "id": 1190,
+      "cityId": 287,
+      "slug": "almanakh",
+      "nameAr": "حى المناخ",
+      "nameEn": "Almanakh",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 293
+    },
+    {
+      "id": 1191,
+      "cityId": 287,
+      "slug": "mubarak",
+      "nameAr": "حى مبارك",
+      "nameEn": "Mubarak",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 294
+    },
+    {
+      "id": 1192,
+      "cityId": 334,
+      "slug": "kafr-el-sheikh-downtown",
+      "nameAr": "وسط البلد كفر الشيخ",
+      "nameEn": "Kafr El Sheikh Downtown",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 335
+    },
+    {
+      "id": 1193,
+      "cityId": 340,
+      "slug": "masief-baltim",
+      "nameAr": "مصيف بلطيم",
+      "nameEn": "Masief Baltim",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 341
+    },
+    {
+      "id": 1194,
+      "cityId": 385,
+      "slug": "alkawthar",
+      "nameAr": "الكوثر",
+      "nameEn": "Alkawthar",
+      "region": "other-governorates-reclassified",
+      "source": "https://github.com/Tech-Labs/egypt-governorates-and-cities-db/tree/b1afbfb5565d2e419dd8b48f1fb05e41aa1a7788",
+      "license": "MIT",
+      "reclassifiedFromCityId": 396
+    }
+  ],
+  "curatedCompounds": [
+    {
+      "id": 1001,
+      "cityId": 17,
+      "slug": "cairo-festival-city",
+      "nameAr": "كايرو فستيفال سيتي",
+      "nameEn": "Cairo Festival City",
+      "developer": "Al-Futtaim",
+      "region": "greater-cairo",
+      "source": "https://www.cairofestivalcity.com/about-us/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "CFC"
+      ]
+    },
+    {
+      "id": 1002,
+      "cityId": 59,
+      "slug": "icity-october",
+      "nameAr": "آي سيتي أكتوبر",
+      "nameEn": "iCity October",
+      "developer": "Mountain View",
+      "region": "giza-october-zayed",
+      "source": "https://www.mountainviewegypt.com/projects/icity-october",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1003,
+      "cityId": 60,
+      "slug": "beverly-hills",
+      "nameAr": "بيفرلي هيلز",
+      "nameEn": "Beverly Hills",
+      "developer": "SODIC",
+      "region": "giza-october-zayed",
+      "source": "https://cms.sodic.com/uploads/Separate_financial_statements_as_of_30_09_2014_123466323b.pdf#page=33",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1004,
+      "cityId": 1001,
+      "districtId": 1003,
+      "slug": "san-stefano-grand-plaza",
+      "nameAr": "سان ستيفانو جراند بلازا",
+      "nameEn": "San Stefano Grand Plaza",
+      "region": "alexandria",
+      "source": "https://itda.gov.eg/TMD/943/newapp%204.pdf#page=128",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1005,
+      "cityId": 1002,
+      "slug": "marassi",
+      "nameAr": "مراسي",
+      "nameEn": "Marassi",
+      "developer": "Emaar Misr",
+      "region": "north-coast",
+      "source": "https://www.emaarmisr.com/our-communities/marassi-north-coast/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1006,
+      "cityId": 252,
+      "slug": "porto-sokhna",
+      "nameAr": "بورتو السخنة",
+      "nameEn": "Porto Sokhna",
+      "developer": "Amer Group",
+      "region": "ain-sokhna",
+      "source": "https://amer-group.com/index.php/our-projects/porto-sokhna/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1007,
+      "cityId": 156,
+      "slug": "sahl-hasheesh",
+      "nameAr": "سهل حشيش",
+      "nameEn": "Sahl Hasheesh",
+      "developer": "Egyptian Resorts Company",
+      "region": "hurghada",
+      "latitude": 27.0492,
+      "longitude": 33.88916,
+      "source": "https://www.wikidata.org/entity/Q4409519",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 1008,
+      "cityId": 17,
+      "slug": "al-rehab",
+      "nameAr": "الرحاب",
+      "nameEn": "Al Rehab",
+      "region": "greater-cairo",
+      "developer": "Talaat Moustafa Group",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "Rehab",
+        "مدينة الرحاب"
+      ],
+      "reclassifiedFromCityId": 48
+    },
+    {
+      "id": 1009,
+      "cityId": 17,
+      "slug": "madinaty",
+      "nameAr": "مدينتي",
+      "nameEn": "Madinaty",
+      "region": "greater-cairo",
+      "developer": "Talaat Moustafa Group",
+      "latitude": 30.0917,
+      "longitude": 31.6306,
+      "source": "https://www.wikidata.org/entity/Q6727794",
+      "license": "CC0-1.0",
+      "extraAliases": [
+        "Madinty"
+      ],
+      "reclassifiedFromCityId": 50
+    },
+    {
+      "id": 1010,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "mivida",
+      "nameAr": "ميفيدا",
+      "nameEn": "Mivida",
+      "region": "greater-cairo",
+      "developer": "Emaar Misr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1011,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "hyde-park-new-cairo",
+      "nameAr": "هايد بارك التجمع الخامس",
+      "nameEn": "Hyde Park New Cairo",
+      "region": "greater-cairo",
+      "developer": "Hyde Park Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1012,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "mountain-view-icity-new-cairo",
+      "nameAr": "ماونتن فيو آي سيتي التجمع",
+      "nameEn": "Mountain View iCity New Cairo",
+      "region": "greater-cairo",
+      "developer": "Mountain View",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1013,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "mountain-view-hyde-park",
+      "nameAr": "ماونتن فيو هايد بارك",
+      "nameEn": "Mountain View Hyde Park",
+      "region": "greater-cairo",
+      "developer": "Mountain View",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1014,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "villette",
+      "nameAr": "فيليت",
+      "nameEn": "Villette",
+      "region": "greater-cairo",
+      "developer": "SODIC",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1015,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "eastown",
+      "nameAr": "إيست تاون",
+      "nameEn": "Eastown",
+      "region": "greater-cairo",
+      "developer": "SODIC",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1016,
+      "cityId": 17,
+      "slug": "palm-hills-new-cairo",
+      "nameAr": "بالم هيلز القاهرة الجديدة",
+      "nameEn": "Palm Hills New Cairo",
+      "region": "greater-cairo",
+      "developer": "Palm Hills Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1017,
+      "cityId": 17,
+      "slug": "taj-city",
+      "nameAr": "تاج سيتي",
+      "nameEn": "Taj City",
+      "region": "greater-cairo",
+      "developer": "Madinet Masr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1018,
+      "cityId": 17,
+      "slug": "sarai",
+      "nameAr": "سراي",
+      "nameEn": "Sarai",
+      "region": "greater-cairo",
+      "developer": "Madinet Masr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1019,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "fifth-square",
+      "nameAr": "فيفث سكوير",
+      "nameEn": "Fifth Square",
+      "region": "greater-cairo",
+      "developer": "Al Marasem",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1020,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "azzar",
+      "nameAr": "أزار",
+      "nameEn": "Azzar",
+      "region": "greater-cairo",
+      "developer": "Reedy Group",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1021,
+      "cityId": 17,
+      "slug": "swan-lake-residence",
+      "nameAr": "سوان ليك ريزيدنس",
+      "nameEn": "Swan Lake Residence",
+      "region": "greater-cairo",
+      "developer": "Hassan Allam Properties",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1022,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "lake-view",
+      "nameAr": "ليك فيو",
+      "nameEn": "Lake View",
+      "region": "greater-cairo",
+      "developer": "El Hazek",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1023,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "lake-view-residence",
+      "nameAr": "ليك فيو ريزيدنس",
+      "nameEn": "Lake View Residence",
+      "region": "greater-cairo",
+      "developer": "El Hazek",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1024,
+      "cityId": 17,
+      "slug": "katameya-heights",
+      "nameAr": "قطامية هايتس",
+      "nameEn": "Katameya Heights",
+      "region": "greater-cairo",
+      "developer": "Starlight Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1025,
+      "cityId": 17,
+      "slug": "katameya-dunes",
+      "nameAr": "قطامية ديونز",
+      "nameEn": "Katameya Dunes",
+      "region": "greater-cairo",
+      "developer": "New Cairo Real Estate",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1026,
+      "cityId": 17,
+      "slug": "katameya-gardens",
+      "nameAr": "قطامية جاردنز",
+      "nameEn": "Katameya Gardens",
+      "region": "greater-cairo",
+      "developer": "North Africa Real Estate",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1027,
+      "cityId": 17,
+      "slug": "katameya-creeks",
+      "nameAr": "قطامية كريكس",
+      "nameEn": "Katameya Creeks",
+      "region": "greater-cairo",
+      "developer": "Starlight Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1028,
+      "cityId": 17,
+      "slug": "stone-residence",
+      "nameAr": "ستون ريزيدنس",
+      "nameEn": "Stone Residence",
+      "region": "greater-cairo",
+      "developer": "PRE Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1029,
+      "cityId": 17,
+      "slug": "stone-park",
+      "nameAr": "ستون بارك",
+      "nameEn": "Stone Park",
+      "region": "greater-cairo",
+      "developer": "PRE Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1030,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "galleria-moon-valley",
+      "nameAr": "جاليريا مون فالي",
+      "nameEn": "Galleria Moon Valley",
+      "region": "greater-cairo",
+      "developer": "Arabia Holding",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1031,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "azad",
+      "nameAr": "أزاد",
+      "nameEn": "Azad",
+      "region": "greater-cairo",
+      "developer": "Tameer",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1032,
+      "cityId": 17,
+      "slug": "district-5",
+      "nameAr": "ديستريكت 5",
+      "nameEn": "District 5",
+      "region": "greater-cairo",
+      "developer": "Marakez",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1033,
+      "cityId": 17,
+      "slug": "zed-east",
+      "nameAr": "زيد إيست",
+      "nameEn": "ZED East",
+      "region": "greater-cairo",
+      "developer": "Ora Developers",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1034,
+      "cityId": 17,
+      "slug": "el-patio-oro",
+      "nameAr": "الباتيو أورو",
+      "nameEn": "El Patio Oro",
+      "region": "greater-cairo",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1035,
+      "cityId": 17,
+      "slug": "el-patio-7",
+      "nameAr": "الباتيو 7",
+      "nameEn": "El Patio 7",
+      "region": "greater-cairo",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1036,
+      "cityId": 17,
+      "slug": "trio-gardens",
+      "nameAr": "تريو جاردنز",
+      "nameEn": "Trio Gardens",
+      "region": "greater-cairo",
+      "developer": "M2 Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1037,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "layan",
+      "nameAr": "ليان",
+      "nameEn": "Layan",
+      "region": "greater-cairo",
+      "developer": "LMD",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1038,
+      "cityId": 17,
+      "slug": "dyar",
+      "nameAr": "ديار",
+      "nameEn": "Dyar",
+      "region": "greater-cairo",
+      "developer": "Arco",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1039,
+      "cityId": 17,
+      "districtId": 1001,
+      "slug": "rock-vera",
+      "nameAr": "روك فيرا",
+      "nameEn": "Rock Vera",
+      "region": "greater-cairo",
+      "developer": "Al Batal Group",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1040,
+      "cityId": 17,
+      "slug": "creek-town",
+      "nameAr": "كريك تاون",
+      "nameEn": "Creek Town",
+      "region": "greater-cairo",
+      "developer": "Il Cazar",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1041,
+      "cityId": 17,
+      "slug": "eastshire",
+      "nameAr": "إيست شاير",
+      "nameEn": "Eastshire",
+      "region": "greater-cairo",
+      "developer": "Alqamzi",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1042,
+      "cityId": 17,
+      "slug": "ivoire-east",
+      "nameAr": "إيفوار إيست",
+      "nameEn": "Ivoire East",
+      "region": "greater-cairo",
+      "developer": "PRE Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1043,
+      "cityId": 17,
+      "slug": "the-crest",
+      "nameAr": "ذا كريست",
+      "nameEn": "The Crest",
+      "region": "greater-cairo",
+      "developer": "Il Cazar",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1044,
+      "cityId": 17,
+      "slug": "saada",
+      "nameAr": "سعادة",
+      "nameEn": "Saada",
+      "region": "greater-cairo",
+      "developer": "Horizon Egypt",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1045,
+      "cityId": 17,
+      "slug": "telal-east",
+      "nameAr": "تلال إيست",
+      "nameEn": "Telal East",
+      "region": "greater-cairo",
+      "developer": "Roya Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1046,
+      "cityId": 17,
+      "slug": "acasa-mia",
+      "nameAr": "أكاسا ميا",
+      "nameEn": "Acasa Mia",
+      "region": "greater-cairo",
+      "developer": "Dar Al Alamia",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1047,
+      "cityId": 17,
+      "slug": "solay",
+      "nameAr": "سولاي",
+      "nameEn": "Solay",
+      "region": "greater-cairo",
+      "developer": "Living Yards",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1048,
+      "cityId": 1004,
+      "slug": "bloomfields",
+      "nameAr": "بلومفيلدز",
+      "nameEn": "Bloomfields",
+      "region": "greater-cairo",
+      "developer": "Tatweer Misr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1049,
+      "cityId": 1004,
+      "slug": "haptown",
+      "nameAr": "هاب تاون",
+      "nameEn": "Haptown",
+      "region": "greater-cairo",
+      "developer": "Hassan Allam Properties",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1050,
+      "cityId": 1004,
+      "slug": "il-bosco-city",
+      "nameAr": "البوسكو سيتي",
+      "nameEn": "Il Bosco City",
+      "region": "greater-cairo",
+      "developer": "Misr Italia Properties",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1051,
+      "cityId": 1004,
+      "slug": "the-city-of-odyssia",
+      "nameAr": "أوديسيا",
+      "nameEn": "The City of Odyssia",
+      "region": "greater-cairo",
+      "developer": "Al Ahly Sabbour",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1052,
+      "cityId": 1004,
+      "slug": "neopolis",
+      "nameAr": "نيوبوليس",
+      "nameEn": "Neopolis",
+      "region": "greater-cairo",
+      "developer": "Wadi Degla Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1053,
+      "cityId": 1004,
+      "slug": "aliva",
+      "nameAr": "أليفا",
+      "nameEn": "Aliva",
+      "region": "greater-cairo",
+      "developer": "Mountain View",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1054,
+      "cityId": 1004,
+      "slug": "green-square",
+      "nameAr": "جرين سكوير",
+      "nameEn": "Green Square",
+      "region": "greater-cairo",
+      "developer": "Al Ahly Sabbour",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1055,
+      "cityId": 1004,
+      "slug": "l-avenir",
+      "nameAr": "لافينير",
+      "nameEn": "L Avenir",
+      "region": "greater-cairo",
+      "developer": "Al Ahly Sabbour",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1056,
+      "cityId": 1004,
+      "slug": "aria",
+      "nameAr": "أريا",
+      "nameEn": "Aria",
+      "region": "greater-cairo",
+      "developer": "Al Ahly Sabbour",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1057,
+      "cityId": 1004,
+      "slug": "the-butterfly",
+      "nameAr": "ذا باترفلاي",
+      "nameEn": "The Butterfly",
+      "region": "greater-cairo",
+      "developer": "Madinet Masr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1058,
+      "cityId": 1004,
+      "slug": "monark",
+      "nameAr": "مونارك",
+      "nameEn": "Monark",
+      "region": "greater-cairo",
+      "developer": "Royal Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1059,
+      "cityId": 1004,
+      "slug": "rare",
+      "nameAr": "رير",
+      "nameEn": "Rare",
+      "region": "greater-cairo",
+      "developer": "Al Ahly Sabbour",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1060,
+      "cityId": 57,
+      "slug": "il-bosco-new-capital",
+      "nameAr": "البوسكو العاصمة الإدارية",
+      "nameEn": "Il Bosco New Capital",
+      "region": "greater-cairo",
+      "developer": "Misr Italia Properties",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1061,
+      "cityId": 57,
+      "slug": "celia",
+      "nameAr": "سيليا",
+      "nameEn": "Celia",
+      "region": "greater-cairo",
+      "developer": "Talaat Moustafa Group",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1062,
+      "cityId": 57,
+      "slug": "midtown-sky",
+      "nameAr": "ميدتاون سكاي",
+      "nameEn": "Midtown Sky",
+      "region": "greater-cairo",
+      "developer": "Better Home",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1063,
+      "cityId": 57,
+      "slug": "midtown-condo",
+      "nameAr": "ميدتاون كوندو",
+      "nameEn": "Midtown Condo",
+      "region": "greater-cairo",
+      "developer": "Better Home",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1064,
+      "cityId": 57,
+      "slug": "midtown-solo",
+      "nameAr": "ميدتاون سولو",
+      "nameEn": "Midtown Solo",
+      "region": "greater-cairo",
+      "developer": "Better Home",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1065,
+      "cityId": 57,
+      "slug": "la-vista-city-capital",
+      "nameAr": "لافيستا سيتي العاصمة",
+      "nameEn": "La Vista City New Capital",
+      "region": "greater-cairo",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1066,
+      "cityId": 57,
+      "slug": "al-maqsad",
+      "nameAr": "المقصد",
+      "nameEn": "Al Maqsad",
+      "region": "greater-cairo",
+      "developer": "City Edge Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1067,
+      "cityId": 57,
+      "slug": "vinci",
+      "nameAr": "فينشي",
+      "nameEn": "Vinci",
+      "region": "greater-cairo",
+      "developer": "Misr Italia Properties",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1068,
+      "cityId": 57,
+      "slug": "scenario",
+      "nameAr": "سيناريو",
+      "nameEn": "Scenario",
+      "region": "greater-cairo",
+      "developer": "Akam Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1069,
+      "cityId": 57,
+      "slug": "anakaji",
+      "nameAr": "أنا كاجي",
+      "nameEn": "Anakaji",
+      "region": "greater-cairo",
+      "developer": "Aqar Masr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1070,
+      "cityId": 57,
+      "slug": "castle-landmark",
+      "nameAr": "كاسل لاند مارك",
+      "nameEn": "Castle Landmark",
+      "region": "greater-cairo",
+      "developer": "Cred Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1071,
+      "cityId": 57,
+      "slug": "oia",
+      "nameAr": "أويا",
+      "nameEn": "Oia",
+      "region": "greater-cairo",
+      "developer": "Edge Holding",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1072,
+      "cityId": 57,
+      "slug": "serrano",
+      "nameAr": "سيرانو",
+      "nameEn": "Serrano",
+      "region": "greater-cairo",
+      "developer": "New Plan",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1073,
+      "cityId": 57,
+      "slug": "de-joya",
+      "nameAr": "دي جويا",
+      "nameEn": "De Joya",
+      "region": "greater-cairo",
+      "developer": "Taj Misr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1074,
+      "cityId": 57,
+      "slug": "atika",
+      "nameAr": "أتيكا",
+      "nameEn": "Atika",
+      "region": "greater-cairo",
+      "developer": "New Plan",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1075,
+      "cityId": 57,
+      "slug": "armonia",
+      "nameAr": "أرمونيا",
+      "nameEn": "Armonia",
+      "region": "greater-cairo",
+      "developer": "The Land Developers",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1076,
+      "cityId": 57,
+      "slug": "bleu-vert",
+      "nameAr": "بلو فيرت",
+      "nameEn": "Bleu Vert",
+      "region": "greater-cairo",
+      "developer": "Saudi Egyptian Developers",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1077,
+      "cityId": 57,
+      "slug": "rivan",
+      "nameAr": "ريفان",
+      "nameEn": "Rivan",
+      "region": "greater-cairo",
+      "developer": "Al Tameer Arabian",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1078,
+      "cityId": 14,
+      "slug": "el-burouj",
+      "nameAr": "البروج",
+      "nameEn": "El Burouj",
+      "region": "greater-cairo",
+      "developer": "Capital Group Properties",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1079,
+      "cityId": 14,
+      "slug": "sodic-east",
+      "nameAr": "سوديك إيست",
+      "nameEn": "Sodic East",
+      "region": "greater-cairo",
+      "developer": "SODIC",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1080,
+      "cityId": 14,
+      "slug": "el-patio-casa",
+      "nameAr": "الباتيو كاسا",
+      "nameEn": "El Patio Casa",
+      "region": "greater-cairo",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1081,
+      "cityId": 14,
+      "slug": "el-patio-prime",
+      "nameAr": "الباتيو برايم",
+      "nameEn": "El Patio Prime",
+      "region": "greater-cairo",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1082,
+      "cityId": 14,
+      "slug": "el-patio-5-east",
+      "nameAr": "الباتيو 5 إيست",
+      "nameEn": "El Patio 5 East",
+      "region": "greater-cairo",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1083,
+      "cityId": 14,
+      "slug": "granda-shorouk",
+      "nameAr": "جراندا الشروق",
+      "nameEn": "Granda Shorouk",
+      "region": "greater-cairo",
+      "developer": "EgyGab",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1084,
+      "cityId": 14,
+      "slug": "cleopatra-palace",
+      "nameAr": "كليوباترا بالاس",
+      "nameEn": "Cleopatra Palace",
+      "region": "greater-cairo",
+      "developer": "Cleopatra Real Estate",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1085,
+      "cityId": 23,
+      "slug": "uptown-cairo",
+      "nameAr": "أب تاون كايرو",
+      "nameEn": "Uptown Cairo",
+      "region": "greater-cairo",
+      "developer": "Emaar Misr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1086,
+      "cityId": 239,
+      "slug": "golf-city",
+      "nameAr": "جولف سيتي",
+      "nameEn": "Golf City",
+      "region": "greater-cairo",
+      "developer": "Golf City",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1087,
+      "cityId": 239,
+      "slug": "high-city-obour",
+      "nameAr": "هاي سيتي العبور",
+      "nameEn": "High City Obour",
+      "region": "greater-cairo",
+      "developer": "Safwa Urban Development",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1088,
+      "cityId": 59,
+      "slug": "smart-village",
+      "nameAr": "القرية الذكية",
+      "nameEn": "Smart Village",
+      "region": "giza-october-zayed",
+      "developer": "Smart Villages Company",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "reclassifiedFromCityId": 91
+    },
+    {
+      "id": 1089,
+      "cityId": 59,
+      "slug": "palm-hills-october",
+      "nameAr": "بالم هيلز أكتوبر",
+      "nameEn": "Palm Hills October",
+      "region": "giza-october-zayed",
+      "developer": "Palm Hills Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1090,
+      "cityId": 59,
+      "slug": "palm-parks",
+      "nameAr": "بالم باركس",
+      "nameEn": "Palm Parks",
+      "region": "giza-october-zayed",
+      "developer": "Palm Hills Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1091,
+      "cityId": 59,
+      "slug": "bamboo",
+      "nameAr": "بامبو",
+      "nameEn": "Bamboo",
+      "region": "giza-october-zayed",
+      "developer": "Palm Hills Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1092,
+      "cityId": 59,
+      "slug": "the-crown",
+      "nameAr": "ذا كراون",
+      "nameEn": "The Crown",
+      "region": "giza-october-zayed",
+      "developer": "Palm Hills Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1093,
+      "cityId": 1008,
+      "slug": "badya",
+      "nameAr": "بادية",
+      "nameEn": "Badya",
+      "region": "giza-october-zayed",
+      "developer": "Palm Hills Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1094,
+      "cityId": 59,
+      "slug": "o-west",
+      "nameAr": "أو ويست",
+      "nameEn": "O West",
+      "region": "giza-october-zayed",
+      "developer": "Orascom Development",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1095,
+      "cityId": 59,
+      "slug": "dreamland",
+      "nameAr": "دريم لاند",
+      "nameEn": "Dreamland",
+      "region": "giza-october-zayed",
+      "developer": "Bahgat Group",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1096,
+      "cityId": 89,
+      "slug": "sun-capital",
+      "nameAr": "صن كابيتال",
+      "nameEn": "Sun Capital",
+      "region": "giza-october-zayed",
+      "developer": "Arabia Holding",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1097,
+      "cityId": 59,
+      "slug": "pyramids-heights",
+      "nameAr": "بيراميدز هايتس",
+      "nameEn": "Pyramids Heights",
+      "region": "giza-october-zayed",
+      "developer": "Samcrete",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1098,
+      "cityId": 59,
+      "slug": "swan-lake-west",
+      "nameAr": "سوان ليك ويست",
+      "nameEn": "Swan Lake West",
+      "region": "giza-october-zayed",
+      "developer": "Hassan Allam Properties",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1099,
+      "cityId": 89,
+      "slug": "ashgar-city",
+      "nameAr": "أشجار سيتي",
+      "nameEn": "Ashgar City",
+      "region": "giza-october-zayed",
+      "developer": "IGI Real Estate",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1100,
+      "cityId": 59,
+      "slug": "keeva",
+      "nameAr": "كيفا",
+      "nameEn": "Keeva",
+      "region": "giza-october-zayed",
+      "developer": "Al Ahly Sabbour",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1101,
+      "cityId": 59,
+      "slug": "green-5",
+      "nameAr": "جرين 5",
+      "nameEn": "Green 5",
+      "region": "giza-october-zayed",
+      "developer": "Mabany Edris",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1102,
+      "cityId": 59,
+      "slug": "green-6",
+      "nameAr": "جرين 6",
+      "nameEn": "Green 6",
+      "region": "giza-october-zayed",
+      "developer": "Mabany Edris",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1103,
+      "cityId": 89,
+      "slug": "rock-eden",
+      "nameAr": "روك إيدن",
+      "nameEn": "Rock Eden",
+      "region": "giza-october-zayed",
+      "developer": "Al Batal Group",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1104,
+      "cityId": 89,
+      "slug": "beta-greens-october",
+      "nameAr": "بيتا جرينز أكتوبر",
+      "nameEn": "Beta Greens October",
+      "region": "giza-october-zayed",
+      "developer": "Beta Egypt",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1105,
+      "cityId": 89,
+      "slug": "kenz",
+      "nameAr": "كنز",
+      "nameEn": "Kenz",
+      "region": "giza-october-zayed",
+      "developer": "First Group",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1106,
+      "cityId": 89,
+      "slug": "degla-gardens",
+      "nameAr": "دجلة جاردنز",
+      "nameEn": "Degla Gardens",
+      "region": "giza-october-zayed",
+      "developer": "Memaar Al Morshedy",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1107,
+      "cityId": 59,
+      "slug": "october-plaza",
+      "nameAr": "أكتوبر بلازا",
+      "nameEn": "October Plaza",
+      "region": "giza-october-zayed",
+      "developer": "SODIC",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1108,
+      "cityId": 59,
+      "slug": "new-giza",
+      "nameAr": "نيو جيزة",
+      "nameEn": "New Giza",
+      "region": "giza-october-zayed",
+      "developer": "New Giza Real Estate",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1109,
+      "cityId": 59,
+      "slug": "pyramids-hills",
+      "nameAr": "بيراميدز هيلز",
+      "nameEn": "Pyramids Hills",
+      "region": "giza-october-zayed",
+      "developer": "Ora Developers",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1110,
+      "cityId": 59,
+      "slug": "hadaba-october",
+      "nameAr": "هضبة أكتوبر",
+      "nameEn": "Hadaba October",
+      "region": "giza-october-zayed",
+      "developer": "PRE Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1111,
+      "cityId": 59,
+      "slug": "mountain-view-chillout-park",
+      "nameAr": "ماونتن فيو تشيل أوت بارك",
+      "nameEn": "Mountain View Chillout Park",
+      "region": "giza-october-zayed",
+      "developer": "Mountain View",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1112,
+      "cityId": 59,
+      "slug": "mountain-view-october-park",
+      "nameAr": "ماونتن فيو أكتوبر بارك",
+      "nameEn": "Mountain View October Park",
+      "region": "giza-october-zayed",
+      "developer": "Mountain View",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1113,
+      "cityId": 59,
+      "slug": "grand-heights",
+      "nameAr": "جراند هايتس",
+      "nameEn": "Grand Heights",
+      "region": "giza-october-zayed",
+      "developer": "Kuwadico",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1114,
+      "cityId": 59,
+      "slug": "garden-hills",
+      "nameAr": "جاردن هيلز",
+      "nameEn": "Garden Hills",
+      "region": "giza-october-zayed",
+      "developer": "Garden Hills",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1115,
+      "cityId": 60,
+      "slug": "westown",
+      "nameAr": "ويست تاون",
+      "nameEn": "Westown",
+      "region": "giza-october-zayed",
+      "developer": "SODIC",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1116,
+      "cityId": 60,
+      "slug": "allegria",
+      "nameAr": "أليجريا",
+      "nameEn": "Allegria",
+      "region": "giza-october-zayed",
+      "developer": "SODIC",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1117,
+      "cityId": 60,
+      "slug": "forty-west",
+      "nameAr": "فورتي ويست",
+      "nameEn": "Forty West",
+      "region": "giza-october-zayed",
+      "developer": "SODIC",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1118,
+      "cityId": 60,
+      "slug": "casa",
+      "nameAr": "كازا",
+      "nameEn": "Casa",
+      "region": "giza-october-zayed",
+      "developer": "Palm Hills Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1119,
+      "cityId": 60,
+      "slug": "karma-1",
+      "nameAr": "كارما 1",
+      "nameEn": "Karma 1",
+      "region": "giza-october-zayed",
+      "developer": "Al Karma Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1120,
+      "cityId": 60,
+      "slug": "karma-2",
+      "nameAr": "كارما 2",
+      "nameEn": "Karma 2",
+      "region": "giza-october-zayed",
+      "developer": "Al Karma Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1121,
+      "cityId": 60,
+      "slug": "karma-3",
+      "nameAr": "كارما 3",
+      "nameEn": "Karma 3",
+      "region": "giza-october-zayed",
+      "developer": "Al Karma Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1122,
+      "cityId": 60,
+      "slug": "karma-4",
+      "nameAr": "كارما 4",
+      "nameEn": "Karma 4",
+      "region": "giza-october-zayed",
+      "developer": "Al Karma Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1123,
+      "cityId": 60,
+      "slug": "karma-gates",
+      "nameAr": "كارما جيتس",
+      "nameEn": "Karma Gates",
+      "region": "giza-october-zayed",
+      "developer": "Al Karma Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1124,
+      "cityId": 60,
+      "slug": "zed-west",
+      "nameAr": "زيد ويست",
+      "nameEn": "ZED West",
+      "region": "giza-october-zayed",
+      "developer": "Ora Developers",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1125,
+      "cityId": 60,
+      "slug": "etapa",
+      "nameAr": "إيتابا",
+      "nameEn": "Etapa",
+      "region": "giza-october-zayed",
+      "developer": "City Edge Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1126,
+      "cityId": 60,
+      "slug": "al-rabwa",
+      "nameAr": "الربوة",
+      "nameEn": "Al Rabwa",
+      "region": "giza-october-zayed",
+      "developer": "Talaat Moustafa Group",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1127,
+      "cityId": 60,
+      "slug": "royal-city",
+      "nameAr": "رويال سيتي",
+      "nameEn": "Royal City",
+      "region": "giza-october-zayed",
+      "developer": "Royal City",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1128,
+      "cityId": 60,
+      "slug": "zayed-dunes",
+      "nameAr": "زايد ديونز",
+      "nameEn": "Zayed Dunes",
+      "region": "giza-october-zayed",
+      "developer": "Al Rabwa Group",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1129,
+      "cityId": 60,
+      "slug": "zayed-regency",
+      "nameAr": "زايد ريجنسي",
+      "nameEn": "Zayed Regency",
+      "region": "giza-october-zayed",
+      "developer": "Al Rabwa Group",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1130,
+      "cityId": 60,
+      "slug": "jeera",
+      "nameAr": "جيرا",
+      "nameEn": "Jeera",
+      "region": "giza-october-zayed",
+      "developer": "Iwan Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1131,
+      "cityId": 60,
+      "slug": "village-west",
+      "nameAr": "فيليج ويست",
+      "nameEn": "Village West",
+      "region": "giza-october-zayed",
+      "developer": "Dorra",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1132,
+      "cityId": 60,
+      "slug": "cairo-gate",
+      "nameAr": "كايرو جيت",
+      "nameEn": "Cairo Gate",
+      "region": "giza-october-zayed",
+      "developer": "Emaar Misr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1133,
+      "cityId": 60,
+      "slug": "alma-zayed",
+      "nameAr": "ألما الشيخ زايد",
+      "nameEn": "Alma Sheikh Zayed",
+      "region": "giza-october-zayed",
+      "developer": "Iwan Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1134,
+      "cityId": 60,
+      "slug": "el-patio-zahraa",
+      "nameAr": "الباتيو الزهراء",
+      "nameEn": "El Patio Zahraa",
+      "region": "giza-october-zayed",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1135,
+      "cityId": 1007,
+      "slug": "vye-sodic",
+      "nameAr": "فاي سوديك",
+      "nameEn": "Vye SODIC",
+      "region": "giza-october-zayed",
+      "developer": "SODIC",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1136,
+      "cityId": 1007,
+      "slug": "karmell",
+      "nameAr": "كارميل",
+      "nameEn": "Karmell",
+      "region": "giza-october-zayed",
+      "developer": "SODIC",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1137,
+      "cityId": 1007,
+      "slug": "the-estates",
+      "nameAr": "ذا استيتس",
+      "nameEn": "The Estates",
+      "region": "giza-october-zayed",
+      "developer": "SODIC",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1138,
+      "cityId": 1007,
+      "slug": "belle-vie",
+      "nameAr": "بيل في",
+      "nameEn": "Belle Vie",
+      "region": "giza-october-zayed",
+      "developer": "Emaar Misr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1139,
+      "cityId": 1007,
+      "slug": "solana",
+      "nameAr": "سولانا",
+      "nameEn": "Solana",
+      "region": "giza-october-zayed",
+      "developer": "Ora Developers",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1140,
+      "cityId": 1007,
+      "slug": "rivers",
+      "nameAr": "ريفرز",
+      "nameEn": "Rivers",
+      "region": "giza-october-zayed",
+      "developer": "Tatweer Misr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1141,
+      "cityId": 1007,
+      "slug": "de-joya-new-zayed",
+      "nameAr": "دي جويا زايد الجديدة",
+      "nameEn": "De Joya New Zayed",
+      "region": "giza-october-zayed",
+      "developer": "Taj Misr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1142,
+      "cityId": 1007,
+      "slug": "naia-west",
+      "nameAr": "نايا ويست",
+      "nameEn": "Naia West",
+      "region": "giza-october-zayed",
+      "developer": "Naia Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1143,
+      "cityId": 1007,
+      "slug": "el-patio-vera",
+      "nameAr": "الباتيو فيرا",
+      "nameEn": "El Patio Vera",
+      "region": "giza-october-zayed",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1144,
+      "cityId": 1001,
+      "slug": "sawary",
+      "nameAr": "صواري",
+      "nameEn": "Sawary",
+      "region": "alexandria",
+      "developer": "Saudi Egyptian Developers",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1145,
+      "cityId": 1001,
+      "slug": "alex-west",
+      "nameAr": "أليكس ويست",
+      "nameEn": "Alex West",
+      "region": "alexandria",
+      "developer": "Barons Court",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1146,
+      "cityId": 1001,
+      "slug": "valore-antoniadis",
+      "nameAr": "فالور أنطونيادس",
+      "nameEn": "Valore Antoniadis",
+      "region": "alexandria",
+      "developer": "Al Ghandour",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1147,
+      "cityId": 1001,
+      "districtId": 1002,
+      "slug": "valore-smouha",
+      "nameAr": "فالور سموحة",
+      "nameEn": "Valore Smouha",
+      "region": "alexandria",
+      "developer": "Al Ghandour",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1148,
+      "cityId": 1001,
+      "districtId": 1002,
+      "slug": "muruj-smouha",
+      "nameAr": "مروج سموحة",
+      "nameEn": "Muruj Smouha",
+      "region": "alexandria",
+      "developer": "Bonyan",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1149,
+      "cityId": 1001,
+      "slug": "palm-hills-alexandria",
+      "nameAr": "بالم هيلز الإسكندرية",
+      "nameEn": "Palm Hills Alexandria",
+      "region": "alexandria",
+      "developer": "Palm Hills Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1150,
+      "cityId": 1001,
+      "districtId": 1002,
+      "slug": "grand-view-smouha",
+      "nameAr": "جراند فيو سموحة",
+      "nameEn": "Grand View Smouha",
+      "region": "alexandria",
+      "developer": "Al Ghandour",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1151,
+      "cityId": 1001,
+      "slug": "antoniadis-city",
+      "nameAr": "مدينة أنطونيادس",
+      "nameEn": "Antoniadis City",
+      "region": "alexandria",
+      "developer": "Antoniadis",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1152,
+      "cityId": 1001,
+      "districtId": 1002,
+      "slug": "green-towers-smouha",
+      "nameAr": "أبراج جرين تاورز",
+      "nameEn": "Green Towers Smouha",
+      "region": "alexandria",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1153,
+      "cityId": 1001,
+      "slug": "al-maamoura-beach",
+      "nameAr": "شاطئ المعمورة",
+      "nameEn": "Al Maamoura Beach",
+      "region": "alexandria",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1154,
+      "cityId": 350,
+      "slug": "marina-resort",
+      "nameAr": "قرية مارينا العلمين",
+      "nameEn": "Marina El Alamein Resort",
+      "region": "north-coast",
+      "developer": "NUCA",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact",
+      "extraAliases": [
+        "مارينا 1",
+        "مارينا 5",
+        "مارينا 7"
+      ],
+      "reclassifiedFromCityId": 356
+    },
+    {
+      "id": 1155,
+      "cityId": 1002,
+      "slug": "hacienda-bay",
+      "nameAr": "هاسيندا باي",
+      "nameEn": "Hacienda Bay",
+      "region": "north-coast",
+      "developer": "Palm Hills Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1156,
+      "cityId": 1002,
+      "slug": "hacienda-white",
+      "nameAr": "هاسيندا وايت",
+      "nameEn": "Hacienda White",
+      "region": "north-coast",
+      "developer": "Palm Hills Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1157,
+      "cityId": 1010,
+      "slug": "hacienda-west",
+      "nameAr": "هاسيندا ويست",
+      "nameEn": "Hacienda West",
+      "region": "north-coast",
+      "developer": "Palm Hills Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1158,
+      "cityId": 1002,
+      "slug": "telal-soul",
+      "nameAr": "تلال الساحل الشمالي",
+      "nameEn": "Telal Soul North Coast",
+      "region": "north-coast",
+      "developer": "Roya Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1159,
+      "cityId": 1002,
+      "slug": "amwaj",
+      "nameAr": "أمواج",
+      "nameEn": "Amwaj",
+      "region": "north-coast",
+      "developer": "Al Ahly Sabbour",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1160,
+      "cityId": 1002,
+      "slug": "bianchi-ilios",
+      "nameAr": "بيانكي إيليوس",
+      "nameEn": "Bianchi Ilios",
+      "region": "north-coast",
+      "developer": "Developer X",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1161,
+      "cityId": 1002,
+      "slug": "seashell",
+      "nameAr": "سي شيل",
+      "nameEn": "Seashell",
+      "region": "north-coast",
+      "developer": "New Giza Real Estate",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1162,
+      "cityId": 1002,
+      "slug": "bo-island",
+      "nameAr": "بو أيلاند",
+      "nameEn": "Bo Island",
+      "region": "north-coast",
+      "developer": "Maxim Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1163,
+      "cityId": 1002,
+      "slug": "bo-sands",
+      "nameAr": "بو ساندس",
+      "nameEn": "Bo Sands",
+      "region": "north-coast",
+      "developer": "Maxim Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1164,
+      "cityId": 1002,
+      "slug": "masaya",
+      "nameAr": "ماسايا",
+      "nameEn": "Masaya",
+      "region": "north-coast",
+      "developer": "EgyGab",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1165,
+      "cityId": 1002,
+      "slug": "stella-heights",
+      "nameAr": "ستيلا هايتس",
+      "nameEn": "Stella Heights",
+      "region": "north-coast",
+      "developer": "REMCO",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1166,
+      "cityId": 1002,
+      "slug": "diplo-3",
+      "nameAr": "ديبلو 3",
+      "nameEn": "Diplo 3",
+      "region": "north-coast",
+      "developer": "Diplomats",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1167,
+      "cityId": 1002,
+      "slug": "blumar-sidi-abdel-rahman",
+      "nameAr": "بلومار سيدي عبد الرحمن",
+      "nameEn": "Blumar Sidi Abdel Rahman",
+      "region": "north-coast",
+      "developer": "Wadi Degla Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1168,
+      "cityId": 1002,
+      "slug": "shamasi",
+      "nameAr": "شماسي",
+      "nameEn": "Shamasi",
+      "region": "north-coast",
+      "developer": "Serac Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1169,
+      "cityId": 1002,
+      "slug": "hacienda-waters",
+      "nameAr": "هاسيندا ووترز",
+      "nameEn": "Hacienda Waters",
+      "region": "north-coast",
+      "developer": "Palm Hills Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1170,
+      "cityId": 1010,
+      "slug": "mountain-view-ras-el-hikma",
+      "nameAr": "ماونتن فيو رأس الحكمة",
+      "nameEn": "Mountain View Ras El Hikma",
+      "region": "north-coast",
+      "developer": "Mountain View",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1171,
+      "cityId": 1010,
+      "slug": "fouka-bay",
+      "nameAr": "فوكا باي",
+      "nameEn": "Fouka Bay",
+      "region": "north-coast",
+      "developer": "Tatweer Misr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1172,
+      "cityId": 1010,
+      "slug": "jefaira",
+      "nameAr": "جيفيرا",
+      "nameEn": "Jefaira",
+      "region": "north-coast",
+      "developer": "Inertia",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1173,
+      "cityId": 1010,
+      "slug": "swan-lake-north-coast",
+      "nameAr": "سوان ليك الساحل الشمالي",
+      "nameEn": "Swan Lake North Coast",
+      "region": "north-coast",
+      "developer": "Hassan Allam Properties",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1174,
+      "cityId": 1010,
+      "slug": "caesar-sodic",
+      "nameAr": "سيزر سوديك",
+      "nameEn": "Caesar",
+      "region": "north-coast",
+      "developer": "SODIC",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1175,
+      "cityId": 1010,
+      "slug": "june-sodic",
+      "nameAr": "جون سوديك",
+      "nameEn": "June",
+      "region": "north-coast",
+      "developer": "SODIC",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1176,
+      "cityId": 1010,
+      "slug": "solare",
+      "nameAr": "سولاري",
+      "nameEn": "Solare",
+      "region": "north-coast",
+      "developer": "Misr Italia Properties",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1177,
+      "cityId": 1010,
+      "slug": "direction-white",
+      "nameAr": "دايركشن وايت",
+      "nameEn": "Direction White",
+      "region": "north-coast",
+      "developer": "Arabella",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1178,
+      "cityId": 1010,
+      "slug": "cali-coast",
+      "nameAr": "كالي كوست",
+      "nameEn": "Cali Coast",
+      "region": "north-coast",
+      "developer": "Maven Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1179,
+      "cityId": 1010,
+      "slug": "lvls",
+      "nameAr": "ليفيلز",
+      "nameEn": "LVLS",
+      "region": "north-coast",
+      "developer": "Mountain View",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1180,
+      "cityId": 1010,
+      "slug": "seazen",
+      "nameAr": "سيزن",
+      "nameEn": "Seazen",
+      "region": "north-coast",
+      "developer": "Alqamzi",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1181,
+      "cityId": 1010,
+      "slug": "naia-bay",
+      "nameAr": "نايا باي",
+      "nameEn": "Naia Bay",
+      "region": "north-coast",
+      "developer": "Naia Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1182,
+      "cityId": 1010,
+      "slug": "salt-north-coast",
+      "nameAr": "سولت الساحل الشمالي",
+      "nameEn": "Salt North Coast",
+      "region": "north-coast",
+      "developer": "Tatweer Misr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1183,
+      "cityId": 1010,
+      "slug": "la-vista-bay",
+      "nameAr": "لافيستا باي",
+      "nameEn": "La Vista Bay",
+      "region": "north-coast",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1184,
+      "cityId": 1010,
+      "slug": "la-vista-bay-east",
+      "nameAr": "لافيستا باي إيست",
+      "nameEn": "La Vista Bay East",
+      "region": "north-coast",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1185,
+      "cityId": 1010,
+      "slug": "la-vista-cascada",
+      "nameAr": "لافيستا كاسكادا",
+      "nameEn": "La Vista Cascada",
+      "region": "north-coast",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1186,
+      "cityId": 1010,
+      "slug": "katameya-coast",
+      "nameAr": "قطامية كوست",
+      "nameEn": "Katameya Coast",
+      "region": "north-coast",
+      "developer": "Starlight Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1187,
+      "cityId": 1010,
+      "slug": "gaia",
+      "nameAr": "جايا",
+      "nameEn": "Gaia",
+      "region": "north-coast",
+      "developer": "Al Ahly Sabbour",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1188,
+      "cityId": 1010,
+      "slug": "koun",
+      "nameAr": "كون",
+      "nameEn": "Koun",
+      "region": "north-coast",
+      "developer": "Mabany Edris",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1189,
+      "cityId": 1010,
+      "slug": "azha-north",
+      "nameAr": "أزها نورث",
+      "nameEn": "Azha North",
+      "region": "north-coast",
+      "developer": "Madaar Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1190,
+      "cityId": 1010,
+      "slug": "the-med",
+      "nameAr": "ذا ميد",
+      "nameEn": "The Med",
+      "region": "north-coast",
+      "developer": "People & Places",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1191,
+      "cityId": 351,
+      "slug": "southmed",
+      "nameAr": "ساوث ميد",
+      "nameEn": "SouthMed",
+      "region": "north-coast",
+      "developer": "Talaat Moustafa Group",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1192,
+      "cityId": 351,
+      "slug": "soul-north-coast",
+      "nameAr": "سول إعمار",
+      "nameEn": "Soul North Coast",
+      "region": "north-coast",
+      "developer": "Emaar Misr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1193,
+      "cityId": 1009,
+      "slug": "mazarine",
+      "nameAr": "مزارين العلمين الجديدة",
+      "nameEn": "Mazarine",
+      "region": "north-coast",
+      "developer": "City Edge Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1194,
+      "cityId": 1009,
+      "slug": "north-edge-towers",
+      "nameAr": "أبراج نورث إيدج",
+      "nameEn": "North Edge Towers",
+      "region": "north-coast",
+      "developer": "City Edge Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1195,
+      "cityId": 1009,
+      "slug": "the-gate-towers",
+      "nameAr": "أبراج ذا جيت",
+      "nameEn": "The Gate Towers",
+      "region": "north-coast",
+      "developer": "City Edge Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1196,
+      "cityId": 1009,
+      "slug": "palm-hills-new-alamein",
+      "nameAr": "بالم هيلز العلمين الجديدة",
+      "nameEn": "Palm Hills New Alamein",
+      "region": "north-coast",
+      "developer": "Palm Hills Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1197,
+      "cityId": 1009,
+      "slug": "nord-alamein",
+      "nameAr": "نورد العلمين الجديدة",
+      "nameEn": "Nord New Alamein",
+      "region": "north-coast",
+      "developer": "Il Cazar",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1198,
+      "cityId": 1011,
+      "slug": "silversands",
+      "nameAr": "سيلفر ساندس",
+      "nameEn": "Silversands",
+      "region": "north-coast",
+      "developer": "Ora Developers",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1199,
+      "cityId": 1011,
+      "slug": "almaza-bay",
+      "nameAr": "ألماظة باي",
+      "nameEn": "Almaza Bay",
+      "region": "north-coast",
+      "developer": "Travco Properties",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1200,
+      "cityId": 1011,
+      "slug": "smeralda-bay",
+      "nameAr": "سميرالدا باي",
+      "nameEn": "Smeralda Bay",
+      "region": "north-coast",
+      "developer": "Cleopatra Real Estate",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1201,
+      "cityId": 1011,
+      "slug": "marsa-baghush",
+      "nameAr": "مرسى باغوش",
+      "nameEn": "Marsa Baghush",
+      "region": "north-coast",
+      "developer": "Shehab Mazhar",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1202,
+      "cityId": 252,
+      "slug": "il-monte-galala",
+      "nameAr": "المونت جلالة",
+      "nameEn": "Il Monte Galala",
+      "region": "ain-sokhna",
+      "developer": "Tatweer Misr",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1203,
+      "cityId": 252,
+      "slug": "telal-sokhna",
+      "nameAr": "تلال السخنة",
+      "nameEn": "Telal Sokhna",
+      "region": "ain-sokhna",
+      "developer": "Roya Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1204,
+      "cityId": 252,
+      "slug": "la-vista-1",
+      "nameAr": "لافيستا 1",
+      "nameEn": "La Vista 1",
+      "region": "ain-sokhna",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1205,
+      "cityId": 252,
+      "slug": "la-vista-2",
+      "nameAr": "لافيستا 2",
+      "nameEn": "La Vista 2",
+      "region": "ain-sokhna",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1206,
+      "cityId": 252,
+      "slug": "la-vista-3",
+      "nameAr": "لافيستا 3",
+      "nameEn": "La Vista 3",
+      "region": "ain-sokhna",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1207,
+      "cityId": 252,
+      "slug": "la-vista-4",
+      "nameAr": "لافيستا 4",
+      "nameEn": "La Vista 4",
+      "region": "ain-sokhna",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1208,
+      "cityId": 252,
+      "slug": "la-vista-5",
+      "nameAr": "لافيستا 5",
+      "nameEn": "La Vista 5",
+      "region": "ain-sokhna",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1209,
+      "cityId": 252,
+      "slug": "la-vista-6",
+      "nameAr": "لافيستا 6",
+      "nameEn": "La Vista 6",
+      "region": "ain-sokhna",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1210,
+      "cityId": 252,
+      "slug": "la-vista-7",
+      "nameAr": "لافيستا 7",
+      "nameEn": "La Vista 7",
+      "region": "ain-sokhna",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1211,
+      "cityId": 252,
+      "slug": "la-vista-topaz",
+      "nameAr": "لافيستا توباز",
+      "nameEn": "La Vista Topaz",
+      "region": "ain-sokhna",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1212,
+      "cityId": 252,
+      "slug": "la-vista-ray",
+      "nameAr": "لافيستا راي",
+      "nameEn": "La Vista Ray",
+      "region": "ain-sokhna",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1213,
+      "cityId": 252,
+      "slug": "la-vista-gardens",
+      "nameAr": "لافيستا جاردنز",
+      "nameEn": "La Vista Gardens",
+      "region": "ain-sokhna",
+      "developer": "La Vista Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1214,
+      "cityId": 252,
+      "slug": "azha-sokhna",
+      "nameAr": "أزها السخنة",
+      "nameEn": "Azha Sokhna",
+      "region": "ain-sokhna",
+      "developer": "Madaar Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1215,
+      "cityId": 252,
+      "slug": "kai-sokhna",
+      "nameAr": "كاي السخنة",
+      "nameEn": "Kai Sokhna",
+      "region": "ain-sokhna",
+      "developer": "Misr Italia Properties",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1216,
+      "cityId": 252,
+      "slug": "ein-bay",
+      "nameAr": "عين باي",
+      "nameEn": "Ein Bay",
+      "region": "ain-sokhna",
+      "developer": "New Giza Real Estate",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1217,
+      "cityId": 252,
+      "slug": "little-venice",
+      "nameAr": "ليتل فينيس",
+      "nameEn": "Little Venice",
+      "region": "ain-sokhna",
+      "developer": "Hassan Allam Properties",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1218,
+      "cityId": 252,
+      "slug": "blue-blue",
+      "nameAr": "بلو بلو",
+      "nameEn": "Blue Blue",
+      "region": "ain-sokhna",
+      "developer": "MG Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1219,
+      "cityId": 252,
+      "slug": "carnelia",
+      "nameAr": "كارنيليا",
+      "nameEn": "Carnelia",
+      "region": "ain-sokhna",
+      "developer": "Ajna Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1220,
+      "cityId": 252,
+      "slug": "majada",
+      "nameAr": "ماجادا",
+      "nameEn": "Majada",
+      "region": "ain-sokhna",
+      "developer": "Iwan Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1221,
+      "cityId": 252,
+      "slug": "bella-vento",
+      "nameAr": "بيلا فينتو",
+      "nameEn": "Bella Vento",
+      "region": "ain-sokhna",
+      "developer": "El Manara Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1222,
+      "cityId": 252,
+      "slug": "stella-di-mare-sokhna",
+      "nameAr": "ستيلا دي ماري السخنة",
+      "nameEn": "Stella Di Mare Sokhna",
+      "region": "ain-sokhna",
+      "developer": "REMCO",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1223,
+      "cityId": 252,
+      "slug": "blumar-el-sokhna",
+      "nameAr": "بلومار السخنة",
+      "nameEn": "Blumar El Sokhna",
+      "region": "ain-sokhna",
+      "developer": "Wadi Degla Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1224,
+      "cityId": 252,
+      "slug": "aroma-sokhna",
+      "nameAr": "أروما السخنة",
+      "nameEn": "Aroma Sokhna",
+      "region": "ain-sokhna",
+      "developer": "Residence Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1225,
+      "cityId": 252,
+      "slug": "piacera",
+      "nameAr": "بياسيرا",
+      "nameEn": "Piacera",
+      "region": "ain-sokhna",
+      "developer": "Al Ahly Sabbour",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1226,
+      "cityId": 252,
+      "slug": "lasirena-palm-beach",
+      "nameAr": "لاسيرينا بالم بيتش",
+      "nameEn": "Lasirena Palm Beach",
+      "region": "ain-sokhna",
+      "developer": "Lasirena Group",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1227,
+      "cityId": 252,
+      "slug": "baymount",
+      "nameAr": "باي ماونت",
+      "nameEn": "Baymount",
+      "region": "ain-sokhna",
+      "developer": "Maven Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1228,
+      "cityId": 252,
+      "slug": "jura-el-galala",
+      "nameAr": "جورا الجلالة",
+      "nameEn": "Jura El Galala",
+      "region": "ain-sokhna",
+      "developer": "New Jersey Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1229,
+      "cityId": 252,
+      "slug": "mountain-view-sokhna",
+      "nameAr": "ماونتن فيو السخنة",
+      "nameEn": "Mountain View Sokhna",
+      "region": "ain-sokhna",
+      "developer": "Mountain View",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1230,
+      "cityId": 252,
+      "slug": "jebal-sokhna",
+      "nameAr": "جبال السخنة",
+      "nameEn": "Jebal El Sokhna",
+      "region": "ain-sokhna",
+      "developer": "PRE Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1231,
+      "cityId": 252,
+      "slug": "boho-sokhna",
+      "nameAr": "بوهو السخنة",
+      "nameEn": "Boho El Sokhna",
+      "region": "ain-sokhna",
+      "developer": "Atric Developments",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1232,
+      "cityId": 156,
+      "slug": "makadi-bay",
+      "nameAr": "مكادي باي",
+      "nameEn": "Makadi Bay",
+      "region": "hurghada",
+      "developer": "Orascom Development",
+      "latitude": 26.9931,
+      "longitude": 33.89857,
+      "source": "https://www.wikidata.org/entity/Q1521754",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 1233,
+      "cityId": 156,
+      "slug": "makadi-heights",
+      "nameAr": "مكادي هايتس",
+      "nameEn": "Makadi Heights",
+      "region": "hurghada",
+      "developer": "Orascom Development",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1234,
+      "cityId": 156,
+      "slug": "soma-bay",
+      "nameAr": "سوما باي",
+      "nameEn": "Soma Bay",
+      "region": "hurghada",
+      "developer": "Abu Soma Development",
+      "latitude": 26.84735,
+      "longitude": 33.9905,
+      "source": "https://www.wikidata.org/entity/Q125996",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": 1235,
+      "cityId": 156,
+      "slug": "veranda-sahl-hasheesh",
+      "nameAr": "فيراندا سهل حشيش",
+      "nameEn": "Veranda Sahl Hasheesh",
+      "region": "hurghada",
+      "developer": "Inertia",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1236,
+      "cityId": 156,
+      "slug": "azzurra",
+      "nameAr": "أزورا سهل حشيش",
+      "nameEn": "Azzurra",
+      "region": "hurghada",
+      "developer": "Egyptian Resorts Company",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1237,
+      "cityId": 156,
+      "slug": "al-dau-heights",
+      "nameAr": "الداو هايتس",
+      "nameEn": "Al Dau Heights",
+      "region": "hurghada",
+      "developer": "Al Dau Development",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1238,
+      "cityId": 156,
+      "districtId": 1161,
+      "slug": "fanadir-bay",
+      "nameAr": "فنادر باي",
+      "nameEn": "Fanadir Bay",
+      "region": "hurghada",
+      "developer": "Orascom Development",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1239,
+      "cityId": 156,
+      "districtId": 1161,
+      "slug": "ancient-sands",
+      "nameAr": "أنشنت ساندس",
+      "nameEn": "Ancient Sands",
+      "region": "hurghada",
+      "developer": "Orascom Development",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1240,
+      "cityId": 156,
+      "districtId": 1161,
+      "slug": "cyan-el-gouna",
+      "nameAr": "سيان الجونة",
+      "nameEn": "Cyan El Gouna",
+      "region": "hurghada",
+      "developer": "Orascom Development",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1241,
+      "cityId": 156,
+      "districtId": 1161,
+      "slug": "mangroovy",
+      "nameAr": "مانجروفي الجونة",
+      "nameEn": "Mangroovy Residence",
+      "region": "hurghada",
+      "developer": "First Residences",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1242,
+      "cityId": 156,
+      "districtId": 1161,
+      "slug": "swan-lake-el-gouna",
+      "nameAr": "سوان ليك الجونة",
+      "nameEn": "Swan Lake El Gouna",
+      "region": "hurghada",
+      "developer": "Hassan Allam Properties",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1243,
+      "cityId": 156,
+      "districtId": 1161,
+      "slug": "shedwan-el-gouna",
+      "nameAr": "شدوان الجونة",
+      "nameEn": "Shedwan El Gouna",
+      "region": "hurghada",
+      "developer": "Orascom Development",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1244,
+      "cityId": 156,
+      "districtId": 1161,
+      "slug": "tawila-el-gouna",
+      "nameAr": "طويلة الجونة",
+      "nameEn": "Tawila El Gouna",
+      "region": "hurghada",
+      "developer": "Orascom Development",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1245,
+      "cityId": 156,
+      "districtId": 1161,
+      "slug": "kamaran-el-gouna",
+      "nameAr": "كمران الجونة",
+      "nameEn": "Kamaran El Gouna",
+      "region": "hurghada",
+      "developer": "Orascom Development",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1246,
+      "cityId": 156,
+      "slug": "jamaran-sahl-hasheesh",
+      "nameAr": "جماران سهل حشيش",
+      "nameEn": "Jamaran Sahl Hasheesh",
+      "region": "hurghada",
+      "developer": "Egyptian Resorts Company",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1247,
+      "cityId": 156,
+      "slug": "bay-central",
+      "nameAr": "باي سنترال",
+      "nameEn": "Bay Central",
+      "region": "hurghada",
+      "developer": "Abu Soma Development",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1248,
+      "cityId": 156,
+      "slug": "mirage-bay",
+      "nameAr": "ميراج باي",
+      "nameEn": "Mirage Bay",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1249,
+      "cityId": 156,
+      "slug": "florenza-khamsin",
+      "nameAr": "فلورينزا خمسين",
+      "nameEn": "Florenza Khamsin",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1250,
+      "cityId": 156,
+      "slug": "british-resort-hurghada",
+      "nameAr": "بريتش ريزورت الغردقة",
+      "nameEn": "British Resort Hurghada",
+      "region": "hurghada",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    },
+    {
+      "id": 1251,
+      "cityId": 156,
+      "slug": "bay-west-soma-bay",
+      "nameAr": "باي ويست سوما باي",
+      "nameEn": "Bay West Soma Bay",
+      "region": "hurghada",
+      "developer": "Abu Soma Development",
+      "source": "https://www.newcities.gov.eg/",
+      "license": "Editorial-Fact"
+    }
+  ]
+}

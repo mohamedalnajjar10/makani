@@ -9,6 +9,7 @@
   "dependencies": {
     "expo": "~58.1.1",
     "expo-router": "~58.0.34",
+    "expo-secure-store": "~58.0.3",
     "expo-constants": "~58.0.16",
     "expo-linking": "~58.0.17",
     "react-native-safe-area-context": "~5.11.1",
@@ -17,6 +18,7 @@
     "react-native": "0.88.1",
     "react-dom": "19.3.0",
     "@makani/i18n": "workspace:*",
+    "@makani/api-client": "workspace:*",
     "@expo/metro-runtime": "~58.0.18"
   },
   "main": "expo-router/entry"

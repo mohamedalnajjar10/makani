@@ -66,8 +66,8 @@
 | 4 | المعرّفات | UUIDv7 + كود قصير | ✅ | **تعديل مهم:** PostgreSQL 18 يدعم `uuidv7()` أصلياً — استخدمه كـ `DEFAULT` بدل توليده في التطبيق. الكود القصير `EG-10492` يُولّد من `SEQUENCE` مستقل (لا يكشف عدد الإعلانات الحقيقي إن بدأت من 10000 وبخطوة عشوائية بسيطة). |
 | 5 | اللغات | أعمدة مزدوجة | ✅ | صحيح لمحتوى ثابت ثنائي اللغة (مواقع، فئات). **تعديل:** للإعلان نفسه اجعل `title_ar` إلزامياً و`title_en` اختيارياً، وأضف عمود `original_locale`. لا تعتمد على ترجمة آلية في الـ MVP. |
 | 6 | الأسعار | BIGINT جنيه | ✅ | `price_egp BIGINT` بالجنيه الكامل للإعلانات (ولا توجد عمليات دفع أو قروش داخل المنصة بعد إلغاء الدفع عبر الموقع). أضف `rent_period` (يومي/أسبوعي/شهري/سنوي) لأن «السعر» في الإيجار بلا فترة لا معنى له، و`price_per_sqm` كعمود محسوب `GENERATED`. |
-| 7 | التسجيل | بريد/Google/Apple للباحث، OTP عند الترقية | ✅ | **تنبيه إلزامي:** إن أتحت Google Sign-In في تطبيق iOS فـ Apple تشترط إتاحة Sign in with Apple (إرشادات App Store 4.8). اجعل تسجيل الدخول بالهاتف (OTP) خياراً أيضاً لأن شريحة كبيرة من المعلنين المصريين لا تستخدم البريد. |
-| 8 | قناة OTP | WhatsApp + SMS احتياطي | ✅ | **تعديل:** صمّمها كـ Port اسمه `OtpSender` مع محوّلين؛ قوالب WhatsApp للمصادقة (Authentication Templates) تتطلب حساب Meta Business موثّق — ابدأ إجراءاته من الأسبوع الأول لأنها تستغرق وقتاً. في التطوير استخدم محوّل `ConsoleOtpSender`. |
+| 7 | التسجيل | بريد/Google للباحث، OTP عند الترقية | ✅ | يستخدم iOS البريد أو الهاتف، ويُتاح Google على الويب وAndroid. |
+| 8 | قناة OTP | WhatsApp + SMS احتياطي | ✅ | **تعديل:** صمّمها كـ Port اسمه `OtpSender` مع محوّلين؛ قوالب WhatsApp للمصادقة (Authentication Templates) تتطلب حساب Meta Business موثّق — ابدأ إجراءاته من الأسبوع الأول لأنها تستغرق وقتاً. في التطوير استلم الرمز في طرفية تفاعلية خاصة عبر `otp:local`. يُفعّل الإرسال الفعلي بعد اعتماد القالب والمرسل. |
 | 9 | إظهار الرقم | خلف تسجيل الدخول + Rate Limit عبر Durable Objects | 🟡 | الفكرة صحيحة، **الأداة مبالغ فيها للـ MVP**. Valkey واحد يعطيك اتساقاً صارماً بالفعل (عمليات ذرّية). ابدأ بـ: Cloudflare (Proxy + WAF Rate Limiting Rule) + محدد معدل في Nest مخزّن في Valkey + جدول `contact_reveals` للتدقيق. انقل إلى Workers/DO فقط عند ظهور سحب موزّع فعلي. |
 | 10 | المراجعة | PENDING_REVIEW للجميع | ✅ | أضف حالة `CHANGES_REQUESTED` (طلب تعديل بدل الرفض النهائي) وعلم `trusted_publisher` على المستخدم للنشر الفوري لاحقاً، وكشف تكرار تلقائي (Perceptual Hash للصور + تطابق الهاتف/الموقع/السعر) يرفع أولوية المراجعة. |
 | 11 | الصور | R2 + Presigned + BullMQ → WebP | ✅ | **تصحيح:** R2 **لا يدعم Presigned POST** (رفع النماذج)؛ نستخدم **Presigned PUT** موقّعاً مع `Content-Type` و`Content-Length` ضمن التوقيع وصلاحية 5 دقائق، ثم تحقق الخادم بعد الرفع (`HEAD` للحجم + **فك ترميز الصورة فعلياً** بـ sharp قبل اعتمادها). الأصل والمشتقات تبقى في buckets **خاصة**، ولا تُنسخ للـ bucket العام إلا عند اعتماد المراجع (القسم 13)، مع إزالة EXIF/GPS. |
@@ -149,7 +149,7 @@
 
 | الكود | المتطلب |
 |---|---|
-| FR-AUTH-01..08 | تسجيل بالبريد/Google/Apple/الهاتف، تسجيل دخول، Refresh، تسجيل خروج من كل الأجهزة، استعادة كلمة المرور، توثيق الهاتف بـ OTP، طلب الترقية لمعلن، إدارة الجلسات |
+| FR-AUTH-01..08 | تسجيل بالبريد/Google/الهاتف، تسجيل دخول، Refresh، تسجيل خروج من كل الأجهزة، استعادة كلمة المرور، توثيق الهاتف بـ OTP، طلب الترقية لمعلن، إدارة الجلسات |
 | FR-LOC-01..05 | شجرة المواقع 4 مستويات، بحث تلقائي (Autocomplete) للمواقع بالعربي والإنجليزي، Slugs، إحداثيات المركز، CRUD للأدمن |
 | FR-CAT-01..04 | الفئات ومجموعاتها، مخطط خصائص ديناميكية لكل فئة، أغراض مسموحة لكل فئة (مثلاً الأراضي بيع غالباً)، CRUD للأدمن |
 | FR-PROP-01..12 | إنشاء مسودة، رفع صور (حتى 20)، تحديد الموقع على الخريطة، إرسال للمراجعة، تعديل، أرشفة، تعليم كمباع/مؤجر، تجديد، انتهاء صلاحية تلقائي (60–90 يوماً)، كود مرجعي، عرض تفاصيل، إحصائيات |
@@ -194,7 +194,7 @@
 | Search | Meilisearch (أحدث v1) | `_geo`، Facets، Synonyms |
 | Storage | Cloudflare R2 (S3 API عبر `@aws-sdk/client-s3`) | bucket خاص + bucket عام |
 | الصور | `sharp` داخل Worker | WebP + AVIF |
-| Auth | `@nestjs/jwt` + Argon2id (`@node-rs/argon2`) + OAuth (Google/Apple id_token verification) | بدون Passport sessions |
+| Auth | `@nestjs/jwt` + Argon2id (`@node-rs/argon2`) + OAuth (Google id_token verification) | بدون Passport sessions |
 | الصلاحيات | `@casl/ability` | + `@casl/react` في الأدمن |
 | i18n API | `nestjs-i18n` | رسائل الأخطاء بالعربي/الإنجليزي |
 | Logs | `pino` (مدمج في Fastify) + `nestjs-pino` | JSON |
@@ -386,7 +386,7 @@ CREATE TYPE delivery_status    AS ENUM ('PENDING','SENDING','SENT','FAILED','SKI
 | الجدول | الأعمدة الرئيسية | الفهارس/القيود |
 |---|---|---|
 | `users` | `id uuid PK DEFAULT uuidv7()`, `email citext NULL`, `phone_e164 text NULL`, `phone_verified_at`, `email_verified_at`, `password_hash NULL`, `full_name`, `avatar_media_id`, `role user_role DEFAULT 'SEEKER'`, `status`, `lister_type NULL`, `is_verified_badge bool`, `trusted_publisher bool`, `preferred_locale`, `token_version int` (لإبطال الجلسات), `deletion_requested_at NULL`, `deleted_at NULL`, `created_at`, `updated_at` | `UNIQUE(email) WHERE deleted_at IS NULL`, `UNIQUE(phone_e164) WHERE deleted_at IS NULL`, `CHECK(phone_e164 ~ '^\+20(10|11|12|15)[0-9]{8}$')` |
-| `oauth_accounts` | `id`, `user_id FK`, `provider ('GOOGLE','APPLE')`, `provider_user_id`, `email` | `UNIQUE(provider, provider_user_id)` |
+| `oauth_accounts` | `id`, `user_id FK`, `provider ('GOOGLE')`, `provider_user_id`, `email` | `UNIQUE(provider, provider_user_id)` |
 | `refresh_tokens` | `id`, `user_id`, `family_id uuid`, `token_hash`, `device_name`, `platform ('WEB','IOS','ANDROID')`, `ip`, `user_agent`, `expires_at`, `revoked_at`, `replaced_by` | `INDEX(user_id)`, `UNIQUE(token_hash)` — كشف إعادة الاستخدام يبطل العائلة كاملة |
 | `otp_challenges` | `id`, `phone_e164`, `purpose ('VERIFY_PHONE','LOGIN')`, `code_hash`, `channel ('WHATSAPP','SMS')`, `attempts`, `expires_at`, `consumed_at`, `ip` | `INDEX(phone_e164, created_at DESC)` |
 | `lister_profiles` | `user_id PK FK`, `display_name`, `agency_name`, `whatsapp_e164`, `bio_ar`, `bio_en`, `logo_media_id`, `commercial_register_no NULL`, `verified_at` | |
@@ -884,7 +884,7 @@ flowchart LR
 
 | المجموعة | المسار | الصلاحية |
 |---|---|---|
-| **Auth** | `POST /v1/auth/register` · `POST /v1/auth/login` · `POST /v1/auth/oauth/google` · `POST /v1/auth/oauth/apple` · `POST /v1/auth/otp/request` · `POST /v1/auth/otp/verify` · `POST /v1/auth/refresh` · `POST /v1/auth/logout` · `POST /v1/auth/logout-all` · `POST /v1/auth/password/forgot` · `POST /v1/auth/password/reset` | عام / مصادَق |
+| **Auth** | `POST /v1/auth/register` · `POST /v1/auth/login` · `POST /v1/auth/oauth/google` · `POST /v1/auth/otp/request` · `POST /v1/auth/otp/verify` · `POST /v1/auth/refresh` · `POST /v1/auth/logout` · `POST /v1/auth/logout-all` · `POST /v1/auth/password/forgot` · `POST /v1/auth/password/reset` | عام / مصادَق |
 | **Me** | `GET/PATCH /v1/me` · `POST /v1/me/phone/verify` · `POST /v1/me/upgrade-to-lister` · `GET /v1/me/sessions` · `DELETE /v1/me/sessions/:id` · `DELETE /v1/me` (حذف الحساب — مطلوب في متاجر التطبيقات) | مصادَق |
 | **Locations** | `GET /v1/locations/governorates` · `GET /v1/locations/governorates/:slug/cities` · `GET /v1/locations/cities/:id/districts` · `GET /v1/locations/cities/:id/compounds` · `GET /v1/locations/autocomplete?q=` · `GET /v1/locations/resolve?path=cairo/new-cairo` | عام (كاش طويل) |
 | **Categories** | `GET /v1/categories` · `GET /v1/categories/:slug/attributes-schema` · `GET /v1/amenities` | عام |
@@ -1221,7 +1221,7 @@ app/[locale]/                              # ar (افتراضي, dir=rtl) | en (
 |---|---|
 | التنقل | Expo Router: Tabs (الرئيسية، البحث، الخريطة، المفضلة، حسابي) + Stack للتفاصيل |
 | البيانات | نفس `@makani/api-client` (React Query) + `persistQueryClient` للتصفح بلا اتصال جزئياً |
-| المصادقة | `expo-secure-store`، Google عبر `expo-auth-session` أو المكتبة الأصلية، Sign in with Apple عبر `expo-apple-authentication` |
+| المصادقة | `expo-secure-store`، Google على Android عبر `expo-auth-session` أو المكتبة الأصلية، والبريد أو الهاتف على iOS |
 | RTL | `I18nManager.forceRTL` يتطلب إعادة تشغيل التطبيق ← اجعل العربية الافتراضية واطلب إعادة التشغيل عند تغيير اللغة |
 | الخرائط | `@maplibre/maplibre-react-native` (Development Build) |
 | الصور | `expo-image` (كاش ذكي + blurhash)، `expo-image-picker` + `expo-image-manipulator` (ضغط وتحويل HEIC قبل الرفع) |
@@ -1611,7 +1611,7 @@ flowchart LR
 
 | اليوم | المهام | المخرجات |
 |---|---|---|
-| 1 | تثبيت الأدوات (23.2)، **Spike توافق Node 26 vs 24** (Nest+Fastify، Next، Expo/EAS، sharp، argon2)، إنشاء مستودع GitHub خاص `makani`، حماية `main`، تفعيل Codex على المستودع، **بدء إجراءات خارجية طويلة**: Meta Business (WhatsApp)، حساب Apple Developer وGoogle Play، تسجيل الدومين، Cloudflare، MapTiler | مستودع محمي + قرار Node موثّق |
+| 1 | تثبيت الأدوات (23.2)، **Spike توافق Node 26 vs 24** (Nest+Fastify، Next، Expo/EAS، sharp، argon2)، إنشاء مستودع GitHub خاص `makani`، حماية `main`، تفعيل Codex على المستودع، **بدء إجراءات خارجية طويلة**: Meta Business (WhatsApp)، حسابات النشر للمتاجر عند تجهيز نسخها، تسجيل الدومين، Cloudflare، MapTiler | مستودع محمي + قرار Node موثّق |
 | 2 | `specify init` + الدستور + `AGENTS.md` + القواعد + ADRs الأولى (ADR-0001 Modular Monolith، 0002 Drizzle، 0003 Meilisearch، 0004 Outbox، 0005 Auth tokens) | `specs/`, `docs/architecture/` |
 | 3 | هيكل Turborepo: `apps/api` (Nest+Fastify مع `/health`)، `apps/web` و`apps/admin` (Next.js + next-intl + RTL + shadcn)، `apps/mobile` (Expo Router شاشة واحدة)، `packages/*`، `.npmrc` | `pnpm turbo run dev` يشغل الأربعة |
 | 4 | `compose.dev.yml` (postgis, pgbouncer, valkey, meilisearch, minio, mailpit)، `packages/database` مع Drizzle + أول هجرة (الامتدادات)، OTel + Pino + Sentry هيكلياً | `docker compose up` + هجرة ناجحة |
@@ -1621,14 +1621,14 @@ flowchart LR
 
 ### المرحلة 1 — المصادقة، الصلاحيات، المواقع، الفئات (الأسبوعان 2–3) — مواصفتا 001 و002
 
-- **API:** جداول الهوية، تسجيل/دخول بالبريد، Google/Apple (تحقق `id_token`)، Refresh مع التدوير، OTP مع `ConsoleOtpSender` + محوّل WhatsApp/SMS خلف Port، الترقية لمعلن، `token_version`، CASL + Guards + Decorators، `audit_logs`، Throttler على Valkey، Idempotency interceptor، معالج أخطاء RFC 9457 مترجم.
+- **API:** جداول الهوية، تسجيل/دخول بالبريد، Google (تحقق `id_token`)، Refresh مع التدوير، OTP عبر طرفية خاصة في التطوير ومحوّلات WhatsApp/SMS للتشغيل الفعلي لاحقًا، الترقية لمعلن، `token_version`، CASL + Guards + Decorators، `audit_logs`، Throttler على Valkey، Idempotency interceptor، معالج أخطاء RFC 9457 مترجم.
 - **المواقع:** استيراد Tech-Labs ← سكربت مطابقة وتنظيف ← توليد Slugs ← إضافة المراكز (Geocoding لمرة واحدة من OSM Nominatim مع احترام سياسة الاستخدام، أو يدوياً للمدن الكبرى) ← إضافة أهم الأحياء والكمبوندات في: القاهرة الكبرى، الجيزة (أكتوبر/زايد)، الإسكندرية، الساحل الشمالي، العين السخنة، الغردقة ← `location_aliases`.
 - **الفئات:** البذور + مخططات Zod للخصائص لكل فئة من الإحدى عشرة + المرافق.
 - **الويب:** صفحات الدخول/التسجيل/توثيق الهاتف/الترقية، middleware اللغة، إدارة الجلسة بالكوكيز.
 - **الموبايل (هيكل):** تسجيل دخول + قائمة المحافظات من العميل المولّد ← إثبات أن العقد يعمل.
 - **اختبارات:** مصفوفة صلاحيات أولية، تكامل للمواقع (استعلامات PostGIS)، E2E لتدفق الترقية.
 
-**DoD:** مستخدم يسجل، يوثق هاتفه (OTP في سجل التطوير)، يصبح LISTER؛ API المواقع والفئات موثقة في Swagger ومولّدة في العميل.
+**DoD:** مستخدم يسجل، يوثق هاتفه (OTP في طرفية التطوير الخاصة)، يصبح LISTER؛ API المواقع والفئات موثقة في Swagger ومولّدة في العميل.
 
 ### المرحلة 2 — دورة حياة العقار والوسائط (الأسبوعان 4–5) — مواصفة 003
 
@@ -1686,7 +1686,7 @@ flowchart LR
 
 | الأسبوع | المهام |
 |---|---|
-| 13 | Development Build، التنقل، المصادقة (بريد/Google/Apple/هاتف)، SecureStore، RTL، الثيم |
+| 13 | Development Build، التنقل، المصادقة (بريد/هاتف، وGoogle على Android)، SecureStore، RTL، الثيم |
 | 14 | الرئيسية، البحث والفلاتر، النتائج، التفاصيل (معرض، مشاركة، اتصال، واتساب) |
 | 15 | الخريطة (MapLibre RN)، المفضلة، البحث المحفوظ، الإشعارات Push، الروابط العميقة |
 | 16 | تدفق المعلن: إضافة إعلان مع الكاميرا/المعرض والضغط، إدارة إعلاناتي، Leads |

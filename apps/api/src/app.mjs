@@ -1,14 +1,61 @@
 import 'reflect-metadata';
 import assert from 'node:assert/strict';
 import {Controller, Get, Module} from '@nestjs/common';
-import {NestFactory} from '@nestjs/core';
+import {APP_FILTER, NestFactory} from '@nestjs/core';
 import {FastifyAdapter} from '@nestjs/platform-fastify';
 import {ApiOkResponse, ApiOperation} from '@nestjs/swagger';
-import {ForbiddenError, createMongoAbility} from '@casl/ability';
+import {ForbiddenError} from '@casl/ability';
 import {z} from 'zod';
 import {healthResponse} from '@makani/validation';
+import {ReferenceModule} from './modules/reference/index.mjs';
+import {defineAbilityFor, IdentityModule, IdentityProblems} from './modules/identity/index.mjs';
 
-const healthAbility = createMongoAbility([{action: 'read', subject: 'Health'}]);
+const healthAbility = defineAbilityFor(null);
+
+const sensitivePaths = [
+  'req.headers.authorization', 'req.headers.cookie', 'req.headers["x-hub-signature-256"]',
+  'res.headers["set-cookie"]', '*.password', '*.passwordHash', '*.password_hash',
+  '*.refreshToken', '*.accessToken', '*.idToken', '*.code', '*.phone', '*.phone_e164',
+  '*.turnstile', '*.secret', '*.token', '*.apiKey', '*.apiSecret',
+];
+
+/** @param {string} value */
+export function scrubSensitiveText(value) {
+  return value
+    .replace(/(\/v1\/webhooks\/whatsapp)\?[^\s]*/g, '$1')
+    .replace(/\+20(?:10|11|12|15)\d{8}\b/g, '[REDACTED_PHONE]')
+    .replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[REDACTED_JWT]')
+    .replace(/Bearer\s+\S+/gi, 'Bearer [REDACTED]');
+}
+
+/** @param {import('node:stream').Writable} [stream] */
+export function createLoggerConfig(stream) {
+  return {
+    ...(stream ? {stream} : {}),
+    redact: {paths: sensitivePaths, censor: '[REDACTED]'},
+    serializers: {
+      /** @param {unknown} err */
+      err(err) {
+        const record = /** @type {{name?: string, statusCode?: number, status?: number, code?: string}} */ (err ?? {});
+        return {
+          type: typeof record.name === 'string' ? record.name : 'Error',
+          message: 'redacted',
+          stack: '',
+          statusCode: typeof record.statusCode === 'number' ? record.statusCode
+            : (typeof record.status === 'number' ? record.status : undefined),
+          code: typeof record.code === 'string' ? record.code : undefined,
+        };
+      },
+      /** @param {{method?: string, url?: string, headers?: Record<string, unknown>}} req */
+      req(req) {
+        return {
+          method: req.method,
+          url: typeof req.url === 'string' ? scrubSensitiveText(req.url) : req.url,
+        };
+      },
+    },
+  };
+}
 
 class HealthController {
   health() {
@@ -17,14 +64,24 @@ class HealthController {
   }
 }
 Controller()(HealthController);
-const descriptor = Object.getOwnPropertyDescriptor(HealthController.prototype,'health');
+const descriptor = Object.getOwnPropertyDescriptor(HealthController.prototype, 'health');
 assert(descriptor);
-Get('health')(HealthController.prototype,'health',descriptor);
-ApiOperation({operationId:'getHealth'})(HealthController.prototype,'health',descriptor);
-const {$schema, ...schema} = z.toJSONSchema(healthResponse, {target:'openapi-3.0'});
+Get('health')(HealthController.prototype, 'health', descriptor);
+ApiOperation({operationId: 'getHealth'})(HealthController.prototype, 'health', descriptor);
+const {$schema, ...schema} = z.toJSONSchema(healthResponse, {target: 'openapi-3.0'});
 // Zod emits the OpenAPI 3.0 schema at runtime.
-ApiOkResponse({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (schema)})(HealthController.prototype,'health',descriptor);
+ApiOkResponse({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (schema)})(HealthController.prototype, 'health', descriptor);
 
 class AppModule {}
-Module({controllers:[HealthController]})(AppModule);
-export const createApp = () => NestFactory.create(AppModule,new FastifyAdapter({logger:true}));
+Module({
+  imports: [ReferenceModule, IdentityModule],
+  controllers: [HealthController],
+  providers: [{provide: APP_FILTER, useClass: IdentityProblems}],
+})(AppModule);
+
+/** @param {{loggerStream?: import('node:stream').Writable}} [options] */
+export const createApp = (options = {}) => NestFactory.create(
+  AppModule,
+  new FastifyAdapter({logger: createLoggerConfig(options.loggerStream), disableRequestLogging: true}),
+  {rawBody: true},
+);
