@@ -9,7 +9,7 @@
     "typecheck": "tsc -p tsconfig.check.json"
   },
   "dependencies": {
-    "drizzle-orm": "^0.44",
+    "drizzle-orm": "^0.45.0",
     "pg": "^8"
   },
   "devDependencies": {
