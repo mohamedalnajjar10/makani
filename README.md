@@ -1,6 +1,6 @@
 # منصة مكاني
 
-يتطلب التطوير Docker Desktop في وضع Linux وNode.js 26.14.0 وpnpm 10.10.0. من جذر المستودع:
+يتطلب التطوير Docker Desktop في وضع Linux وNode.js 26.14.0 وpnpm 10.34.9. من جذر المستودع:
 
 ```powershell
 pnpm install
