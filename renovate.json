@@ -1,5 +1,10 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
+  "timezone": "Africa/Cairo",
+  "schedule": ["* 3-5 1,10,19,28 * *"],
+  "prConcurrentLimit": 3,
+  "prHourlyLimit": 2,
   "automerge": false,
   "packageRules": [
     {
