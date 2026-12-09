@@ -4744,6 +4744,17 @@ export type GetPublicProperty409 = {
   code: string;
 };
 
+export type GetPublicProperty410 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type GetPublicPropertyPhoto400 = {
   type: string;
   title: string;
@@ -9164,10 +9175,15 @@ export type getPublicPropertyResponse409 = {
   status: 409
 }
 
+export type getPublicPropertyResponse410 = {
+  data: GetPublicProperty410
+  status: 410
+}
+
 export type getPublicPropertyResponseSuccess = (getPublicPropertyResponse200) & {
   headers: Headers;
 };
-export type getPublicPropertyResponseError = (getPublicPropertyResponse400 | getPublicPropertyResponse401 | getPublicPropertyResponse403 | getPublicPropertyResponse404 | getPublicPropertyResponse409) & {
+export type getPublicPropertyResponseError = (getPublicPropertyResponse400 | getPublicPropertyResponse401 | getPublicPropertyResponse403 | getPublicPropertyResponse404 | getPublicPropertyResponse409 | getPublicPropertyResponse410) & {
   headers: Headers;
 };
 
@@ -9203,7 +9219,7 @@ export const getGetPublicPropertyQueryKey = (ref: string,) => {
     }
 
 
-export const getGetPublicPropertyQueryOptions = <TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409>(ref: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicProperty>>, TError, TData>>, request?: SecondParameter<typeof request>}
+export const getGetPublicPropertyQueryOptions = <TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409 | GetPublicProperty410>(ref: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicProperty>>, TError, TData>>, request?: SecondParameter<typeof request>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -9222,10 +9238,10 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type GetPublicPropertyQueryResult = NonNullable<Awaited<ReturnType<typeof getPublicProperty>>>
-export type GetPublicPropertyQueryError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409
+export type GetPublicPropertyQueryError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409 | GetPublicProperty410
 
 
-export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409>(
+export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409 | GetPublicProperty410>(
  ref: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicProperty>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getPublicProperty>>,
@@ -9235,7 +9251,7 @@ export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublic
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409>(
+export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409 | GetPublicProperty410>(
  ref: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicProperty>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getPublicProperty>>,
@@ -9245,11 +9261,11 @@ export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublic
       >, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409>(
+export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409 | GetPublicProperty410>(
  ref: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicProperty>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409>(
+export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409 | GetPublicProperty410>(
  ref: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicProperty>>, TError, TData>>, request?: SecondParameter<typeof request>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {

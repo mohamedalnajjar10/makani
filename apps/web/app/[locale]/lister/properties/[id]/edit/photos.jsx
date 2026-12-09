@@ -7,8 +7,8 @@ import {inputClass} from './fields.jsx';
 /** @typedef {import('@makani/api-client').GetProperty200} Listing */
 /** @typedef {import('../../../frame.jsx').Copy} Copy */
 
-/** @param {{t:Copy,listing:Listing,photos:string[],onChange:(photos:string[])=>void,disabled:boolean,onBusy:(busy:boolean)=>void}} props */
-export default function Photos({t,listing,photos,onChange,disabled,onBusy}) {
+/** @param {{t:Copy,listing:Listing,photos:string[],onChange:(photos:string[])=>void,disabled:boolean,onBusy:(busy:boolean)=>void,readOnly?:boolean}} props */
+export default function Photos({t,listing,photos,onChange,disabled,onBusy,readOnly=false}) {
   const [media,setMedia] = useState(listing.media);
   const [previews,setPreviews] = useState(/** @type {Record<string,string|undefined>} */ ({}));
   const [drag,setDrag] = useState(/** @type {string|null} */ (null));
@@ -22,7 +22,7 @@ export default function Photos({t,listing,photos,onChange,disabled,onBusy}) {
   useEffect(()=>{
     void refresh();
   },[listing.id]);
-  const pending = photos.some(id=>!media.some(item=>item.id===id&&!['INTENT','UPLOADED'].includes(item.status)));
+  const pending = !readOnly && photos.some(id=>!media.some(item=>item.id===id&&!['INTENT','UPLOADED'].includes(item.status)));
   useEffect(()=>{
     if (!pending) return;
     const timer = window.setInterval(()=>{void refresh();},2500);
@@ -52,7 +52,7 @@ export default function Photos({t,listing,photos,onChange,disabled,onBusy}) {
   }
 
   return <div className="grid gap-4">
-    <label className="block min-w-0 font-semibold">{t.photos}
+    {!readOnly&&<label className="block min-w-0 font-semibold">{t.photos}
       <input className={inputClass} type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,.heic" disabled={uploading||disabled}
         onChange={async event=>{
           const files = Array.from(event.currentTarget.files??[]);
@@ -69,8 +69,8 @@ export default function Photos({t,listing,photos,onChange,disabled,onBusy}) {
             await refresh();
           } finally {setUploading(false);onBusy(false);}
         }}/>
-    </label>
-    <p className="text-sm text-[var(--muted-foreground)]">{t.moveHelp}</p>
+    </label>}
+    {!readOnly&&<p className="text-sm text-[var(--muted-foreground)]">{t.moveHelp}</p>}
     {uploading&&<p role="status">{t.uploading}</p>}
     {error&&<p role="alert">{t.photoError}</p>}
     <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -80,15 +80,15 @@ export default function Photos({t,listing,photos,onChange,disabled,onBusy}) {
           onDragStart={()=>setDrag(id)} onDragOver={event=>event.preventDefault()} onDrop={event=>{event.preventDefault();if(drag&&drag!==id)move(drag,index);setDrag(null);}}>
           {previews[id]&&<img src={previews[id]} alt={t.photo+' '+(index+1)} referrerPolicy="no-referrer" className="aspect-[4/3] w-full rounded-lg object-cover"/>}
           <p aria-live="polite">{index===0?t.cover:t.photo+' '+(index+1)} · {state?t[state]:t.UPLOADED}</p>
-          <div className="flex flex-wrap gap-1">
+          {!readOnly&&<div className="flex flex-wrap gap-1">
             <Button variant="outline" size="sm" disabled={index===0||disabled||uploading} onClick={()=>move(id,index-1)}>{t.earlier}</Button>
             <Button variant="outline" size="sm" disabled={index===photos.length-1||disabled||uploading} onClick={()=>move(id,index+1)}>{t.later}</Button>
             <Button variant="ghost" size="sm" disabled={disabled||uploading} onClick={()=>onChange(photos.filter(value=>value!==id))}>{t.remove}</Button>
-          </div>
+          </div>}
         </li>;
       })}
     </ol>
     {!photos.length&&<p>{t.noPhotos}</p>}
-    <Button className="justify-self-start" variant="outline" onClick={()=>void refresh()}>{t.refresh}</Button>
+    {!readOnly&&<Button className="justify-self-start" variant="outline" onClick={()=>void refresh()}>{t.refresh}</Button>}
   </div>;
 }

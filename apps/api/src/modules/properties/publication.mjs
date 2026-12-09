@@ -1,5 +1,5 @@
 import {randomUUID} from 'node:crypto';
-import {NotFoundException} from '@nestjs/common';
+import {GoneException, NotFoundException} from '@nestjs/common';
 import {propertyEventV1, publicPropertyV1} from '@makani/validation';
 import {authorize, propertyPool} from './repository.mjs';
 
@@ -43,8 +43,19 @@ async function project(db, key, byRef) {
 export async function readPublic(ref) {
   authorize(null, 'read', 'PublicProperty');
   const data = await project(propertyPool, ref, true);
-  if (!data) throw new NotFoundException();
-  return data;
+  if (data) return data;
+  const {rows:[unavailable]} = await propertyPool.query(`
+    SELECT CASE
+      WHEN u.status <> 'ACTIVE' OR u.deleted_at IS NOT NULL OR p.status = 'ARCHIVED' THEN 'PROPERTY_GONE'
+      WHEN p.status = 'SOLD' THEN 'PROPERTY_SOLD'
+      WHEN p.status = 'RENTED' THEN 'PROPERTY_RENTED'
+      WHEN p.status = 'EXPIRED' OR p.expires_at <= statement_timestamp() THEN 'PROPERTY_EXPIRED'
+    END AS code
+    FROM properties p JOIN users u ON u.id=p.owner_id
+    WHERE p.ref=$1 AND p.live_revision_id IS NOT NULL AND p.status <> 'SUSPENDED'
+  `,[ref]);
+  if (unavailable?.code) throw new GoneException({code:unavailable.code});
+  throw new NotFoundException();
 }
 
 /** @param {string} id */

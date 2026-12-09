@@ -2,6 +2,10 @@
   "ar": {
     "dashboard": "لوحة المعلن",
     "history": "سجل الحالات",
+    "privatePreview": "معاينة خاصة للنسخة قيد المراجعة",
+    "unavailableDescription": "توقّف عرض هذا الإعلان وصوره للعامة.",
+    "invalidField": "راجع حقل «{field}» قبل الإرسال.",
+    "invalidDetails": "أكمل التفاصيل المطلوبة لفئة العقار وراجع المرافق المختارة.",
     "listings": "إعلاناتي",
     "new": "إضافة إعلان",
     "home": "الرئيسية",
@@ -115,6 +119,10 @@
   "en": {
     "dashboard": "Lister dashboard",
     "history": "Status history",
+    "privatePreview": "Private preview of the submitted revision",
+    "unavailableDescription": "The listing and its photos have been removed from public view.",
+    "invalidField": "Check the “{field}” field before submitting.",
+    "invalidDetails": "Complete the required details for this property category and check the selected amenities.",
     "listings": "My listings",
     "new": "Add property",
     "home": "Home",

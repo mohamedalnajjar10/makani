@@ -104,6 +104,9 @@ function route(method,path,operationId,verb,args,response,body) {
   for (const failure of [400,401,403,404,409]) {
     ApiResponse({status:failure,content:{'application/problem+json':{schema:problemSchema}}})(proto,method,descriptor);
   }
+  if (method === 'publicListing') {
+    ApiResponse({status:410,content:{'application/problem+json':{schema:problemSchema}}})(proto,method,descriptor);
+  }
   for (const [index,arg] of args.entries()) {
     switch (arg) {
       case 'auth':
