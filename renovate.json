@@ -1,4 +1,13 @@
 {
   "extends": ["config:recommended"],
-  "automerge": false
+  "automerge": false,
+  "packageRules": [
+    {
+      "description": "Update mobile React and React DOM together with the Expo SDK using expo install.",
+      "matchManagers": ["npm"],
+      "matchFileNames": ["apps/mobile/package.json"],
+      "matchPackageNames": ["react", "react-dom"],
+      "enabled": false
+    }
+  ]
 }
