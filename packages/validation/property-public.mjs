@@ -6,11 +6,11 @@ const point = z.strictObject({lat: z.number().min(-90).max(90), lng: z.number().
 const ref = z.string().regex(/^EG-\d+$/);
 export const publicPropertyV1 = z.strictObject({
   propertyId: uuid, ref, revisionId: uuid, version,
-  purpose: z.enum(['SALE', 'RENT']), categoryId: uuid,
+  purpose: z.enum(['SALE', 'RENT']), categoryId: z.number().int().positive(),
   title: z.string().min(1), description: z.string().min(1),
   location: z.strictObject({
     precision: z.enum(['AREA_ONLY', 'APPROXIMATE', 'EXACT']),
-    areaIds: z.array(uuid).min(1), point: point.nullable(),
+    areaIds: z.array(z.number().int().positive()).min(2).max(4), point: point.nullable(),
   }),
   priceEgp: z.string().regex(/^[1-9][0-9]{0,18}$/),
   rentPeriod: z.enum(['DAILY', 'WEEKLY', 'MONTHLY', 'YEARLY']).nullable(),

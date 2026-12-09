@@ -12,13 +12,14 @@
       "revisionId": "019b0000-0000-7000-8000-000000000002",
       "version": 3,
       "purpose": "RENT",
-      "categoryId": "019b0000-0000-7000-8000-000000000004",
+      "categoryId": 1,
       "title": "شقة في القاهرة",
       "description": "شقة للإيجار في القاهرة",
       "location": {
         "precision": "AREA_ONLY",
         "areaIds": [
-          "019b0000-0000-7000-8000-000000000005"
+          1,
+          101
         ],
         "point": {
           "lat": 30.05,
@@ -58,13 +59,14 @@
       "revisionId": "019b0000-0000-7000-8000-000000000012",
       "version": 5,
       "purpose": "RENT",
-      "categoryId": "019b0000-0000-7000-8000-000000000004",
+      "categoryId": 1,
       "title": "شقة في القاهرة",
       "description": "شقة للإيجار في القاهرة",
       "location": {
         "precision": "AREA_ONLY",
         "areaIds": [
-          "019b0000-0000-7000-8000-000000000005"
+          1,
+          101
         ],
         "point": {
           "lat": 30.05,
