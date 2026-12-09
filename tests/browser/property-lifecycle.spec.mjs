@@ -1,6 +1,7 @@
 import {randomBytes,randomUUID} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
+import {readFile} from 'node:fs/promises';
 import {expect,test} from '@playwright/test';
 import pg from 'pg';
 import sharp from 'sharp';
@@ -58,10 +59,10 @@ test('Arabic lister resumes the seven-step wizard and a visitor only sees the ap
   await page.getByRole('button',{name:'حفظ ومتابعة'}).click();
 
   const first=await sharp({create:{width:510,height:380,channels:3,background:'#a39a85'}}).jpeg().toBuffer();
-  const second=await sharp({create:{width:510,height:380,channels:3,background:'#90aa9d'}}).jpeg().toBuffer();
+  const second=await readFile(new URL('../../apps/api/test-support/property-hevc.heic',import.meta.url));
   await page.getByLabel('الصور',{exact:true}).setInputFiles([
     {name:'living-room.jpg',mimeType:'image/jpeg',buffer:first},
-    {name:'bedroom.jpg',mimeType:'image/jpeg',buffer:second},
+    {name:'bedroom.heic',mimeType:'application/octet-stream',buffer:second},
   ]);
   await expect(page.getByRole('button',{name:'أخّر الصورة'}).first()).toBeEnabled();
   await run(process.execPath,['apps/api/src/property-worker.mjs','--once']);
@@ -83,15 +84,24 @@ test('Arabic lister resumes the seven-step wizard and a visitor only sees the ap
   await expect(page.getByText('صورة الغلاف · جاهزة')).toBeVisible();
   expect(new URL(await page.getByRole('img',{name:'صورة العقار 1'}).getAttribute('src')??'').pathname).toContain(saved.editor.photos[0]);
   await page.getByRole('button',{name:'حفظ ومتابعة'}).click();
+  await page.getByRole('button',{name:/7\. المراجعة والإرسال/}).click();
+  await page.getByRole('button',{name:'إرسال للمراجعة'}).click();
+  await expect(page.getByText('راجع حقل «العنوان بالعربية» قبل الإرسال.')).toBeVisible();
   const title='شقة مفروشة للاختبار في القاهرة';
   await page.getByLabel('العنوان بالعربية').fill(title);
   await page.getByLabel('الوصف',{exact:true}).fill('شقة اختبار مفروشة في القاهرة مع غرفتين ومساحة مناسبة.');
   await page.getByRole('button',{name:'حفظ ومتابعة'}).click();
   await page.getByRole('button',{name:'إرسال للمراجعة'}).click();
   await expect(page.getByRole('link',{name:title})).toBeVisible();
+  await page.getByRole('link',{name:title}).click();
+  await expect(page.getByRole('heading',{name:'معاينة خاصة للنسخة قيد المراجعة'})).toBeVisible();
+  await expect(page.getByRole('img',{name:/صورة العقار/})).toHaveCount(2);
 
   const visitor=await browser.newPage();
   try {
+    await visitor.goto(draftUrl);
+    await expect(visitor.getByRole('heading',{name:'معاينة خاصة للنسخة قيد المراجعة'})).toHaveCount(0);
+    await expect(visitor.getByRole('img',{name:/صورة العقار/})).toHaveCount(0);
     expect((await visitor.goto(publicUrl))?.status()).toBe(404);
     const pending=await (await request.get(listing,{headers:ownerHeaders})).json();
     const imagePath=web+'/listing-media/'+pending.editor.photos[0]+'/lg';
@@ -110,15 +120,25 @@ test('Arabic lister resumes the seven-step wizard and a visitor only sees the ap
     const published=await (await request.get(listing,{headers:ownerHeaders})).json();
     const rented=await request.post(listing+'/actions',{headers:ownerHeaders,data:{version:published.version,action:'RENTED'}});
     expect(rented.status()).toBe(201);
-    expect((await visitor.goto(publicUrl))?.status()).toBe(404);
+    expect((await visitor.goto(publicUrl))?.status()).toBe(410);
+    await expect(visitor.getByRole('heading',{name:'تم التأجير'})).toBeVisible();
+    await expect(visitor.getByRole('img')).toHaveCount(0);
     const rentedState=await rented.json();
     const relisted=await request.post(listing+'/actions',{headers:ownerHeaders,data:{version:rentedState.version,action:'RELIST'}});
     expect(relisted.status()).toBe(201);
     expect((await visitor.goto(publicUrl))?.status()).toBe(200);
     const visible=await relisted.json();
-    const withdrawn=await request.post(listing+'/actions',{headers:ownerHeaders,data:{version:visible.version,action:'WITHDRAW'}});
+    await db.query("UPDATE properties SET expires_at=now()-interval '1 minute' WHERE id=$1",[id]);
+    expect((await visitor.goto(publicUrl))?.status()).toBe(410);
+    await expect(visitor.getByRole('heading',{name:'منتهي'})).toBeVisible();
+    expect((await request.get(imagePath)).status()).toBe(404);
+    const renewed=await request.post(listing+'/actions',{headers:ownerHeaders,data:{version:visible.version,action:'RENEW'}});
+    expect(renewed.status()).toBe(201);
+    expect((await visitor.goto(publicUrl))?.status()).toBe(200);
+    const withdrawn=await request.post(listing+'/actions',{headers:ownerHeaders,data:{version:(await renewed.json()).version,action:'WITHDRAW'}});
     expect(withdrawn.status()).toBe(201);
-    expect((await visitor.goto(publicUrl))?.status()).toBe(404);
+    expect((await visitor.goto(publicUrl))?.status()).toBe(410);
+    await expect(visitor.getByRole('heading',{name:'الإعلان غير متاح'})).toBeVisible();
     expect((await request.get(imagePath)).status()).toBe(404);
   } finally {await visitor.close();}
 });

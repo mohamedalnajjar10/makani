@@ -202,6 +202,7 @@
       "404": "المورد غير موجود",
       "405": "طريقة الطلب غير مسموح بها",
       "409": "يتعارض الطلب مع البيانات الحالية",
+      "410": "هذا الإعلان غير متاح",
       "429": "طلبات كثيرة. حاول لاحقًا",
       "500": "حدث خطأ داخلي",
       "503": "الخدمة غير متاحة مؤقتًا"
@@ -410,6 +411,7 @@
       "404": "Resource not found",
       "405": "Method not allowed",
       "409": "Request conflict",
+      "410": "This listing is unavailable",
       "429": "Too many requests. Try again later",
       "500": "Internal server error",
       "503": "Service temporarily unavailable"

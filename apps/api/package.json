@@ -27,6 +27,7 @@
     "@opentelemetry/sdk-node": "^0.302.0",
     "@sentry/node": "^10",
     "blurhash": "^2.0.5",
+    "heic-decode": "^2.1.0",
     "ioredis": "^5.11.1",
     "jose": "^6.3.0",
     "pg": "^8",

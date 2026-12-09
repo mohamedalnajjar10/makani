@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {test} from 'node:test';
+import {readFile} from 'node:fs/promises';
 import sharp from 'sharp';
 import {createApp} from './src/app.mjs';
 import {createDevBuckets,maintainProperties,propertyPool,relayPropertyEvent} from './src/modules/properties/index.mjs';
@@ -65,12 +66,12 @@ test('listing state, photo privacy, review races, expiry and monotonic relay on 
 
     const jpeg=await sharp({create:{width:1750,height:900,channels:3,background:'#bfc1d0'}})
       .withExif({IFD0:{Artist:'private uploader'}}).jpeg().toBuffer();
-    const makeIntent=(/** @type {Buffer} */ bytes)=>({revisionId,mime:'image/jpeg',bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
+    const makeIntent=(/** @type {Buffer} */ bytes,mime='image/jpeg')=>({revisionId,mime,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
     await expect(await request(listing+'/photos','POST',other,makeIntent(jpeg)),404);
     await expect(await request(listing+'/photos','POST',owner,{...makeIntent(jpeg),bytes:16*1024*1024}),400);
     /** @param {Buffer} bytes */
-    async function upload(bytes) {
-      const intent=await expect(await request(listing+'/photos','POST',owner,makeIntent(bytes)),201);
+    async function upload(bytes,mime='image/jpeg') {
+      const intent=await expect(await request(listing+'/photos','POST',owner,makeIntent(bytes,mime)),201);
       assert.match(new URL(intent.presignedPutUrl).searchParams.get('X-Amz-SignedHeaders')??'',/content-length;content-type/);
       const response=await fetch(intent.presignedPutUrl,{method:'PUT',headers:intent.requiredHeaders,body:new Uint8Array(bytes)});
       assert.equal(response.status,200,await response.text());
@@ -85,14 +86,23 @@ test('listing state, photo privacy, review races, expiry and monotonic relay on 
     const broken=await upload(Buffer.from('not an actual JPEG'));
     const first=await upload(jpeg);
     const second=await upload(jpeg);
+    const heic=await readFile(new URL('./test-support/property-hevc.heic',import.meta.url));
+    const source=await sharp(heic).metadata();
+    assert.equal(source.compression,'hevc');
+    assert(source.exif?.includes(Buffer.from('Makani synthetic HEIC fixture')));
+    const third=await upload(heic,'image/heic');
+    const png=await upload(await sharp(jpeg).png().toBuffer(),'image/png');
+    const webp=await upload(await sharp(jpeg).webp().toBuffer(),'image/webp');
     while(await relayPropertyEvent()) { /* drain property events */ }
     const ready=await expect(await request(listing,'GET',owner),200);
     assert.equal(ready.media.find((/** @type {{id:string}} */ m)=>m.id===broken).status,'FAILED');
-    assert.equal(ready.media.filter((/** @type {{status:string}} */ m)=>m.status==='READY').length,2);
+    assert.equal(ready.media.filter((/** @type {{status:string}} */ m)=>m.status==='READY').length,5);
     assert.equal(ready.media.find((/** @type {{id:string}} */ m)=>m.id===second).duplicate,true);
     const photoPath='/public/property-media/'+second;
+    const heicPath='/public/property-media/'+third;
     const preview='/media/'+second+'/private-url';
     await expect(await request(photoPath+'/md'),404);
+    await expect(await request(heicPath+'/md'),404);
     await expect(await request(preview,'GET',other),404);
     await expect(await request(preview,'GET',admin),404);
     await expect(await request(preview),401);
@@ -105,11 +115,12 @@ test('listing state, photo privacy, review races, expiry and monotonic relay on 
     const content={title:'شقة الاختبار الأولى',description:'شقة للاختبار المحلي للتحقق من صفحة التفاصيل العامة.',
       location:{governorateId:town.gov,cityId:town.city,precision:'APPROXIMATE',pin},areaSqm:120,attributes:{bedrooms:3},
       amenities:[],priceEgp:'1800000',rentPeriod:null,payment:'CASH'};
-    const draftEdit={version:draft.version,revisionId,photos:[second,first],content};
+    const orderedPhotos=[second,first,third,png,webp];
+    const draftEdit={version:draft.version,revisionId,photos:orderedPhotos,content};
     const edits=await Promise.all([request(listing,'PATCH',owner,draftEdit),request(listing,'PATCH',owner,draftEdit)]);
     assert.deepEqual(edits.map(item=>item.status).sort(),[200,409]);
     const edited=await expect(await request(listing,'GET',owner),200);
-    assert.deepEqual(edited.editor.photos,[second,first]);
+    assert.deepEqual(edited.editor.photos,orderedPhotos);
     const submit=await expect(await request(listing+'/actions','POST',owner,{version:edited.version,action:'SUBMIT'}),201);
     await expect(await request(publicPath),404);
     await expect(await request(photoPath+'/md'),404);
@@ -120,22 +131,29 @@ test('listing state, photo privacy, review races, expiry and monotonic relay on 
     await expect(await request(lock,'POST',admin,{version:submit.version}),201);
     await expect(await request(lock,'POST',moderator,{version:submit.version}),409);
     const approve={version:submit.version,revisionId,decision:'APPROVE'};
+    await propertyPool.query("UPDATE media_assets SET status='FAILED' WHERE id=$1",[third]);
+    assert.equal((await expect(await request(moderation+'/review','POST',admin,approve),400)).code,'PHOTOS_NOT_READY');
+    assert.equal((await expect(await request(moderation,'GET',admin),200)).version,submit.version);
+    assert.equal((await propertyPool.query('SELECT 1 FROM outbox_events WHERE aggregate_id=$1',[draft.id])).rowCount,0);
+    await propertyPool.query("UPDATE media_assets SET status='READY' WHERE id=$1",[third]);
     const approvals=await Promise.all([request(moderation+'/review','POST',admin,approve),request(moderation+'/review','POST',admin,approve)]);
     assert.deepEqual(approvals.map(item=>item.status).sort(),[201,409]);
     const published=await expect(await request(publicPath),200);
     assert.equal(published.revisionId,revisionId);
-    assert.deepEqual(published.images.map((/** @type {{id:string}} */ image)=>image.id),[second,first]);
+    assert.deepEqual(published.images.map((/** @type {{id:string}} */ image)=>image.id),orderedPhotos);
     assert.notDeepEqual(published.location.point,pin);
     assert.equal(published.location.pin,undefined);
     assert.equal(published.ownerId,undefined);
     assert.equal(published.images[0].blurhash.length,28);
-    for(const [format,width] of Object.entries({thumb:400,md:960,lg:1600})) {
-      const image=await request(photoPath+'/'+format);
-      assert.equal(image.status,200);
-      const parsed=await sharp(Buffer.from(await image.arrayBuffer())).metadata();
-      assert.equal(parsed.format,'webp');
-      assert.equal(parsed.width,width);
-      assert.equal(parsed.exif,undefined);
+    for(const path of [photoPath,heicPath]) {
+      for(const [format,width] of Object.entries({thumb:400,md:960,lg:1600})) {
+        const image=await request(path+'/'+format);
+        assert.equal(image.status,200);
+        const parsed=await sharp(Buffer.from(await image.arrayBuffer())).metadata();
+        assert.equal(parsed.format,'webp');
+        assert.equal(parsed.width,width);
+        assert.equal(parsed.exif,undefined);
+      }
     }
     while(await relayPropertyEvent()) { /* drain property events */ }
     const afterPublish=await expect(await request(listing,'GET',owner),200);
@@ -158,6 +176,10 @@ test('listing state, photo privacy, review races, expiry and monotonic relay on 
     await expect(await request(photoPath+'/md'),404);
     const updated=await expect(await request(publicPath),200);
     assert.equal(updated.title,'تعديل تحت المراجعة');
+    await propertyPool.query("UPDATE users SET status='BANNED' WHERE id=(SELECT owner_id FROM properties WHERE id=$1)",[draft.id]);
+    assert.equal((await expect(await request(publicPath),410)).code,'PROPERTY_GONE');
+    await expect(await request('/public/property-media/'+first+'/md'),404);
+    await propertyPool.query("UPDATE users SET status='ACTIVE' WHERE id=(SELECT owner_id FROM properties WHERE id=$1)",[draft.id]);
     const suspend={version:updated.version,action:'SUSPEND',reason:'مراجعة شكوى'};
     await expect(await request(moderation+'/visibility','POST',owner,suspend),403);
     const suspended=await expect(await request(moderation+'/visibility','POST',moderator,suspend),201);
@@ -170,7 +192,7 @@ test('listing state, photo privacy, review races, expiry and monotonic relay on 
     await propertyPool.query("UPDATE properties SET expires_at=now()-interval '1 minute' WHERE id=$1",[draft.id]);
     await propertyPool.query("UPDATE media_assets SET created_at=now()-interval '25 hours' WHERE id=$1",[abandoned.mediaId]);
     await propertyPool.query("UPDATE idempotency_records SET expires_at=now()-interval '1 second' WHERE resource_id=$1",[draft.id]);
-    await expect(await request(publicPath),404);
+    assert.equal((await expect(await request(publicPath),410)).code,'PROPERTY_EXPIRED');
     await expect(await request('/public/property-media/'+first+'/md'),404);
     await maintainProperties();
     await maintainProperties();
@@ -187,7 +209,7 @@ test('listing state, photo privacy, review races, expiry and monotonic relay on 
     await propertyPool.query("UPDATE properties SET expires_at=now()-interval '1 minute' WHERE id=$1",[draft.id]);
     const renewalReview=await expect(await request(listing+'/actions','POST',owner,{version:materialSaved.version,action:'RENEW'}),201);
     assert.equal(renewalReview.status,'PENDING_REVIEW');
-    await expect(await request(publicPath),404);
+    assert.equal((await expect(await request(publicPath),410)).code,'PROPERTY_EXPIRED');
     await expect(await request(moderation+'/revisions/'+material.editor.id+'/lock','POST',admin,{version:renewalReview.version}),201);
     const rejected=await expect(await request(moderation+'/review','POST',admin,{version:renewalReview.version,
       revisionId:material.editor.id,decision:'REJECT',reason:'السعر يحتاج إلى تحقق'}),201);
@@ -196,16 +218,22 @@ test('listing state, photo privacy, review races, expiry and monotonic relay on 
     assert.equal(live.liveRevisionId,renewed.liveRevisionId);
     await expect(await request(listing+'/actions','POST',owner,{version:live.version,action:'RENTED'}),409);
     const revoke={version:live.version,mediaId:first,reason:'بلاغ خصوصية الصورة'};
+    const signedBeforeRevoke=await expect(await request('/media/'+first+'/private-url','GET',owner),200);
     await expect(await request(moderation+'/photos/revoke','POST',owner,revoke),403);
     await expect(await request(moderation+'/photos/revoke','POST',moderator,{...revoke,mediaId:randomUUID()}),404);
     const revoked=await expect(await request(moderation+'/photos/revoke','POST',moderator,revoke),201);
     assert.deepEqual((await expect(await request(publicPath),200)).images,[]);
     await expect(await request('/public/property-media/'+first+'/lg'),404);
     await expect(await request('/media/'+first+'/private-url','GET',owner),404);
+    await maintainProperties();
+    assert.equal((await fetch(signedBeforeRevoke.url)).status,404);
     const sold=await expect(await request(listing+'/actions','POST',owner,{version:revoked.version,action:'SOLD'}),201);
-    await expect(await request(publicPath),404);
+    const soldResponse=await expect(await request(publicPath),410);
+    assert.equal(soldResponse.code,'PROPERTY_SOLD');
+    assert.equal(soldResponse.title.includes(content.title),false);
     const withdrawn=await expect(await request(listing+'/actions','POST',owner,{version:sold.version,action:'WITHDRAW'}),201);
     assert.equal(withdrawn.status,'ARCHIVED');
+    assert.equal((await expect(await request(publicPath),410)).code,'PROPERTY_GONE');
     await expect(await request('/public/property-media/'+first+'/lg'),404);
 
     while(await relayPropertyEvent()) { /* drain property events */ }

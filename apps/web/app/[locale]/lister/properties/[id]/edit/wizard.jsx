@@ -17,6 +17,11 @@ const steps = /** @type {const} */ (['purpose','location','details','price','pho
 const editable = ['DRAFT','PUBLISHED','CHANGES_REQUESTED','EXPIRED','RENTED'];
 const withdrawable = [...editable,'PENDING_REVIEW','SOLD','REJECTED'];
 const emptyLocation = /** @type {const} */ ({governorateId:0,cityId:0,precision:'AREA_ONLY'});
+const validationSteps = /** @type {const} */ ({
+  location:[2,'location'], areaSqm:[3,'area'], attributes:[3,'details'], amenities:[3,'amenities'],
+  priceEgp:[4,'price'], payment:[4,'payment'], rentPeriod:[4,'rentPeriod'],
+  title:[6,'title'], titleEn:[6,'titleEn'], description:[6,'description'],
+});
 
 /**
  * @param {{locale:string,t:Copy,initial:Listing,start:number,governorates:import('@makani/api-client').GetGovernorates200Item[],
@@ -52,6 +57,11 @@ export default function Wizard({locale,t,initial,start,governorates,attributes})
   function error(result) {
     const data = /** @type {{code?:string}|undefined} */ (result?.data);
     setFailed(true);
+    if (data?.code==='INVALID_CATEGORY_DETAILS' || data?.code==='INVALID_AMENITIES') {
+      setStep(3);
+      setFeedback(t.invalidDetails);
+      return;
+    }
     setFeedback(result?.status===409?t.conflict:data?.code==='INVALID_LOCATION_HIERARCHY'?t.invalidLocation:
       data?.code?.includes('PHOTO')?t.photoError:result?.status===400||!result?t.invalid:t.error);
   }
@@ -61,7 +71,25 @@ export default function Wizard({locale,t,initial,start,governorates,attributes})
     if(!listing.editor||!editing||uploading||busy) return;
     setBusy(true);setFailed(false);setFeedback('');
     try {
-      if(submit&&(!listingContent.safeParse(content).success||!photos.length)){error(null);return;}
+      if (submit) {
+        const parsed = listingContent.safeParse(content);
+        if (!parsed.success) {
+          const field = parsed.error.issues[0]?.path[0];
+          if (typeof field === 'string' && Object.hasOwn(validationSteps,field)) {
+            const [invalidStep,label] = validationSteps[/** @type {keyof typeof validationSteps} */ (field)];
+            setStep(invalidStep);
+            setFailed(true);
+            setFeedback(t.invalidField.replace('{field}',t[label]));
+          } else error(null);
+          return;
+        }
+        if (!photos.length) {
+          setStep(5);
+          setFailed(true);
+          setFeedback(t.photoError);
+          return;
+        }
+      }
       const cleanLocation = listingLocation.safeParse(location);
       if (step===2&&!cleanLocation.success&&destination>2) {setFailed(true);setFeedback(t.invalidLocation);return;}
       const result = await saveDraft(listing.id,{version:listing.version,revisionId:listing.editor.id,
@@ -98,6 +126,11 @@ export default function Wizard({locale,t,initial,start,governorates,attributes})
       {listing.status==='PUBLISHED'&&<Link className={buttonClasses({variant:'outline'})} href={'/'+locale+'/property/'+listing.ref}>{t.public}</Link>}
     </header>
     {listing.editor?.reason&&<p role="status" className="rounded-xl border p-4">{listing.editor.reason}</p>}
+    {listing.editor?.state==='SUBMITTED'&&<Card className="grid gap-4 p-5 sm:p-7">
+      <h2 className="text-2xl font-bold">{t.privatePreview}</h2>
+      <p className="whitespace-pre-line">{content.description}</p>
+      <Photos t={t} listing={listing} photos={photos} onChange={setPhotos} disabled onBusy={setUploading} readOnly/>
+    </Card>}
     {editing&&<>
       <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
         {steps.map((key,index)=><li key={key}>

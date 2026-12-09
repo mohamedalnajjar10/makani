@@ -41,5 +41,5 @@
 | `POST /v1/admin/properties/:id/review` | Moderator or admin | Submitted revision | CASL review Property; matching reviewer lock, property version and revision | `apps/api/property-lifecycle.test.mjs` |
 | `POST /v1/admin/properties/:id/visibility` | Moderator or admin | Published or suspended listing | CASL review Property; version and row lock, audited reason | `apps/api/property-lifecycle.test.mjs` |
 | `POST /v1/admin/properties/:id/photos/revoke` | Moderator or admin | Photo attached to this property | CASL review Property; version, row lock, and lookup scoped to property, with audited reason | `apps/api/property-lifecycle.test.mjs` |
-| `GET /v1/public/properties/:ref` | Anonymous | Eligible approved projection | CASL read PublicProperty; owner status, expiry, and approved live revision | `apps/api/property-lifecycle.test.mjs` |
+| `GET /v1/public/properties/:ref` | Anonymous | Eligible approved projection or safe availability status | CASL read PublicProperty; 410 carries status only for previously approved listings. Drafts and suspended listings return 404. | `apps/api/property-lifecycle.test.mjs` |
 | `GET /v1/public/property-media/:id/:size` | Anonymous | Eligible ready variant | CASL read PublicProperty; ready photo attached to eligible live revision | `apps/api/property-lifecycle.test.mjs` |
