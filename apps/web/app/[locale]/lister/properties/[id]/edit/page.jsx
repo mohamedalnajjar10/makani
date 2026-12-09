@@ -1,6 +1,6 @@
 import {notFound} from 'next/navigation';
 import {getCategoryAttributes,getGovernorates,getProperty} from '@makani/api-client';
-import {propertyCategories} from '@makani/validation';
+import {listingCursor,propertyCategories} from '@makani/validation';
 import {apiOptions,authenticatedOptions} from '../../../../account/session.mjs';
 import {ListingFrame,propertyCopy} from '../../../frame.jsx';
 import Wizard from './wizard.jsx';
@@ -8,9 +8,10 @@ import Wizard from './wizard.jsx';
 /** @param {{params:Promise<{locale:string,id:string}>,searchParams:Promise<{step?:string}>}} props */
 export default async function Page({params,searchParams}) {
   const {locale,id} = await params;
+  if (!listingCursor.safeParse(id).success) notFound();
   const t = propertyCopy(locale);
   const [listing,governorates,query] = await Promise.all([
-    getProperty(id,await authenticatedOptions()).catch(()=>null),getGovernorates(apiOptions).catch(()=>null),searchParams,
+    getProperty(encodeURIComponent(id),await authenticatedOptions()).catch(()=>null),getGovernorates(apiOptions).catch(()=>null),searchParams,
   ]);
   if (listing?.status===404||listing?.status===400) notFound();
   if (listing?.status!==200) return <ListingFrame locale={locale}><p>{t.noAccess}</p></ListingFrame>;
