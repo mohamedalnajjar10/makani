@@ -1,6 +1,7 @@
 import {randomBytes,randomUUID} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
+import {readFile} from 'node:fs/promises';
 import {expect,test} from '@playwright/test';
 import pg from 'pg';
 import sharp from 'sharp';
@@ -58,10 +59,10 @@ test('Arabic lister resumes the seven-step wizard and a visitor only sees the ap
   await page.getByRole('button',{name:'حفظ ومتابعة'}).click();
 
   const first=await sharp({create:{width:510,height:380,channels:3,background:'#a39a85'}}).jpeg().toBuffer();
-  const second=await sharp({create:{width:510,height:380,channels:3,background:'#90aa9d'}}).jpeg().toBuffer();
+  const second=await readFile(new URL('../../apps/api/test-support/property-hevc.heic',import.meta.url));
   await page.getByLabel('الصور',{exact:true}).setInputFiles([
     {name:'living-room.jpg',mimeType:'image/jpeg',buffer:first},
-    {name:'bedroom.jpg',mimeType:'image/jpeg',buffer:second},
+    {name:'bedroom.heic',mimeType:'application/octet-stream',buffer:second},
   ]);
   await expect(page.getByRole('button',{name:'أخّر الصورة'}).first()).toBeEnabled();
   await run(process.execPath,['apps/api/src/property-worker.mjs','--once']);

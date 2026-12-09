@@ -34,7 +34,8 @@ export default function Photos({t,listing,photos,onChange,disabled,onBusy,readOn
     const bytes = await file.arrayBuffer();
     const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
     const sha256 = Array.from(hash,value=>value.toString(16).padStart(2,'0')).join('');
-    const intent = await beginPhoto(listing.id,{revisionId,mime:file.type||(/\.heic$/i.test(file.name)?'image/heic':''),bytes:file.size,sha256});
+    const mime = /\.heic$/i.test(file.name) ? 'image/heic' : file.type;
+    const intent = await beginPhoto(listing.id,{revisionId,mime,bytes:file.size,sha256});
     if(intent?.status!==201) throw new Error('Intent failed');
     const {mediaId,presignedPutUrl,requiredHeaders} = intent.data;
     const put = await fetch(presignedPutUrl,{method:'PUT',headers:requiredHeaders,body:file,credentials:'omit',referrerPolicy:'no-referrer'});
