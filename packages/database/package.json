@@ -14,7 +14,7 @@
     "pg": "^8"
   },
   "devDependencies": {
-    "@testcontainers/postgresql": "^11",
+    "@testcontainers/postgresql": "^12.0.0",
     "drizzle-kit": "^0.31"
   }
 }
