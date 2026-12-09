@@ -1,1 +1,1 @@
-{"name":"@makani/i18n","private":true,"exports":{"./messages.json":"./messages.json"}}
+{"name":"@makani/i18n","private":true,"exports":{"./messages.json":"./messages.json","./property.json":"./property.json"}}

@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "node --watch src/main.mjs",
     "start": "node src/main.mjs",
+    "property:worker": "node src/property-worker.mjs",
     "otp:worker": "node src/otp-worker.mjs",
     "otp:local": "node --env-file=.env src/otp-terminal.mjs",
     "search:worker": "node src/search-worker.mjs",
@@ -15,6 +16,8 @@
     "typecheck": "tsc -p tsconfig.check.json"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1187.0",
+    "@aws-sdk/s3-request-presigner": "^3.1187.0",
     "@casl/ability": "^6",
     "@makani/i18n": "workspace:*",
     "@makani/validation": "workspace:*",
@@ -26,12 +29,15 @@
     "@opentelemetry/auto-instrumentations-node": "^0.84.0",
     "@opentelemetry/sdk-node": "^0.302.0",
     "@sentry/node": "^10",
+    "blurhash": "^2.0.5",
+    "heic-decode": "^2.1.0",
     "ioredis": "^5.11.1",
     "jose": "^6.3.0",
     "pg": "^8",
     "pino": "^9",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7",
+    "sharp": "^0.35.6",
     "zod": "^4"
   }
 }

@@ -9,9 +9,10 @@ import {formatEgp} from '#lib/seo';
  *   property: Record<string, any>,
  *   locale: 'ar' | 'en',
  *   t: any,
+ *   decorativeImage?: boolean,
  * }} props
  */
-export function PropertyCard({property, locale, t}) {
+export function PropertyCard({property, locale, t, decorativeImage = false}) {
   const title = locale === 'ar' ? property.titleAr : (property.titleEn || property.titleAr);
   const locationParts = locale === 'ar' ? (property.locationNamesAr || []) : (property.locationNamesEn || []);
   const locationLabel = locationParts.slice(1).join(' • ') || locationParts[0] || '';
@@ -29,7 +30,7 @@ export function PropertyCard({property, locale, t}) {
         {property.coverUrl ? (
           <img
             src={property.coverUrl}
-            alt={title}
+            alt={decorativeImage ? '' : title}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />

@@ -5,5 +5,5 @@
     "allowJs":true,"checkJs":true,"jsx":"react-jsx","resolveJsonModule":true,
     "allowSyntheticDefaultImports":true,"types":["node","react"]
   },
-  "include":["scripts/*.mjs","tests/browser/*.mjs","playwright.config.mjs"]
+  "include":["scripts/*.mjs","tests/browser/*.mjs","playwright.config.mjs","apps/api/src/*.d.ts"]
 }

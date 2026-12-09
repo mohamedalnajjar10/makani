@@ -201,7 +201,7 @@ export class SearchService {
   constructor(deps = {}) {
     this.meili = deps.meili || new MeilisearchClient();
     this.source = deps.source || new PropertySearchSource();
-    this.cache = deps.cache || new SearchCache();
+    this.cache = deps.cache || new SearchCache({keyPrefix: `makani:search:${this.meili.indexName}`});
     this.indexer = deps.indexer || new SearchIndexer(this.meili, this.source, this.cache);
     /** @type {Promise<void> | null} */
     this.bootstrapPromise = null;

@@ -29,6 +29,8 @@ function assertProblem(response, status, locale, expectedCode) {
 test('authorization matrix, RFC 9457 problems, token lifecycle and concurrent upgrade/refresh are enforced', async () => {
   const signingHex = randomBytes(32).toString('hex');
   process.env.AUTH_SIGNING_KEY = signingHex;
+  process.env.SEARCH_SOURCE_MODE = 'fixture';
+  process.env.MEILISEARCH_INDEX = `properties_authz_${Date.now()}`;
   const pool = new pg.Pool({connectionString: process.env.DATABASE_URL ||
     'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev'});
   const app = await createApp();

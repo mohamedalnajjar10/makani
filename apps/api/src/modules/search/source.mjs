@@ -77,6 +77,8 @@ export class PropertySearchSource {
     }
     /** @type {Array<{id: string, propertyId: string, eventType: string, priority: 'HIGH' | 'NORMAL', stateVersion: number, createdAt: number, processedAt: number | null}>} */
     this.memoryOutbox = [];
+    /** @type {Set<string>} */
+    this.processedPgOutboxIds = new Set();
   }
 
   async detectPhase2Tables() {
@@ -89,7 +91,14 @@ export class PropertySearchSource {
            AND table_name IN ('properties', 'property_revisions', 'outbox_events')`,
       );
       if (Number(rows[0]?.cnt ?? 0) !== 3) return false;
-      const countRes = await this.pool.query("SELECT COUNT(*)::int AS cnt FROM properties WHERE status = 'PUBLISHED'");
+      const countRes = await this.pool.query(
+        `SELECT COUNT(*)::int AS cnt
+         FROM properties p
+         JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
+         JOIN users u ON u.id = p.owner_id
+         WHERE p.status = 'PUBLISHED' AND p.expires_at > statement_timestamp()
+           AND r.state = 'APPROVED' AND u.status = 'ACTIVE' AND u.deleted_at IS NULL`,
+      );
       return Number(countRes.rows[0]?.cnt ?? 0) > 0;
     } catch {
       return false;
@@ -97,72 +106,132 @@ export class PropertySearchSource {
   }
 
   /**
-   * Maps a Phase 2 PostgreSQL row (`properties` + `property_revisions` + `property_publication`)
-   * into the normalized search record shape.
+   * Resolves Phase 2 `public_location.areaIds` ([govId, cityId, optionalDistrictId, optionalCompoundId])
+   * into slugs, Arabic/English names, and same-entity aliases from PostgreSQL reference tables.
+   * @param {number[]} areaIds
+   */
+  async resolveAreaHierarchy(areaIds) {
+    const ids = Array.isArray(areaIds) ? areaIds.map(Number).filter(Number.isFinite) : [];
+    const [govId = 1, cityId = 17, thirdId = null, fourthId = null] = ids;
+
+    const {rows: [gov]} = await this.pool.query('SELECT id, slug, name_ar, name_en FROM governorates WHERE id = $1', [govId]);
+    const {rows: [city]} = await this.pool.query('SELECT id, slug, name_ar, name_en FROM cities WHERE id = $1', [cityId]);
+
+    let district = null;
+    let compound = null;
+    if (thirdId !== null) {
+      const dRes = await this.pool.query('SELECT id, slug, name_ar, name_en FROM districts WHERE id = $1', [thirdId]);
+      if (dRes.rows[0]) {
+        district = dRes.rows[0];
+        if (fourthId !== null) {
+          const cRes = await this.pool.query('SELECT id, slug, name_ar, name_en FROM compounds WHERE id = $1', [fourthId]);
+          compound = cRes.rows[0] ?? null;
+        }
+      } else {
+        const cRes = await this.pool.query('SELECT id, slug, name_ar, name_en FROM compounds WHERE id = $1', [thirdId]);
+        compound = cRes.rows[0] ?? null;
+      }
+    }
+
+    const aliasRes = await this.pool.query(
+      `SELECT DISTINCT alias FROM location_aliases
+       WHERE governorate_id = $1 OR city_id = $2
+          OR ($3::int IS NOT NULL AND district_id = $3)
+          OR ($4::int IS NOT NULL AND compound_id = $4)`,
+      [govId, cityId, district?.id ?? null, compound?.id ?? null],
+    );
+
+    const chain = [gov, city, district, compound].filter(Boolean);
+    return {
+      governorateId: gov?.id ?? govId,
+      governorateSlug: gov?.slug ?? 'cairo',
+      cityId: city?.id ?? cityId,
+      citySlug: city?.slug ?? 'new-cairo',
+      districtId: district?.id ?? null,
+      districtSlug: district?.slug ?? null,
+      compoundId: compound?.id ?? null,
+      compoundSlug: compound?.slug ?? null,
+      locationNamesAr: chain.map(r => r.name_ar),
+      locationNamesEn: chain.map(r => r.name_en),
+      locationAliases: aliasRes.rows.map(r => String(r.alias)),
+    };
+  }
+
+  /**
+   * Maps a Phase 2 PostgreSQL row (`properties` + `property_revisions` + `revision_media` + `categories`)
+   * into the normalized search record shape aligned with `specs/003-property-lifecycle/contracts/README.md`.
    * @param {Record<string, any>} row
    */
-  mapPostgresRow(row) {
+  async mapPostgresRow(row) {
     const content = (row.content && typeof row.content === 'object') ? row.content : {};
-    const pubLoc = (row.publicLocation && typeof row.publicLocation === 'object') ? row.publicLocation : null;
-    const projection = (row.projection && typeof row.projection === 'object') ? row.projection : {};
+    const attrs = (content.attributes && typeof content.attributes === 'object') ? content.attributes : {};
+    const pubLoc = (row.publicLocation && typeof row.publicLocation === 'object') ? row.publicLocation : {};
+    const area = await this.resolveAreaHierarchy(pubLoc.areaIds || []);
 
-    const lat = pubLoc?.latitude ?? pubLoc?.lat ?? projection?.locationPublic?.lat ?? null;
-    const lng = pubLoc?.longitude ?? pubLoc?.lng ?? projection?.locationPublic?.lng ?? null;
+    const point = pubLoc.point && typeof pubLoc.point.lat === 'number' && typeof pubLoc.point.lng === 'number'
+      ? {lat: pubLoc.point.lat, lng: pubLoc.point.lng}
+      : null;
+
+    const images = Array.isArray(row.images) ? row.images : [];
+    const galleryUrls = images.map((/** @type {{id: string}} */ img) => `/listing-media/${img.id}/lg`);
+    const coverUrl = images[0]?.id ? `/listing-media/${images[0].id}/md` : null;
+
+    const titleAr = String(content.title || content.titleAr || row.refCode);
+    const titleEn = content.titleEn ? String(content.titleEn) : null;
+    const descriptionAr = String(content.description || content.descriptionAr || '');
+    const descriptionEn = content.descriptionEn ? String(content.descriptionEn) : null;
+
+    const rawPrice = Number(row.priceEgp ?? content.priceEgp ?? 0);
+    const effectiveStatus = row.isEligible === false && row.status === 'PUBLISHED' ? 'EXPIRED' : String(row.status);
 
     return {
       id: String(row.id),
       refCode: String(row.refCode),
-      slug: String(content.slug || projection.slug || String(row.refCode).toLowerCase()),
+      slug: String(row.refCode).toLowerCase(),
       revisionId: String(row.revisionId || row.id),
       stateVersion: Number(row.stateVersion ?? 1),
-      status: String(row.status),
+      status: effectiveStatus,
       purpose: String(row.purpose),
       categoryId: Number(row.categoryId),
       categorySlug: String(row.categorySlug || 'apartments'),
       categoryNameAr: String(row.categoryNameAr || 'عقارات'),
       categoryNameEn: String(row.categoryNameEn || 'Properties'),
-      titleAr: String(content.titleAr || content.title_ar || projection.titleAr || row.refCode),
-      titleEn: content.titleEn || content.title_en || projection.titleEn || null,
-      descriptionAr: String(content.descriptionAr || content.description_ar || projection.descriptionAr || ''),
-      descriptionEn: content.descriptionEn || content.description_en || projection.descriptionEn || null,
-      priceEgp: Number(row.priceEgp ?? content.priceEgp ?? 0),
-      rentPeriod: content.rentPeriod ?? content.rent_period ?? null,
-      rentContract: content.rentContract ?? content.rent_contract ?? null,
-      isSeasonal: Boolean(content.isSeasonal ?? content.is_seasonal ?? false),
-      furnishing: content.furnishing ?? null,
-      areaSqm: Math.max(1, Number(content.areaSqm ?? content.area_sqm ?? 100)),
-      bedrooms: content.bedrooms != null ? Number(content.bedrooms) : null,
-      bathrooms: content.bathrooms != null ? Number(content.bathrooms) : null,
-      finishingType: content.finishingType ?? content.finishing_type ?? null,
-      salePayment: Array.isArray(content.salePayment) ? content.salePayment : [],
-      amenityIds: Array.isArray(content.amenityIds) ? content.amenityIds.map(Number) : [],
-      governorateId: Number(content.governorateId ?? pubLoc?.governorateId ?? 1),
-      governorateSlug: String(pubLoc?.governorateSlug || content.governorateSlug || 'cairo'),
-      cityId: Number(content.cityId ?? pubLoc?.cityId ?? 17),
-      citySlug: String(pubLoc?.citySlug || content.citySlug || 'new-cairo'),
-      districtId: content.districtId != null ? Number(content.districtId) : (pubLoc?.districtId ?? null),
-      districtSlug: pubLoc?.districtSlug || content.districtSlug || null,
-      compoundId: content.compoundId != null ? Number(content.compoundId) : (pubLoc?.compoundId ?? null),
-      compoundSlug: pubLoc?.compoundSlug || content.compoundSlug || null,
-      locationNamesAr: Array.isArray(pubLoc?.namesAr) ? pubLoc.namesAr : (Array.isArray(projection.locationNamesAr) ? projection.locationNamesAr : []),
-      locationNamesEn: Array.isArray(pubLoc?.namesEn) ? pubLoc.namesEn : (Array.isArray(projection.locationNamesEn) ? projection.locationNamesEn : []),
-      locationAliases: Array.isArray(pubLoc?.aliases) ? pubLoc.aliases : (Array.isArray(projection.locationAliases) ? projection.locationAliases : []),
-      locationPrecision: String(pubLoc?.precision || content.locationPrecision || 'APPROXIMATE'),
-      locationPublic: (typeof lat === 'number' && typeof lng === 'number') ? {lat, lng} : null,
-      isFeatured: Boolean(projection.isFeatured ?? false),
-      featuredRank: Number(projection.featuredRank ?? 0),
+      titleAr,
+      titleEn,
+      descriptionAr,
+      descriptionEn,
+      priceEgp: rawPrice,
+      rentPeriod: row.rentPeriod ?? content.rentPeriod ?? null,
+      rentContract: attrs.rentContract ?? content.rentContract ?? null,
+      isSeasonal: Boolean(attrs.isSeasonal ?? content.isSeasonal ?? false),
+      furnishing: attrs.furnishing ?? content.furnishing ?? null,
+      areaSqm: Math.max(1, Number(attrs.areaSqm ?? content.areaSqm ?? 100)),
+      bedrooms: attrs.bedrooms != null ? Number(attrs.bedrooms) : (content.bedrooms != null ? Number(content.bedrooms) : null),
+      bathrooms: attrs.bathrooms != null ? Number(attrs.bathrooms) : (content.bathrooms != null ? Number(content.bathrooms) : null),
+      finishingType: attrs.finishingType ?? content.finishingType ?? null,
+      salePayment: Array.isArray(attrs.salePayment)
+        ? attrs.salePayment
+        : (Array.isArray(content.salePayment) ? content.salePayment : (content.payment ? [String(content.payment)] : [])),
+      amenityIds: Array.isArray(attrs.amenityIds)
+        ? attrs.amenityIds.map(Number)
+        : (Array.isArray(content.amenities) ? content.amenities.map(Number) : (Array.isArray(content.amenityIds) ? content.amenityIds.map(Number) : [])),
+      ...area,
+      locationPrecision: String(pubLoc.precision || 'AREA_ONLY'),
+      locationPublic: point,
+      isFeatured: false,
+      featuredRank: 0,
       publishedAt: Number(row.publishedAt ?? Math.floor(Date.now() / 1000)),
-      coverUrl: projection.coverUrl ?? null,
-      galleryUrls: Array.isArray(projection.galleryUrls) ? projection.galleryUrls : [],
-      mediaCount: Number(projection.mediaCount ?? 0),
+      coverUrl,
+      galleryUrls,
+      mediaCount: images.length,
       listerType: String(row.listerType || 'OWNER'),
       isVerifiedLister: Boolean(row.isVerifiedLister ?? false),
     };
   }
 
   /**
-   * Returns all currently PUBLISHED property records for indexing or reconciliation.
-   * Never returns DRAFT, PENDING_REVIEW, REJECTED, SUSPENDED, ARCHIVED, SOLD, RENTED, or EXPIRED.
+   * Returns all currently eligible PUBLISHED property records for indexing or reconciliation.
+   * Enforces: status='PUBLISHED', expires_at > now, revision='APPROVED', owner ACTIVE.
    */
   async listPublishedForIndexing() {
     if (await this.detectPhase2Tables()) {
@@ -194,7 +263,7 @@ export class PropertySearchSource {
   }
 
   /**
-   * Phase 2 PostgreSQL live query aligned with Phase 2's actual schema (`properties`, `property_revisions`, `property_publication`, `categories`).
+   * Phase 2 PostgreSQL live query aligned 100% with Phase 2's frozen publication contract.
    */
   async queryPostgresPublished() {
     const {rows} = await this.pool.query(`
@@ -203,18 +272,26 @@ export class PropertySearchSource {
         p.version AS "stateVersion", p.status, p.purpose, p.category_id AS "categoryId",
         c.slug AS "categorySlug", c.name_ar AS "categoryNameAr", c.name_en AS "categoryNameEn",
         r.content, r.public_location AS "publicLocation", r.price_egp AS "priceEgp",
-        pub.projection,
+        r.rent_period AS "rentPeriod",
+        true AS "isEligible",
+        a.images,
         EXTRACT(EPOCH FROM p.created_at)::bigint AS "publishedAt",
         u.lister_type AS "listerType",
         COALESCE(u.is_verified_badge, false) AS "isVerifiedLister"
       FROM properties p
-      JOIN property_revisions r ON r.id = p.live_revision_id
+      JOIN users u ON u.id = p.owner_id
+      JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
       JOIN categories c ON c.id = p.category_id
-      LEFT JOIN property_publication pub ON pub.property_id = p.id
-      LEFT JOIN users u ON u.id = p.owner_id
-      WHERE p.status = 'PUBLISHED'
+      CROSS JOIN LATERAL (
+        SELECT COALESCE(jsonb_agg(jsonb_build_object('id', m.id, 'blurhash', m.blurhash)
+          ORDER BY rm.sort_order), '[]'::jsonb) AS images
+        FROM revision_media rm JOIN media_assets m ON m.id = rm.media_id
+        WHERE rm.revision_id = r.id AND m.property_id = p.id AND m.status = 'READY' AND m.revoked_at IS NULL
+      ) a
+      WHERE p.status = 'PUBLISHED' AND p.expires_at > statement_timestamp()
+        AND r.state = 'APPROVED' AND u.status = 'ACTIVE' AND u.deleted_at IS NULL
     `);
-    return rows.map(row => this.mapPostgresRow(row));
+    return Promise.all(rows.map(row => this.mapPostgresRow(row)));
   }
 
   /** @param {string} idOrRef */
@@ -225,40 +302,49 @@ export class PropertySearchSource {
         p.version AS "stateVersion", p.status, p.purpose, p.category_id AS "categoryId",
         c.slug AS "categorySlug", c.name_ar AS "categoryNameAr", c.name_en AS "categoryNameEn",
         r.content, r.public_location AS "publicLocation", r.price_egp AS "priceEgp",
-        pub.projection,
+        r.rent_period AS "rentPeriod",
+        (p.status = 'PUBLISHED' AND p.expires_at > statement_timestamp()
+          AND r.state = 'APPROVED' AND u.status = 'ACTIVE' AND u.deleted_at IS NULL) AS "isEligible",
+        COALESCE(a.images, '[]'::jsonb) AS images,
         EXTRACT(EPOCH FROM p.created_at)::bigint AS "publishedAt",
         u.lister_type AS "listerType",
         COALESCE(u.is_verified_badge, false) AS "isVerifiedLister"
       FROM properties p
-      LEFT JOIN property_revisions r ON r.id = p.live_revision_id
-      LEFT JOIN categories c ON c.id = p.category_id
-      LEFT JOIN property_publication pub ON pub.property_id = p.id
-      LEFT JOIN users u ON u.id = p.owner_id
+      JOIN users u ON u.id = p.owner_id
+      LEFT JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
+      JOIN categories c ON c.id = p.category_id
+      LEFT JOIN LATERAL (
+        SELECT COALESCE(jsonb_agg(jsonb_build_object('id', m.id, 'blurhash', m.blurhash)
+          ORDER BY rm.sort_order), '[]'::jsonb) AS images
+        FROM revision_media rm JOIN media_assets m ON m.id = rm.media_id
+        WHERE rm.revision_id = r.id AND m.property_id = p.id AND m.status = 'READY' AND m.revoked_at IS NULL
+      ) a ON true
       WHERE p.id::text = $1 OR upper(p.ref) = upper($1)
       LIMIT 1
     `, [idOrRef]);
-    return rows.map(row => this.mapPostgresRow(row));
+    return Promise.all(rows.map(row => this.mapPostgresRow(row)));
   }
 
   /**
-   * Claims unprocessed outbox events ordered by HIGH priority before NORMAL.
+   * Claims Phase 3 outbox events independently of Phase 2's `processed_at` column
+   * (per `specs/003-property-lifecycle/contracts/README.md`).
+   * Prioritizes `property.hidden` (HIGH) before `property.published` / `property.updated` (NORMAL).
    * @param {number} [limit]
    */
   async claimOutboxEvents(limit = 100) {
     if (await this.detectPhase2Tables()) {
+      const seen = [...this.processedPgOutboxIds];
       const {rows} = await this.pool.query(`
         SELECT id, aggregate_id AS "propertyId", event AS "eventType",
-               CASE WHEN event IN ('property.archived', 'property.suspended', 'property.sold', 'property.rented', 'property.withdrawn', 'property.expired')
-                 THEN 'HIGH' ELSE 'NORMAL' END AS priority,
-               COALESCE((payload->>'version')::int, (payload->>'stateVersion')::int, 0) AS "stateVersion",
+               CASE WHEN event = 'property.hidden' THEN 'HIGH' ELSE 'NORMAL' END AS priority,
+               COALESCE((payload->>'version')::int, 0) AS "stateVersion",
                EXTRACT(EPOCH FROM created_at)::bigint AS "createdAt"
         FROM outbox_events
-        WHERE processed_at IS NULL
-          AND event LIKE 'property.%'
-        ORDER BY CASE WHEN event IN ('property.archived', 'property.suspended', 'property.sold', 'property.rented', 'property.withdrawn', 'property.expired')
-          THEN 0 ELSE 1 END, created_at ASC
-        LIMIT $1
-      `, [limit]);
+        WHERE event IN ('property.published', 'property.updated', 'property.hidden')
+          AND ($1::uuid[] IS NULL OR NOT (id = ANY($1::uuid[])))
+        ORDER BY CASE WHEN event = 'property.hidden' THEN 0 ELSE 1 END, created_at ASC
+        LIMIT $2
+      `, [seen.length ? seen : null, limit]);
       return rows;
     }
     return this.memoryOutbox
@@ -275,7 +361,7 @@ export class PropertySearchSource {
   async markOutboxProcessed(ids) {
     if (!ids.length) return;
     if (await this.detectPhase2Tables()) {
-      await this.pool.query('UPDATE outbox_events SET processed_at = now() WHERE id = ANY($1::uuid[])', [ids]);
+      for (const id of ids) this.processedPgOutboxIds.add(id);
       return;
     }
     const idSet = new Set(ids);

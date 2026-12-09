@@ -1,7 +1,16 @@
 import Link from 'next/link';
-import {notFound} from 'next/navigation';
+import {notFound, permanentRedirect} from 'next/navigation';
 import {createTranslator} from 'next-intl';
-import {getSearchPropertyDetail} from '@makani/api-client';
+import {
+  getCities,
+  getCompounds,
+  getDistricts,
+  getGovernorates,
+  getPublicProperty,
+  getSearchPropertyDetail,
+  searchProperties,
+} from '@makani/api-client';
+import {calculateMonthlyEquivalentEgp, listingRef} from '@makani/validation';
 import messages from '@makani/i18n/messages.json';
 import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
@@ -22,28 +31,124 @@ import {
 
 export const revalidate = 300;
 
+/** @param {number[]} areaIds @param {'ar' | 'en'} locale */
+async function resolveAreaNames(areaIds, locale) {
+  const [governorateId, cityId, ...rest] = areaIds || [];
+  const govRes = await getGovernorates({baseUrl: apiBaseUrl}).catch(() => null);
+  const gov = govRes?.status === 200 ? govRes.data.find(item => item.id === governorateId) : null;
+  if (!gov) return [];
+  const [cities, districts, compounds] = await Promise.all([
+    getCities(gov.slug, {baseUrl: apiBaseUrl}).catch(() => null),
+    rest.length ? getDistricts(String(cityId), {baseUrl: apiBaseUrl}).catch(() => null) : null,
+    rest.length ? getCompounds(String(cityId), {baseUrl: apiBaseUrl}).catch(() => null) : null,
+  ]);
+  const hierarchy = [gov, cities?.status === 200 ? cities.data.find(item => item.id === cityId) : null];
+  const children = [
+    ...(districts?.status === 200 ? districts.data : []),
+    ...(compounds?.status === 200 ? compounds.data : []),
+  ];
+  hierarchy.push(...rest.map(id => children.find(item => item.id === id)));
+  return hierarchy.filter(item => item != null).map(item => (locale === 'ar' ? item.nameAr : item.nameEn));
+}
+
+/**
+ * Loads a public property from Phase 2's authoritative `GET /v1/public/properties/:ref` first,
+ * falling back to Phase 3's search detail endpoint only for isolated fixture refs when Phase 2
+ * returns 404.
+ * @param {string} ref
+ * @param {'ar' | 'en'} locale
+ */
+async function loadUnifiedProperty(ref, locale) {
+  if (!listingRef.safeParse(ref).success) return {kind: /** @type {const} */ ('not_found')};
+
+  const p2Res = await getPublicProperty(ref, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null);
+  if (p2Res?.status === 200 && p2Res.data) {
+    const listing = p2Res.data;
+    const locationNames = await resolveAreaNames(listing.location.areaIds, locale);
+    const priceNum = Number(listing.priceEgp);
+    const similarRes = await searchProperties(
+      {purpose: listing.purpose, limit: '4'},
+      {baseUrl: apiBaseUrl, cache: 'no-store'},
+    ).catch(() => null);
+    const similar = similarRes?.status === 200
+      ? (similarRes.data.items || []).filter(item => item.refCode !== listing.ref).slice(0, 3)
+      : [];
+
+    return {
+      kind: /** @type {const} */ ('phase2'),
+      canonicalPath: listing.canonicalPath,
+      status: /** @type {const} */ ('PUBLISHED'),
+      property: {
+        refCode: listing.ref,
+        slug: listing.ref.toLowerCase(),
+        purpose: listing.purpose,
+        categorySlug: String(listing.categoryId),
+        titleAr: listing.title,
+        titleEn: listing.title,
+        descriptionAr: listing.description,
+        descriptionEn: listing.description,
+        priceEgp: priceNum,
+        rentPeriod: listing.rentPeriod,
+        monthlyEquivalentEgp: listing.purpose === 'RENT'
+          ? calculateMonthlyEquivalentEgp(priceNum, listing.rentPeriod)
+          : null,
+        areaSqm: null,
+        bedrooms: null,
+        bathrooms: null,
+        pricePerSqm: null,
+        locationNamesAr: locationNames,
+        locationNamesEn: locationNames,
+        geo: listing.location.point,
+        coverUrl: listing.images[0] ? `/listing-media/${listing.images[0].id}/lg` : null,
+        galleryUrls: listing.images.map((img, i) => `/listing-media/${img.id}/${i === 0 ? 'lg' : 'md'}`),
+        isVerifiedLister: true,
+        publishedAt: Math.floor(Date.now() / 1000),
+      },
+      similar,
+    };
+  }
+
+  if (p2Res?.status === 410) {
+    return {kind: /** @type {const} */ ('gone')};
+  }
+
+  const p3Res = await getSearchPropertyDetail(ref, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null);
+  if (!p3Res || p3Res.status === 404) return {kind: /** @type {const} */ ('not_found')};
+  if (p3Res.status === 410 || p3Res.status !== 200 || !p3Res.data?.property) {
+    return {kind: /** @type {const} */ ('gone')};
+  }
+
+  return {
+    kind: /** @type {const} */ ('phase3'),
+    canonicalPath: {ar: `/ar/property/${p3Res.data.property.refCode}`, en: `/en/property/${p3Res.data.property.refCode}`},
+    status: p3Res.data.status,
+    property: p3Res.data.property,
+    similar: p3Res.data.similar || [],
+  };
+}
+
 /** @param {{params: Promise<{locale: string, ref: string, slug?: string[]}>}} props */
 export async function generateMetadata({params}) {
   const {locale, ref} = await params;
   const safeLocale = locale === 'en' ? 'en' : 'ar';
   const t = createTranslator({locale: safeLocale, messages: messages[safeLocale]});
-  const res = await getSearchPropertyDetail(ref, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null);
-  if (!res || res.status !== 200 || !res.data?.property) {
+  const loaded = await loadUnifiedProperty(ref, safeLocale);
+  if (loaded.kind !== 'phase2' && loaded.kind !== 'phase3') {
     return {
       title: `${t('property.goneTitle')} | ${t('web')}`,
       robots: buildRobots({noindex: true}),
     };
   }
-  const prop = res.data.property;
+  const prop = loaded.property;
   const title = safeLocale === 'ar' ? prop.titleAr : (prop.titleEn || prop.titleAr);
-  const path = `/property/${prop.refCode}/${prop.slug}`;
+  const path = `/property/${prop.refCode}`;
   const ogUrl = `${getSiteUrl()}/api/og?ref=${encodeURIComponent(prop.refCode)}&title=${encodeURIComponent(title)}&price=${prop.priceEgp}`;
 
   return {
     title: `${title} | ${t('web')}`,
     description: safeLocale === 'ar' ? (prop.descriptionAr || title) : (prop.descriptionEn || title),
     alternates: buildAlternates(safeLocale, path),
-    robots: buildRobots({noindex: res.data.status !== 'PUBLISHED'}),
+    robots: buildRobots({noindex: loaded.status !== 'PUBLISHED'}),
     openGraph: {
       title,
       images: [{url: ogUrl, width: 1200, height: 630}],
@@ -53,15 +158,15 @@ export async function generateMetadata({params}) {
 
 /** @param {{params: Promise<{locale: string, ref: string, slug?: string[]}>}} props */
 export default async function PropertyDetailPage({params}) {
-  const {locale, ref} = await params;
+  const {locale, ref, slug} = await params;
   if (locale !== 'ar' && locale !== 'en') notFound();
   const t = createTranslator({locale, messages: messages[locale]});
   const otherLocale = locale === 'ar' ? 'en' : 'ar';
 
-  const res = await getSearchPropertyDetail(ref, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null);
-  if (!res || res.status === 404) notFound();
+  const loaded = await loadUnifiedProperty(ref, locale);
+  if (loaded.kind === 'not_found') notFound();
 
-  if (res.status !== 200 || !res.data?.property) {
+  if (loaded.kind === 'gone') {
     return (
       <div className="flex min-h-screen flex-col bg-[var(--background)]">
         <WebHeader
@@ -94,14 +199,19 @@ export default async function PropertyDetailPage({params}) {
     );
   }
 
-  const {property, status, similar} = res.data;
+  // Phase 2 contract: optional descriptive slug aliases canonicalize to /{locale}/property/{ref}
+  if (loaded.kind === 'phase2' && slug?.length) {
+    permanentRedirect(locale === 'en' ? loaded.canonicalPath.en : loaded.canonicalPath.ar);
+  }
+
+  const {property, status, similar} = loaded;
   const title = locale === 'ar' ? property.titleAr : (property.titleEn || property.titleAr);
   const description = locale === 'ar'
     ? (property.descriptionAr || property.titleAr)
     : (property.descriptionEn || property.descriptionAr || title);
   const locationNames = locale === 'ar' ? (property.locationNamesAr || []) : (property.locationNamesEn || []);
   const site = getSiteUrl();
-  const canonicalPath = `/property/${property.refCode}/${property.slug}`;
+  const canonicalPath = `/property/${property.refCode}`;
   const canonicalUrl = `${site}/${locale}${canonicalPath}`;
   const purposeSlug = property.purpose === 'RENT' ? 'rent' : 'sale';
   const purposeLabel = property.purpose === 'RENT' ? t('search.navRent') : t('search.navSale');
@@ -110,7 +220,6 @@ export default async function PropertyDetailPage({params}) {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     {name: t('search.breadcrumbHome'), url: `${site}/${locale}`},
     {name: purposeLabel, url: `${site}/${locale}/${purposeSlug}`},
-    {name: property.categorySlug, url: `${site}/${locale}/${purposeSlug}/${property.categorySlug}`},
     {name: title, url: canonicalUrl},
   ]);
 
@@ -162,19 +271,24 @@ export default async function PropertyDetailPage({params}) {
           </div>
         )}
 
-        {/* Bento Gallery */}
+        {/* Bento Gallery (renders exact listing images without duplication) */}
         {gallery.length > 0 && (
           <section className="grid gap-3 md:grid-cols-3">
-            <div className="overflow-hidden rounded-[var(--radius-xl)] bg-[var(--pine-900)] md:col-span-2">
-              <img src={gallery[0]} alt={title} className="h-72 w-full object-cover sm:h-96" />
-            </div>
-            <div className="grid gap-3">
-              {(gallery.slice(1, 3).length > 0 ? gallery.slice(1, 3) : [gallery[0]]).map((/** @type {string} */ img, /** @type {number} */ i) => (
-                <div key={`${img}-${i}`} className="overflow-hidden rounded-[var(--radius-lg)] bg-[var(--pine-900)]">
-                  <img src={img} alt={`${title} ${i + 2}`} loading="lazy" className="h-44 w-full object-cover" />
-                </div>
-              ))}
-            </div>
+            {gallery.map((/** @type {string} */ img, /** @type {number} */ i) => (
+              <div
+                key={`${img}-${i}`}
+                className={`overflow-hidden rounded-[var(--radius-xl)] bg-[var(--pine-900)] ${
+                  i === 0 && gallery.length > 1 ? 'md:col-span-2 md:row-span-2' : (gallery.length === 1 ? 'md:col-span-3' : '')
+                }`}
+              >
+                <img
+                  src={img}
+                  alt={`${title} ${i + 1}`}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  className={i === 0 ? 'h-72 w-full object-cover sm:h-96' : 'h-44 w-full object-cover'}
+                />
+              </div>
+            ))}
           </section>
         )}
 
@@ -197,40 +311,46 @@ export default async function PropertyDetailPage({params}) {
                 {title}
               </h1>
 
-              <div className="flex items-center gap-2 text-[14px] text-[var(--muted-foreground)]">
-                <MapPinIcon size={16} className="text-[var(--primary)]" />
-                <span>{locationNames.join(' • ')}</span>
-              </div>
+              {locationNames.length > 0 && (
+                <div className="flex items-center gap-2 text-[14px] text-[var(--muted-foreground)]">
+                  <MapPinIcon size={16} className="text-[var(--primary)]" />
+                  <span>{locationNames.join(' • ')}</span>
+                </div>
+              )}
             </header>
 
-            <Card className="grid gap-4 p-5 sm:grid-cols-4">
-              <div>
-                <div className="text-[12px] text-[var(--muted-foreground)]">{t('search.areaUnit')}</div>
-                <div className="mt-1 font-mono text-[18px] font-bold text-[var(--foreground)]">{property.areaSqm}</div>
-              </div>
-              {typeof property.bedrooms === 'number' && (
+            {typeof property.areaSqm === 'number' && (
+              <Card className="grid gap-4 p-5 sm:grid-cols-4">
                 <div>
-                  <div className="text-[12px] text-[var(--muted-foreground)]">{t('search.beds')}</div>
-                  <div className="mt-1 font-mono text-[18px] font-bold text-[var(--foreground)]">{property.bedrooms}</div>
+                  <div className="text-[12px] text-[var(--muted-foreground)]">{t('search.areaUnit')}</div>
+                  <div className="mt-1 font-mono text-[18px] font-bold text-[var(--foreground)]">{property.areaSqm}</div>
                 </div>
-              )}
-              {typeof property.bathrooms === 'number' && (
-                <div>
-                  <div className="text-[12px] text-[var(--muted-foreground)]">{t('search.bathsUnit')}</div>
-                  <div className="mt-1 font-mono text-[18px] font-bold text-[var(--foreground)]">{property.bathrooms}</div>
-                </div>
-              )}
-              <div>
-                <div className="text-[12px] text-[var(--muted-foreground)]">{t('property.pricePerSqm')}</div>
-                <div className="mt-1 font-mono text-[16px] font-bold text-[var(--foreground)]">
-                  {formatEgp(property.pricePerSqm, locale)}
-                </div>
-              </div>
-            </Card>
+                {typeof property.bedrooms === 'number' && (
+                  <div>
+                    <div className="text-[12px] text-[var(--muted-foreground)]">{t('search.beds')}</div>
+                    <div className="mt-1 font-mono text-[18px] font-bold text-[var(--foreground)]">{property.bedrooms}</div>
+                  </div>
+                )}
+                {typeof property.bathrooms === 'number' && (
+                  <div>
+                    <div className="text-[12px] text-[var(--muted-foreground)]">{t('search.bathsUnit')}</div>
+                    <div className="mt-1 font-mono text-[18px] font-bold text-[var(--foreground)]">{property.bathrooms}</div>
+                  </div>
+                )}
+                {typeof property.pricePerSqm === 'number' && (
+                  <div>
+                    <div className="text-[12px] text-[var(--muted-foreground)]">{t('property.pricePerSqm')}</div>
+                    <div className="mt-1 font-mono text-[16px] font-bold text-[var(--foreground)]">
+                      {formatEgp(property.pricePerSqm, locale)}
+                    </div>
+                  </div>
+                )}
+              </Card>
+            )}
 
             <Card className="flex flex-col gap-3 p-5">
               <h2 className="text-[18px] font-semibold text-[var(--foreground)]">{t('property.descriptionTitle')}</h2>
-              <p className="text-[15px] leading-relaxed text-[var(--muted-foreground)]">{description}</p>
+              <p className="whitespace-pre-line text-[15px] leading-relaxed text-[var(--muted-foreground)]">{description}</p>
             </Card>
 
             {property.geo && (
@@ -284,7 +404,7 @@ export default async function PropertyDetailPage({params}) {
             <h2 className="text-[22px] font-semibold text-[var(--foreground)]">{t('property.similarTitle')}</h2>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {similar.map((/** @type {Record<string, any>} */ item) => (
-                <PropertyCard key={item.id} property={item} locale={locale} t={t} />
+                <PropertyCard key={item.id} property={item} locale={locale} t={t} decorativeImage />
               ))}
             </div>
           </section>

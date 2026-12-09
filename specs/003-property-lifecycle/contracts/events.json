@@ -1,0 +1,105 @@
+[
+  {
+    "schemaVersion": 1,
+    "eventId": "019b0000-0000-7000-8000-000000000010",
+    "type": "property.published",
+    "occurredAt": "2026-12-09T00:00:00.000Z",
+    "propertyId": "019b0000-0000-7000-8000-000000000001",
+    "version": 3,
+    "projection": {
+      "propertyId": "019b0000-0000-7000-8000-000000000001",
+      "ref": "EG-10492",
+      "revisionId": "019b0000-0000-7000-8000-000000000002",
+      "version": 3,
+      "purpose": "RENT",
+      "categoryId": 1,
+      "title": "شقة في القاهرة",
+      "description": "شقة للإيجار في القاهرة",
+      "location": {
+        "precision": "AREA_ONLY",
+        "areaIds": [
+          1,
+          101
+        ],
+        "point": {
+          "lat": 30.05,
+          "lng": 31.24
+        }
+      },
+      "priceEgp": "12500",
+      "rentPeriod": "MONTHLY",
+      "images": [
+        {
+          "id": "019b0000-0000-7000-8000-000000000006",
+          "blurhash": "LEHV6nWB2yk8pyo0adR*.7kCMdnj",
+          "variants": {
+            "thumb": "/v1/public/property-media/019b0000-0000-7000-8000-000000000006/thumb",
+            "md": "/v1/public/property-media/019b0000-0000-7000-8000-000000000006/md",
+            "lg": "/v1/public/property-media/019b0000-0000-7000-8000-000000000006/lg"
+          }
+        }
+      ],
+      "canonicalPath": {
+        "ar": "/ar/property/EG-10492",
+        "en": "/en/property/EG-10492"
+      },
+      "expiresAt": "2030-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "eventId": "019b0000-0000-7000-8000-000000000011",
+    "type": "property.updated",
+    "occurredAt": "2026-12-09T01:00:00.000Z",
+    "propertyId": "019b0000-0000-7000-8000-000000000001",
+    "version": 5,
+    "projection": {
+      "propertyId": "019b0000-0000-7000-8000-000000000001",
+      "ref": "EG-10492",
+      "revisionId": "019b0000-0000-7000-8000-000000000012",
+      "version": 5,
+      "purpose": "RENT",
+      "categoryId": 1,
+      "title": "شقة في القاهرة",
+      "description": "شقة للإيجار في القاهرة",
+      "location": {
+        "precision": "AREA_ONLY",
+        "areaIds": [
+          1,
+          101
+        ],
+        "point": {
+          "lat": 30.05,
+          "lng": 31.24
+        }
+      },
+      "priceEgp": "13000",
+      "rentPeriod": "MONTHLY",
+      "images": [
+        {
+          "id": "019b0000-0000-7000-8000-000000000006",
+          "blurhash": "LEHV6nWB2yk8pyo0adR*.7kCMdnj",
+          "variants": {
+            "thumb": "/v1/public/property-media/019b0000-0000-7000-8000-000000000006/thumb",
+            "md": "/v1/public/property-media/019b0000-0000-7000-8000-000000000006/md",
+            "lg": "/v1/public/property-media/019b0000-0000-7000-8000-000000000006/lg"
+          }
+        }
+      ],
+      "canonicalPath": {
+        "ar": "/ar/property/EG-10492",
+        "en": "/en/property/EG-10492"
+      },
+      "expiresAt": "2030-01-01T00:00:00.000Z"
+    }
+  },
+  {
+    "schemaVersion": 1,
+    "eventId": "019b0000-0000-7000-8000-000000000012",
+    "type": "property.hidden",
+    "occurredAt": "2026-12-09T02:00:00.000Z",
+    "propertyId": "019b0000-0000-7000-8000-000000000001",
+    "version": 7,
+    "projection": null
+  }
+]

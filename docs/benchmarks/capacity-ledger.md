@@ -13,7 +13,10 @@ Tracks official local and staging benchmark runs against Master Plan Section 4.3
 - **Best Practices:** 96 / 100 (`0.96`)
 - **SEO:** 100 / 100 (`1.0`)
 
+## Phase 2 + Phase 3 Live Integration Verification (2026-12-09)
+- **Contract verification:** `node specs/003-property-lifecycle/contracts/verify.mjs` — **PASS**.
+- **Real E2E flow (`apps/api/phase2-phase3-integration.test.mjs`):** Lister creates draft via Phase 2 API → attaches READY media → submits → Admin locks & approves → Phase 3 Search Indexer consumes real `outbox_events` → **exact same listing appears in Details (`GET /v1/public/properties/:ref`), Search (`GET /v1/search/properties`), and Map (`GET /v1/search/map-clusters`) with quantized approximate `public_location` only (never `exactPin`)** → Lister withdraws while indexer is paused → Details immediately returns `410` → Indexer resumes & drains `property.hidden` + replays stale `property.published` → Listing disappears from Search and Map within `< 5s` and is never re-indexed. **PASS**.
+
 ## Deferred Hosted / Staging Verifications
 - Full 500,000-document ingestion + multi-VU `k6` (`infra/k6/search.js`, `browse.js`, `spike.js`, `soak.js`) against hosted Staging environment.
 - Google Search Console real crawl & indexing verification on Production domain (Staging remains blocked via `MAKANI_ENV=staging` → `Disallow: /` + `noindex, nofollow`).
-- End-to-end integration test proving a real Phase 2 admin-approved listing appears in Details, Search, and Map and disappears on withdrawal (pending Phase 2 merge into `main`).
