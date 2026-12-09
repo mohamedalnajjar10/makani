@@ -1381,6 +1381,3424 @@ export type LogoutAll401 = {
   code: string;
 };
 
+export type CreatePropertyBodyPurpose = typeof CreatePropertyBodyPurpose[keyof typeof CreatePropertyBodyPurpose];
+
+
+export const CreatePropertyBodyPurpose = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type CreatePropertyBody = {
+  purpose: CreatePropertyBodyPurpose;
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  categoryId: number;
+};
+
+export type CreateProperty201Purpose = typeof CreateProperty201Purpose[keyof typeof CreateProperty201Purpose];
+
+
+export const CreateProperty201Purpose = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type CreateProperty201Status = typeof CreateProperty201Status[keyof typeof CreateProperty201Status];
+
+
+export const CreateProperty201Status = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type CreateProperty201EditorState = typeof CreateProperty201EditorState[keyof typeof CreateProperty201EditorState];
+
+
+export const CreateProperty201EditorState = {
+  EDITING: 'EDITING',
+  SUBMITTED: 'SUBMITTED',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  APPROVED: 'APPROVED',
+  SUPERSEDED: 'SUPERSEDED',
+  WITHDRAWN: 'WITHDRAWN',
+} as const;
+
+export type CreateProperty201EditorContentLocationPrecision = typeof CreateProperty201EditorContentLocationPrecision[keyof typeof CreateProperty201EditorContentLocationPrecision];
+
+
+export const CreateProperty201EditorContentLocationPrecision = {
+  AREA_ONLY: 'AREA_ONLY',
+  APPROXIMATE: 'APPROXIMATE',
+  EXACT: 'EXACT',
+} as const;
+
+export type CreateProperty201EditorContentLocationPin = {
+  /**
+     * @minimum 21
+     * @maximum 32
+     */
+  lat: number;
+  /**
+     * @minimum 24
+     * @maximum 37
+     */
+  lng: number;
+};
+
+export type CreateProperty201EditorContentLocation = {
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  governorateId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  cityId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  districtId?: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  compoundId?: number;
+  precision: CreateProperty201EditorContentLocationPrecision;
+  pin?: CreateProperty201EditorContentLocationPin;
+};
+
+export type CreateProperty201EditorContentAttributes = {[key: string]: string | number | boolean};
+
+/**
+ * @nullable
+ */
+export type CreateProperty201EditorContentRentPeriod = typeof CreateProperty201EditorContentRentPeriod[keyof typeof CreateProperty201EditorContentRentPeriod] | null;
+
+
+export const CreateProperty201EditorContentRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type CreateProperty201EditorContentPayment = typeof CreateProperty201EditorContentPayment[keyof typeof CreateProperty201EditorContentPayment];
+
+
+export const CreateProperty201EditorContentPayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+} as const;
+
+export type CreateProperty201EditorContent = {
+  /** @maxLength 120 */
+  title?: string;
+  /** @maxLength 120 */
+  titleEn?: string;
+  /** @maxLength 5000 */
+  description?: string;
+  location?: CreateProperty201EditorContentLocation;
+  /**
+     * @maximum 10000000
+     * @exclusiveMinimum 0
+     */
+  areaSqm?: number;
+  attributes?: CreateProperty201EditorContentAttributes;
+  /**
+     * @maxItems 9
+     * @items.minimum 1
+     * @items.maximum 2147483647
+     */
+  amenities?: number[];
+  /** @pattern ^[1-9][0-9]{0,18}$ */
+  priceEgp?: string;
+  /** @nullable */
+  rentPeriod?: CreateProperty201EditorContentRentPeriod;
+  payment?: CreateProperty201EditorContentPayment;
+};
+
+/**
+ * @nullable
+ */
+export type CreateProperty201Editor = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  state: CreateProperty201EditorState;
+  content: CreateProperty201EditorContent;
+  /** @items.pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  photos: string[];
+  /** @nullable */
+  reason: string | null;
+} | null;
+
+export type CreateProperty201MediaItemStatus = typeof CreateProperty201MediaItemStatus[keyof typeof CreateProperty201MediaItemStatus];
+
+
+export const CreateProperty201MediaItemStatus = {
+  INTENT: 'INTENT',
+  UPLOADED: 'UPLOADED',
+  READY: 'READY',
+  FAILED: 'FAILED',
+  ABANDONED: 'ABANDONED',
+} as const;
+
+export type CreateProperty201MediaItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: CreateProperty201MediaItemStatus;
+  duplicate: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type CreateProperty201HistoryItemFromStatus = typeof CreateProperty201HistoryItemFromStatus[keyof typeof CreateProperty201HistoryItemFromStatus] | null;
+
+
+export const CreateProperty201HistoryItemFromStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type CreateProperty201HistoryItemToStatus = typeof CreateProperty201HistoryItemToStatus[keyof typeof CreateProperty201HistoryItemToStatus];
+
+
+export const CreateProperty201HistoryItemToStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type CreateProperty201HistoryItem = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  /** @nullable */
+  fromStatus: CreateProperty201HistoryItemFromStatus;
+  toStatus: CreateProperty201HistoryItemToStatus;
+  action: string;
+  /** @nullable */
+  reason: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  occurredAt: string;
+};
+
+export type CreateProperty201 = {
+  purpose: CreateProperty201Purpose;
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  categoryId: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^EG-\d{1,18}$ */
+  ref: string;
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  status: CreateProperty201Status;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  liveRevisionId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  expiresAt: string | null;
+  /** @nullable */
+  editor: CreateProperty201Editor;
+  media: CreateProperty201MediaItem[];
+  history: CreateProperty201HistoryItem[];
+};
+
+export type CreateProperty400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateProperty401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateProperty403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateProperty404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateProperty409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPropertiesParams = {
+  cursor?: string;
+};
+
+export type ListProperties200ItemsItemPurpose = typeof ListProperties200ItemsItemPurpose[keyof typeof ListProperties200ItemsItemPurpose];
+
+
+export const ListProperties200ItemsItemPurpose = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type ListProperties200ItemsItemStatus = typeof ListProperties200ItemsItemStatus[keyof typeof ListProperties200ItemsItemStatus];
+
+
+export const ListProperties200ItemsItemStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type ListProperties200ItemsItemEditorState = typeof ListProperties200ItemsItemEditorState[keyof typeof ListProperties200ItemsItemEditorState];
+
+
+export const ListProperties200ItemsItemEditorState = {
+  EDITING: 'EDITING',
+  SUBMITTED: 'SUBMITTED',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  APPROVED: 'APPROVED',
+  SUPERSEDED: 'SUPERSEDED',
+  WITHDRAWN: 'WITHDRAWN',
+} as const;
+
+export type ListProperties200ItemsItemEditorContentLocationPrecision = typeof ListProperties200ItemsItemEditorContentLocationPrecision[keyof typeof ListProperties200ItemsItemEditorContentLocationPrecision];
+
+
+export const ListProperties200ItemsItemEditorContentLocationPrecision = {
+  AREA_ONLY: 'AREA_ONLY',
+  APPROXIMATE: 'APPROXIMATE',
+  EXACT: 'EXACT',
+} as const;
+
+export type ListProperties200ItemsItemEditorContentLocationPin = {
+  /**
+     * @minimum 21
+     * @maximum 32
+     */
+  lat: number;
+  /**
+     * @minimum 24
+     * @maximum 37
+     */
+  lng: number;
+};
+
+export type ListProperties200ItemsItemEditorContentLocation = {
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  governorateId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  cityId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  districtId?: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  compoundId?: number;
+  precision: ListProperties200ItemsItemEditorContentLocationPrecision;
+  pin?: ListProperties200ItemsItemEditorContentLocationPin;
+};
+
+export type ListProperties200ItemsItemEditorContentAttributes = {[key: string]: string | number | boolean};
+
+/**
+ * @nullable
+ */
+export type ListProperties200ItemsItemEditorContentRentPeriod = typeof ListProperties200ItemsItemEditorContentRentPeriod[keyof typeof ListProperties200ItemsItemEditorContentRentPeriod] | null;
+
+
+export const ListProperties200ItemsItemEditorContentRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type ListProperties200ItemsItemEditorContentPayment = typeof ListProperties200ItemsItemEditorContentPayment[keyof typeof ListProperties200ItemsItemEditorContentPayment];
+
+
+export const ListProperties200ItemsItemEditorContentPayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+} as const;
+
+export type ListProperties200ItemsItemEditorContent = {
+  /** @maxLength 120 */
+  title?: string;
+  /** @maxLength 120 */
+  titleEn?: string;
+  /** @maxLength 5000 */
+  description?: string;
+  location?: ListProperties200ItemsItemEditorContentLocation;
+  /**
+     * @maximum 10000000
+     * @exclusiveMinimum 0
+     */
+  areaSqm?: number;
+  attributes?: ListProperties200ItemsItemEditorContentAttributes;
+  /**
+     * @maxItems 9
+     * @items.minimum 1
+     * @items.maximum 2147483647
+     */
+  amenities?: number[];
+  /** @pattern ^[1-9][0-9]{0,18}$ */
+  priceEgp?: string;
+  /** @nullable */
+  rentPeriod?: ListProperties200ItemsItemEditorContentRentPeriod;
+  payment?: ListProperties200ItemsItemEditorContentPayment;
+};
+
+/**
+ * @nullable
+ */
+export type ListProperties200ItemsItemEditor = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  state: ListProperties200ItemsItemEditorState;
+  content: ListProperties200ItemsItemEditorContent;
+  /** @items.pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  photos: string[];
+  /** @nullable */
+  reason: string | null;
+} | null;
+
+export type ListProperties200ItemsItem = {
+  purpose: ListProperties200ItemsItemPurpose;
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  categoryId: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^EG-\d{1,18}$ */
+  ref: string;
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  status: ListProperties200ItemsItemStatus;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  liveRevisionId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  expiresAt: string | null;
+  /** @nullable */
+  editor: ListProperties200ItemsItemEditor;
+};
+
+export type ListProperties200Stats = {[key: string]: number};
+
+export type ListProperties200 = {
+  items: ListProperties200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+  stats: ListProperties200Stats;
+};
+
+export type ListProperties400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListProperties401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListProperties403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListProperties404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListProperties409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetProperty200Purpose = typeof GetProperty200Purpose[keyof typeof GetProperty200Purpose];
+
+
+export const GetProperty200Purpose = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type GetProperty200Status = typeof GetProperty200Status[keyof typeof GetProperty200Status];
+
+
+export const GetProperty200Status = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type GetProperty200EditorState = typeof GetProperty200EditorState[keyof typeof GetProperty200EditorState];
+
+
+export const GetProperty200EditorState = {
+  EDITING: 'EDITING',
+  SUBMITTED: 'SUBMITTED',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  APPROVED: 'APPROVED',
+  SUPERSEDED: 'SUPERSEDED',
+  WITHDRAWN: 'WITHDRAWN',
+} as const;
+
+export type GetProperty200EditorContentLocationPrecision = typeof GetProperty200EditorContentLocationPrecision[keyof typeof GetProperty200EditorContentLocationPrecision];
+
+
+export const GetProperty200EditorContentLocationPrecision = {
+  AREA_ONLY: 'AREA_ONLY',
+  APPROXIMATE: 'APPROXIMATE',
+  EXACT: 'EXACT',
+} as const;
+
+export type GetProperty200EditorContentLocationPin = {
+  /**
+     * @minimum 21
+     * @maximum 32
+     */
+  lat: number;
+  /**
+     * @minimum 24
+     * @maximum 37
+     */
+  lng: number;
+};
+
+export type GetProperty200EditorContentLocation = {
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  governorateId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  cityId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  districtId?: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  compoundId?: number;
+  precision: GetProperty200EditorContentLocationPrecision;
+  pin?: GetProperty200EditorContentLocationPin;
+};
+
+export type GetProperty200EditorContentAttributes = {[key: string]: string | number | boolean};
+
+/**
+ * @nullable
+ */
+export type GetProperty200EditorContentRentPeriod = typeof GetProperty200EditorContentRentPeriod[keyof typeof GetProperty200EditorContentRentPeriod] | null;
+
+
+export const GetProperty200EditorContentRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type GetProperty200EditorContentPayment = typeof GetProperty200EditorContentPayment[keyof typeof GetProperty200EditorContentPayment];
+
+
+export const GetProperty200EditorContentPayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+} as const;
+
+export type GetProperty200EditorContent = {
+  /** @maxLength 120 */
+  title?: string;
+  /** @maxLength 120 */
+  titleEn?: string;
+  /** @maxLength 5000 */
+  description?: string;
+  location?: GetProperty200EditorContentLocation;
+  /**
+     * @maximum 10000000
+     * @exclusiveMinimum 0
+     */
+  areaSqm?: number;
+  attributes?: GetProperty200EditorContentAttributes;
+  /**
+     * @maxItems 9
+     * @items.minimum 1
+     * @items.maximum 2147483647
+     */
+  amenities?: number[];
+  /** @pattern ^[1-9][0-9]{0,18}$ */
+  priceEgp?: string;
+  /** @nullable */
+  rentPeriod?: GetProperty200EditorContentRentPeriod;
+  payment?: GetProperty200EditorContentPayment;
+};
+
+/**
+ * @nullable
+ */
+export type GetProperty200Editor = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  state: GetProperty200EditorState;
+  content: GetProperty200EditorContent;
+  /** @items.pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  photos: string[];
+  /** @nullable */
+  reason: string | null;
+} | null;
+
+export type GetProperty200MediaItemStatus = typeof GetProperty200MediaItemStatus[keyof typeof GetProperty200MediaItemStatus];
+
+
+export const GetProperty200MediaItemStatus = {
+  INTENT: 'INTENT',
+  UPLOADED: 'UPLOADED',
+  READY: 'READY',
+  FAILED: 'FAILED',
+  ABANDONED: 'ABANDONED',
+} as const;
+
+export type GetProperty200MediaItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: GetProperty200MediaItemStatus;
+  duplicate: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type GetProperty200HistoryItemFromStatus = typeof GetProperty200HistoryItemFromStatus[keyof typeof GetProperty200HistoryItemFromStatus] | null;
+
+
+export const GetProperty200HistoryItemFromStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type GetProperty200HistoryItemToStatus = typeof GetProperty200HistoryItemToStatus[keyof typeof GetProperty200HistoryItemToStatus];
+
+
+export const GetProperty200HistoryItemToStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type GetProperty200HistoryItem = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  /** @nullable */
+  fromStatus: GetProperty200HistoryItemFromStatus;
+  toStatus: GetProperty200HistoryItemToStatus;
+  action: string;
+  /** @nullable */
+  reason: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  occurredAt: string;
+};
+
+export type GetProperty200 = {
+  purpose: GetProperty200Purpose;
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  categoryId: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^EG-\d{1,18}$ */
+  ref: string;
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  status: GetProperty200Status;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  liveRevisionId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  expiresAt: string | null;
+  /** @nullable */
+  editor: GetProperty200Editor;
+  media: GetProperty200MediaItem[];
+  history: GetProperty200HistoryItem[];
+};
+
+export type GetProperty400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetProperty401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetProperty403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetProperty404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetProperty409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type EditPropertyBodyContentLocationPrecision = typeof EditPropertyBodyContentLocationPrecision[keyof typeof EditPropertyBodyContentLocationPrecision];
+
+
+export const EditPropertyBodyContentLocationPrecision = {
+  AREA_ONLY: 'AREA_ONLY',
+  APPROXIMATE: 'APPROXIMATE',
+  EXACT: 'EXACT',
+} as const;
+
+export type EditPropertyBodyContentLocationPin = {
+  /**
+     * @minimum 21
+     * @maximum 32
+     */
+  lat: number;
+  /**
+     * @minimum 24
+     * @maximum 37
+     */
+  lng: number;
+};
+
+export type EditPropertyBodyContentLocation = {
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  governorateId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  cityId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  districtId?: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  compoundId?: number;
+  precision: EditPropertyBodyContentLocationPrecision;
+  pin?: EditPropertyBodyContentLocationPin;
+};
+
+export type EditPropertyBodyContentAttributes = {[key: string]: string | number | boolean};
+
+/**
+ * @nullable
+ */
+export type EditPropertyBodyContentRentPeriod = typeof EditPropertyBodyContentRentPeriod[keyof typeof EditPropertyBodyContentRentPeriod] | null;
+
+
+export const EditPropertyBodyContentRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type EditPropertyBodyContentPayment = typeof EditPropertyBodyContentPayment[keyof typeof EditPropertyBodyContentPayment];
+
+
+export const EditPropertyBodyContentPayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+} as const;
+
+export type EditPropertyBodyContent = {
+  /** @maxLength 120 */
+  title?: string;
+  /** @maxLength 120 */
+  titleEn?: string;
+  /** @maxLength 5000 */
+  description?: string;
+  location?: EditPropertyBodyContentLocation;
+  /**
+     * @maximum 10000000
+     * @exclusiveMinimum 0
+     */
+  areaSqm?: number;
+  attributes?: EditPropertyBodyContentAttributes;
+  /**
+     * @maxItems 9
+     * @items.minimum 1
+     * @items.maximum 2147483647
+     */
+  amenities?: number[];
+  /** @pattern ^[1-9][0-9]{0,18}$ */
+  priceEgp?: string;
+  /** @nullable */
+  rentPeriod?: EditPropertyBodyContentRentPeriod;
+  payment?: EditPropertyBodyContentPayment;
+};
+
+export type EditPropertyBody = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  revisionId: string;
+  content: EditPropertyBodyContent;
+  /**
+     * @maxItems 20
+     * @items.pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  photos: string[];
+};
+
+export type EditProperty200Purpose = typeof EditProperty200Purpose[keyof typeof EditProperty200Purpose];
+
+
+export const EditProperty200Purpose = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type EditProperty200Status = typeof EditProperty200Status[keyof typeof EditProperty200Status];
+
+
+export const EditProperty200Status = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type EditProperty200EditorState = typeof EditProperty200EditorState[keyof typeof EditProperty200EditorState];
+
+
+export const EditProperty200EditorState = {
+  EDITING: 'EDITING',
+  SUBMITTED: 'SUBMITTED',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  APPROVED: 'APPROVED',
+  SUPERSEDED: 'SUPERSEDED',
+  WITHDRAWN: 'WITHDRAWN',
+} as const;
+
+export type EditProperty200EditorContentLocationPrecision = typeof EditProperty200EditorContentLocationPrecision[keyof typeof EditProperty200EditorContentLocationPrecision];
+
+
+export const EditProperty200EditorContentLocationPrecision = {
+  AREA_ONLY: 'AREA_ONLY',
+  APPROXIMATE: 'APPROXIMATE',
+  EXACT: 'EXACT',
+} as const;
+
+export type EditProperty200EditorContentLocationPin = {
+  /**
+     * @minimum 21
+     * @maximum 32
+     */
+  lat: number;
+  /**
+     * @minimum 24
+     * @maximum 37
+     */
+  lng: number;
+};
+
+export type EditProperty200EditorContentLocation = {
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  governorateId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  cityId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  districtId?: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  compoundId?: number;
+  precision: EditProperty200EditorContentLocationPrecision;
+  pin?: EditProperty200EditorContentLocationPin;
+};
+
+export type EditProperty200EditorContentAttributes = {[key: string]: string | number | boolean};
+
+/**
+ * @nullable
+ */
+export type EditProperty200EditorContentRentPeriod = typeof EditProperty200EditorContentRentPeriod[keyof typeof EditProperty200EditorContentRentPeriod] | null;
+
+
+export const EditProperty200EditorContentRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type EditProperty200EditorContentPayment = typeof EditProperty200EditorContentPayment[keyof typeof EditProperty200EditorContentPayment];
+
+
+export const EditProperty200EditorContentPayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+} as const;
+
+export type EditProperty200EditorContent = {
+  /** @maxLength 120 */
+  title?: string;
+  /** @maxLength 120 */
+  titleEn?: string;
+  /** @maxLength 5000 */
+  description?: string;
+  location?: EditProperty200EditorContentLocation;
+  /**
+     * @maximum 10000000
+     * @exclusiveMinimum 0
+     */
+  areaSqm?: number;
+  attributes?: EditProperty200EditorContentAttributes;
+  /**
+     * @maxItems 9
+     * @items.minimum 1
+     * @items.maximum 2147483647
+     */
+  amenities?: number[];
+  /** @pattern ^[1-9][0-9]{0,18}$ */
+  priceEgp?: string;
+  /** @nullable */
+  rentPeriod?: EditProperty200EditorContentRentPeriod;
+  payment?: EditProperty200EditorContentPayment;
+};
+
+/**
+ * @nullable
+ */
+export type EditProperty200Editor = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  state: EditProperty200EditorState;
+  content: EditProperty200EditorContent;
+  /** @items.pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  photos: string[];
+  /** @nullable */
+  reason: string | null;
+} | null;
+
+export type EditProperty200MediaItemStatus = typeof EditProperty200MediaItemStatus[keyof typeof EditProperty200MediaItemStatus];
+
+
+export const EditProperty200MediaItemStatus = {
+  INTENT: 'INTENT',
+  UPLOADED: 'UPLOADED',
+  READY: 'READY',
+  FAILED: 'FAILED',
+  ABANDONED: 'ABANDONED',
+} as const;
+
+export type EditProperty200MediaItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: EditProperty200MediaItemStatus;
+  duplicate: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type EditProperty200HistoryItemFromStatus = typeof EditProperty200HistoryItemFromStatus[keyof typeof EditProperty200HistoryItemFromStatus] | null;
+
+
+export const EditProperty200HistoryItemFromStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type EditProperty200HistoryItemToStatus = typeof EditProperty200HistoryItemToStatus[keyof typeof EditProperty200HistoryItemToStatus];
+
+
+export const EditProperty200HistoryItemToStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type EditProperty200HistoryItem = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  /** @nullable */
+  fromStatus: EditProperty200HistoryItemFromStatus;
+  toStatus: EditProperty200HistoryItemToStatus;
+  action: string;
+  /** @nullable */
+  reason: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  occurredAt: string;
+};
+
+export type EditProperty200 = {
+  purpose: EditProperty200Purpose;
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  categoryId: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^EG-\d{1,18}$ */
+  ref: string;
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  status: EditProperty200Status;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  liveRevisionId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  expiresAt: string | null;
+  /** @nullable */
+  editor: EditProperty200Editor;
+  media: EditProperty200MediaItem[];
+  history: EditProperty200HistoryItem[];
+};
+
+export type EditProperty400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type EditProperty401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type EditProperty403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type EditProperty404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type EditProperty409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActOnPropertyBodyAction = typeof ActOnPropertyBodyAction[keyof typeof ActOnPropertyBodyAction];
+
+
+export const ActOnPropertyBodyAction = {
+  EDIT: 'EDIT',
+  SUBMIT: 'SUBMIT',
+  WITHDRAW: 'WITHDRAW',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  RENEW: 'RENEW',
+  RELIST: 'RELIST',
+  CANCEL_EDIT: 'CANCEL_EDIT',
+} as const;
+
+export type ActOnPropertyBody = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  action: ActOnPropertyBodyAction;
+};
+
+export type ActOnProperty201Purpose = typeof ActOnProperty201Purpose[keyof typeof ActOnProperty201Purpose];
+
+
+export const ActOnProperty201Purpose = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type ActOnProperty201Status = typeof ActOnProperty201Status[keyof typeof ActOnProperty201Status];
+
+
+export const ActOnProperty201Status = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type ActOnProperty201EditorState = typeof ActOnProperty201EditorState[keyof typeof ActOnProperty201EditorState];
+
+
+export const ActOnProperty201EditorState = {
+  EDITING: 'EDITING',
+  SUBMITTED: 'SUBMITTED',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  APPROVED: 'APPROVED',
+  SUPERSEDED: 'SUPERSEDED',
+  WITHDRAWN: 'WITHDRAWN',
+} as const;
+
+export type ActOnProperty201EditorContentLocationPrecision = typeof ActOnProperty201EditorContentLocationPrecision[keyof typeof ActOnProperty201EditorContentLocationPrecision];
+
+
+export const ActOnProperty201EditorContentLocationPrecision = {
+  AREA_ONLY: 'AREA_ONLY',
+  APPROXIMATE: 'APPROXIMATE',
+  EXACT: 'EXACT',
+} as const;
+
+export type ActOnProperty201EditorContentLocationPin = {
+  /**
+     * @minimum 21
+     * @maximum 32
+     */
+  lat: number;
+  /**
+     * @minimum 24
+     * @maximum 37
+     */
+  lng: number;
+};
+
+export type ActOnProperty201EditorContentLocation = {
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  governorateId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  cityId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  districtId?: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  compoundId?: number;
+  precision: ActOnProperty201EditorContentLocationPrecision;
+  pin?: ActOnProperty201EditorContentLocationPin;
+};
+
+export type ActOnProperty201EditorContentAttributes = {[key: string]: string | number | boolean};
+
+/**
+ * @nullable
+ */
+export type ActOnProperty201EditorContentRentPeriod = typeof ActOnProperty201EditorContentRentPeriod[keyof typeof ActOnProperty201EditorContentRentPeriod] | null;
+
+
+export const ActOnProperty201EditorContentRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type ActOnProperty201EditorContentPayment = typeof ActOnProperty201EditorContentPayment[keyof typeof ActOnProperty201EditorContentPayment];
+
+
+export const ActOnProperty201EditorContentPayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+} as const;
+
+export type ActOnProperty201EditorContent = {
+  /** @maxLength 120 */
+  title?: string;
+  /** @maxLength 120 */
+  titleEn?: string;
+  /** @maxLength 5000 */
+  description?: string;
+  location?: ActOnProperty201EditorContentLocation;
+  /**
+     * @maximum 10000000
+     * @exclusiveMinimum 0
+     */
+  areaSqm?: number;
+  attributes?: ActOnProperty201EditorContentAttributes;
+  /**
+     * @maxItems 9
+     * @items.minimum 1
+     * @items.maximum 2147483647
+     */
+  amenities?: number[];
+  /** @pattern ^[1-9][0-9]{0,18}$ */
+  priceEgp?: string;
+  /** @nullable */
+  rentPeriod?: ActOnProperty201EditorContentRentPeriod;
+  payment?: ActOnProperty201EditorContentPayment;
+};
+
+/**
+ * @nullable
+ */
+export type ActOnProperty201Editor = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  state: ActOnProperty201EditorState;
+  content: ActOnProperty201EditorContent;
+  /** @items.pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  photos: string[];
+  /** @nullable */
+  reason: string | null;
+} | null;
+
+export type ActOnProperty201MediaItemStatus = typeof ActOnProperty201MediaItemStatus[keyof typeof ActOnProperty201MediaItemStatus];
+
+
+export const ActOnProperty201MediaItemStatus = {
+  INTENT: 'INTENT',
+  UPLOADED: 'UPLOADED',
+  READY: 'READY',
+  FAILED: 'FAILED',
+  ABANDONED: 'ABANDONED',
+} as const;
+
+export type ActOnProperty201MediaItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: ActOnProperty201MediaItemStatus;
+  duplicate: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type ActOnProperty201HistoryItemFromStatus = typeof ActOnProperty201HistoryItemFromStatus[keyof typeof ActOnProperty201HistoryItemFromStatus] | null;
+
+
+export const ActOnProperty201HistoryItemFromStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type ActOnProperty201HistoryItemToStatus = typeof ActOnProperty201HistoryItemToStatus[keyof typeof ActOnProperty201HistoryItemToStatus];
+
+
+export const ActOnProperty201HistoryItemToStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type ActOnProperty201HistoryItem = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  /** @nullable */
+  fromStatus: ActOnProperty201HistoryItemFromStatus;
+  toStatus: ActOnProperty201HistoryItemToStatus;
+  action: string;
+  /** @nullable */
+  reason: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  occurredAt: string;
+};
+
+export type ActOnProperty201 = {
+  purpose: ActOnProperty201Purpose;
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  categoryId: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^EG-\d{1,18}$ */
+  ref: string;
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  status: ActOnProperty201Status;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  liveRevisionId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  expiresAt: string | null;
+  /** @nullable */
+  editor: ActOnProperty201Editor;
+  media: ActOnProperty201MediaItem[];
+  history: ActOnProperty201HistoryItem[];
+};
+
+export type ActOnProperty400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActOnProperty401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActOnProperty403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActOnProperty404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActOnProperty409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreatePropertyPhotoBodyMime = typeof CreatePropertyPhotoBodyMime[keyof typeof CreatePropertyPhotoBodyMime];
+
+
+export const CreatePropertyPhotoBodyMime = {
+  'image/jpeg': 'image/jpeg',
+  'image/png': 'image/png',
+  'image/webp': 'image/webp',
+  'image/heic': 'image/heic',
+} as const;
+
+export type CreatePropertyPhotoBody = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  revisionId: string;
+  mime: CreatePropertyPhotoBodyMime;
+  /**
+     * @minimum 1
+     * @maximum 15728640
+     */
+  bytes: number;
+  /** @pattern ^[a-f0-9]{64}$ */
+  sha256: string;
+};
+
+export type CreatePropertyPhoto201RequiredHeaders = {[key: string]: string};
+
+export type CreatePropertyPhoto201ExpiresIn = typeof CreatePropertyPhoto201ExpiresIn[keyof typeof CreatePropertyPhoto201ExpiresIn];
+
+
+export const CreatePropertyPhoto201ExpiresIn = {
+  NUMBER_300: 300,
+} as const;
+
+export type CreatePropertyPhoto201 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  mediaId: string;
+  presignedPutUrl: string;
+  requiredHeaders: CreatePropertyPhoto201RequiredHeaders;
+  expiresIn: CreatePropertyPhoto201ExpiresIn;
+};
+
+export type CreatePropertyPhoto400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreatePropertyPhoto401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreatePropertyPhoto403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreatePropertyPhoto404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreatePropertyPhoto409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CompletePropertyPhoto201Status = typeof CompletePropertyPhoto201Status[keyof typeof CompletePropertyPhoto201Status];
+
+
+export const CompletePropertyPhoto201Status = {
+  INTENT: 'INTENT',
+  UPLOADED: 'UPLOADED',
+  READY: 'READY',
+  FAILED: 'FAILED',
+  ABANDONED: 'ABANDONED',
+} as const;
+
+export type CompletePropertyPhoto201 = {
+  status: CompletePropertyPhoto201Status;
+};
+
+export type CompletePropertyPhoto400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CompletePropertyPhoto401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CompletePropertyPhoto403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CompletePropertyPhoto404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CompletePropertyPhoto409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyPhotoPreview200 = {
+  url: string;
+};
+
+export type GetPropertyPhotoPreview400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyPhotoPreview401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyPhotoPreview403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyPhotoPreview404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyPhotoPreview409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyReview200Purpose = typeof GetPropertyReview200Purpose[keyof typeof GetPropertyReview200Purpose];
+
+
+export const GetPropertyReview200Purpose = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type GetPropertyReview200Status = typeof GetPropertyReview200Status[keyof typeof GetPropertyReview200Status];
+
+
+export const GetPropertyReview200Status = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type GetPropertyReview200EditorState = typeof GetPropertyReview200EditorState[keyof typeof GetPropertyReview200EditorState];
+
+
+export const GetPropertyReview200EditorState = {
+  EDITING: 'EDITING',
+  SUBMITTED: 'SUBMITTED',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  APPROVED: 'APPROVED',
+  SUPERSEDED: 'SUPERSEDED',
+  WITHDRAWN: 'WITHDRAWN',
+} as const;
+
+export type GetPropertyReview200EditorContentLocationPrecision = typeof GetPropertyReview200EditorContentLocationPrecision[keyof typeof GetPropertyReview200EditorContentLocationPrecision];
+
+
+export const GetPropertyReview200EditorContentLocationPrecision = {
+  AREA_ONLY: 'AREA_ONLY',
+  APPROXIMATE: 'APPROXIMATE',
+  EXACT: 'EXACT',
+} as const;
+
+export type GetPropertyReview200EditorContentLocationPin = {
+  /**
+     * @minimum 21
+     * @maximum 32
+     */
+  lat: number;
+  /**
+     * @minimum 24
+     * @maximum 37
+     */
+  lng: number;
+};
+
+export type GetPropertyReview200EditorContentLocation = {
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  governorateId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  cityId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  districtId?: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  compoundId?: number;
+  precision: GetPropertyReview200EditorContentLocationPrecision;
+  pin?: GetPropertyReview200EditorContentLocationPin;
+};
+
+export type GetPropertyReview200EditorContentAttributes = {[key: string]: string | number | boolean};
+
+/**
+ * @nullable
+ */
+export type GetPropertyReview200EditorContentRentPeriod = typeof GetPropertyReview200EditorContentRentPeriod[keyof typeof GetPropertyReview200EditorContentRentPeriod] | null;
+
+
+export const GetPropertyReview200EditorContentRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type GetPropertyReview200EditorContentPayment = typeof GetPropertyReview200EditorContentPayment[keyof typeof GetPropertyReview200EditorContentPayment];
+
+
+export const GetPropertyReview200EditorContentPayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+} as const;
+
+export type GetPropertyReview200EditorContent = {
+  /** @maxLength 120 */
+  title?: string;
+  /** @maxLength 120 */
+  titleEn?: string;
+  /** @maxLength 5000 */
+  description?: string;
+  location?: GetPropertyReview200EditorContentLocation;
+  /**
+     * @maximum 10000000
+     * @exclusiveMinimum 0
+     */
+  areaSqm?: number;
+  attributes?: GetPropertyReview200EditorContentAttributes;
+  /**
+     * @maxItems 9
+     * @items.minimum 1
+     * @items.maximum 2147483647
+     */
+  amenities?: number[];
+  /** @pattern ^[1-9][0-9]{0,18}$ */
+  priceEgp?: string;
+  /** @nullable */
+  rentPeriod?: GetPropertyReview200EditorContentRentPeriod;
+  payment?: GetPropertyReview200EditorContentPayment;
+};
+
+/**
+ * @nullable
+ */
+export type GetPropertyReview200Editor = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  state: GetPropertyReview200EditorState;
+  content: GetPropertyReview200EditorContent;
+  /** @items.pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  photos: string[];
+  /** @nullable */
+  reason: string | null;
+} | null;
+
+export type GetPropertyReview200MediaItemStatus = typeof GetPropertyReview200MediaItemStatus[keyof typeof GetPropertyReview200MediaItemStatus];
+
+
+export const GetPropertyReview200MediaItemStatus = {
+  INTENT: 'INTENT',
+  UPLOADED: 'UPLOADED',
+  READY: 'READY',
+  FAILED: 'FAILED',
+  ABANDONED: 'ABANDONED',
+} as const;
+
+export type GetPropertyReview200MediaItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: GetPropertyReview200MediaItemStatus;
+  duplicate: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type GetPropertyReview200HistoryItemFromStatus = typeof GetPropertyReview200HistoryItemFromStatus[keyof typeof GetPropertyReview200HistoryItemFromStatus] | null;
+
+
+export const GetPropertyReview200HistoryItemFromStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type GetPropertyReview200HistoryItemToStatus = typeof GetPropertyReview200HistoryItemToStatus[keyof typeof GetPropertyReview200HistoryItemToStatus];
+
+
+export const GetPropertyReview200HistoryItemToStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type GetPropertyReview200HistoryItem = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  /** @nullable */
+  fromStatus: GetPropertyReview200HistoryItemFromStatus;
+  toStatus: GetPropertyReview200HistoryItemToStatus;
+  action: string;
+  /** @nullable */
+  reason: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  occurredAt: string;
+};
+
+export type GetPropertyReview200 = {
+  purpose: GetPropertyReview200Purpose;
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  categoryId: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^EG-\d{1,18}$ */
+  ref: string;
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  status: GetPropertyReview200Status;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  liveRevisionId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  expiresAt: string | null;
+  /** @nullable */
+  editor: GetPropertyReview200Editor;
+  media: GetPropertyReview200MediaItem[];
+  history: GetPropertyReview200HistoryItem[];
+};
+
+export type GetPropertyReview400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyReview401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyReview403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyReview404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyReview409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type LockPropertyReviewBody = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+};
+
+export type LockPropertyReview201 = {
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  expiresAt: string;
+};
+
+export type LockPropertyReview400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type LockPropertyReview401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type LockPropertyReview403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type LockPropertyReview404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type LockPropertyReview409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DecidePropertyReviewBodyDecision = typeof DecidePropertyReviewBodyDecision[keyof typeof DecidePropertyReviewBodyDecision];
+
+
+export const DecidePropertyReviewBodyDecision = {
+  APPROVE: 'APPROVE',
+  REJECT: 'REJECT',
+  REQUEST_CHANGES: 'REQUEST_CHANGES',
+} as const;
+
+export type DecidePropertyReviewBody = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  revisionId: string;
+  decision: DecidePropertyReviewBodyDecision;
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  reason?: string;
+};
+
+export type DecidePropertyReview201Purpose = typeof DecidePropertyReview201Purpose[keyof typeof DecidePropertyReview201Purpose];
+
+
+export const DecidePropertyReview201Purpose = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type DecidePropertyReview201Status = typeof DecidePropertyReview201Status[keyof typeof DecidePropertyReview201Status];
+
+
+export const DecidePropertyReview201Status = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type DecidePropertyReview201EditorState = typeof DecidePropertyReview201EditorState[keyof typeof DecidePropertyReview201EditorState];
+
+
+export const DecidePropertyReview201EditorState = {
+  EDITING: 'EDITING',
+  SUBMITTED: 'SUBMITTED',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  APPROVED: 'APPROVED',
+  SUPERSEDED: 'SUPERSEDED',
+  WITHDRAWN: 'WITHDRAWN',
+} as const;
+
+export type DecidePropertyReview201EditorContentLocationPrecision = typeof DecidePropertyReview201EditorContentLocationPrecision[keyof typeof DecidePropertyReview201EditorContentLocationPrecision];
+
+
+export const DecidePropertyReview201EditorContentLocationPrecision = {
+  AREA_ONLY: 'AREA_ONLY',
+  APPROXIMATE: 'APPROXIMATE',
+  EXACT: 'EXACT',
+} as const;
+
+export type DecidePropertyReview201EditorContentLocationPin = {
+  /**
+     * @minimum 21
+     * @maximum 32
+     */
+  lat: number;
+  /**
+     * @minimum 24
+     * @maximum 37
+     */
+  lng: number;
+};
+
+export type DecidePropertyReview201EditorContentLocation = {
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  governorateId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  cityId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  districtId?: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  compoundId?: number;
+  precision: DecidePropertyReview201EditorContentLocationPrecision;
+  pin?: DecidePropertyReview201EditorContentLocationPin;
+};
+
+export type DecidePropertyReview201EditorContentAttributes = {[key: string]: string | number | boolean};
+
+/**
+ * @nullable
+ */
+export type DecidePropertyReview201EditorContentRentPeriod = typeof DecidePropertyReview201EditorContentRentPeriod[keyof typeof DecidePropertyReview201EditorContentRentPeriod] | null;
+
+
+export const DecidePropertyReview201EditorContentRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type DecidePropertyReview201EditorContentPayment = typeof DecidePropertyReview201EditorContentPayment[keyof typeof DecidePropertyReview201EditorContentPayment];
+
+
+export const DecidePropertyReview201EditorContentPayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+} as const;
+
+export type DecidePropertyReview201EditorContent = {
+  /** @maxLength 120 */
+  title?: string;
+  /** @maxLength 120 */
+  titleEn?: string;
+  /** @maxLength 5000 */
+  description?: string;
+  location?: DecidePropertyReview201EditorContentLocation;
+  /**
+     * @maximum 10000000
+     * @exclusiveMinimum 0
+     */
+  areaSqm?: number;
+  attributes?: DecidePropertyReview201EditorContentAttributes;
+  /**
+     * @maxItems 9
+     * @items.minimum 1
+     * @items.maximum 2147483647
+     */
+  amenities?: number[];
+  /** @pattern ^[1-9][0-9]{0,18}$ */
+  priceEgp?: string;
+  /** @nullable */
+  rentPeriod?: DecidePropertyReview201EditorContentRentPeriod;
+  payment?: DecidePropertyReview201EditorContentPayment;
+};
+
+/**
+ * @nullable
+ */
+export type DecidePropertyReview201Editor = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  state: DecidePropertyReview201EditorState;
+  content: DecidePropertyReview201EditorContent;
+  /** @items.pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  photos: string[];
+  /** @nullable */
+  reason: string | null;
+} | null;
+
+export type DecidePropertyReview201MediaItemStatus = typeof DecidePropertyReview201MediaItemStatus[keyof typeof DecidePropertyReview201MediaItemStatus];
+
+
+export const DecidePropertyReview201MediaItemStatus = {
+  INTENT: 'INTENT',
+  UPLOADED: 'UPLOADED',
+  READY: 'READY',
+  FAILED: 'FAILED',
+  ABANDONED: 'ABANDONED',
+} as const;
+
+export type DecidePropertyReview201MediaItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: DecidePropertyReview201MediaItemStatus;
+  duplicate: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type DecidePropertyReview201HistoryItemFromStatus = typeof DecidePropertyReview201HistoryItemFromStatus[keyof typeof DecidePropertyReview201HistoryItemFromStatus] | null;
+
+
+export const DecidePropertyReview201HistoryItemFromStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type DecidePropertyReview201HistoryItemToStatus = typeof DecidePropertyReview201HistoryItemToStatus[keyof typeof DecidePropertyReview201HistoryItemToStatus];
+
+
+export const DecidePropertyReview201HistoryItemToStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type DecidePropertyReview201HistoryItem = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  /** @nullable */
+  fromStatus: DecidePropertyReview201HistoryItemFromStatus;
+  toStatus: DecidePropertyReview201HistoryItemToStatus;
+  action: string;
+  /** @nullable */
+  reason: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  occurredAt: string;
+};
+
+export type DecidePropertyReview201 = {
+  purpose: DecidePropertyReview201Purpose;
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  categoryId: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^EG-\d{1,18}$ */
+  ref: string;
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  status: DecidePropertyReview201Status;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  liveRevisionId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  expiresAt: string | null;
+  /** @nullable */
+  editor: DecidePropertyReview201Editor;
+  media: DecidePropertyReview201MediaItem[];
+  history: DecidePropertyReview201HistoryItem[];
+};
+
+export type DecidePropertyReview400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DecidePropertyReview401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DecidePropertyReview403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DecidePropertyReview404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DecidePropertyReview409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ModeratePropertyVisibilityBodyAction = typeof ModeratePropertyVisibilityBodyAction[keyof typeof ModeratePropertyVisibilityBodyAction];
+
+
+export const ModeratePropertyVisibilityBodyAction = {
+  SUSPEND: 'SUSPEND',
+  UNSUSPEND: 'UNSUSPEND',
+} as const;
+
+export type ModeratePropertyVisibilityBody = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  action: ModeratePropertyVisibilityBodyAction;
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  reason: string;
+};
+
+export type ModeratePropertyVisibility201Purpose = typeof ModeratePropertyVisibility201Purpose[keyof typeof ModeratePropertyVisibility201Purpose];
+
+
+export const ModeratePropertyVisibility201Purpose = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type ModeratePropertyVisibility201Status = typeof ModeratePropertyVisibility201Status[keyof typeof ModeratePropertyVisibility201Status];
+
+
+export const ModeratePropertyVisibility201Status = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type ModeratePropertyVisibility201EditorState = typeof ModeratePropertyVisibility201EditorState[keyof typeof ModeratePropertyVisibility201EditorState];
+
+
+export const ModeratePropertyVisibility201EditorState = {
+  EDITING: 'EDITING',
+  SUBMITTED: 'SUBMITTED',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  APPROVED: 'APPROVED',
+  SUPERSEDED: 'SUPERSEDED',
+  WITHDRAWN: 'WITHDRAWN',
+} as const;
+
+export type ModeratePropertyVisibility201EditorContentLocationPrecision = typeof ModeratePropertyVisibility201EditorContentLocationPrecision[keyof typeof ModeratePropertyVisibility201EditorContentLocationPrecision];
+
+
+export const ModeratePropertyVisibility201EditorContentLocationPrecision = {
+  AREA_ONLY: 'AREA_ONLY',
+  APPROXIMATE: 'APPROXIMATE',
+  EXACT: 'EXACT',
+} as const;
+
+export type ModeratePropertyVisibility201EditorContentLocationPin = {
+  /**
+     * @minimum 21
+     * @maximum 32
+     */
+  lat: number;
+  /**
+     * @minimum 24
+     * @maximum 37
+     */
+  lng: number;
+};
+
+export type ModeratePropertyVisibility201EditorContentLocation = {
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  governorateId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  cityId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  districtId?: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  compoundId?: number;
+  precision: ModeratePropertyVisibility201EditorContentLocationPrecision;
+  pin?: ModeratePropertyVisibility201EditorContentLocationPin;
+};
+
+export type ModeratePropertyVisibility201EditorContentAttributes = {[key: string]: string | number | boolean};
+
+/**
+ * @nullable
+ */
+export type ModeratePropertyVisibility201EditorContentRentPeriod = typeof ModeratePropertyVisibility201EditorContentRentPeriod[keyof typeof ModeratePropertyVisibility201EditorContentRentPeriod] | null;
+
+
+export const ModeratePropertyVisibility201EditorContentRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type ModeratePropertyVisibility201EditorContentPayment = typeof ModeratePropertyVisibility201EditorContentPayment[keyof typeof ModeratePropertyVisibility201EditorContentPayment];
+
+
+export const ModeratePropertyVisibility201EditorContentPayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+} as const;
+
+export type ModeratePropertyVisibility201EditorContent = {
+  /** @maxLength 120 */
+  title?: string;
+  /** @maxLength 120 */
+  titleEn?: string;
+  /** @maxLength 5000 */
+  description?: string;
+  location?: ModeratePropertyVisibility201EditorContentLocation;
+  /**
+     * @maximum 10000000
+     * @exclusiveMinimum 0
+     */
+  areaSqm?: number;
+  attributes?: ModeratePropertyVisibility201EditorContentAttributes;
+  /**
+     * @maxItems 9
+     * @items.minimum 1
+     * @items.maximum 2147483647
+     */
+  amenities?: number[];
+  /** @pattern ^[1-9][0-9]{0,18}$ */
+  priceEgp?: string;
+  /** @nullable */
+  rentPeriod?: ModeratePropertyVisibility201EditorContentRentPeriod;
+  payment?: ModeratePropertyVisibility201EditorContentPayment;
+};
+
+/**
+ * @nullable
+ */
+export type ModeratePropertyVisibility201Editor = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  state: ModeratePropertyVisibility201EditorState;
+  content: ModeratePropertyVisibility201EditorContent;
+  /** @items.pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  photos: string[];
+  /** @nullable */
+  reason: string | null;
+} | null;
+
+export type ModeratePropertyVisibility201MediaItemStatus = typeof ModeratePropertyVisibility201MediaItemStatus[keyof typeof ModeratePropertyVisibility201MediaItemStatus];
+
+
+export const ModeratePropertyVisibility201MediaItemStatus = {
+  INTENT: 'INTENT',
+  UPLOADED: 'UPLOADED',
+  READY: 'READY',
+  FAILED: 'FAILED',
+  ABANDONED: 'ABANDONED',
+} as const;
+
+export type ModeratePropertyVisibility201MediaItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: ModeratePropertyVisibility201MediaItemStatus;
+  duplicate: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type ModeratePropertyVisibility201HistoryItemFromStatus = typeof ModeratePropertyVisibility201HistoryItemFromStatus[keyof typeof ModeratePropertyVisibility201HistoryItemFromStatus] | null;
+
+
+export const ModeratePropertyVisibility201HistoryItemFromStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type ModeratePropertyVisibility201HistoryItemToStatus = typeof ModeratePropertyVisibility201HistoryItemToStatus[keyof typeof ModeratePropertyVisibility201HistoryItemToStatus];
+
+
+export const ModeratePropertyVisibility201HistoryItemToStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type ModeratePropertyVisibility201HistoryItem = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  /** @nullable */
+  fromStatus: ModeratePropertyVisibility201HistoryItemFromStatus;
+  toStatus: ModeratePropertyVisibility201HistoryItemToStatus;
+  action: string;
+  /** @nullable */
+  reason: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  occurredAt: string;
+};
+
+export type ModeratePropertyVisibility201 = {
+  purpose: ModeratePropertyVisibility201Purpose;
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  categoryId: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^EG-\d{1,18}$ */
+  ref: string;
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  status: ModeratePropertyVisibility201Status;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  liveRevisionId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  expiresAt: string | null;
+  /** @nullable */
+  editor: ModeratePropertyVisibility201Editor;
+  media: ModeratePropertyVisibility201MediaItem[];
+  history: ModeratePropertyVisibility201HistoryItem[];
+};
+
+export type ModeratePropertyVisibility400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ModeratePropertyVisibility401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ModeratePropertyVisibility403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ModeratePropertyVisibility404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ModeratePropertyVisibility409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevokePropertyPhotoBody = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  mediaId: string;
+  /**
+     * @minLength 1
+     * @maxLength 500
+     */
+  reason: string;
+};
+
+export type RevokePropertyPhoto201Purpose = typeof RevokePropertyPhoto201Purpose[keyof typeof RevokePropertyPhoto201Purpose];
+
+
+export const RevokePropertyPhoto201Purpose = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type RevokePropertyPhoto201Status = typeof RevokePropertyPhoto201Status[keyof typeof RevokePropertyPhoto201Status];
+
+
+export const RevokePropertyPhoto201Status = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type RevokePropertyPhoto201EditorState = typeof RevokePropertyPhoto201EditorState[keyof typeof RevokePropertyPhoto201EditorState];
+
+
+export const RevokePropertyPhoto201EditorState = {
+  EDITING: 'EDITING',
+  SUBMITTED: 'SUBMITTED',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  APPROVED: 'APPROVED',
+  SUPERSEDED: 'SUPERSEDED',
+  WITHDRAWN: 'WITHDRAWN',
+} as const;
+
+export type RevokePropertyPhoto201EditorContentLocationPrecision = typeof RevokePropertyPhoto201EditorContentLocationPrecision[keyof typeof RevokePropertyPhoto201EditorContentLocationPrecision];
+
+
+export const RevokePropertyPhoto201EditorContentLocationPrecision = {
+  AREA_ONLY: 'AREA_ONLY',
+  APPROXIMATE: 'APPROXIMATE',
+  EXACT: 'EXACT',
+} as const;
+
+export type RevokePropertyPhoto201EditorContentLocationPin = {
+  /**
+     * @minimum 21
+     * @maximum 32
+     */
+  lat: number;
+  /**
+     * @minimum 24
+     * @maximum 37
+     */
+  lng: number;
+};
+
+export type RevokePropertyPhoto201EditorContentLocation = {
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  governorateId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  cityId: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  districtId?: number;
+  /**
+     * @minimum 1
+     * @maximum 2147483647
+     */
+  compoundId?: number;
+  precision: RevokePropertyPhoto201EditorContentLocationPrecision;
+  pin?: RevokePropertyPhoto201EditorContentLocationPin;
+};
+
+export type RevokePropertyPhoto201EditorContentAttributes = {[key: string]: string | number | boolean};
+
+/**
+ * @nullable
+ */
+export type RevokePropertyPhoto201EditorContentRentPeriod = typeof RevokePropertyPhoto201EditorContentRentPeriod[keyof typeof RevokePropertyPhoto201EditorContentRentPeriod] | null;
+
+
+export const RevokePropertyPhoto201EditorContentRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type RevokePropertyPhoto201EditorContentPayment = typeof RevokePropertyPhoto201EditorContentPayment[keyof typeof RevokePropertyPhoto201EditorContentPayment];
+
+
+export const RevokePropertyPhoto201EditorContentPayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+} as const;
+
+export type RevokePropertyPhoto201EditorContent = {
+  /** @maxLength 120 */
+  title?: string;
+  /** @maxLength 120 */
+  titleEn?: string;
+  /** @maxLength 5000 */
+  description?: string;
+  location?: RevokePropertyPhoto201EditorContentLocation;
+  /**
+     * @maximum 10000000
+     * @exclusiveMinimum 0
+     */
+  areaSqm?: number;
+  attributes?: RevokePropertyPhoto201EditorContentAttributes;
+  /**
+     * @maxItems 9
+     * @items.minimum 1
+     * @items.maximum 2147483647
+     */
+  amenities?: number[];
+  /** @pattern ^[1-9][0-9]{0,18}$ */
+  priceEgp?: string;
+  /** @nullable */
+  rentPeriod?: RevokePropertyPhoto201EditorContentRentPeriod;
+  payment?: RevokePropertyPhoto201EditorContentPayment;
+};
+
+/**
+ * @nullable
+ */
+export type RevokePropertyPhoto201Editor = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  state: RevokePropertyPhoto201EditorState;
+  content: RevokePropertyPhoto201EditorContent;
+  /** @items.pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  photos: string[];
+  /** @nullable */
+  reason: string | null;
+} | null;
+
+export type RevokePropertyPhoto201MediaItemStatus = typeof RevokePropertyPhoto201MediaItemStatus[keyof typeof RevokePropertyPhoto201MediaItemStatus];
+
+
+export const RevokePropertyPhoto201MediaItemStatus = {
+  INTENT: 'INTENT',
+  UPLOADED: 'UPLOADED',
+  READY: 'READY',
+  FAILED: 'FAILED',
+  ABANDONED: 'ABANDONED',
+} as const;
+
+export type RevokePropertyPhoto201MediaItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: RevokePropertyPhoto201MediaItemStatus;
+  duplicate: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type RevokePropertyPhoto201HistoryItemFromStatus = typeof RevokePropertyPhoto201HistoryItemFromStatus[keyof typeof RevokePropertyPhoto201HistoryItemFromStatus] | null;
+
+
+export const RevokePropertyPhoto201HistoryItemFromStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type RevokePropertyPhoto201HistoryItemToStatus = typeof RevokePropertyPhoto201HistoryItemToStatus[keyof typeof RevokePropertyPhoto201HistoryItemToStatus];
+
+
+export const RevokePropertyPhoto201HistoryItemToStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_REVIEW: 'PENDING_REVIEW',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  REJECTED: 'REJECTED',
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type RevokePropertyPhoto201HistoryItem = {
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  /** @nullable */
+  fromStatus: RevokePropertyPhoto201HistoryItemFromStatus;
+  toStatus: RevokePropertyPhoto201HistoryItemToStatus;
+  action: string;
+  /** @nullable */
+  reason: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  occurredAt: string;
+};
+
+export type RevokePropertyPhoto201 = {
+  purpose: RevokePropertyPhoto201Purpose;
+  /**
+     * @minimum 1
+     * @maximum 32767
+     */
+  categoryId: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^EG-\d{1,18}$ */
+  ref: string;
+  /**
+     * @minimum 1
+     * @maximum 9007199254740991
+     */
+  version: number;
+  status: RevokePropertyPhoto201Status;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  liveRevisionId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  expiresAt: string | null;
+  /** @nullable */
+  editor: RevokePropertyPhoto201Editor;
+  media: RevokePropertyPhoto201MediaItem[];
+  history: RevokePropertyPhoto201HistoryItem[];
+};
+
+export type RevokePropertyPhoto400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevokePropertyPhoto401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevokePropertyPhoto403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevokePropertyPhoto404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevokePropertyPhoto409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPublicProperty200Purpose = typeof GetPublicProperty200Purpose[keyof typeof GetPublicProperty200Purpose];
+
+
+export const GetPublicProperty200Purpose = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type GetPublicProperty200LocationPrecision = typeof GetPublicProperty200LocationPrecision[keyof typeof GetPublicProperty200LocationPrecision];
+
+
+export const GetPublicProperty200LocationPrecision = {
+  AREA_ONLY: 'AREA_ONLY',
+  APPROXIMATE: 'APPROXIMATE',
+  EXACT: 'EXACT',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetPublicProperty200LocationPoint = {
+  /**
+     * @minimum -90
+     * @maximum 90
+     */
+  lat: number;
+  /**
+     * @minimum -180
+     * @maximum 180
+     */
+  lng: number;
+} | null;
+
+export type GetPublicProperty200Location = {
+  precision: GetPublicProperty200LocationPrecision;
+  /**
+     * @minItems 2
+     * @maxItems 4
+     * @items.maximum 9007199254740991
+     * @items.exclusiveMinimum 0
+     */
+  areaIds: number[];
+  /** @nullable */
+  point: GetPublicProperty200LocationPoint;
+};
+
+/**
+ * @nullable
+ */
+export type GetPublicProperty200RentPeriod = typeof GetPublicProperty200RentPeriod[keyof typeof GetPublicProperty200RentPeriod] | null;
+
+
+export const GetPublicProperty200RentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type GetPublicProperty200ImagesItemVariants = {
+  thumb: string;
+  md: string;
+  lg: string;
+};
+
+export type GetPublicProperty200ImagesItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @minLength 6 */
+  blurhash: string;
+  variants: GetPublicProperty200ImagesItemVariants;
+};
+
+export type GetPublicProperty200CanonicalPath = {
+  ar: string;
+  en: string;
+};
+
+export type GetPublicProperty200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  propertyId: string;
+  /** @pattern ^EG-\d+$ */
+  ref: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  revisionId: string;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  version: number;
+  purpose: GetPublicProperty200Purpose;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  categoryId: number;
+  /** @minLength 1 */
+  title: string;
+  /** @minLength 1 */
+  description: string;
+  location: GetPublicProperty200Location;
+  /** @pattern ^[1-9][0-9]{0,18}$ */
+  priceEgp: string;
+  /** @nullable */
+  rentPeriod: GetPublicProperty200RentPeriod;
+  images: GetPublicProperty200ImagesItem[];
+  canonicalPath: GetPublicProperty200CanonicalPath;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  expiresAt: string;
+};
+
+export type GetPublicProperty400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPublicProperty401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPublicProperty403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPublicProperty404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPublicProperty409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPublicPropertyPhoto400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPublicPropertyPhoto401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPublicPropertyPhoto403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPublicPropertyPhoto404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPublicPropertyPhoto409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
@@ -4202,3 +7620,1784 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getLogoutAllMutationOptions(options), queryClient);
     }
+
+export type createPropertyResponse201 = {
+  data: CreateProperty201
+  status: 201
+}
+
+export type createPropertyResponse400 = {
+  data: CreateProperty400
+  status: 400
+}
+
+export type createPropertyResponse401 = {
+  data: CreateProperty401
+  status: 401
+}
+
+export type createPropertyResponse403 = {
+  data: CreateProperty403
+  status: 403
+}
+
+export type createPropertyResponse404 = {
+  data: CreateProperty404
+  status: 404
+}
+
+export type createPropertyResponse409 = {
+  data: CreateProperty409
+  status: 409
+}
+
+export type createPropertyResponseSuccess = (createPropertyResponse201) & {
+  headers: Headers;
+};
+export type createPropertyResponseError = (createPropertyResponse400 | createPropertyResponse401 | createPropertyResponse403 | createPropertyResponse404 | createPropertyResponse409) & {
+  headers: Headers;
+};
+
+export type createPropertyResponse = (createPropertyResponseSuccess | createPropertyResponseError)
+
+export const getCreatePropertyUrl = () => {
+
+
+
+
+  return `/v1/me/properties`
+}
+
+export const createProperty = async (createPropertyBody: CreatePropertyBody, options?: Parameters<typeof request>[1]): Promise<createPropertyResponse> => {
+
+  return request<createPropertyResponse>(getCreatePropertyUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createPropertyBody)
+  }
+);}
+
+
+
+
+
+export const getCreatePropertyMutationKey = () => ['createProperty'] as const;
+
+export const getCreatePropertyMutationOptions = <TError = CreateProperty400 | CreateProperty401 | CreateProperty403 | CreateProperty404 | CreateProperty409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createProperty>>, TError,CreatePropertyMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof createProperty>>, TError,CreatePropertyMutationVariables, TContext> => {
+
+const mutationKey = getCreatePropertyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createProperty>>, CreatePropertyMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createProperty(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreatePropertyMutationResult = NonNullable<Awaited<ReturnType<typeof createProperty>>>
+    export type CreatePropertyMutationBody = CreatePropertyBody
+    export type CreatePropertyMutationError = CreateProperty400 | CreateProperty401 | CreateProperty403 | CreateProperty404 | CreateProperty409
+    export type CreatePropertyMutationVariables = {data: CreatePropertyBody}
+
+    export const useCreateProperty = <TError = CreateProperty400 | CreateProperty401 | CreateProperty403 | CreateProperty404 | CreateProperty409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createProperty>>, TError,CreatePropertyMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createProperty>>,
+        TError,
+        CreatePropertyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreatePropertyMutationOptions(options), queryClient);
+    }
+
+export type listPropertiesResponse200 = {
+  data: ListProperties200
+  status: 200
+}
+
+export type listPropertiesResponse400 = {
+  data: ListProperties400
+  status: 400
+}
+
+export type listPropertiesResponse401 = {
+  data: ListProperties401
+  status: 401
+}
+
+export type listPropertiesResponse403 = {
+  data: ListProperties403
+  status: 403
+}
+
+export type listPropertiesResponse404 = {
+  data: ListProperties404
+  status: 404
+}
+
+export type listPropertiesResponse409 = {
+  data: ListProperties409
+  status: 409
+}
+
+export type listPropertiesResponseSuccess = (listPropertiesResponse200) & {
+  headers: Headers;
+};
+export type listPropertiesResponseError = (listPropertiesResponse400 | listPropertiesResponse401 | listPropertiesResponse403 | listPropertiesResponse404 | listPropertiesResponse409) & {
+  headers: Headers;
+};
+
+export type listPropertiesResponse = (listPropertiesResponseSuccess | listPropertiesResponseError)
+
+export const getListPropertiesUrl = (params?: ListPropertiesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/me/properties?${stringifiedParams}` : `/v1/me/properties`
+}
+
+export const listProperties = async (params?: ListPropertiesParams, options?: Parameters<typeof request>[1]): Promise<listPropertiesResponse> => {
+
+  return request<listPropertiesResponse>(getListPropertiesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListPropertiesQueryKey = (params?: ListPropertiesParams,) => {
+    return [
+    `/v1/me/properties`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListPropertiesQueryOptions = <TData = Awaited<ReturnType<typeof listProperties>>, TError = ListProperties400 | ListProperties401 | ListProperties403 | ListProperties404 | ListProperties409>(params?: ListPropertiesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProperties>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListPropertiesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listProperties>>> = ({ signal }) => listProperties(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listProperties>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListPropertiesQueryResult = NonNullable<Awaited<ReturnType<typeof listProperties>>>
+export type ListPropertiesQueryError = ListProperties400 | ListProperties401 | ListProperties403 | ListProperties404 | ListProperties409
+
+
+export function useListProperties<TData = Awaited<ReturnType<typeof listProperties>>, TError = ListProperties400 | ListProperties401 | ListProperties403 | ListProperties404 | ListProperties409>(
+ params: undefined |  ListPropertiesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProperties>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listProperties>>,
+          TError,
+          Awaited<ReturnType<typeof listProperties>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListProperties<TData = Awaited<ReturnType<typeof listProperties>>, TError = ListProperties400 | ListProperties401 | ListProperties403 | ListProperties404 | ListProperties409>(
+ params?: ListPropertiesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProperties>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listProperties>>,
+          TError,
+          Awaited<ReturnType<typeof listProperties>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListProperties<TData = Awaited<ReturnType<typeof listProperties>>, TError = ListProperties400 | ListProperties401 | ListProperties403 | ListProperties404 | ListProperties409>(
+ params?: ListPropertiesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProperties>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListProperties<TData = Awaited<ReturnType<typeof listProperties>>, TError = ListProperties400 | ListProperties401 | ListProperties403 | ListProperties404 | ListProperties409>(
+ params?: ListPropertiesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listProperties>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListPropertiesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getPropertyResponse200 = {
+  data: GetProperty200
+  status: 200
+}
+
+export type getPropertyResponse400 = {
+  data: GetProperty400
+  status: 400
+}
+
+export type getPropertyResponse401 = {
+  data: GetProperty401
+  status: 401
+}
+
+export type getPropertyResponse403 = {
+  data: GetProperty403
+  status: 403
+}
+
+export type getPropertyResponse404 = {
+  data: GetProperty404
+  status: 404
+}
+
+export type getPropertyResponse409 = {
+  data: GetProperty409
+  status: 409
+}
+
+export type getPropertyResponseSuccess = (getPropertyResponse200) & {
+  headers: Headers;
+};
+export type getPropertyResponseError = (getPropertyResponse400 | getPropertyResponse401 | getPropertyResponse403 | getPropertyResponse404 | getPropertyResponse409) & {
+  headers: Headers;
+};
+
+export type getPropertyResponse = (getPropertyResponseSuccess | getPropertyResponseError)
+
+export const getGetPropertyUrl = (id: string,) => {
+
+
+
+
+  return `/v1/me/properties/${id}`
+}
+
+export const getProperty = async (id: string, options?: Parameters<typeof request>[1]): Promise<getPropertyResponse> => {
+
+  return request<getPropertyResponse>(getGetPropertyUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPropertyQueryKey = (id: string,) => {
+    return [
+    `/v1/me/properties/${id}`
+    ] as const;
+    }
+
+
+export const getGetPropertyQueryOptions = <TData = Awaited<ReturnType<typeof getProperty>>, TError = GetProperty400 | GetProperty401 | GetProperty403 | GetProperty404 | GetProperty409>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProperty>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPropertyQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getProperty>>> = ({ signal }) => getProperty(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getProperty>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPropertyQueryResult = NonNullable<Awaited<ReturnType<typeof getProperty>>>
+export type GetPropertyQueryError = GetProperty400 | GetProperty401 | GetProperty403 | GetProperty404 | GetProperty409
+
+
+export function useGetProperty<TData = Awaited<ReturnType<typeof getProperty>>, TError = GetProperty400 | GetProperty401 | GetProperty403 | GetProperty404 | GetProperty409>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProperty>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getProperty>>,
+          TError,
+          Awaited<ReturnType<typeof getProperty>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetProperty<TData = Awaited<ReturnType<typeof getProperty>>, TError = GetProperty400 | GetProperty401 | GetProperty403 | GetProperty404 | GetProperty409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProperty>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getProperty>>,
+          TError,
+          Awaited<ReturnType<typeof getProperty>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetProperty<TData = Awaited<ReturnType<typeof getProperty>>, TError = GetProperty400 | GetProperty401 | GetProperty403 | GetProperty404 | GetProperty409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProperty>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetProperty<TData = Awaited<ReturnType<typeof getProperty>>, TError = GetProperty400 | GetProperty401 | GetProperty403 | GetProperty404 | GetProperty409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getProperty>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPropertyQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type editPropertyResponse200 = {
+  data: EditProperty200
+  status: 200
+}
+
+export type editPropertyResponse400 = {
+  data: EditProperty400
+  status: 400
+}
+
+export type editPropertyResponse401 = {
+  data: EditProperty401
+  status: 401
+}
+
+export type editPropertyResponse403 = {
+  data: EditProperty403
+  status: 403
+}
+
+export type editPropertyResponse404 = {
+  data: EditProperty404
+  status: 404
+}
+
+export type editPropertyResponse409 = {
+  data: EditProperty409
+  status: 409
+}
+
+export type editPropertyResponseSuccess = (editPropertyResponse200) & {
+  headers: Headers;
+};
+export type editPropertyResponseError = (editPropertyResponse400 | editPropertyResponse401 | editPropertyResponse403 | editPropertyResponse404 | editPropertyResponse409) & {
+  headers: Headers;
+};
+
+export type editPropertyResponse = (editPropertyResponseSuccess | editPropertyResponseError)
+
+export const getEditPropertyUrl = (id: string,) => {
+
+
+
+
+  return `/v1/me/properties/${id}`
+}
+
+export const editProperty = async (id: string,
+    editPropertyBody: EditPropertyBody, options?: Parameters<typeof request>[1]): Promise<editPropertyResponse> => {
+
+  return request<editPropertyResponse>(getEditPropertyUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(editPropertyBody)
+  }
+);}
+
+
+
+
+
+export const getEditPropertyMutationKey = () => ['editProperty'] as const;
+
+export const getEditPropertyMutationOptions = <TError = EditProperty400 | EditProperty401 | EditProperty403 | EditProperty404 | EditProperty409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof editProperty>>, TError,EditPropertyMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof editProperty>>, TError,EditPropertyMutationVariables, TContext> => {
+
+const mutationKey = getEditPropertyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof editProperty>>, EditPropertyMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  editProperty(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type EditPropertyMutationResult = NonNullable<Awaited<ReturnType<typeof editProperty>>>
+    export type EditPropertyMutationBody = EditPropertyBody
+    export type EditPropertyMutationError = EditProperty400 | EditProperty401 | EditProperty403 | EditProperty404 | EditProperty409
+    export type EditPropertyMutationVariables = {id: string;data: EditPropertyBody}
+
+    export const useEditProperty = <TError = EditProperty400 | EditProperty401 | EditProperty403 | EditProperty404 | EditProperty409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof editProperty>>, TError,EditPropertyMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof editProperty>>,
+        TError,
+        EditPropertyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getEditPropertyMutationOptions(options), queryClient);
+    }
+
+export type actOnPropertyResponse201 = {
+  data: ActOnProperty201
+  status: 201
+}
+
+export type actOnPropertyResponse400 = {
+  data: ActOnProperty400
+  status: 400
+}
+
+export type actOnPropertyResponse401 = {
+  data: ActOnProperty401
+  status: 401
+}
+
+export type actOnPropertyResponse403 = {
+  data: ActOnProperty403
+  status: 403
+}
+
+export type actOnPropertyResponse404 = {
+  data: ActOnProperty404
+  status: 404
+}
+
+export type actOnPropertyResponse409 = {
+  data: ActOnProperty409
+  status: 409
+}
+
+export type actOnPropertyResponseSuccess = (actOnPropertyResponse201) & {
+  headers: Headers;
+};
+export type actOnPropertyResponseError = (actOnPropertyResponse400 | actOnPropertyResponse401 | actOnPropertyResponse403 | actOnPropertyResponse404 | actOnPropertyResponse409) & {
+  headers: Headers;
+};
+
+export type actOnPropertyResponse = (actOnPropertyResponseSuccess | actOnPropertyResponseError)
+
+export const getActOnPropertyUrl = (id: string,) => {
+
+
+
+
+  return `/v1/me/properties/${id}/actions`
+}
+
+export const actOnProperty = async (id: string,
+    actOnPropertyBody: ActOnPropertyBody, options?: Parameters<typeof request>[1]): Promise<actOnPropertyResponse> => {
+
+  return request<actOnPropertyResponse>(getActOnPropertyUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(actOnPropertyBody)
+  }
+);}
+
+
+
+
+
+export const getActOnPropertyMutationKey = () => ['actOnProperty'] as const;
+
+export const getActOnPropertyMutationOptions = <TError = ActOnProperty400 | ActOnProperty401 | ActOnProperty403 | ActOnProperty404 | ActOnProperty409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof actOnProperty>>, TError,ActOnPropertyMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof actOnProperty>>, TError,ActOnPropertyMutationVariables, TContext> => {
+
+const mutationKey = getActOnPropertyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof actOnProperty>>, ActOnPropertyMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  actOnProperty(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ActOnPropertyMutationResult = NonNullable<Awaited<ReturnType<typeof actOnProperty>>>
+    export type ActOnPropertyMutationBody = ActOnPropertyBody
+    export type ActOnPropertyMutationError = ActOnProperty400 | ActOnProperty401 | ActOnProperty403 | ActOnProperty404 | ActOnProperty409
+    export type ActOnPropertyMutationVariables = {id: string;data: ActOnPropertyBody}
+
+    export const useActOnProperty = <TError = ActOnProperty400 | ActOnProperty401 | ActOnProperty403 | ActOnProperty404 | ActOnProperty409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof actOnProperty>>, TError,ActOnPropertyMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof actOnProperty>>,
+        TError,
+        ActOnPropertyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getActOnPropertyMutationOptions(options), queryClient);
+    }
+
+export type createPropertyPhotoResponse201 = {
+  data: CreatePropertyPhoto201
+  status: 201
+}
+
+export type createPropertyPhotoResponse400 = {
+  data: CreatePropertyPhoto400
+  status: 400
+}
+
+export type createPropertyPhotoResponse401 = {
+  data: CreatePropertyPhoto401
+  status: 401
+}
+
+export type createPropertyPhotoResponse403 = {
+  data: CreatePropertyPhoto403
+  status: 403
+}
+
+export type createPropertyPhotoResponse404 = {
+  data: CreatePropertyPhoto404
+  status: 404
+}
+
+export type createPropertyPhotoResponse409 = {
+  data: CreatePropertyPhoto409
+  status: 409
+}
+
+export type createPropertyPhotoResponseSuccess = (createPropertyPhotoResponse201) & {
+  headers: Headers;
+};
+export type createPropertyPhotoResponseError = (createPropertyPhotoResponse400 | createPropertyPhotoResponse401 | createPropertyPhotoResponse403 | createPropertyPhotoResponse404 | createPropertyPhotoResponse409) & {
+  headers: Headers;
+};
+
+export type createPropertyPhotoResponse = (createPropertyPhotoResponseSuccess | createPropertyPhotoResponseError)
+
+export const getCreatePropertyPhotoUrl = (id: string,) => {
+
+
+
+
+  return `/v1/me/properties/${id}/photos`
+}
+
+export const createPropertyPhoto = async (id: string,
+    createPropertyPhotoBody: CreatePropertyPhotoBody, options?: Parameters<typeof request>[1]): Promise<createPropertyPhotoResponse> => {
+
+  return request<createPropertyPhotoResponse>(getCreatePropertyPhotoUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createPropertyPhotoBody)
+  }
+);}
+
+
+
+
+
+export const getCreatePropertyPhotoMutationKey = () => ['createPropertyPhoto'] as const;
+
+export const getCreatePropertyPhotoMutationOptions = <TError = CreatePropertyPhoto400 | CreatePropertyPhoto401 | CreatePropertyPhoto403 | CreatePropertyPhoto404 | CreatePropertyPhoto409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPropertyPhoto>>, TError,CreatePropertyPhotoMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof createPropertyPhoto>>, TError,CreatePropertyPhotoMutationVariables, TContext> => {
+
+const mutationKey = getCreatePropertyPhotoMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createPropertyPhoto>>, CreatePropertyPhotoMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  createPropertyPhoto(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreatePropertyPhotoMutationResult = NonNullable<Awaited<ReturnType<typeof createPropertyPhoto>>>
+    export type CreatePropertyPhotoMutationBody = CreatePropertyPhotoBody
+    export type CreatePropertyPhotoMutationError = CreatePropertyPhoto400 | CreatePropertyPhoto401 | CreatePropertyPhoto403 | CreatePropertyPhoto404 | CreatePropertyPhoto409
+    export type CreatePropertyPhotoMutationVariables = {id: string;data: CreatePropertyPhotoBody}
+
+    export const useCreatePropertyPhoto = <TError = CreatePropertyPhoto400 | CreatePropertyPhoto401 | CreatePropertyPhoto403 | CreatePropertyPhoto404 | CreatePropertyPhoto409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPropertyPhoto>>, TError,CreatePropertyPhotoMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createPropertyPhoto>>,
+        TError,
+        CreatePropertyPhotoMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreatePropertyPhotoMutationOptions(options), queryClient);
+    }
+
+export type completePropertyPhotoResponse201 = {
+  data: CompletePropertyPhoto201
+  status: 201
+}
+
+export type completePropertyPhotoResponse400 = {
+  data: CompletePropertyPhoto400
+  status: 400
+}
+
+export type completePropertyPhotoResponse401 = {
+  data: CompletePropertyPhoto401
+  status: 401
+}
+
+export type completePropertyPhotoResponse403 = {
+  data: CompletePropertyPhoto403
+  status: 403
+}
+
+export type completePropertyPhotoResponse404 = {
+  data: CompletePropertyPhoto404
+  status: 404
+}
+
+export type completePropertyPhotoResponse409 = {
+  data: CompletePropertyPhoto409
+  status: 409
+}
+
+export type completePropertyPhotoResponseSuccess = (completePropertyPhotoResponse201) & {
+  headers: Headers;
+};
+export type completePropertyPhotoResponseError = (completePropertyPhotoResponse400 | completePropertyPhotoResponse401 | completePropertyPhotoResponse403 | completePropertyPhotoResponse404 | completePropertyPhotoResponse409) & {
+  headers: Headers;
+};
+
+export type completePropertyPhotoResponse = (completePropertyPhotoResponseSuccess | completePropertyPhotoResponseError)
+
+export const getCompletePropertyPhotoUrl = (id: string,
+    mediaId: string,) => {
+
+
+
+
+  return `/v1/me/properties/${id}/photos/${mediaId}/complete`
+}
+
+export const completePropertyPhoto = async (id: string,
+    mediaId: string, options?: Parameters<typeof request>[1]): Promise<completePropertyPhotoResponse> => {
+
+  return request<completePropertyPhotoResponse>(getCompletePropertyPhotoUrl(id,mediaId),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getCompletePropertyPhotoMutationKey = () => ['completePropertyPhoto'] as const;
+
+export const getCompletePropertyPhotoMutationOptions = <TError = CompletePropertyPhoto400 | CompletePropertyPhoto401 | CompletePropertyPhoto403 | CompletePropertyPhoto404 | CompletePropertyPhoto409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof completePropertyPhoto>>, TError,CompletePropertyPhotoMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof completePropertyPhoto>>, TError,CompletePropertyPhotoMutationVariables, TContext> => {
+
+const mutationKey = getCompletePropertyPhotoMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof completePropertyPhoto>>, CompletePropertyPhotoMutationVariables> = (props) => {
+          const {id,mediaId} = props ?? {};
+
+          return  completePropertyPhoto(id,mediaId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CompletePropertyPhotoMutationResult = NonNullable<Awaited<ReturnType<typeof completePropertyPhoto>>>
+
+    export type CompletePropertyPhotoMutationError = CompletePropertyPhoto400 | CompletePropertyPhoto401 | CompletePropertyPhoto403 | CompletePropertyPhoto404 | CompletePropertyPhoto409
+    export type CompletePropertyPhotoMutationVariables = {id: string;mediaId: string}
+
+    export const useCompletePropertyPhoto = <TError = CompletePropertyPhoto400 | CompletePropertyPhoto401 | CompletePropertyPhoto403 | CompletePropertyPhoto404 | CompletePropertyPhoto409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof completePropertyPhoto>>, TError,CompletePropertyPhotoMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof completePropertyPhoto>>,
+        TError,
+        CompletePropertyPhotoMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCompletePropertyPhotoMutationOptions(options), queryClient);
+    }
+
+export type getPropertyPhotoPreviewResponse200 = {
+  data: GetPropertyPhotoPreview200
+  status: 200
+}
+
+export type getPropertyPhotoPreviewResponse400 = {
+  data: GetPropertyPhotoPreview400
+  status: 400
+}
+
+export type getPropertyPhotoPreviewResponse401 = {
+  data: GetPropertyPhotoPreview401
+  status: 401
+}
+
+export type getPropertyPhotoPreviewResponse403 = {
+  data: GetPropertyPhotoPreview403
+  status: 403
+}
+
+export type getPropertyPhotoPreviewResponse404 = {
+  data: GetPropertyPhotoPreview404
+  status: 404
+}
+
+export type getPropertyPhotoPreviewResponse409 = {
+  data: GetPropertyPhotoPreview409
+  status: 409
+}
+
+export type getPropertyPhotoPreviewResponseSuccess = (getPropertyPhotoPreviewResponse200) & {
+  headers: Headers;
+};
+export type getPropertyPhotoPreviewResponseError = (getPropertyPhotoPreviewResponse400 | getPropertyPhotoPreviewResponse401 | getPropertyPhotoPreviewResponse403 | getPropertyPhotoPreviewResponse404 | getPropertyPhotoPreviewResponse409) & {
+  headers: Headers;
+};
+
+export type getPropertyPhotoPreviewResponse = (getPropertyPhotoPreviewResponseSuccess | getPropertyPhotoPreviewResponseError)
+
+export const getGetPropertyPhotoPreviewUrl = (mediaId: string,) => {
+
+
+
+
+  return `/v1/media/${mediaId}/private-url`
+}
+
+export const getPropertyPhotoPreview = async (mediaId: string, options?: Parameters<typeof request>[1]): Promise<getPropertyPhotoPreviewResponse> => {
+
+  return request<getPropertyPhotoPreviewResponse>(getGetPropertyPhotoPreviewUrl(mediaId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPropertyPhotoPreviewQueryKey = (mediaId: string,) => {
+    return [
+    `/v1/media/${mediaId}/private-url`
+    ] as const;
+    }
+
+
+export const getGetPropertyPhotoPreviewQueryOptions = <TData = Awaited<ReturnType<typeof getPropertyPhotoPreview>>, TError = GetPropertyPhotoPreview400 | GetPropertyPhotoPreview401 | GetPropertyPhotoPreview403 | GetPropertyPhotoPreview404 | GetPropertyPhotoPreview409>(mediaId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyPhotoPreview>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPropertyPhotoPreviewQueryKey(mediaId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPropertyPhotoPreview>>> = ({ signal }) => getPropertyPhotoPreview(mediaId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: mediaId !== null && mediaId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPropertyPhotoPreview>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPropertyPhotoPreviewQueryResult = NonNullable<Awaited<ReturnType<typeof getPropertyPhotoPreview>>>
+export type GetPropertyPhotoPreviewQueryError = GetPropertyPhotoPreview400 | GetPropertyPhotoPreview401 | GetPropertyPhotoPreview403 | GetPropertyPhotoPreview404 | GetPropertyPhotoPreview409
+
+
+export function useGetPropertyPhotoPreview<TData = Awaited<ReturnType<typeof getPropertyPhotoPreview>>, TError = GetPropertyPhotoPreview400 | GetPropertyPhotoPreview401 | GetPropertyPhotoPreview403 | GetPropertyPhotoPreview404 | GetPropertyPhotoPreview409>(
+ mediaId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyPhotoPreview>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPropertyPhotoPreview>>,
+          TError,
+          Awaited<ReturnType<typeof getPropertyPhotoPreview>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPropertyPhotoPreview<TData = Awaited<ReturnType<typeof getPropertyPhotoPreview>>, TError = GetPropertyPhotoPreview400 | GetPropertyPhotoPreview401 | GetPropertyPhotoPreview403 | GetPropertyPhotoPreview404 | GetPropertyPhotoPreview409>(
+ mediaId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyPhotoPreview>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPropertyPhotoPreview>>,
+          TError,
+          Awaited<ReturnType<typeof getPropertyPhotoPreview>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPropertyPhotoPreview<TData = Awaited<ReturnType<typeof getPropertyPhotoPreview>>, TError = GetPropertyPhotoPreview400 | GetPropertyPhotoPreview401 | GetPropertyPhotoPreview403 | GetPropertyPhotoPreview404 | GetPropertyPhotoPreview409>(
+ mediaId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyPhotoPreview>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPropertyPhotoPreview<TData = Awaited<ReturnType<typeof getPropertyPhotoPreview>>, TError = GetPropertyPhotoPreview400 | GetPropertyPhotoPreview401 | GetPropertyPhotoPreview403 | GetPropertyPhotoPreview404 | GetPropertyPhotoPreview409>(
+ mediaId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyPhotoPreview>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPropertyPhotoPreviewQueryOptions(mediaId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getPropertyReviewResponse200 = {
+  data: GetPropertyReview200
+  status: 200
+}
+
+export type getPropertyReviewResponse400 = {
+  data: GetPropertyReview400
+  status: 400
+}
+
+export type getPropertyReviewResponse401 = {
+  data: GetPropertyReview401
+  status: 401
+}
+
+export type getPropertyReviewResponse403 = {
+  data: GetPropertyReview403
+  status: 403
+}
+
+export type getPropertyReviewResponse404 = {
+  data: GetPropertyReview404
+  status: 404
+}
+
+export type getPropertyReviewResponse409 = {
+  data: GetPropertyReview409
+  status: 409
+}
+
+export type getPropertyReviewResponseSuccess = (getPropertyReviewResponse200) & {
+  headers: Headers;
+};
+export type getPropertyReviewResponseError = (getPropertyReviewResponse400 | getPropertyReviewResponse401 | getPropertyReviewResponse403 | getPropertyReviewResponse404 | getPropertyReviewResponse409) & {
+  headers: Headers;
+};
+
+export type getPropertyReviewResponse = (getPropertyReviewResponseSuccess | getPropertyReviewResponseError)
+
+export const getGetPropertyReviewUrl = (id: string,) => {
+
+
+
+
+  return `/v1/admin/properties/${id}`
+}
+
+export const getPropertyReview = async (id: string, options?: Parameters<typeof request>[1]): Promise<getPropertyReviewResponse> => {
+
+  return request<getPropertyReviewResponse>(getGetPropertyReviewUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPropertyReviewQueryKey = (id: string,) => {
+    return [
+    `/v1/admin/properties/${id}`
+    ] as const;
+    }
+
+
+export const getGetPropertyReviewQueryOptions = <TData = Awaited<ReturnType<typeof getPropertyReview>>, TError = GetPropertyReview400 | GetPropertyReview401 | GetPropertyReview403 | GetPropertyReview404 | GetPropertyReview409>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyReview>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPropertyReviewQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPropertyReview>>> = ({ signal }) => getPropertyReview(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPropertyReview>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPropertyReviewQueryResult = NonNullable<Awaited<ReturnType<typeof getPropertyReview>>>
+export type GetPropertyReviewQueryError = GetPropertyReview400 | GetPropertyReview401 | GetPropertyReview403 | GetPropertyReview404 | GetPropertyReview409
+
+
+export function useGetPropertyReview<TData = Awaited<ReturnType<typeof getPropertyReview>>, TError = GetPropertyReview400 | GetPropertyReview401 | GetPropertyReview403 | GetPropertyReview404 | GetPropertyReview409>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyReview>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPropertyReview>>,
+          TError,
+          Awaited<ReturnType<typeof getPropertyReview>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPropertyReview<TData = Awaited<ReturnType<typeof getPropertyReview>>, TError = GetPropertyReview400 | GetPropertyReview401 | GetPropertyReview403 | GetPropertyReview404 | GetPropertyReview409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyReview>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPropertyReview>>,
+          TError,
+          Awaited<ReturnType<typeof getPropertyReview>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPropertyReview<TData = Awaited<ReturnType<typeof getPropertyReview>>, TError = GetPropertyReview400 | GetPropertyReview401 | GetPropertyReview403 | GetPropertyReview404 | GetPropertyReview409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyReview>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPropertyReview<TData = Awaited<ReturnType<typeof getPropertyReview>>, TError = GetPropertyReview400 | GetPropertyReview401 | GetPropertyReview403 | GetPropertyReview404 | GetPropertyReview409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyReview>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPropertyReviewQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type lockPropertyReviewResponse201 = {
+  data: LockPropertyReview201
+  status: 201
+}
+
+export type lockPropertyReviewResponse400 = {
+  data: LockPropertyReview400
+  status: 400
+}
+
+export type lockPropertyReviewResponse401 = {
+  data: LockPropertyReview401
+  status: 401
+}
+
+export type lockPropertyReviewResponse403 = {
+  data: LockPropertyReview403
+  status: 403
+}
+
+export type lockPropertyReviewResponse404 = {
+  data: LockPropertyReview404
+  status: 404
+}
+
+export type lockPropertyReviewResponse409 = {
+  data: LockPropertyReview409
+  status: 409
+}
+
+export type lockPropertyReviewResponseSuccess = (lockPropertyReviewResponse201) & {
+  headers: Headers;
+};
+export type lockPropertyReviewResponseError = (lockPropertyReviewResponse400 | lockPropertyReviewResponse401 | lockPropertyReviewResponse403 | lockPropertyReviewResponse404 | lockPropertyReviewResponse409) & {
+  headers: Headers;
+};
+
+export type lockPropertyReviewResponse = (lockPropertyReviewResponseSuccess | lockPropertyReviewResponseError)
+
+export const getLockPropertyReviewUrl = (id: string,
+    revisionId: string,) => {
+
+
+
+
+  return `/v1/admin/properties/${id}/revisions/${revisionId}/lock`
+}
+
+export const lockPropertyReview = async (id: string,
+    revisionId: string,
+    lockPropertyReviewBody: LockPropertyReviewBody, options?: Parameters<typeof request>[1]): Promise<lockPropertyReviewResponse> => {
+
+  return request<lockPropertyReviewResponse>(getLockPropertyReviewUrl(id,revisionId),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(lockPropertyReviewBody)
+  }
+);}
+
+
+
+
+
+export const getLockPropertyReviewMutationKey = () => ['lockPropertyReview'] as const;
+
+export const getLockPropertyReviewMutationOptions = <TError = LockPropertyReview400 | LockPropertyReview401 | LockPropertyReview403 | LockPropertyReview404 | LockPropertyReview409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof lockPropertyReview>>, TError,LockPropertyReviewMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof lockPropertyReview>>, TError,LockPropertyReviewMutationVariables, TContext> => {
+
+const mutationKey = getLockPropertyReviewMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof lockPropertyReview>>, LockPropertyReviewMutationVariables> = (props) => {
+          const {id,revisionId,data} = props ?? {};
+
+          return  lockPropertyReview(id,revisionId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LockPropertyReviewMutationResult = NonNullable<Awaited<ReturnType<typeof lockPropertyReview>>>
+    export type LockPropertyReviewMutationBody = LockPropertyReviewBody
+    export type LockPropertyReviewMutationError = LockPropertyReview400 | LockPropertyReview401 | LockPropertyReview403 | LockPropertyReview404 | LockPropertyReview409
+    export type LockPropertyReviewMutationVariables = {id: string;revisionId: string;data: LockPropertyReviewBody}
+
+    export const useLockPropertyReview = <TError = LockPropertyReview400 | LockPropertyReview401 | LockPropertyReview403 | LockPropertyReview404 | LockPropertyReview409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof lockPropertyReview>>, TError,LockPropertyReviewMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof lockPropertyReview>>,
+        TError,
+        LockPropertyReviewMutationVariables,
+        TContext
+      > => {
+      return useMutation(getLockPropertyReviewMutationOptions(options), queryClient);
+    }
+
+export type decidePropertyReviewResponse201 = {
+  data: DecidePropertyReview201
+  status: 201
+}
+
+export type decidePropertyReviewResponse400 = {
+  data: DecidePropertyReview400
+  status: 400
+}
+
+export type decidePropertyReviewResponse401 = {
+  data: DecidePropertyReview401
+  status: 401
+}
+
+export type decidePropertyReviewResponse403 = {
+  data: DecidePropertyReview403
+  status: 403
+}
+
+export type decidePropertyReviewResponse404 = {
+  data: DecidePropertyReview404
+  status: 404
+}
+
+export type decidePropertyReviewResponse409 = {
+  data: DecidePropertyReview409
+  status: 409
+}
+
+export type decidePropertyReviewResponseSuccess = (decidePropertyReviewResponse201) & {
+  headers: Headers;
+};
+export type decidePropertyReviewResponseError = (decidePropertyReviewResponse400 | decidePropertyReviewResponse401 | decidePropertyReviewResponse403 | decidePropertyReviewResponse404 | decidePropertyReviewResponse409) & {
+  headers: Headers;
+};
+
+export type decidePropertyReviewResponse = (decidePropertyReviewResponseSuccess | decidePropertyReviewResponseError)
+
+export const getDecidePropertyReviewUrl = (id: string,) => {
+
+
+
+
+  return `/v1/admin/properties/${id}/review`
+}
+
+export const decidePropertyReview = async (id: string,
+    decidePropertyReviewBody: DecidePropertyReviewBody, options?: Parameters<typeof request>[1]): Promise<decidePropertyReviewResponse> => {
+
+  return request<decidePropertyReviewResponse>(getDecidePropertyReviewUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(decidePropertyReviewBody)
+  }
+);}
+
+
+
+
+
+export const getDecidePropertyReviewMutationKey = () => ['decidePropertyReview'] as const;
+
+export const getDecidePropertyReviewMutationOptions = <TError = DecidePropertyReview400 | DecidePropertyReview401 | DecidePropertyReview403 | DecidePropertyReview404 | DecidePropertyReview409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof decidePropertyReview>>, TError,DecidePropertyReviewMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof decidePropertyReview>>, TError,DecidePropertyReviewMutationVariables, TContext> => {
+
+const mutationKey = getDecidePropertyReviewMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof decidePropertyReview>>, DecidePropertyReviewMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  decidePropertyReview(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DecidePropertyReviewMutationResult = NonNullable<Awaited<ReturnType<typeof decidePropertyReview>>>
+    export type DecidePropertyReviewMutationBody = DecidePropertyReviewBody
+    export type DecidePropertyReviewMutationError = DecidePropertyReview400 | DecidePropertyReview401 | DecidePropertyReview403 | DecidePropertyReview404 | DecidePropertyReview409
+    export type DecidePropertyReviewMutationVariables = {id: string;data: DecidePropertyReviewBody}
+
+    export const useDecidePropertyReview = <TError = DecidePropertyReview400 | DecidePropertyReview401 | DecidePropertyReview403 | DecidePropertyReview404 | DecidePropertyReview409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof decidePropertyReview>>, TError,DecidePropertyReviewMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof decidePropertyReview>>,
+        TError,
+        DecidePropertyReviewMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDecidePropertyReviewMutationOptions(options), queryClient);
+    }
+
+export type moderatePropertyVisibilityResponse201 = {
+  data: ModeratePropertyVisibility201
+  status: 201
+}
+
+export type moderatePropertyVisibilityResponse400 = {
+  data: ModeratePropertyVisibility400
+  status: 400
+}
+
+export type moderatePropertyVisibilityResponse401 = {
+  data: ModeratePropertyVisibility401
+  status: 401
+}
+
+export type moderatePropertyVisibilityResponse403 = {
+  data: ModeratePropertyVisibility403
+  status: 403
+}
+
+export type moderatePropertyVisibilityResponse404 = {
+  data: ModeratePropertyVisibility404
+  status: 404
+}
+
+export type moderatePropertyVisibilityResponse409 = {
+  data: ModeratePropertyVisibility409
+  status: 409
+}
+
+export type moderatePropertyVisibilityResponseSuccess = (moderatePropertyVisibilityResponse201) & {
+  headers: Headers;
+};
+export type moderatePropertyVisibilityResponseError = (moderatePropertyVisibilityResponse400 | moderatePropertyVisibilityResponse401 | moderatePropertyVisibilityResponse403 | moderatePropertyVisibilityResponse404 | moderatePropertyVisibilityResponse409) & {
+  headers: Headers;
+};
+
+export type moderatePropertyVisibilityResponse = (moderatePropertyVisibilityResponseSuccess | moderatePropertyVisibilityResponseError)
+
+export const getModeratePropertyVisibilityUrl = (id: string,) => {
+
+
+
+
+  return `/v1/admin/properties/${id}/visibility`
+}
+
+export const moderatePropertyVisibility = async (id: string,
+    moderatePropertyVisibilityBody: ModeratePropertyVisibilityBody, options?: Parameters<typeof request>[1]): Promise<moderatePropertyVisibilityResponse> => {
+
+  return request<moderatePropertyVisibilityResponse>(getModeratePropertyVisibilityUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(moderatePropertyVisibilityBody)
+  }
+);}
+
+
+
+
+
+export const getModeratePropertyVisibilityMutationKey = () => ['moderatePropertyVisibility'] as const;
+
+export const getModeratePropertyVisibilityMutationOptions = <TError = ModeratePropertyVisibility400 | ModeratePropertyVisibility401 | ModeratePropertyVisibility403 | ModeratePropertyVisibility404 | ModeratePropertyVisibility409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof moderatePropertyVisibility>>, TError,ModeratePropertyVisibilityMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof moderatePropertyVisibility>>, TError,ModeratePropertyVisibilityMutationVariables, TContext> => {
+
+const mutationKey = getModeratePropertyVisibilityMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof moderatePropertyVisibility>>, ModeratePropertyVisibilityMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  moderatePropertyVisibility(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ModeratePropertyVisibilityMutationResult = NonNullable<Awaited<ReturnType<typeof moderatePropertyVisibility>>>
+    export type ModeratePropertyVisibilityMutationBody = ModeratePropertyVisibilityBody
+    export type ModeratePropertyVisibilityMutationError = ModeratePropertyVisibility400 | ModeratePropertyVisibility401 | ModeratePropertyVisibility403 | ModeratePropertyVisibility404 | ModeratePropertyVisibility409
+    export type ModeratePropertyVisibilityMutationVariables = {id: string;data: ModeratePropertyVisibilityBody}
+
+    export const useModeratePropertyVisibility = <TError = ModeratePropertyVisibility400 | ModeratePropertyVisibility401 | ModeratePropertyVisibility403 | ModeratePropertyVisibility404 | ModeratePropertyVisibility409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof moderatePropertyVisibility>>, TError,ModeratePropertyVisibilityMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof moderatePropertyVisibility>>,
+        TError,
+        ModeratePropertyVisibilityMutationVariables,
+        TContext
+      > => {
+      return useMutation(getModeratePropertyVisibilityMutationOptions(options), queryClient);
+    }
+
+export type revokePropertyPhotoResponse201 = {
+  data: RevokePropertyPhoto201
+  status: 201
+}
+
+export type revokePropertyPhotoResponse400 = {
+  data: RevokePropertyPhoto400
+  status: 400
+}
+
+export type revokePropertyPhotoResponse401 = {
+  data: RevokePropertyPhoto401
+  status: 401
+}
+
+export type revokePropertyPhotoResponse403 = {
+  data: RevokePropertyPhoto403
+  status: 403
+}
+
+export type revokePropertyPhotoResponse404 = {
+  data: RevokePropertyPhoto404
+  status: 404
+}
+
+export type revokePropertyPhotoResponse409 = {
+  data: RevokePropertyPhoto409
+  status: 409
+}
+
+export type revokePropertyPhotoResponseSuccess = (revokePropertyPhotoResponse201) & {
+  headers: Headers;
+};
+export type revokePropertyPhotoResponseError = (revokePropertyPhotoResponse400 | revokePropertyPhotoResponse401 | revokePropertyPhotoResponse403 | revokePropertyPhotoResponse404 | revokePropertyPhotoResponse409) & {
+  headers: Headers;
+};
+
+export type revokePropertyPhotoResponse = (revokePropertyPhotoResponseSuccess | revokePropertyPhotoResponseError)
+
+export const getRevokePropertyPhotoUrl = (id: string,) => {
+
+
+
+
+  return `/v1/admin/properties/${id}/photos/revoke`
+}
+
+export const revokePropertyPhoto = async (id: string,
+    revokePropertyPhotoBody: RevokePropertyPhotoBody, options?: Parameters<typeof request>[1]): Promise<revokePropertyPhotoResponse> => {
+
+  return request<revokePropertyPhotoResponse>(getRevokePropertyPhotoUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(revokePropertyPhotoBody)
+  }
+);}
+
+
+
+
+
+export const getRevokePropertyPhotoMutationKey = () => ['revokePropertyPhoto'] as const;
+
+export const getRevokePropertyPhotoMutationOptions = <TError = RevokePropertyPhoto400 | RevokePropertyPhoto401 | RevokePropertyPhoto403 | RevokePropertyPhoto404 | RevokePropertyPhoto409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof revokePropertyPhoto>>, TError,RevokePropertyPhotoMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof revokePropertyPhoto>>, TError,RevokePropertyPhotoMutationVariables, TContext> => {
+
+const mutationKey = getRevokePropertyPhotoMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof revokePropertyPhoto>>, RevokePropertyPhotoMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  revokePropertyPhoto(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RevokePropertyPhotoMutationResult = NonNullable<Awaited<ReturnType<typeof revokePropertyPhoto>>>
+    export type RevokePropertyPhotoMutationBody = RevokePropertyPhotoBody
+    export type RevokePropertyPhotoMutationError = RevokePropertyPhoto400 | RevokePropertyPhoto401 | RevokePropertyPhoto403 | RevokePropertyPhoto404 | RevokePropertyPhoto409
+    export type RevokePropertyPhotoMutationVariables = {id: string;data: RevokePropertyPhotoBody}
+
+    export const useRevokePropertyPhoto = <TError = RevokePropertyPhoto400 | RevokePropertyPhoto401 | RevokePropertyPhoto403 | RevokePropertyPhoto404 | RevokePropertyPhoto409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof revokePropertyPhoto>>, TError,RevokePropertyPhotoMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof revokePropertyPhoto>>,
+        TError,
+        RevokePropertyPhotoMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRevokePropertyPhotoMutationOptions(options), queryClient);
+    }
+
+export type getPublicPropertyResponse200 = {
+  data: GetPublicProperty200
+  status: 200
+}
+
+export type getPublicPropertyResponse400 = {
+  data: GetPublicProperty400
+  status: 400
+}
+
+export type getPublicPropertyResponse401 = {
+  data: GetPublicProperty401
+  status: 401
+}
+
+export type getPublicPropertyResponse403 = {
+  data: GetPublicProperty403
+  status: 403
+}
+
+export type getPublicPropertyResponse404 = {
+  data: GetPublicProperty404
+  status: 404
+}
+
+export type getPublicPropertyResponse409 = {
+  data: GetPublicProperty409
+  status: 409
+}
+
+export type getPublicPropertyResponseSuccess = (getPublicPropertyResponse200) & {
+  headers: Headers;
+};
+export type getPublicPropertyResponseError = (getPublicPropertyResponse400 | getPublicPropertyResponse401 | getPublicPropertyResponse403 | getPublicPropertyResponse404 | getPublicPropertyResponse409) & {
+  headers: Headers;
+};
+
+export type getPublicPropertyResponse = (getPublicPropertyResponseSuccess | getPublicPropertyResponseError)
+
+export const getGetPublicPropertyUrl = (ref: string,) => {
+
+
+
+
+  return `/v1/public/properties/${ref}`
+}
+
+export const getPublicProperty = async (ref: string, options?: Parameters<typeof request>[1]): Promise<getPublicPropertyResponse> => {
+
+  return request<getPublicPropertyResponse>(getGetPublicPropertyUrl(ref),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPublicPropertyQueryKey = (ref: string,) => {
+    return [
+    `/v1/public/properties/${ref}`
+    ] as const;
+    }
+
+
+export const getGetPublicPropertyQueryOptions = <TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409>(ref: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicProperty>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPublicPropertyQueryKey(ref);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPublicProperty>>> = ({ signal }) => getPublicProperty(ref, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: ref !== null && ref !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPublicProperty>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPublicPropertyQueryResult = NonNullable<Awaited<ReturnType<typeof getPublicProperty>>>
+export type GetPublicPropertyQueryError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409
+
+
+export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409>(
+ ref: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicProperty>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPublicProperty>>,
+          TError,
+          Awaited<ReturnType<typeof getPublicProperty>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409>(
+ ref: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicProperty>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPublicProperty>>,
+          TError,
+          Awaited<ReturnType<typeof getPublicProperty>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409>(
+ ref: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicProperty>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPublicProperty<TData = Awaited<ReturnType<typeof getPublicProperty>>, TError = GetPublicProperty400 | GetPublicProperty401 | GetPublicProperty403 | GetPublicProperty404 | GetPublicProperty409>(
+ ref: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicProperty>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPublicPropertyQueryOptions(ref,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getPublicPropertyPhotoResponse200 = {
+  data: Blob
+  status: 200
+}
+
+export type getPublicPropertyPhotoResponse400 = {
+  data: GetPublicPropertyPhoto400
+  status: 400
+}
+
+export type getPublicPropertyPhotoResponse401 = {
+  data: GetPublicPropertyPhoto401
+  status: 401
+}
+
+export type getPublicPropertyPhotoResponse403 = {
+  data: GetPublicPropertyPhoto403
+  status: 403
+}
+
+export type getPublicPropertyPhotoResponse404 = {
+  data: GetPublicPropertyPhoto404
+  status: 404
+}
+
+export type getPublicPropertyPhotoResponse409 = {
+  data: GetPublicPropertyPhoto409
+  status: 409
+}
+
+export type getPublicPropertyPhotoResponseSuccess = (getPublicPropertyPhotoResponse200) & {
+  headers: Headers;
+};
+export type getPublicPropertyPhotoResponseError = (getPublicPropertyPhotoResponse400 | getPublicPropertyPhotoResponse401 | getPublicPropertyPhotoResponse403 | getPublicPropertyPhotoResponse404 | getPublicPropertyPhotoResponse409) & {
+  headers: Headers;
+};
+
+export type getPublicPropertyPhotoResponse = (getPublicPropertyPhotoResponseSuccess | getPublicPropertyPhotoResponseError)
+
+export const getGetPublicPropertyPhotoUrl = (id: string,
+    size: string,) => {
+
+
+
+
+  return `/v1/public/property-media/${id}/${size}`
+}
+
+export const getPublicPropertyPhoto = async (id: string,
+    size: string, options?: Parameters<typeof request>[1]): Promise<getPublicPropertyPhotoResponse> => {
+
+  return request<getPublicPropertyPhotoResponse>(getGetPublicPropertyPhotoUrl(id,size),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPublicPropertyPhotoQueryKey = (id: string,
+    size: string,) => {
+    return [
+    `/v1/public/property-media/${id}/${size}`
+    ] as const;
+    }
+
+
+export const getGetPublicPropertyPhotoQueryOptions = <TData = Awaited<ReturnType<typeof getPublicPropertyPhoto>>, TError = GetPublicPropertyPhoto400 | GetPublicPropertyPhoto401 | GetPublicPropertyPhoto403 | GetPublicPropertyPhoto404 | GetPublicPropertyPhoto409>(id: string,
+    size: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicPropertyPhoto>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPublicPropertyPhotoQueryKey(id,size);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPublicPropertyPhoto>>> = ({ signal }) => getPublicPropertyPhoto(id,size, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined && size !== null && size !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPublicPropertyPhoto>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPublicPropertyPhotoQueryResult = NonNullable<Awaited<ReturnType<typeof getPublicPropertyPhoto>>>
+export type GetPublicPropertyPhotoQueryError = GetPublicPropertyPhoto400 | GetPublicPropertyPhoto401 | GetPublicPropertyPhoto403 | GetPublicPropertyPhoto404 | GetPublicPropertyPhoto409
+
+
+export function useGetPublicPropertyPhoto<TData = Awaited<ReturnType<typeof getPublicPropertyPhoto>>, TError = GetPublicPropertyPhoto400 | GetPublicPropertyPhoto401 | GetPublicPropertyPhoto403 | GetPublicPropertyPhoto404 | GetPublicPropertyPhoto409>(
+ id: string,
+    size: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicPropertyPhoto>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPublicPropertyPhoto>>,
+          TError,
+          Awaited<ReturnType<typeof getPublicPropertyPhoto>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPublicPropertyPhoto<TData = Awaited<ReturnType<typeof getPublicPropertyPhoto>>, TError = GetPublicPropertyPhoto400 | GetPublicPropertyPhoto401 | GetPublicPropertyPhoto403 | GetPublicPropertyPhoto404 | GetPublicPropertyPhoto409>(
+ id: string,
+    size: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicPropertyPhoto>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPublicPropertyPhoto>>,
+          TError,
+          Awaited<ReturnType<typeof getPublicPropertyPhoto>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPublicPropertyPhoto<TData = Awaited<ReturnType<typeof getPublicPropertyPhoto>>, TError = GetPublicPropertyPhoto400 | GetPublicPropertyPhoto401 | GetPublicPropertyPhoto403 | GetPublicPropertyPhoto404 | GetPublicPropertyPhoto409>(
+ id: string,
+    size: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicPropertyPhoto>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPublicPropertyPhoto<TData = Awaited<ReturnType<typeof getPublicPropertyPhoto>>, TError = GetPublicPropertyPhoto400 | GetPublicPropertyPhoto401 | GetPublicPropertyPhoto403 | GetPublicPropertyPhoto404 | GetPublicPropertyPhoto409>(
+ id: string,
+    size: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicPropertyPhoto>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPublicPropertyPhotoQueryOptions(id,size,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
