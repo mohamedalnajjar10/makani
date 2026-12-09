@@ -55,7 +55,7 @@ importers:
         version: 5.88.1(@types/node@26.6.11)(typescript@5.9.3)
       orval:
         specifier: ^8
-        version: 8.52.0(@tanstack/react-query@5.108.6(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
+        version: 8.52.0(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
       sharp:
         specifier: ^0.35.0
         version: 0.35.6(@types/node@26.6.11)
@@ -235,7 +235,7 @@ importers:
     dependencies:
       '@tanstack/react-query':
         specifier: ^5
-        version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
+        version: 5.108.7(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: ^19
         version: 19.3.1
@@ -3978,11 +3978,11 @@ packages:
   '@tailwindcss/postcss@4.3.5':
     resolution: {integrity: sha512-FAV37Tlx9wBiT/hkfgVD0Q6CWsP2oUX3lf28nrfjW8+ksILjnpuFulUqWDfNR4/ZiEHHDRBX8DUTzD1Rys687A==}
 
-  '@tanstack/query-core@5.108.6':
-    resolution: {integrity: sha512-HvF8gQzWHTd3rSQcY/0wa11qeeCXSd5AOiqzJGiE6tSnA81Y61/aEgt9j94FcBPscMNof+ViDnWPBCOOrxW2fw==}
+  '@tanstack/query-core@5.108.7':
+    resolution: {integrity: sha512-xtKF9iDnfshAv9PCytGLAjt7CmZASPhDLa+7CacrrvvAo4ZEMyIlYxM0hcXHsWjoMzbLuPlqcgungQibpaDsyA==}
 
-  '@tanstack/react-query@5.108.6':
-    resolution: {integrity: sha512-kPEd8Vx2KoF80G7PhIdTJ3FHGGLtg9lUgIH4E92HlxCCIit8sa3GuKejEo4V2jezU7ebv3rmRuKMinAYXz+jPA==}
+  '@tanstack/react-query@5.108.7':
+    resolution: {integrity: sha512-vM3UWn7Q+0GYWrYl3ijwJMr6M77tbZfxNZjnsgT2yYAbr3D5jL7JqfLS/yWCICeAc3TWLCIvshTxH0i3+vqL5A==}
     peerDependencies:
       '@types/react': ^18 || ^19
       react: ^18 || ^19
@@ -10886,12 +10886,12 @@ snapshots:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
 
-  '@orval/query@8.52.0(@tanstack/react-query@5.108.6(@types/react@19.3.3)(react@19.3.1))':
+  '@orval/query@8.52.0(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))':
     dependencies:
       '@orval/core': 8.52.0
       '@orval/fetch': 8.52.0
     optionalDependencies:
-      '@tanstack/react-query': 5.108.6(@types/react@19.3.3)(react@19.3.1)
+      '@tanstack/react-query': 5.108.7(@types/react@19.3.3)(react@19.3.1)
     transitivePeerDependencies:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
@@ -11780,11 +11780,11 @@ snapshots:
       postcss: 8.5.34
       tailwindcss: 4.3.5
 
-  '@tanstack/query-core@5.108.6': {}
+  '@tanstack/query-core@5.108.7': {}
 
-  '@tanstack/react-query@5.108.6(@types/react@19.3.3)(react@19.3.1)':
+  '@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
-      '@tanstack/query-core': 5.108.6
+      '@tanstack/query-core': 5.108.7
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.3
@@ -14802,7 +14802,7 @@ snapshots:
       strip-ansi: 6.0.1
       wcwidth: 1.0.1
 
-  orval@8.52.0(@tanstack/react-query@5.108.6(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7):
+  orval@8.52.0(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7):
     dependencies:
       '@commander-js/extra-typings': 15.1.0(commander@15.1.0)
       '@orval/angular': 8.52.0
@@ -14814,7 +14814,7 @@ snapshots:
       '@orval/mcp': 8.52.0(zod@4.6.7)
       '@orval/mock': 8.52.0
       '@orval/pinia-colada': 8.52.0
-      '@orval/query': 8.52.0(@tanstack/react-query@5.108.6(@types/react@19.3.3)(react@19.3.1))
+      '@orval/query': 8.52.0(@tanstack/react-query@5.108.7(@types/react@19.3.3)(react@19.3.1))
       '@orval/solid-start': 8.52.0
       '@orval/swr': 8.52.0
       '@orval/valibot': 8.52.0
