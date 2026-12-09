@@ -16,12 +16,12 @@
   "devDependencies": {
     "turbo": "^2.5.0",
     "husky": "^9.1.7",
-    "@commitlint/cli": "^20",
-    "@commitlint/config-conventional": "^20",
-    "dependency-cruiser": "^17",
+    "@commitlint/cli": "^21.0.0",
+    "@commitlint/config-conventional": "^21.0.0",
+    "dependency-cruiser": "^18.0.0",
     "sharp": "^0.35.0",
     "@node-rs/argon2": "^2",
-    "bullmq": "^5",
+    "bullmq": "^6.0.0",
     "orval": "^8",
     "knip": "^5",
     "@playwright/test": "^1.57",
@@ -29,12 +29,12 @@
     "typescript": "^5.9",
     "eslint": "^9",
     "@eslint/js": "^9",
-    "globals": "^16",
+    "globals": "^17.0.0",
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/pg": "^8"
   },
   "engines": {
-    "node": "26.14.x"
+    "node": "26.15.x"
   }
 }

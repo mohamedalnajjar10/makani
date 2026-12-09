@@ -3,10 +3,10 @@
   "automerge": false,
   "packageRules": [
     {
-      "description": "Update mobile React and React DOM together with the Expo SDK using expo install.",
+      "description": "Update mobile React, React DOM, and React Native together with the Expo SDK using expo install.",
       "matchManagers": ["npm"],
       "matchFileNames": ["apps/mobile/package.json"],
-      "matchPackageNames": ["react", "react-dom"],
+      "matchPackageNames": ["react", "react-dom", "react-native"],
       "enabled": false
     }
   ]
