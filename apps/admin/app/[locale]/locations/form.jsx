@@ -2,58 +2,132 @@
 
 import {startTransition, useActionState, useState} from 'react';
 import messages from '@makani/i18n/messages.json';
+import {Button} from '@makani/ui/components/button';
+import {InputField, SelectField} from '@makani/ui/components/form-fields';
 import {locationAction} from './actions.mjs';
-
-const input = 'mt-1 block w-full rounded border border-slate-300 px-2 py-1.5';
 
 /** @param {{locale: 'ar' | 'en', authorized: boolean}} props */
 export function LocationForm({locale, authorized}) {
   const [result, submit, pending] = useActionState(locationAction, {status: 'initial'});
   const [kind, setKind] = useState('governorate');
-  const {locationAdmin: copy, identity} = messages[locale];
+  const {locationAdmin: copy, identity, adminUi} = messages[locale];
 
-  return <form onSubmit={event => {
-    event.preventDefault();
-    const {submitter} = /** @type {SubmitEvent} */ (event.nativeEvent);
-    const data = new FormData(event.currentTarget, submitter ?? undefined);
-    if (!data.has('action')) data.set('action', authorized ? 'save' : 'login');
-    startTransition(() => submit(data));
-  }} className="grid gap-3 rounded-lg border border-slate-200 p-5">
-    <input type="hidden" name="locale" value={locale} />
-    {authorized ? <>
-      <label>{copy.kind}<select name="kind" value={kind} onChange={event => setKind(event.target.value)} className={input}>
-        <option value="governorate">{copy.governorate}</option>
-        <option value="city">{copy.city}</option>
-        <option value="district">{copy.district}</option>
-        <option value="compound">{copy.compound}</option>
-      </select></label>
-      <label>{copy.id}<input required name="id" min={1} type="number" className={input} /></label>
-      <label>{copy.slug}<input required name="slug" dir="ltr" className={input} /></label>
-      <label>{copy.nameAr}<input required name="nameAr" dir="rtl" className={input} /></label>
-      <label>{copy.nameEn}<input required name="nameEn" dir="ltr" className={input} /></label>
-      {kind === 'governorate'
-        ? <label>{copy.sortOrder}<input required name="sortOrder" min={0} type="number" className={input} /></label>
-        : <label>{copy.parentId}<input required name="parentId" min={1} type="number" className={input} /></label>}
-      {kind === 'compound' && <label>{copy.districtId}<input name="districtId" min={1} type="number" className={input} /></label>}
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label>{copy.latitude}<input name="latitude" type="number" step="any" min={22} max={31.7} className={input} /></label>
-        <label>{copy.longitude}<input name="longitude" type="number" step="any" min={24.7} max={37} className={input} /></label>
+  return (
+    <form
+      onSubmit={event => {
+        event.preventDefault();
+        const {submitter} = /** @type {SubmitEvent} */ (event.nativeEvent);
+        const data = new FormData(event.currentTarget, submitter ?? undefined);
+        if (!data.has('action')) data.set('action', authorized ? 'save' : 'login');
+        startTransition(() => submit(data));
+      }}
+      className="grid gap-4 rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--card)] p-6 shadow-[var(--shadow-card)]"
+    >
+      <input type="hidden" name="locale" value={locale} />
+
+      <div className="grid gap-1 border-b border-[var(--border)] pb-4">
+        <h2 className="text-[18px] font-semibold text-[var(--foreground)]">
+          {authorized ? adminUi.editorTitle : adminUi.authRequiredTitle}
+        </h2>
+        <p className="text-[13px] text-[var(--muted-foreground)]">
+          {authorized ? adminUi.editorDesc : adminUi.authRequiredDesc}
+        </p>
       </div>
-      <label>{copy.visibility}<select name="active" className={input}>
-        <option value="true">{copy.active}</option>
-        <option value="false">{copy.inactive}</option>
-      </select></label>
-    </> : <>
-      <label>{identity.email}<input name="email" type="email" required autoComplete="email" className={input} /></label>
-      <label>{identity.password}<input name="password" type="password" required autoComplete="current-password" className={input} /></label>
-    </>}
-    <div className="flex flex-wrap gap-2">
-      <button disabled={pending} name="action" value={authorized ? 'save' : 'login'}
-        className="rounded bg-teal-800 px-4 py-2 text-white">{authorized ? copy.save : identity.login}</button>
-      {authorized && <button disabled={pending} formNoValidate name="action" value="logout"
-        className="rounded border border-slate-300 px-4 py-2">{identity.logout}</button>}
-    </div>
-    {result.status === 'error' && <p role="alert">{identity.error}</p>}
-    {result.status === 'success' && <p role="status">{identity.success}</p>}
-  </form>;
+
+      {authorized ? (
+        <div className="grid gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <SelectField
+              label={copy.kind}
+              name="kind"
+              value={kind}
+              onChange={event => setKind(event.target.value)}
+            >
+              <option value="governorate">{copy.governorate}</option>
+              <option value="city">{copy.city}</option>
+              <option value="district">{copy.district}</option>
+              <option value="compound">{copy.compound}</option>
+            </SelectField>
+            <InputField label={copy.id} required name="id" min={1} type="number" dir="ltr" />
+          </div>
+
+          <InputField label={copy.slug} required name="slug" dir="ltr" placeholder="fifth-settlement" />
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <InputField label={copy.nameAr} required name="nameAr" dir="rtl" />
+            <InputField label={copy.nameEn} required name="nameEn" dir="ltr" />
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {kind === 'governorate' ? (
+              <InputField label={copy.sortOrder} required name="sortOrder" min={0} type="number" dir="ltr" />
+            ) : (
+              <InputField label={copy.parentId} required name="parentId" min={1} type="number" dir="ltr" />
+            )}
+
+            <SelectField label={copy.visibility} name="active" defaultValue="true">
+              <option value="true">{copy.active}</option>
+              <option value="false">{copy.inactive}</option>
+            </SelectField>
+          </div>
+
+          {kind === 'compound' && (
+            <InputField label={copy.districtId} name="districtId" min={1} type="number" dir="ltr" />
+          )}
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <InputField label={copy.latitude} name="latitude" type="number" step="any" min={22} max={31.7} dir="ltr" />
+            <InputField label={copy.longitude} name="longitude" type="number" step="any" min={24.7} max={37} dir="ltr" />
+          </div>
+        </div>
+      ) : (
+        <div className="grid gap-4">
+          <InputField
+            label={identity.email}
+            name="email"
+            type="email"
+            required
+            dir="ltr"
+            autoComplete="email"
+          />
+          <InputField
+            label={identity.password}
+            name="password"
+            type="password"
+            required
+            dir="ltr"
+            autoComplete="current-password"
+          />
+        </div>
+      )}
+
+      <div className="mt-1 flex flex-wrap gap-3">
+        <Button type="submit" disabled={pending} name="action" value={authorized ? 'save' : 'login'} variant="primary" size="lg">
+          {authorized ? copy.save : identity.login}
+        </Button>
+        {authorized && (
+          <Button type="submit" disabled={pending} formNoValidate name="action" value="logout" variant="outline" size="lg">
+            {identity.logout}
+          </Button>
+        )}
+      </div>
+
+      {result.status === 'error' && (
+        <p
+          role="alert"
+          className="rounded-[var(--radius-md)] border border-[var(--status-rejected-border)] bg-[var(--status-rejected-bg)] px-3.5 py-2.5 text-[13px] font-medium text-[var(--status-rejected-fg)]"
+        >
+          {identity.error}
+        </p>
+      )}
+      {result.status === 'success' && (
+        <p
+          role="status"
+          className="rounded-[var(--radius-md)] border border-[var(--status-published-border)] bg-[var(--status-published-bg)] px-3.5 py-2.5 text-[13px] font-medium text-[var(--status-published-fg)]"
+        >
+          {identity.success}
+        </p>
+      )}
+    </form>
+  );
 }

@@ -28,7 +28,7 @@ function providerKeys() {
 export async function verifyGoogleToken(token, nonce, audience, keys = providerKeys()) {
   const {payload} = await jwtVerify(token, keys, {
     algorithms: ['RS256'], issuer: googleIssuer, audience,
-    requiredClaims: ['iss', 'aud', 'sub', 'iat', 'exp', 'nonce'], maxTokenAge: '10m',
+    requiredClaims: ['iss', 'aud', 'sub', 'iat', 'exp', 'nonce'], maxTokenAge: '10m', clockTolerance: 60,
   }).catch(() => { throw new UnauthorizedException(); });
   if (payload.nonce !== nonce || !payload.sub || payload.sub.length > 255) throw new UnauthorizedException();
   if ((Array.isArray(payload.aud) || payload.azp !== undefined) &&

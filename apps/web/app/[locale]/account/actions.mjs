@@ -3,16 +3,54 @@
 import {randomUUID} from 'node:crypto';
 import {cookies} from 'next/headers';
 import {revalidatePath} from 'next/cache';
-import {google, login, logout, oauthChallenge, register, requestPhone, upgrade, verifyPhone} from '@makani/api-client';
+import {
+  google, login, logout, logoutAll, oauthChallenge, register, requestPhone, revokeSession, upgrade, verifyPhone,
+} from '@makani/api-client';
 import {listerUpgradeInput, oauthChallengeInput, oauthInput} from '@makani/validation';
 import {
   apiOptions, authenticatedOptions, cookieOptions, forwardedHeaders, protectOrigin, renew, writeTokens,
 } from './session.mjs';
 
+const MAX_HOURLY_OTP_SENDS = 5;
+const PHONE_COOKIES = [
+  'makani_phone_challenge',
+  'makani_phone_resend',
+  'makani_phone_expires',
+  'makani_phone_attempts',
+];
+
+/** @param {Awaited<ReturnType<typeof cookies>>} jar */
+function clearPhoneCookies(jar) {
+  for (const name of PHONE_COOKIES) jar.delete(name);
+}
+
 /** @param {FormData} form @param {string} field */
 const value = (form, field) => String(form.get(field) ?? '');
 
-/** @param {unknown} previous @param {FormData} form */
+/**
+ * Normalizes common Egyptian mobile inputs (010..., 10..., +20 10..., +20 010..., 2010..., Arabic-Indic digits)
+ * to strict E.164 `+20(10|11|12|15)XXXXXXXX` while leaving invalid inputs intact for strict API validation.
+ * @param {string} raw
+ */
+function normalizeEgyptPhone(raw) {
+  const ascii = raw
+    .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - 0x06f0))
+    .replace(/[\s\-().]/g, '');
+  if (/^\+20(?:10|11|12|15)\d{8}$/.test(ascii)) return ascii;
+  if (/^\+200(?:10|11|12|15)\d{8}$/.test(ascii)) return `+20${ascii.slice(4)}`;
+  if (/^0020(?:10|11|12|15)\d{8}$/.test(ascii)) return `+${ascii.slice(2)}`;
+  if (/^00200(?:10|11|12|15)\d{8}$/.test(ascii)) return `+20${ascii.slice(5)}`;
+  if (/^20(?:10|11|12|15)\d{8}$/.test(ascii)) return `+${ascii}`;
+  if (/^200(?:10|11|12|15)\d{8}$/.test(ascii)) return `+20${ascii.slice(3)}`;
+  if (/^0(?:10|11|12|15)\d{8}$/.test(ascii)) return `+20${ascii.slice(1)}`;
+  if (/^(?:10|11|12|15)\d{8}$/.test(ascii)) return `+20${ascii}`;
+  return ascii;
+}
+
+/** @typedef {{status: 'initial' | 'success' | 'error', reason?: string, code?: string}} AccountActionState */
+
+/** @param {AccountActionState} previous @param {FormData} form @returns {Promise<AccountActionState>} */
 export async function accountAction(previous, form) {
   void previous;
   if (!await protectOrigin()) return {status: 'error'};
@@ -33,7 +71,7 @@ export async function accountAction(previous, form) {
         const result = await login({email: value(form, 'email'), password: value(form, 'password'), platform: 'WEB'},
           {...apiOptions, headers: await forwardedHeaders()});
         if (result.status !== 200) return {status: 'error'};
-        jar.delete('makani_phone_challenge');
+        clearPhoneCookies(jar);
         await writeTokens(result.data);
         break;
       }
@@ -46,22 +84,71 @@ export async function accountAction(previous, form) {
           const result = await logout({refreshToken: token}, apiOptions);
           if (Number(result.status) !== 204) return {status: 'error'};
         }
-        for (const name of ['makani_access', 'makani_refresh', 'makani_phone_challenge']) jar.delete(name);
+        for (const name of ['makani_access', 'makani_refresh']) jar.delete(name);
+        clearPhoneCookies(jar);
         break;
       }
-      case 'requestPhone': {
+      case 'logoutAll': {
+        const result = await logoutAll(await authenticatedOptions());
+        if (Number(result.status) !== 204) return {status: 'error'};
+        for (const name of ['makani_access', 'makani_refresh']) jar.delete(name);
+        clearPhoneCookies(jar);
+        break;
+      }
+      case 'revokeSession': {
+        const sessionId = value(form, 'sessionId');
+        if (!sessionId) return {status: 'error'};
+        const result = await revokeSession(sessionId, await authenticatedOptions());
+        if (Number(result.status) !== 204) return {status: 'error'};
+        break;
+      }
+      case 'requestPhone':
+      case 'resendPhone': {
+        const isResend = action === 'resendPhone';
+        const previousAttempts = Math.max(0, Number.parseInt(jar.get('makani_phone_attempts')?.value ?? '0', 10) || 0);
+        if (previousAttempts >= MAX_HOURLY_OTP_SENDS) {
+          return {status: 'error', reason: 'resendLimitReached'};
+        }
+        if (isResend) {
+          const currentExpires = Date.parse(jar.get('makani_phone_expires')?.value ?? '');
+          if (Number.isFinite(currentExpires) && currentExpires > Date.now()) {
+            return {status: 'error', code: '429'};
+          }
+        }
+        const rawPhone = isResend ? (jar.get('makani_phone_resend')?.value ?? '') : value(form, 'phone');
+        const phone = normalizeEgyptPhone(rawPhone);
+        if (!/^\+20(?:10|11|12|15)\d{8}$/.test(phone)) return {status: 'error', reason: 'invalidPhone'};
+
         const turnstile = value(form, 'cf-turnstile-response');
-        const result = await requestPhone({phone: value(form, 'phone'), ...(turnstile && {turnstile})}, await authenticatedOptions());
-        if (result.status !== 202) return {status: 'error'};
-        jar.set('makani_phone_challenge', result.data.challengeId, {...cookieOptions, maxAge: 300});
+        const payload = {phone, ...(turnstile && {turnstile})};
+        let result = await requestPhone(payload, await authenticatedOptions());
+        if (result.status === 401 && await renew()) {
+          result = await requestPhone(payload, await authenticatedOptions());
+        }
+        if (result.status !== 202) return {status: 'error', code: String(result.status)};
+
+        const nextAttempts = Math.min(MAX_HOURLY_OTP_SENDS, previousAttempts + 1);
+        jar.set('makani_phone_challenge', result.data.challengeId, {...cookieOptions, maxAge: 600});
+        jar.set('makani_phone_resend', phone, {...cookieOptions, maxAge: 3600});
+        jar.set('makani_phone_expires', result.data.expiresAt, {...cookieOptions, maxAge: 600});
+        jar.set('makani_phone_attempts', String(nextAttempts), {...cookieOptions, maxAge: 3600});
         break;
       }
       case 'verifyPhone': {
         const challengeId = jar.get('makani_phone_challenge')?.value;
-        if (!challengeId) return {status: 'error'};
-        const result = await verifyPhone({challengeId, code: value(form, 'code')}, await authenticatedOptions());
-        if (result.status !== 200) return {status: 'error'};
-        jar.delete('makani_phone_challenge');
+        if (!challengeId) return {status: 'error', reason: 'invalidOrExpiredCode'};
+        const code = value(form, 'code')
+          .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 0x0660))
+          .replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - 0x06f0))
+          .replace(/\D/g, '');
+        let result = await verifyPhone({challengeId, code}, await authenticatedOptions());
+        if (result.status === 401 && await renew()) {
+          result = await verifyPhone({challengeId, code}, await authenticatedOptions());
+        }
+        if (result.status === 409) return {status: 'error', reason: 'phoneAlreadyUsed'};
+        if (result.status === 401 || result.status === 404) return {status: 'error', reason: 'invalidOrExpiredCode'};
+        if (result.status !== 200) return {status: 'error', code: String(result.status)};
+        clearPhoneCookies(jar);
         break;
       }
       case 'upgrade': {
@@ -89,6 +176,7 @@ export async function requestOAuthChallenge() {
   if (!parsed.success) return {status: 'error', nonce: null};
   try {
     const result = await oauthChallenge(parsed.data, {...apiOptions, headers: await forwardedHeaders()});
+    if (result.status === 503) return {status: 'unavailable', nonce: null};
     if (result.status !== 200) return {status: 'error', nonce: null};
     return {status: 'ready', nonce: result.data.nonce};
   } catch {
@@ -108,9 +196,11 @@ export async function completeOAuthSignIn(payload) {
   if (!input.success) return {status: 'error'};
   try {
     const result = await google(input.data, {...apiOptions, headers: await forwardedHeaders()});
+    if (result.status === 409) return {status: 'conflict'};
+    if (result.status === 503) return {status: 'unavailable'};
     if (result.status !== 200) return {status: 'error'};
     const jar = await cookies();
-    jar.delete('makani_phone_challenge');
+    clearPhoneCookies(jar);
     await writeTokens(result.data);
     revalidatePath(`/${locale}/account`);
     return {status: 'success'};

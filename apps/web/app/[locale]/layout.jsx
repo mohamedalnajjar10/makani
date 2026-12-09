@@ -1,7 +1,42 @@
-import { notFound } from 'next/navigation';
-/** @param {{children: import("react").ReactNode, params: Promise<{locale: string}>}} props */
+import {Cairo, IBM_Plex_Mono, IBM_Plex_Sans} from 'next/font/google';
+import {notFound} from 'next/navigation';
+import '@makani/ui/styles.css';
+
+const cairo = Cairo({
+  subsets: ['arabic', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-cairo',
+  display: 'swap',
+});
+
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-ibm-plex-sans',
+  display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-ibm-plex-mono',
+  display: 'swap',
+});
+
+/** @param {{children: import('react').ReactNode, params: Promise<{locale: string}>}} props */
 export default async function Layout({children, params}) {
   const {locale} = await params;
-  if (!['ar','en'].includes(locale)) notFound();
-  return <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}><body>{children}</body></html>;
+  if (locale !== 'ar' && locale !== 'en') notFound();
+
+  return (
+    <html
+      lang={locale}
+      dir={locale === 'ar' ? 'rtl' : 'ltr'}
+      className={`${cairo.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+    >
+      <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
+        {children}
+      </body>
+    </html>
+  );
 }

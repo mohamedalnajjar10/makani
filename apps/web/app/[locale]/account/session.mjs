@@ -1,6 +1,6 @@
 import 'server-only';
 import {cookies, headers} from 'next/headers';
-import {getMe, refresh} from '@makani/api-client';
+import {getMe, listSessions, refresh} from '@makani/api-client';
 
 const baseUrl = process.env.MAKANI_API_URL || 'http://127.0.0.1:3002';
 export const apiOptions = {baseUrl, cache: /** @type {const} */ ('no-store')};
@@ -58,4 +58,11 @@ export async function account() {
   if (!jar.has('makani_access')) return null;
   const response = await getMe(await authenticatedOptions()).catch(() => null);
   return response?.status === 200 ? response.data : null;
+}
+
+export async function activeSessions() {
+  const jar = await cookies();
+  if (!jar.has('makani_access')) return [];
+  const response = await listSessions(undefined, await authenticatedOptions()).catch(() => null);
+  return response?.status === 200 ? response.data.items : [];
 }

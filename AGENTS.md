@@ -32,4 +32,4 @@ Expo (apps/mobile). PostgreSQL 18 + PostGIS via Drizzle (packages/database). Mei
 - Conventional Commits.
 
 ## Docs
-Architecture ADRs: docs/architecture. Runbooks: docs/runbooks. Specs: specs/.
+Architecture ADRs: docs/architecture. Design System & Per-Phase UI Reference (Figma Source of Truth, Phases 0–7): docs/design. Runbooks: docs/runbooks. Specs: specs/.
