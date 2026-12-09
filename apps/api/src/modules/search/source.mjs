@@ -81,7 +81,10 @@ export class PropertySearchSource {
     this.processedPgOutboxIds = new Set();
   }
 
-  async detectPhase2Tables() {
+  /**
+   * Returns whether Phase 2 PostgreSQL tables (`properties`, `property_revisions`, `outbox_events`) exist.
+   */
+  async hasPostgresSchema() {
     if (this.mode === 'fixture') return false;
     if (this.mode === 'postgres') return true;
     try {
@@ -90,19 +93,22 @@ export class PropertySearchSource {
          WHERE table_schema = 'public'
            AND table_name IN ('properties', 'property_revisions', 'outbox_events')`,
       );
-      if (Number(rows[0]?.cnt ?? 0) !== 3) return false;
-      const countRes = await this.pool.query(
-        `SELECT COUNT(*)::int AS cnt
-         FROM properties p
-         JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
-         JOIN users u ON u.id = p.owner_id
-         WHERE p.status = 'PUBLISHED' AND p.expires_at > statement_timestamp()
-           AND r.state = 'APPROVED' AND u.status = 'ACTIVE' AND u.deleted_at IS NULL`,
-      );
-      return Number(countRes.rows[0]?.cnt ?? 0) > 0;
+      return Number(rows[0]?.cnt ?? 0) === 3;
     } catch {
       return false;
     }
+  }
+
+  /**
+   * In production or explicit `postgres` mode, PostgreSQL is the sole source of truth.
+   * In non-production `auto` mode (local dev / parallel Playwright), real Postgres rows are
+   * merged with isolated Phase 3 fixtures (Postgres wins on refCode collision) so concurrent
+   * Phase 2 and Phase 3 test suites never starve each other.
+   */
+  shouldIncludeFixtures() {
+    if (this.mode === 'fixture') return true;
+    if (this.mode === 'postgres') return false;
+    return process.env.NODE_ENV !== 'production';
   }
 
   /**
@@ -234,12 +240,15 @@ export class PropertySearchSource {
    * Enforces: status='PUBLISHED', expires_at > now, revision='APPROVED', owner ACTIVE.
    */
   async listPublishedForIndexing() {
-    if (await this.detectPhase2Tables()) {
-      return this.queryPostgresPublished();
-    }
-    return [...this.fixtures.values()]
-      .filter(row => row.status === 'PUBLISHED')
+    /** @type {Record<string, any>[]} */
+    const pgRows = (await this.hasPostgresSchema()) ? await this.queryPostgresPublished() : [];
+    if (!this.shouldIncludeFixtures()) return pgRows;
+
+    const seenRefs = new Set(pgRows.map(r => String(r.refCode).toUpperCase()));
+    const fixtureRows = [...this.fixtures.values()]
+      .filter(row => row.status === 'PUBLISHED' && !seenRefs.has(String(row.refCode).toUpperCase()))
       .map(row => structuredClone(row));
+    return [...pgRows, ...fixtureRows];
   }
 
   /**
@@ -248,10 +257,11 @@ export class PropertySearchSource {
    * @param {string} idOrRef
    */
   async getLivePropertyState(idOrRef) {
-    if (await this.detectPhase2Tables()) {
+    if (await this.hasPostgresSchema()) {
       const rows = await this.queryPostgresByIdOrRef(idOrRef);
-      return rows[0] ?? null;
+      if (rows[0]) return rows[0];
     }
+    if (!this.shouldIncludeFixtures()) return null;
     const direct = this.fixtures.get(idOrRef);
     if (direct) return structuredClone(direct);
     for (const row of this.fixtures.values()) {
@@ -332,7 +342,7 @@ export class PropertySearchSource {
    * @param {number} [limit]
    */
   async claimOutboxEvents(limit = 100) {
-    if (await this.detectPhase2Tables()) {
+    if (await this.hasPostgresSchema()) {
       const seen = [...this.processedPgOutboxIds];
       const {rows} = await this.pool.query(`
         SELECT id, aggregate_id AS "propertyId", event AS "eventType",
@@ -360,7 +370,7 @@ export class PropertySearchSource {
   /** @param {string[]} ids */
   async markOutboxProcessed(ids) {
     if (!ids.length) return;
-    if (await this.detectPhase2Tables()) {
+    if (await this.hasPostgresSchema()) {
       for (const id of ids) this.processedPgOutboxIds.add(id);
       return;
     }
