@@ -28,3 +28,18 @@
 | `POST /v1/webhooks/whatsapp` | Meta Cloud API webhook | OTP delivery status | CASL `update OtpDelivery` and HMAC-SHA256 `X-Hub-Signature-256` verification | `apps/api/otp-fallback.test.mjs` |
 | `GET /v1/webhooks/whatsapp` | Meta Cloud API setup | Webhook subscription challenge | CASL `verify WhatsappWebhook`, shared verification token, and no database access | `apps/api/otp-providers.test.mjs` |
 | `PUT /v1/admin/locations/:kind/:id` | Admin | Public location catalog | CASL `manage Location` (401 guest, 403 non-admin) with locked admin actor and geographic parent constraints | `apps/api/reference-admin.test.mjs`, `apps/api/authz-matrix.test.mjs` |
+| `POST /v1/me/properties` | Verified lister | New owned listing | CASL create Property; owner obtained from session | `apps/api/property-lifecycle.test.mjs` |
+| `GET /v1/me/properties` | Verified lister | Owned listings | CASL update Property; owner-scoped cursor and counts | `apps/api/property-lifecycle.test.mjs` |
+| `GET /v1/me/properties/:id` | Verified lister | Owned listing | CASL Property ownership; foreign IDs return 404 | `apps/api/property-lifecycle.test.mjs` |
+| `PATCH /v1/me/properties/:id` | Verified lister | Owned editable revision | CASL Property ownership; row lock and version | `apps/api/property-lifecycle.test.mjs` |
+| `POST /v1/me/properties/:id/actions` | Verified lister | Owned listing | CASL Property ownership; row lock, version and transition rules | `apps/api/property-lifecycle.test.mjs` |
+| `POST /v1/me/properties/:id/photos` | Verified lister | Owned editable revision | CASL Property ownership; intent bound to current revision | `apps/api/property-lifecycle.test.mjs` |
+| `POST /v1/me/properties/:id/photos/:mediaId/complete` | Verified lister | Owned asset | CASL Property ownership; verify media owner and listing under row lock | `apps/api/property-lifecycle.test.mjs` |
+| `GET /v1/media/:mediaId/private-url` | Owner or reviewer | Ready preview | Owner of the photo or authorized reviewer for its submitted revision; foreign requests return 404 | `apps/api/property-lifecycle.test.mjs` |
+| `GET /v1/admin/properties/:id` | Moderator or admin | Submitted revision | CASL review Property; active submission only | `apps/api/property-lifecycle.test.mjs` |
+| `POST /v1/admin/properties/:id/revisions/:revisionId/lock` | Moderator or admin | Submitted revision | CASL review Property; current revision and version, exclusive expiring lock | `apps/api/property-lifecycle.test.mjs` |
+| `POST /v1/admin/properties/:id/review` | Moderator or admin | Submitted revision | CASL review Property; matching reviewer lock, property version and revision | `apps/api/property-lifecycle.test.mjs` |
+| `POST /v1/admin/properties/:id/visibility` | Moderator or admin | Published or suspended listing | CASL review Property; version and row lock, audited reason | `apps/api/property-lifecycle.test.mjs` |
+| `POST /v1/admin/properties/:id/photos/revoke` | Moderator or admin | Photo attached to this property | CASL review Property; version, row lock, and lookup scoped to property, with audited reason | `apps/api/property-lifecycle.test.mjs` |
+| `GET /v1/public/properties/:ref` | Anonymous | Eligible approved projection | CASL read PublicProperty; owner status, expiry, and approved live revision | `apps/api/property-lifecycle.test.mjs` |
+| `GET /v1/public/property-media/:id/:size` | Anonymous | Eligible ready variant | CASL read PublicProperty; ready photo attached to eligible live revision | `apps/api/property-lifecycle.test.mjs` |

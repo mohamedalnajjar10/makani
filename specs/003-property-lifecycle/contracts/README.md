@@ -21,3 +21,5 @@ Use `canonicalPath[locale]` against the public web origin. The stable path is `/
 An event has a stable UUID for delivery deduplication. Evaluate and store the version watermark atomically with each consumer mutation, including deletes. Ignore every event whose version is less than or equal to the persisted watermark. If processing is retried after a partial failure, repeat the same idempotent mutation with the same version. Keep tombstones across replays or rebuild against a consistent snapshot and resume from a compatible checkpoint. A stale event must never restore hidden content.
 
 Run `node specs/003-property-lifecycle/contracts/verify.mjs` after `pnpm install`.
+
+The Phase 2 relay claims only its own event types and persists the projection or tombstone in property_publication. Phase 3 can read delivered envelopes from outbox_events independently of processed_at. Record a Phase 3 checkpoint independently of the Phase 2 relay.

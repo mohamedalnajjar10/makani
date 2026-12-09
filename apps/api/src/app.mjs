@@ -10,6 +10,8 @@ import {healthResponse} from '@makani/validation';
 import {ReferenceModule} from './modules/reference/index.mjs';
 import {defineAbilityFor, IdentityModule, IdentityProblems} from './modules/identity/index.mjs';
 
+import {PropertiesModule} from './modules/properties/index.mjs';
+
 const healthAbility = defineAbilityFor(null);
 
 const sensitivePaths = [
@@ -74,7 +76,7 @@ ApiOkResponse({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (sc
 
 class AppModule {}
 Module({
-  imports: [ReferenceModule, IdentityModule],
+  imports: [ReferenceModule, IdentityModule, PropertiesModule],
   controllers: [HealthController],
   providers: [{provide: APP_FILTER, useClass: IdentityProblems}],
 })(AppModule);

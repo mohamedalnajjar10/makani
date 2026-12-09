@@ -36,6 +36,20 @@
       "when": 1796582555559,
       "tag": "0004_otp_delivery_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796843401961,
+      "tag": "0005_large_shotgun",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796844423331,
+      "tag": "0006_property_media_revocation",
+      "breakpoints": true
     }
   ]
 }

@@ -1,3 +1,4 @@
+import propertyLabels from '@makani/i18n/property.json';
 import {randomUUID} from 'node:crypto';
 import {cookies} from 'next/headers';
 import Link from 'next/link';
@@ -301,7 +302,7 @@ export default async function AccountPage({params}) {
                 ) : user.role === 'LISTER' ? (
                   <div className="grid gap-1 rounded-[var(--radius-lg)] border border-[var(--status-published-border)] bg-[var(--status-published-bg)] p-4 text-[var(--status-published-fg)]">
                     <div className="text-[15px] font-semibold">{authUi.listerReadyTitle}</div>
-                    <div className="text-[13px]">{authUi.listerReadyDesc}</div>
+                    <div className="text-[13px]">{authUi.listerReadyDesc}</div><a className="font-semibold underline" href={'/'+locale+'/lister/dashboard'}>{propertyLabels[locale].dashboard}</a>
                   </div>
                 ) : (
                   <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--muted)]/60 p-4 text-[13px] text-[var(--muted-foreground)]">
