@@ -8,7 +8,7 @@ export function defineAbilityFor(user) {
   const {can, cannot, build} = new AbilityBuilder(createMongoAbility);
 
   // Public / anonymous abilities
-  can('read', ['Health', 'Location', 'Category']);
+  can('read', ['Health', 'Location', 'Category', 'Search']);
   can(['register', 'login', 'refresh', 'logout'], 'Session');
   can('update', 'OtpDelivery');
   can('verify', 'WhatsappWebhook');

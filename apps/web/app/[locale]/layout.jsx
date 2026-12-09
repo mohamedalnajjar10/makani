@@ -1,6 +1,7 @@
 import {Cairo, IBM_Plex_Mono, IBM_Plex_Sans} from 'next/font/google';
 import {notFound} from 'next/navigation';
 import '@makani/ui/styles.css';
+import {buildRobots} from '#lib/seo';
 
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
@@ -22,6 +23,18 @@ const ibmPlexMono = IBM_Plex_Mono({
   variable: '--font-ibm-plex-mono',
   display: 'swap',
 });
+
+/** @param {{params: Promise<{locale: string}>}} props */
+export async function generateMetadata({params}) {
+  const {locale} = await params;
+  return {
+    title: locale === 'en' ? 'Makani — Egyptian Real Estate' : 'مكاني — منصة العقارات المصرية',
+    description: locale === 'en'
+      ? 'Verified properties for sale and rent across Egypt with transparent EGP pricing and privacy-first location maps.'
+      : 'ابحث عن عقارات للبيع والإيجار في جميع محافظات مصر بأسعار واضحة بالجنيه المصري وخرائط تحمي الخصوصية.',
+    robots: buildRobots(),
+  };
+}
 
 /** @param {{children: import('react').ReactNode, params: Promise<{locale: string}>}} props */
 export default async function Layout({children, params}) {

@@ -1381,6 +1381,1392 @@ export type LogoutAll401 = {
   code: string;
 };
 
+export type SearchPropertiesParams = {
+  q?: string;
+  purpose?: string;
+  category?: string;
+  gov?: string;
+  city?: string;
+  district?: string;
+  compound?: string;
+  priceMin?: string;
+  priceMax?: string;
+  areaMin?: string;
+  areaMax?: string;
+  beds?: string;
+  baths?: string;
+  finishing?: string;
+  furnishing?: string;
+  rentPeriod?: string;
+  rentContract?: string;
+  isSeasonal?: string;
+  salePayment?: string;
+  amenities?: string;
+  listerType?: string;
+  bbox?: string;
+  lat?: string;
+  lng?: string;
+  radiusKm?: string;
+  sort?: string;
+  page?: string;
+  limit?: string;
+};
+
+export type SearchProperties200ItemsItemPurpose = typeof SearchProperties200ItemsItemPurpose[keyof typeof SearchProperties200ItemsItemPurpose];
+
+
+export const SearchProperties200ItemsItemPurpose = {
+  RENT: 'RENT',
+  SALE: 'SALE',
+} as const;
+
+/**
+ * @nullable
+ */
+export type SearchProperties200ItemsItemRentPeriod = typeof SearchProperties200ItemsItemRentPeriod[keyof typeof SearchProperties200ItemsItemRentPeriod] | null;
+
+
+export const SearchProperties200ItemsItemRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+/**
+ * @nullable
+ */
+export type SearchProperties200ItemsItemRentContract = typeof SearchProperties200ItemsItemRentContract[keyof typeof SearchProperties200ItemsItemRentContract] | null;
+
+
+export const SearchProperties200ItemsItemRentContract = {
+  NEW_LAW: 'NEW_LAW',
+  OLD_LAW: 'OLD_LAW',
+} as const;
+
+/**
+ * @nullable
+ */
+export type SearchProperties200ItemsItemFurnishing = typeof SearchProperties200ItemsItemFurnishing[keyof typeof SearchProperties200ItemsItemFurnishing] | null;
+
+
+export const SearchProperties200ItemsItemFurnishing = {
+  UNFURNISHED: 'UNFURNISHED',
+  SEMI_FURNISHED: 'SEMI_FURNISHED',
+  FURNISHED: 'FURNISHED',
+} as const;
+
+/**
+ * @nullable
+ */
+export type SearchProperties200ItemsItemFinishingType = typeof SearchProperties200ItemsItemFinishingType[keyof typeof SearchProperties200ItemsItemFinishingType] | null;
+
+
+export const SearchProperties200ItemsItemFinishingType = {
+  CORE_SHELL: 'CORE_SHELL',
+  SEMI_FINISHED: 'SEMI_FINISHED',
+  FULLY_FINISHED: 'FULLY_FINISHED',
+  SUPER_LUX: 'SUPER_LUX',
+  ULTRA_LUX: 'ULTRA_LUX',
+} as const;
+
+export type SearchProperties200ItemsItemSalePaymentItem = typeof SearchProperties200ItemsItemSalePaymentItem[keyof typeof SearchProperties200ItemsItemSalePaymentItem];
+
+
+export const SearchProperties200ItemsItemSalePaymentItem = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+  MORTGAGE: 'MORTGAGE',
+} as const;
+
+export type SearchProperties200ItemsItemLocationPrecision = typeof SearchProperties200ItemsItemLocationPrecision[keyof typeof SearchProperties200ItemsItemLocationPrecision];
+
+
+export const SearchProperties200ItemsItemLocationPrecision = {
+  EXACT: 'EXACT',
+  APPROXIMATE: 'APPROXIMATE',
+  AREA_ONLY: 'AREA_ONLY',
+} as const;
+
+/**
+ * @nullable
+ */
+export type SearchProperties200ItemsItemGeo = {
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  lat: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  lng: number;
+} | null;
+
+export type SearchProperties200ItemsItemListerType = typeof SearchProperties200ItemsItemListerType[keyof typeof SearchProperties200ItemsItemListerType];
+
+
+export const SearchProperties200ItemsItemListerType = {
+  OWNER: 'OWNER',
+  BROKER: 'BROKER',
+  DEVELOPER: 'DEVELOPER',
+} as const;
+
+export type SearchProperties200ItemsItem = {
+  id: string;
+  refCode: string;
+  slug: string;
+  revisionId: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  stateVersion: number;
+  purpose: SearchProperties200ItemsItemPurpose;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  categoryId: number;
+  categorySlug: string;
+  categoryNameAr: string;
+  categoryNameEn: string;
+  titleAr: string;
+  /** @nullable */
+  titleEn: string | null;
+  descriptionAr?: string;
+  /** @nullable */
+  descriptionEn?: string | null;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceEgp: number;
+  /** @nullable */
+  rentPeriod: SearchProperties200ItemsItemRentPeriod;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  monthlyEquivalentEgp: number | null;
+  /** @nullable */
+  rentContract: SearchProperties200ItemsItemRentContract;
+  isSeasonal: boolean;
+  /** @nullable */
+  furnishing: SearchProperties200ItemsItemFurnishing;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  areaSqm: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  pricePerSqm: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  bedrooms: number | null;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  bathrooms: number | null;
+  /** @nullable */
+  finishingType: SearchProperties200ItemsItemFinishingType;
+  salePayment: SearchProperties200ItemsItemSalePaymentItem[];
+  /**
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  amenityIds: number[];
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  governorateId: number;
+  governorateSlug: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  cityId: number;
+  citySlug: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  districtId: number | null;
+  /** @nullable */
+  districtSlug: string | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  compoundId: number | null;
+  /** @nullable */
+  compoundSlug: string | null;
+  locationNamesAr: string[];
+  locationNamesEn: string[];
+  locationPrecision: SearchProperties200ItemsItemLocationPrecision;
+  /** @nullable */
+  geo: SearchProperties200ItemsItemGeo;
+  isFeatured: boolean;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  featuredRank: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  publishedAt: number;
+  /** @nullable */
+  coverUrl: string | null;
+  galleryUrls: string[];
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  mediaCount: number;
+  listerType: SearchProperties200ItemsItemListerType;
+  isVerifiedLister: boolean;
+};
+
+export type SearchProperties200PriceFieldUsed = typeof SearchProperties200PriceFieldUsed[keyof typeof SearchProperties200PriceFieldUsed];
+
+
+export const SearchProperties200PriceFieldUsed = {
+  priceEgp: 'priceEgp',
+  monthlyEquivalentEgp: 'monthlyEquivalentEgp',
+} as const;
+
+export type SearchProperties200Engine = typeof SearchProperties200Engine[keyof typeof SearchProperties200Engine];
+
+
+export const SearchProperties200Engine = {
+  meilisearch: 'meilisearch',
+  postgres_fallback: 'postgres_fallback',
+} as const;
+
+export type SearchProperties200 = {
+  items: SearchProperties200ItemsItem[];
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  total: number;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  page: number;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  limit: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  totalPages: number;
+  priceFieldUsed: SearchProperties200PriceFieldUsed;
+  engine: SearchProperties200Engine;
+  cached: boolean;
+  /** @minimum 0 */
+  processingTimeMs: number;
+};
+
+export type SearchProperties400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SearchProperties404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SearchProperties410 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SearchProperties429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchFacetsParams = {
+  q?: string;
+  purpose?: string;
+  category?: string;
+  gov?: string;
+  city?: string;
+  district?: string;
+  compound?: string;
+  priceMin?: string;
+  priceMax?: string;
+  areaMin?: string;
+  areaMax?: string;
+  beds?: string;
+  baths?: string;
+  finishing?: string;
+  furnishing?: string;
+  rentPeriod?: string;
+  rentContract?: string;
+  isSeasonal?: string;
+  salePayment?: string;
+  amenities?: string;
+  listerType?: string;
+  bbox?: string;
+  lat?: string;
+  lng?: string;
+  radiusKm?: string;
+  sort?: string;
+  page?: string;
+  limit?: string;
+};
+
+export type GetSearchFacets200Engine = typeof GetSearchFacets200Engine[keyof typeof GetSearchFacets200Engine];
+
+
+export const GetSearchFacets200Engine = {
+  meilisearch: 'meilisearch',
+  postgres_fallback: 'postgres_fallback',
+} as const;
+
+export type GetSearchFacets200FacetsPurposeItem = {
+  value: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  count: number;
+};
+
+export type GetSearchFacets200FacetsCategorySlugItem = {
+  value: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  count: number;
+};
+
+export type GetSearchFacets200FacetsGovernorateSlugItem = {
+  value: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  count: number;
+};
+
+export type GetSearchFacets200FacetsCitySlugItem = {
+  value: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  count: number;
+};
+
+export type GetSearchFacets200FacetsDistrictSlugItem = {
+  value: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  count: number;
+};
+
+export type GetSearchFacets200FacetsFurnishingItem = {
+  value: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  count: number;
+};
+
+export type GetSearchFacets200FacetsRentPeriodItem = {
+  value: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  count: number;
+};
+
+export type GetSearchFacets200FacetsFinishingTypeItem = {
+  value: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  count: number;
+};
+
+export type GetSearchFacets200FacetsBedroomsItem = {
+  value: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  count: number;
+};
+
+export type GetSearchFacets200Facets = {
+  purpose: GetSearchFacets200FacetsPurposeItem[];
+  categorySlug: GetSearchFacets200FacetsCategorySlugItem[];
+  governorateSlug: GetSearchFacets200FacetsGovernorateSlugItem[];
+  citySlug: GetSearchFacets200FacetsCitySlugItem[];
+  districtSlug: GetSearchFacets200FacetsDistrictSlugItem[];
+  furnishing: GetSearchFacets200FacetsFurnishingItem[];
+  rentPeriod: GetSearchFacets200FacetsRentPeriodItem[];
+  finishingType: GetSearchFacets200FacetsFinishingTypeItem[];
+  bedrooms: GetSearchFacets200FacetsBedroomsItem[];
+};
+
+export type GetSearchFacets200 = {
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  total: number;
+  engine: GetSearchFacets200Engine;
+  cached: boolean;
+  facets: GetSearchFacets200Facets;
+};
+
+export type GetSearchFacets400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchFacets404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchFacets410 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchFacets429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchMapClustersParams = {
+  bbox: string;
+  zoom?: string;
+  q?: string;
+  purpose?: string;
+  category?: string;
+  gov?: string;
+  city?: string;
+  district?: string;
+  compound?: string;
+  priceMin?: string;
+  priceMax?: string;
+  areaMin?: string;
+  areaMax?: string;
+  beds?: string;
+  baths?: string;
+  finishing?: string;
+  furnishing?: string;
+  rentPeriod?: string;
+  rentContract?: string;
+  isSeasonal?: string;
+  salePayment?: string;
+  amenities?: string;
+  listerType?: string;
+  lat?: string;
+  lng?: string;
+  radiusKm?: string;
+  sort?: string;
+  page?: string;
+  limit?: string;
+};
+
+export type GetSearchMapClusters200Level = typeof GetSearchMapClusters200Level[keyof typeof GetSearchMapClusters200Level];
+
+
+export const GetSearchMapClusters200Level = {
+  governorate: 'governorate',
+  city: 'city',
+  district: 'district',
+  pin: 'pin',
+} as const;
+
+export type GetSearchMapClusters200Engine = typeof GetSearchMapClusters200Engine[keyof typeof GetSearchMapClusters200Engine];
+
+
+export const GetSearchMapClusters200Engine = {
+  meilisearch: 'meilisearch',
+  postgres_fallback: 'postgres_fallback',
+} as const;
+
+export type GetSearchMapClusters200ClustersItemType = typeof GetSearchMapClusters200ClustersItemType[keyof typeof GetSearchMapClusters200ClustersItemType];
+
+
+export const GetSearchMapClusters200ClustersItemType = {
+  cluster: 'cluster',
+  property: 'property',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetSearchMapClusters200ClustersItemPurpose = typeof GetSearchMapClusters200ClustersItemPurpose[keyof typeof GetSearchMapClusters200ClustersItemPurpose] | null;
+
+
+export const GetSearchMapClusters200ClustersItemPurpose = {
+  RENT: 'RENT',
+  SALE: 'SALE',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetSearchMapClusters200ClustersItemRentPeriod = typeof GetSearchMapClusters200ClustersItemRentPeriod[keyof typeof GetSearchMapClusters200ClustersItemRentPeriod] | null;
+
+
+export const GetSearchMapClusters200ClustersItemRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetSearchMapClusters200ClustersItemLocationPrecision = typeof GetSearchMapClusters200ClustersItemLocationPrecision[keyof typeof GetSearchMapClusters200ClustersItemLocationPrecision] | null;
+
+
+export const GetSearchMapClusters200ClustersItemLocationPrecision = {
+  EXACT: 'EXACT',
+  APPROXIMATE: 'APPROXIMATE',
+  AREA_ONLY: 'AREA_ONLY',
+} as const;
+
+export type GetSearchMapClusters200ClustersItem = {
+  id: string;
+  type: GetSearchMapClusters200ClustersItemType;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  count: number;
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  lat: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  lng: number;
+  labelAr: string;
+  labelEn: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  minPriceEgp: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  maxPriceEgp: number;
+  /** @nullable */
+  refCode: string | null;
+  /** @nullable */
+  slug: string | null;
+  /** @nullable */
+  purpose: GetSearchMapClusters200ClustersItemPurpose;
+  /** @nullable */
+  rentPeriod: GetSearchMapClusters200ClustersItemRentPeriod;
+  /** @nullable */
+  locationPrecision: GetSearchMapClusters200ClustersItemLocationPrecision;
+};
+
+export type GetSearchMapClusters200 = {
+  zoom: number;
+  level: GetSearchMapClusters200Level;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  total: number;
+  engine: GetSearchMapClusters200Engine;
+  cached: boolean;
+  clusters: GetSearchMapClusters200ClustersItem[];
+};
+
+export type GetSearchMapClusters400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchMapClusters404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchMapClusters410 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchMapClusters429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchPropertyDetail200PropertyPurpose = typeof GetSearchPropertyDetail200PropertyPurpose[keyof typeof GetSearchPropertyDetail200PropertyPurpose];
+
+
+export const GetSearchPropertyDetail200PropertyPurpose = {
+  RENT: 'RENT',
+  SALE: 'SALE',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetSearchPropertyDetail200PropertyRentPeriod = typeof GetSearchPropertyDetail200PropertyRentPeriod[keyof typeof GetSearchPropertyDetail200PropertyRentPeriod] | null;
+
+
+export const GetSearchPropertyDetail200PropertyRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetSearchPropertyDetail200PropertyRentContract = typeof GetSearchPropertyDetail200PropertyRentContract[keyof typeof GetSearchPropertyDetail200PropertyRentContract] | null;
+
+
+export const GetSearchPropertyDetail200PropertyRentContract = {
+  NEW_LAW: 'NEW_LAW',
+  OLD_LAW: 'OLD_LAW',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetSearchPropertyDetail200PropertyFurnishing = typeof GetSearchPropertyDetail200PropertyFurnishing[keyof typeof GetSearchPropertyDetail200PropertyFurnishing] | null;
+
+
+export const GetSearchPropertyDetail200PropertyFurnishing = {
+  UNFURNISHED: 'UNFURNISHED',
+  SEMI_FURNISHED: 'SEMI_FURNISHED',
+  FURNISHED: 'FURNISHED',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetSearchPropertyDetail200PropertyFinishingType = typeof GetSearchPropertyDetail200PropertyFinishingType[keyof typeof GetSearchPropertyDetail200PropertyFinishingType] | null;
+
+
+export const GetSearchPropertyDetail200PropertyFinishingType = {
+  CORE_SHELL: 'CORE_SHELL',
+  SEMI_FINISHED: 'SEMI_FINISHED',
+  FULLY_FINISHED: 'FULLY_FINISHED',
+  SUPER_LUX: 'SUPER_LUX',
+  ULTRA_LUX: 'ULTRA_LUX',
+} as const;
+
+export type GetSearchPropertyDetail200PropertySalePaymentItem = typeof GetSearchPropertyDetail200PropertySalePaymentItem[keyof typeof GetSearchPropertyDetail200PropertySalePaymentItem];
+
+
+export const GetSearchPropertyDetail200PropertySalePaymentItem = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+  MORTGAGE: 'MORTGAGE',
+} as const;
+
+export type GetSearchPropertyDetail200PropertyLocationPrecision = typeof GetSearchPropertyDetail200PropertyLocationPrecision[keyof typeof GetSearchPropertyDetail200PropertyLocationPrecision];
+
+
+export const GetSearchPropertyDetail200PropertyLocationPrecision = {
+  EXACT: 'EXACT',
+  APPROXIMATE: 'APPROXIMATE',
+  AREA_ONLY: 'AREA_ONLY',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetSearchPropertyDetail200PropertyGeo = {
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  lat: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  lng: number;
+} | null;
+
+export type GetSearchPropertyDetail200PropertyListerType = typeof GetSearchPropertyDetail200PropertyListerType[keyof typeof GetSearchPropertyDetail200PropertyListerType];
+
+
+export const GetSearchPropertyDetail200PropertyListerType = {
+  OWNER: 'OWNER',
+  BROKER: 'BROKER',
+  DEVELOPER: 'DEVELOPER',
+} as const;
+
+export type GetSearchPropertyDetail200Property = {
+  id: string;
+  refCode: string;
+  slug: string;
+  revisionId: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  stateVersion: number;
+  purpose: GetSearchPropertyDetail200PropertyPurpose;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  categoryId: number;
+  categorySlug: string;
+  categoryNameAr: string;
+  categoryNameEn: string;
+  titleAr: string;
+  /** @nullable */
+  titleEn: string | null;
+  descriptionAr?: string;
+  /** @nullable */
+  descriptionEn?: string | null;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceEgp: number;
+  /** @nullable */
+  rentPeriod: GetSearchPropertyDetail200PropertyRentPeriod;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  monthlyEquivalentEgp: number | null;
+  /** @nullable */
+  rentContract: GetSearchPropertyDetail200PropertyRentContract;
+  isSeasonal: boolean;
+  /** @nullable */
+  furnishing: GetSearchPropertyDetail200PropertyFurnishing;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  areaSqm: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  pricePerSqm: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  bedrooms: number | null;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  bathrooms: number | null;
+  /** @nullable */
+  finishingType: GetSearchPropertyDetail200PropertyFinishingType;
+  salePayment: GetSearchPropertyDetail200PropertySalePaymentItem[];
+  /**
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  amenityIds: number[];
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  governorateId: number;
+  governorateSlug: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  cityId: number;
+  citySlug: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  districtId: number | null;
+  /** @nullable */
+  districtSlug: string | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  compoundId: number | null;
+  /** @nullable */
+  compoundSlug: string | null;
+  locationNamesAr: string[];
+  locationNamesEn: string[];
+  locationPrecision: GetSearchPropertyDetail200PropertyLocationPrecision;
+  /** @nullable */
+  geo: GetSearchPropertyDetail200PropertyGeo;
+  isFeatured: boolean;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  featuredRank: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  publishedAt: number;
+  /** @nullable */
+  coverUrl: string | null;
+  galleryUrls: string[];
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  mediaCount: number;
+  listerType: GetSearchPropertyDetail200PropertyListerType;
+  isVerifiedLister: boolean;
+};
+
+export type GetSearchPropertyDetail200Status = typeof GetSearchPropertyDetail200Status[keyof typeof GetSearchPropertyDetail200Status];
+
+
+export const GetSearchPropertyDetail200Status = {
+  PUBLISHED: 'PUBLISHED',
+  SOLD: 'SOLD',
+  RENTED: 'RENTED',
+  EXPIRED: 'EXPIRED',
+  ARCHIVED: 'ARCHIVED',
+} as const;
+
+export type GetSearchPropertyDetail200SimilarItemPurpose = typeof GetSearchPropertyDetail200SimilarItemPurpose[keyof typeof GetSearchPropertyDetail200SimilarItemPurpose];
+
+
+export const GetSearchPropertyDetail200SimilarItemPurpose = {
+  RENT: 'RENT',
+  SALE: 'SALE',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetSearchPropertyDetail200SimilarItemRentPeriod = typeof GetSearchPropertyDetail200SimilarItemRentPeriod[keyof typeof GetSearchPropertyDetail200SimilarItemRentPeriod] | null;
+
+
+export const GetSearchPropertyDetail200SimilarItemRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetSearchPropertyDetail200SimilarItemRentContract = typeof GetSearchPropertyDetail200SimilarItemRentContract[keyof typeof GetSearchPropertyDetail200SimilarItemRentContract] | null;
+
+
+export const GetSearchPropertyDetail200SimilarItemRentContract = {
+  NEW_LAW: 'NEW_LAW',
+  OLD_LAW: 'OLD_LAW',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetSearchPropertyDetail200SimilarItemFurnishing = typeof GetSearchPropertyDetail200SimilarItemFurnishing[keyof typeof GetSearchPropertyDetail200SimilarItemFurnishing] | null;
+
+
+export const GetSearchPropertyDetail200SimilarItemFurnishing = {
+  UNFURNISHED: 'UNFURNISHED',
+  SEMI_FURNISHED: 'SEMI_FURNISHED',
+  FURNISHED: 'FURNISHED',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetSearchPropertyDetail200SimilarItemFinishingType = typeof GetSearchPropertyDetail200SimilarItemFinishingType[keyof typeof GetSearchPropertyDetail200SimilarItemFinishingType] | null;
+
+
+export const GetSearchPropertyDetail200SimilarItemFinishingType = {
+  CORE_SHELL: 'CORE_SHELL',
+  SEMI_FINISHED: 'SEMI_FINISHED',
+  FULLY_FINISHED: 'FULLY_FINISHED',
+  SUPER_LUX: 'SUPER_LUX',
+  ULTRA_LUX: 'ULTRA_LUX',
+} as const;
+
+export type GetSearchPropertyDetail200SimilarItemSalePaymentItem = typeof GetSearchPropertyDetail200SimilarItemSalePaymentItem[keyof typeof GetSearchPropertyDetail200SimilarItemSalePaymentItem];
+
+
+export const GetSearchPropertyDetail200SimilarItemSalePaymentItem = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+  MORTGAGE: 'MORTGAGE',
+} as const;
+
+export type GetSearchPropertyDetail200SimilarItemLocationPrecision = typeof GetSearchPropertyDetail200SimilarItemLocationPrecision[keyof typeof GetSearchPropertyDetail200SimilarItemLocationPrecision];
+
+
+export const GetSearchPropertyDetail200SimilarItemLocationPrecision = {
+  EXACT: 'EXACT',
+  APPROXIMATE: 'APPROXIMATE',
+  AREA_ONLY: 'AREA_ONLY',
+} as const;
+
+/**
+ * @nullable
+ */
+export type GetSearchPropertyDetail200SimilarItemGeo = {
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  lat: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  lng: number;
+} | null;
+
+export type GetSearchPropertyDetail200SimilarItemListerType = typeof GetSearchPropertyDetail200SimilarItemListerType[keyof typeof GetSearchPropertyDetail200SimilarItemListerType];
+
+
+export const GetSearchPropertyDetail200SimilarItemListerType = {
+  OWNER: 'OWNER',
+  BROKER: 'BROKER',
+  DEVELOPER: 'DEVELOPER',
+} as const;
+
+export type GetSearchPropertyDetail200SimilarItem = {
+  id: string;
+  refCode: string;
+  slug: string;
+  revisionId: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  stateVersion: number;
+  purpose: GetSearchPropertyDetail200SimilarItemPurpose;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  categoryId: number;
+  categorySlug: string;
+  categoryNameAr: string;
+  categoryNameEn: string;
+  titleAr: string;
+  /** @nullable */
+  titleEn: string | null;
+  descriptionAr?: string;
+  /** @nullable */
+  descriptionEn?: string | null;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceEgp: number;
+  /** @nullable */
+  rentPeriod: GetSearchPropertyDetail200SimilarItemRentPeriod;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  monthlyEquivalentEgp: number | null;
+  /** @nullable */
+  rentContract: GetSearchPropertyDetail200SimilarItemRentContract;
+  isSeasonal: boolean;
+  /** @nullable */
+  furnishing: GetSearchPropertyDetail200SimilarItemFurnishing;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  areaSqm: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  pricePerSqm: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  bedrooms: number | null;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  bathrooms: number | null;
+  /** @nullable */
+  finishingType: GetSearchPropertyDetail200SimilarItemFinishingType;
+  salePayment: GetSearchPropertyDetail200SimilarItemSalePaymentItem[];
+  /**
+     * @items.minimum -9007199254740991
+     * @items.maximum 9007199254740991
+     */
+  amenityIds: number[];
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  governorateId: number;
+  governorateSlug: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  cityId: number;
+  citySlug: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  districtId: number | null;
+  /** @nullable */
+  districtSlug: string | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     * @nullable
+     */
+  compoundId: number | null;
+  /** @nullable */
+  compoundSlug: string | null;
+  locationNamesAr: string[];
+  locationNamesEn: string[];
+  locationPrecision: GetSearchPropertyDetail200SimilarItemLocationPrecision;
+  /** @nullable */
+  geo: GetSearchPropertyDetail200SimilarItemGeo;
+  isFeatured: boolean;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  featuredRank: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  publishedAt: number;
+  /** @nullable */
+  coverUrl: string | null;
+  galleryUrls: string[];
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  mediaCount: number;
+  listerType: GetSearchPropertyDetail200SimilarItemListerType;
+  isVerifiedLister: boolean;
+};
+
+export type GetSearchPropertyDetail200 = {
+  property: GetSearchPropertyDetail200Property;
+  status: GetSearchPropertyDetail200Status;
+  similar: GetSearchPropertyDetail200SimilarItem[];
+};
+
+export type GetSearchPropertyDetail400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchPropertyDetail404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchPropertyDetail410 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchPropertyDetail429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchSitemapParams = {
+  page?: string;
+  pageSize?: string;
+};
+
+export type GetSearchSitemap200PropertiesItem = {
+  refCode: string;
+  slug: string;
+  updatedAt: string;
+};
+
+export type GetSearchSitemap200LocationsItemPurpose = typeof GetSearchSitemap200LocationsItemPurpose[keyof typeof GetSearchSitemap200LocationsItemPurpose];
+
+
+export const GetSearchSitemap200LocationsItemPurpose = {
+  rent: 'rent',
+  sale: 'sale',
+} as const;
+
+export type GetSearchSitemap200LocationsItem = {
+  purpose: GetSearchSitemap200LocationsItemPurpose;
+  categorySlug: string;
+  locationPath: string;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  count: number;
+};
+
+export type GetSearchSitemap200 = {
+  properties: GetSearchSitemap200PropertiesItem[];
+  locations: GetSearchSitemap200LocationsItem[];
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  totalProperties: number;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  page: number;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  pageSize: number;
+};
+
+export type GetSearchSitemap400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchSitemap404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchSitemap410 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSearchSitemap429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PostAdminSearchReindex200Status = typeof PostAdminSearchReindex200Status[keyof typeof PostAdminSearchReindex200Status];
+
+
+export const PostAdminSearchReindex200Status = {
+  reindexed: 'reindexed',
+} as const;
+
+export type PostAdminSearchReindex200 = {
+  status: PostAdminSearchReindex200Status;
+  indexName: string;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  indexedCount: number;
+  /** @minimum 0 */
+  durationMs: number;
+};
+
+export type PostAdminSearchReindex401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PostAdminSearchReindex403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
@@ -4201,4 +5587,764 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getLogoutAllMutationOptions(options), queryClient);
+    }
+
+export type searchPropertiesResponse200 = {
+  data: SearchProperties200
+  status: 200
+}
+
+export type searchPropertiesResponse400 = {
+  data: SearchProperties400
+  status: 400
+}
+
+export type searchPropertiesResponse404 = {
+  data: SearchProperties404
+  status: 404
+}
+
+export type searchPropertiesResponse410 = {
+  data: SearchProperties410
+  status: 410
+}
+
+export type searchPropertiesResponse429 = {
+  data: SearchProperties429
+  status: 429
+}
+
+export type searchPropertiesResponseSuccess = (searchPropertiesResponse200) & {
+  headers: Headers;
+};
+export type searchPropertiesResponseError = (searchPropertiesResponse400 | searchPropertiesResponse404 | searchPropertiesResponse410 | searchPropertiesResponse429) & {
+  headers: Headers;
+};
+
+export type searchPropertiesResponse = (searchPropertiesResponseSuccess | searchPropertiesResponseError)
+
+export const getSearchPropertiesUrl = (params?: SearchPropertiesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/search/properties?${stringifiedParams}` : `/v1/search/properties`
+}
+
+export const searchProperties = async (params?: SearchPropertiesParams, options?: Parameters<typeof request>[1]): Promise<searchPropertiesResponse> => {
+
+  return request<searchPropertiesResponse>(getSearchPropertiesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getSearchPropertiesQueryKey = (params?: SearchPropertiesParams,) => {
+    return [
+    `/v1/search/properties`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getSearchPropertiesQueryOptions = <TData = Awaited<ReturnType<typeof searchProperties>>, TError = SearchProperties400 | SearchProperties404 | SearchProperties410 | SearchProperties429>(params?: SearchPropertiesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchProperties>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getSearchPropertiesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof searchProperties>>> = ({ signal }) => searchProperties(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof searchProperties>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type SearchPropertiesQueryResult = NonNullable<Awaited<ReturnType<typeof searchProperties>>>
+export type SearchPropertiesQueryError = SearchProperties400 | SearchProperties404 | SearchProperties410 | SearchProperties429
+
+
+export function useSearchProperties<TData = Awaited<ReturnType<typeof searchProperties>>, TError = SearchProperties400 | SearchProperties404 | SearchProperties410 | SearchProperties429>(
+ params: undefined |  SearchPropertiesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchProperties>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof searchProperties>>,
+          TError,
+          Awaited<ReturnType<typeof searchProperties>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSearchProperties<TData = Awaited<ReturnType<typeof searchProperties>>, TError = SearchProperties400 | SearchProperties404 | SearchProperties410 | SearchProperties429>(
+ params?: SearchPropertiesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchProperties>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof searchProperties>>,
+          TError,
+          Awaited<ReturnType<typeof searchProperties>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSearchProperties<TData = Awaited<ReturnType<typeof searchProperties>>, TError = SearchProperties400 | SearchProperties404 | SearchProperties410 | SearchProperties429>(
+ params?: SearchPropertiesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchProperties>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSearchProperties<TData = Awaited<ReturnType<typeof searchProperties>>, TError = SearchProperties400 | SearchProperties404 | SearchProperties410 | SearchProperties429>(
+ params?: SearchPropertiesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof searchProperties>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getSearchPropertiesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getSearchFacetsResponse200 = {
+  data: GetSearchFacets200
+  status: 200
+}
+
+export type getSearchFacetsResponse400 = {
+  data: GetSearchFacets400
+  status: 400
+}
+
+export type getSearchFacetsResponse404 = {
+  data: GetSearchFacets404
+  status: 404
+}
+
+export type getSearchFacetsResponse410 = {
+  data: GetSearchFacets410
+  status: 410
+}
+
+export type getSearchFacetsResponse429 = {
+  data: GetSearchFacets429
+  status: 429
+}
+
+export type getSearchFacetsResponseSuccess = (getSearchFacetsResponse200) & {
+  headers: Headers;
+};
+export type getSearchFacetsResponseError = (getSearchFacetsResponse400 | getSearchFacetsResponse404 | getSearchFacetsResponse410 | getSearchFacetsResponse429) & {
+  headers: Headers;
+};
+
+export type getSearchFacetsResponse = (getSearchFacetsResponseSuccess | getSearchFacetsResponseError)
+
+export const getGetSearchFacetsUrl = (params?: GetSearchFacetsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/search/facets?${stringifiedParams}` : `/v1/search/facets`
+}
+
+export const getSearchFacets = async (params?: GetSearchFacetsParams, options?: Parameters<typeof request>[1]): Promise<getSearchFacetsResponse> => {
+
+  return request<getSearchFacetsResponse>(getGetSearchFacetsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetSearchFacetsQueryKey = (params?: GetSearchFacetsParams,) => {
+    return [
+    `/v1/search/facets`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetSearchFacetsQueryOptions = <TData = Awaited<ReturnType<typeof getSearchFacets>>, TError = GetSearchFacets400 | GetSearchFacets404 | GetSearchFacets410 | GetSearchFacets429>(params?: GetSearchFacetsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchFacets>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSearchFacetsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSearchFacets>>> = ({ signal }) => getSearchFacets(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSearchFacets>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetSearchFacetsQueryResult = NonNullable<Awaited<ReturnType<typeof getSearchFacets>>>
+export type GetSearchFacetsQueryError = GetSearchFacets400 | GetSearchFacets404 | GetSearchFacets410 | GetSearchFacets429
+
+
+export function useGetSearchFacets<TData = Awaited<ReturnType<typeof getSearchFacets>>, TError = GetSearchFacets400 | GetSearchFacets404 | GetSearchFacets410 | GetSearchFacets429>(
+ params: undefined |  GetSearchFacetsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchFacets>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSearchFacets>>,
+          TError,
+          Awaited<ReturnType<typeof getSearchFacets>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSearchFacets<TData = Awaited<ReturnType<typeof getSearchFacets>>, TError = GetSearchFacets400 | GetSearchFacets404 | GetSearchFacets410 | GetSearchFacets429>(
+ params?: GetSearchFacetsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchFacets>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSearchFacets>>,
+          TError,
+          Awaited<ReturnType<typeof getSearchFacets>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSearchFacets<TData = Awaited<ReturnType<typeof getSearchFacets>>, TError = GetSearchFacets400 | GetSearchFacets404 | GetSearchFacets410 | GetSearchFacets429>(
+ params?: GetSearchFacetsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchFacets>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSearchFacets<TData = Awaited<ReturnType<typeof getSearchFacets>>, TError = GetSearchFacets400 | GetSearchFacets404 | GetSearchFacets410 | GetSearchFacets429>(
+ params?: GetSearchFacetsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchFacets>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetSearchFacetsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getSearchMapClustersResponse200 = {
+  data: GetSearchMapClusters200
+  status: 200
+}
+
+export type getSearchMapClustersResponse400 = {
+  data: GetSearchMapClusters400
+  status: 400
+}
+
+export type getSearchMapClustersResponse404 = {
+  data: GetSearchMapClusters404
+  status: 404
+}
+
+export type getSearchMapClustersResponse410 = {
+  data: GetSearchMapClusters410
+  status: 410
+}
+
+export type getSearchMapClustersResponse429 = {
+  data: GetSearchMapClusters429
+  status: 429
+}
+
+export type getSearchMapClustersResponseSuccess = (getSearchMapClustersResponse200) & {
+  headers: Headers;
+};
+export type getSearchMapClustersResponseError = (getSearchMapClustersResponse400 | getSearchMapClustersResponse404 | getSearchMapClustersResponse410 | getSearchMapClustersResponse429) & {
+  headers: Headers;
+};
+
+export type getSearchMapClustersResponse = (getSearchMapClustersResponseSuccess | getSearchMapClustersResponseError)
+
+export const getGetSearchMapClustersUrl = (params: GetSearchMapClustersParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/search/map-clusters?${stringifiedParams}` : `/v1/search/map-clusters`
+}
+
+export const getSearchMapClusters = async (params: GetSearchMapClustersParams, options?: Parameters<typeof request>[1]): Promise<getSearchMapClustersResponse> => {
+
+  return request<getSearchMapClustersResponse>(getGetSearchMapClustersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetSearchMapClustersQueryKey = (params?: GetSearchMapClustersParams,) => {
+    return [
+    `/v1/search/map-clusters`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetSearchMapClustersQueryOptions = <TData = Awaited<ReturnType<typeof getSearchMapClusters>>, TError = GetSearchMapClusters400 | GetSearchMapClusters404 | GetSearchMapClusters410 | GetSearchMapClusters429>(params: GetSearchMapClustersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchMapClusters>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSearchMapClustersQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSearchMapClusters>>> = ({ signal }) => getSearchMapClusters(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSearchMapClusters>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetSearchMapClustersQueryResult = NonNullable<Awaited<ReturnType<typeof getSearchMapClusters>>>
+export type GetSearchMapClustersQueryError = GetSearchMapClusters400 | GetSearchMapClusters404 | GetSearchMapClusters410 | GetSearchMapClusters429
+
+
+export function useGetSearchMapClusters<TData = Awaited<ReturnType<typeof getSearchMapClusters>>, TError = GetSearchMapClusters400 | GetSearchMapClusters404 | GetSearchMapClusters410 | GetSearchMapClusters429>(
+ params: GetSearchMapClustersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchMapClusters>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSearchMapClusters>>,
+          TError,
+          Awaited<ReturnType<typeof getSearchMapClusters>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSearchMapClusters<TData = Awaited<ReturnType<typeof getSearchMapClusters>>, TError = GetSearchMapClusters400 | GetSearchMapClusters404 | GetSearchMapClusters410 | GetSearchMapClusters429>(
+ params: GetSearchMapClustersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchMapClusters>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSearchMapClusters>>,
+          TError,
+          Awaited<ReturnType<typeof getSearchMapClusters>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSearchMapClusters<TData = Awaited<ReturnType<typeof getSearchMapClusters>>, TError = GetSearchMapClusters400 | GetSearchMapClusters404 | GetSearchMapClusters410 | GetSearchMapClusters429>(
+ params: GetSearchMapClustersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchMapClusters>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSearchMapClusters<TData = Awaited<ReturnType<typeof getSearchMapClusters>>, TError = GetSearchMapClusters400 | GetSearchMapClusters404 | GetSearchMapClusters410 | GetSearchMapClusters429>(
+ params: GetSearchMapClustersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchMapClusters>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetSearchMapClustersQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getSearchPropertyDetailResponse200 = {
+  data: GetSearchPropertyDetail200
+  status: 200
+}
+
+export type getSearchPropertyDetailResponse400 = {
+  data: GetSearchPropertyDetail400
+  status: 400
+}
+
+export type getSearchPropertyDetailResponse404 = {
+  data: GetSearchPropertyDetail404
+  status: 404
+}
+
+export type getSearchPropertyDetailResponse410 = {
+  data: GetSearchPropertyDetail410
+  status: 410
+}
+
+export type getSearchPropertyDetailResponse429 = {
+  data: GetSearchPropertyDetail429
+  status: 429
+}
+
+export type getSearchPropertyDetailResponseSuccess = (getSearchPropertyDetailResponse200) & {
+  headers: Headers;
+};
+export type getSearchPropertyDetailResponseError = (getSearchPropertyDetailResponse400 | getSearchPropertyDetailResponse404 | getSearchPropertyDetailResponse410 | getSearchPropertyDetailResponse429) & {
+  headers: Headers;
+};
+
+export type getSearchPropertyDetailResponse = (getSearchPropertyDetailResponseSuccess | getSearchPropertyDetailResponseError)
+
+export const getGetSearchPropertyDetailUrl = (refCode: string,) => {
+
+
+
+
+  return `/v1/search/properties/${refCode}`
+}
+
+export const getSearchPropertyDetail = async (refCode: string, options?: Parameters<typeof request>[1]): Promise<getSearchPropertyDetailResponse> => {
+
+  return request<getSearchPropertyDetailResponse>(getGetSearchPropertyDetailUrl(refCode),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetSearchPropertyDetailQueryKey = (refCode: string,) => {
+    return [
+    `/v1/search/properties/${refCode}`
+    ] as const;
+    }
+
+
+export const getGetSearchPropertyDetailQueryOptions = <TData = Awaited<ReturnType<typeof getSearchPropertyDetail>>, TError = GetSearchPropertyDetail400 | GetSearchPropertyDetail404 | GetSearchPropertyDetail410 | GetSearchPropertyDetail429>(refCode: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchPropertyDetail>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSearchPropertyDetailQueryKey(refCode);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSearchPropertyDetail>>> = ({ signal }) => getSearchPropertyDetail(refCode, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: refCode !== null && refCode !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSearchPropertyDetail>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetSearchPropertyDetailQueryResult = NonNullable<Awaited<ReturnType<typeof getSearchPropertyDetail>>>
+export type GetSearchPropertyDetailQueryError = GetSearchPropertyDetail400 | GetSearchPropertyDetail404 | GetSearchPropertyDetail410 | GetSearchPropertyDetail429
+
+
+export function useGetSearchPropertyDetail<TData = Awaited<ReturnType<typeof getSearchPropertyDetail>>, TError = GetSearchPropertyDetail400 | GetSearchPropertyDetail404 | GetSearchPropertyDetail410 | GetSearchPropertyDetail429>(
+ refCode: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchPropertyDetail>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSearchPropertyDetail>>,
+          TError,
+          Awaited<ReturnType<typeof getSearchPropertyDetail>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSearchPropertyDetail<TData = Awaited<ReturnType<typeof getSearchPropertyDetail>>, TError = GetSearchPropertyDetail400 | GetSearchPropertyDetail404 | GetSearchPropertyDetail410 | GetSearchPropertyDetail429>(
+ refCode: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchPropertyDetail>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSearchPropertyDetail>>,
+          TError,
+          Awaited<ReturnType<typeof getSearchPropertyDetail>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSearchPropertyDetail<TData = Awaited<ReturnType<typeof getSearchPropertyDetail>>, TError = GetSearchPropertyDetail400 | GetSearchPropertyDetail404 | GetSearchPropertyDetail410 | GetSearchPropertyDetail429>(
+ refCode: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchPropertyDetail>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSearchPropertyDetail<TData = Awaited<ReturnType<typeof getSearchPropertyDetail>>, TError = GetSearchPropertyDetail400 | GetSearchPropertyDetail404 | GetSearchPropertyDetail410 | GetSearchPropertyDetail429>(
+ refCode: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchPropertyDetail>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetSearchPropertyDetailQueryOptions(refCode,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getSearchSitemapResponse200 = {
+  data: GetSearchSitemap200
+  status: 200
+}
+
+export type getSearchSitemapResponse400 = {
+  data: GetSearchSitemap400
+  status: 400
+}
+
+export type getSearchSitemapResponse404 = {
+  data: GetSearchSitemap404
+  status: 404
+}
+
+export type getSearchSitemapResponse410 = {
+  data: GetSearchSitemap410
+  status: 410
+}
+
+export type getSearchSitemapResponse429 = {
+  data: GetSearchSitemap429
+  status: 429
+}
+
+export type getSearchSitemapResponseSuccess = (getSearchSitemapResponse200) & {
+  headers: Headers;
+};
+export type getSearchSitemapResponseError = (getSearchSitemapResponse400 | getSearchSitemapResponse404 | getSearchSitemapResponse410 | getSearchSitemapResponse429) & {
+  headers: Headers;
+};
+
+export type getSearchSitemapResponse = (getSearchSitemapResponseSuccess | getSearchSitemapResponseError)
+
+export const getGetSearchSitemapUrl = (params?: GetSearchSitemapParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/search/sitemap?${stringifiedParams}` : `/v1/search/sitemap`
+}
+
+export const getSearchSitemap = async (params?: GetSearchSitemapParams, options?: Parameters<typeof request>[1]): Promise<getSearchSitemapResponse> => {
+
+  return request<getSearchSitemapResponse>(getGetSearchSitemapUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetSearchSitemapQueryKey = (params?: GetSearchSitemapParams,) => {
+    return [
+    `/v1/search/sitemap`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetSearchSitemapQueryOptions = <TData = Awaited<ReturnType<typeof getSearchSitemap>>, TError = GetSearchSitemap400 | GetSearchSitemap404 | GetSearchSitemap410 | GetSearchSitemap429>(params?: GetSearchSitemapParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchSitemap>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSearchSitemapQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSearchSitemap>>> = ({ signal }) => getSearchSitemap(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSearchSitemap>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetSearchSitemapQueryResult = NonNullable<Awaited<ReturnType<typeof getSearchSitemap>>>
+export type GetSearchSitemapQueryError = GetSearchSitemap400 | GetSearchSitemap404 | GetSearchSitemap410 | GetSearchSitemap429
+
+
+export function useGetSearchSitemap<TData = Awaited<ReturnType<typeof getSearchSitemap>>, TError = GetSearchSitemap400 | GetSearchSitemap404 | GetSearchSitemap410 | GetSearchSitemap429>(
+ params: undefined |  GetSearchSitemapParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchSitemap>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSearchSitemap>>,
+          TError,
+          Awaited<ReturnType<typeof getSearchSitemap>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSearchSitemap<TData = Awaited<ReturnType<typeof getSearchSitemap>>, TError = GetSearchSitemap400 | GetSearchSitemap404 | GetSearchSitemap410 | GetSearchSitemap429>(
+ params?: GetSearchSitemapParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchSitemap>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSearchSitemap>>,
+          TError,
+          Awaited<ReturnType<typeof getSearchSitemap>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSearchSitemap<TData = Awaited<ReturnType<typeof getSearchSitemap>>, TError = GetSearchSitemap400 | GetSearchSitemap404 | GetSearchSitemap410 | GetSearchSitemap429>(
+ params?: GetSearchSitemapParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchSitemap>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSearchSitemap<TData = Awaited<ReturnType<typeof getSearchSitemap>>, TError = GetSearchSitemap400 | GetSearchSitemap404 | GetSearchSitemap410 | GetSearchSitemap429>(
+ params?: GetSearchSitemapParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSearchSitemap>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetSearchSitemapQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type postAdminSearchReindexResponse200 = {
+  data: PostAdminSearchReindex200
+  status: 200
+}
+
+export type postAdminSearchReindexResponse401 = {
+  data: PostAdminSearchReindex401
+  status: 401
+}
+
+export type postAdminSearchReindexResponse403 = {
+  data: PostAdminSearchReindex403
+  status: 403
+}
+
+export type postAdminSearchReindexResponseSuccess = (postAdminSearchReindexResponse200) & {
+  headers: Headers;
+};
+export type postAdminSearchReindexResponseError = (postAdminSearchReindexResponse401 | postAdminSearchReindexResponse403) & {
+  headers: Headers;
+};
+
+export type postAdminSearchReindexResponse = (postAdminSearchReindexResponseSuccess | postAdminSearchReindexResponseError)
+
+export const getPostAdminSearchReindexUrl = () => {
+
+
+
+
+  return `/v1/admin/search/reindex`
+}
+
+export const postAdminSearchReindex = async ( options?: Parameters<typeof request>[1]): Promise<postAdminSearchReindexResponse> => {
+
+  return request<postAdminSearchReindexResponse>(getPostAdminSearchReindexUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getPostAdminSearchReindexMutationKey = () => ['postAdminSearchReindex'] as const;
+
+export const getPostAdminSearchReindexMutationOptions = <TError = PostAdminSearchReindex401 | PostAdminSearchReindex403,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAdminSearchReindex>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof postAdminSearchReindex>>, TError,void, TContext> => {
+
+const mutationKey = getPostAdminSearchReindexMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postAdminSearchReindex>>, void> = () => {
+
+
+          return  postAdminSearchReindex(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PostAdminSearchReindexMutationResult = NonNullable<Awaited<ReturnType<typeof postAdminSearchReindex>>>
+
+    export type PostAdminSearchReindexMutationError = PostAdminSearchReindex401 | PostAdminSearchReindex403
+
+
+    export const usePostAdminSearchReindex = <TError = PostAdminSearchReindex401 | PostAdminSearchReindex403,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAdminSearchReindex>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof postAdminSearchReindex>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getPostAdminSearchReindexMutationOptions(options), queryClient);
     }
