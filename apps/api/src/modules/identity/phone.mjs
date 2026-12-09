@@ -47,7 +47,7 @@ export class PhoneVerification {
       `, [account.id]);
       const result = await client.query(`
         INSERT INTO otp_challenges (id, user_id, phone_e164, purpose, channel, code_hash, expires_at)
-        VALUES ($1, $2, $3, 'VERIFY_PHONE', 'WHATSAPP', $4, now() + interval '5 minutes') RETURNING expires_at
+        VALUES ($1, $2, $3, 'VERIFY_PHONE', 'WHATSAPP', $4, now() + interval '60 seconds') RETURNING expires_at
       `, [id, account.id, phone, codeDigest(id, challengeCode(id)).toString('hex')]);
       await client.query('INSERT INTO otp_deliveries (challenge_id) VALUES ($1)', [id]);
       const event = delivery === 'local' ? 'identity.otp_local_requested' : 'identity.otp_live_requested';

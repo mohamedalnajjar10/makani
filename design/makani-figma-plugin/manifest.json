@@ -1,0 +1,8 @@
+{
+  "name": "Makani 100% Complete & File Organizer (Phases 0-7)",
+  "id": "makani-complete-100",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page"
+}

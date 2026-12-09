@@ -2,11 +2,147 @@
 @source "./components";
 
 :root {
-  --background: #f7f7f3;
-  --foreground: #193831;
-  --card: #fff;
-  --card-foreground: #193831;
-  --border: #e7e5e4;
+  /* 01 Primitives — Figma VariableCollectionId:4:2 */
+  --pine-950: #0C1715;
+  --pine-900: #193831;
+  --pine-800: #115E59;
+  --pine-700: #0F4C48;
+  --pine-600: #0D9488;
+  --pine-400: #2DD4BF;
+  --pine-200: #99F6E4;
+  --pine-100: #CCFBF1;
+  --pine-50: #E6F2F0;
+  --pine-dark-surface: #132320;
+  --pine-dark-border: #233935;
+
+  --stone-950: #1C1917;
+  --stone-900: #292524;
+  --stone-700: #44403C;
+  --stone-600: #57534E;
+  --stone-400: #A8A29E;
+  --stone-300: #D6D3D1;
+  --stone-200: #E7E5E4;
+  --stone-100: #EFECE6;
+  --stone-50: #F7F7F3;
+  --white: #FFFFFF;
+
+  --gold-700: #B45309;
+  --gold-300: #FCD34D;
+  --gold-100: #FEF3C7;
+
+  --whatsapp-600: #15803D;
+  --whatsapp-500: #16A34A;
+
+  --emerald-800: #065F46;
+  --emerald-200: #A7F3D0;
+  --emerald-50: #ECFDF5;
+  --blue-800: #1E40AF;
+  --blue-200: #BFDBFE;
+  --blue-50: #EFF6FF;
+  --orange-800: #9A3412;
+  --orange-200: #FED7AA;
+  --orange-50: #FFF7ED;
+  --red-800: #991B1B;
+  --red-200: #FECACA;
+  --red-50: #FEF2F2;
+
+  /* 02 Semantic Color (Light) — Figma VariableCollectionId:4:3 */
+  --background: var(--stone-50);
+  --card: var(--white);
+  --card-foreground: var(--pine-900);
+  --muted: var(--stone-100);
+  --accent: var(--pine-50);
+  --primary: var(--pine-800);
+  --primary-hover: var(--pine-700);
+  --ring: var(--pine-600);
+  --featured: var(--gold-700);
+  --featured-bg: var(--gold-100);
+  --whatsapp: var(--whatsapp-600);
+  --foreground: var(--pine-900);
+  --muted-foreground: var(--stone-600);
+  --text-muted: var(--stone-400);
+  --primary-foreground: var(--white);
+  --border: var(--stone-200);
+  --input: var(--stone-300);
+
+  --status-published-fg: var(--emerald-800);
+  --status-published-bg: var(--emerald-50);
+  --status-published-border: var(--emerald-200);
+  --status-pending-fg: var(--blue-800);
+  --status-pending-bg: var(--blue-50);
+  --status-pending-border: var(--blue-200);
+  --status-changes-fg: var(--orange-800);
+  --status-changes-bg: var(--orange-50);
+  --status-changes-border: var(--orange-200);
+  --status-rejected-fg: var(--red-800);
+  --status-rejected-bg: var(--red-50);
+  --status-rejected-border: var(--red-200);
+  --status-archived-fg: var(--stone-700);
+  --status-archived-bg: var(--stone-100);
+
+  /* 03 Spacing & Radii — Figma VariableCollectionId:4:4 */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation — Figma Effect Styles */
+  --shadow-subtle: 0 1px 3px 0 rgba(25, 56, 49, 0.06);
+  --shadow-card: 0 4px 14px 0 rgba(25, 56, 49, 0.08);
+  --shadow-floating: 0 12px 28px -2px rgba(25, 56, 49, 0.14);
+
+  /* Typography fallback vars (overridden by next/font/google in layouts) */
+  --font-cairo: "Cairo", system-ui, sans-serif;
+  --font-ibm-plex-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-ibm-plex-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.dark {
+  /* 02 Semantic Color (Dark) — Figma VariableCollectionId:4:5 */
+  --background: var(--pine-950);
+  --card: var(--pine-dark-surface);
+  --card-foreground: var(--stone-50);
+  --muted: var(--pine-900);
+  --accent: var(--pine-800);
+  --primary: var(--pine-400);
+  --primary-hover: var(--pine-200);
+  --ring: var(--pine-400);
+  --featured: var(--gold-300);
+  --featured-bg: var(--gold-700);
+  --whatsapp: var(--whatsapp-500);
+  --foreground: var(--stone-50);
+  --muted-foreground: var(--stone-300);
+  --text-muted: var(--stone-400);
+  --primary-foreground: var(--pine-950);
+  --border: var(--pine-dark-border);
+  --input: var(--pine-dark-border);
+
+  --status-published-fg: var(--emerald-200);
+  --status-published-bg: var(--emerald-800);
+  --status-published-border: var(--emerald-800);
+  --status-pending-fg: var(--blue-200);
+  --status-pending-bg: var(--blue-800);
+  --status-pending-border: var(--blue-800);
+  --status-changes-fg: var(--orange-200);
+  --status-changes-bg: var(--orange-800);
+  --status-changes-border: var(--orange-800);
+  --status-rejected-fg: var(--red-200);
+  --status-rejected-bg: var(--red-800);
+  --status-rejected-border: var(--red-800);
+  --status-archived-fg: var(--stone-300);
+  --status-archived-bg: var(--stone-700);
 }
 
 @theme inline {
@@ -14,9 +150,54 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
   --color-border: var(--border);
+  --color-input: var(--input);
+  --color-featured: var(--featured);
+  --color-featured-bg: var(--featured-bg);
+  --color-whatsapp: var(--whatsapp);
+  --color-pine-950: var(--pine-950);
+  --color-pine-900: var(--pine-900);
+  --color-pine-800: var(--pine-800);
+  --color-pine-700: var(--pine-700);
+  --color-pine-600: var(--pine-600);
+  --color-pine-100: var(--pine-100);
+  --color-pine-50: var(--pine-50);
+  --color-gold-300: var(--gold-300);
+  --color-gold-100: var(--gold-100);
+
+  --shadow-subtle: var(--shadow-subtle);
+  --shadow-card: var(--shadow-card);
+  --shadow-floating: var(--shadow-floating);
+
+  --font-sans: var(--font-cairo), var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 }
 
-body { margin: 0; background: var(--background); color: var(--foreground); font-family: system-ui, sans-serif; }
-main { padding: 3rem 1.5rem; }
-h1 { font-size: 2rem; font-weight: 650; }
+html {
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "tnum" 1;
+}
+
+html[lang="ar"] {
+  font-family: var(--font-cairo), system-ui, sans-serif;
+}
+
+html[lang="en"] {
+  font-family: var(--font-ibm-plex-sans), system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}

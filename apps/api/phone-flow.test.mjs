@@ -39,7 +39,9 @@ test('local registration, outbox OTP and concurrent lister upgrade work end to e
     const phone = `+2010${randomInt(100000000).toString().padStart(8, '0')}`;
     const otp = await post('/v1/auth/otp/request', {phone});
     assert.equal(otp.statusCode, 202);
-    const {challengeId} = otp.json();
+    const {challengeId, expiresAt} = otp.json();
+    const ttlSeconds = (Date.parse(expiresAt) - Date.now()) / 1000;
+    assert(ttlSeconds > 45 && ttlSeconds <= 65, `Expected ~60s OTP expiry, got ${ttlSeconds}s`);
     challenges.push(challengeId);
     assert.equal(otp.body.includes(phone), false);
     assert.equal((await post('/v1/auth/otp/request', {phone})).statusCode, 429);
