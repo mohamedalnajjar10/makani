@@ -1,0 +1,177 @@
+import assert from 'node:assert/strict';
+import {randomBytes,randomInt,randomUUID} from 'node:crypto';
+import {test} from 'node:test';
+import {currentStaffCode} from './test-support/staff-totp.mjs';
+import {consumePublication,deliverSavedSearchMail,deliverViewingNotice,mailpitTransport} from './src/modules/engagement/index.mjs';
+import {createApp} from './src/app.mjs';
+import {expirePlans} from './src/modules/commerce/index.mjs';
+import {propertyPool} from './src/modules/properties/index.mjs';
+
+test('Plan request, Activate, Ledger, Expiry and compound consultation on localhost',async()=>{
+  process.env.TRUSTED_PROXY_IPS='127.0.0.1,::1';
+  process.env.AUTH_SIGNING_KEY=randomBytes(32).toString('hex');
+  process.env.ADMIN_TOTP_REQUIRED='1';
+  process.env.ADMIN_TOTP_KEY=randomBytes(32).toString('hex');
+  const app=await createApp();
+  let propertyId='',savedSearchId='';
+  const users=/** @type {string[]} */ ([]);
+  const compound=randomInt(1500000000,2000000000);
+  const slug='phase4-'+randomUUID();
+  try {
+    await app.listen(0,'127.0.0.1');
+    const root=await app.getUrl()+'/v1';
+    /** @param {string} path @param {{method?:string, token?:string, body?:unknown,key?:string}} [options] */
+    function request(path,{method='GET',token,body,key}={}) {
+      const headers={'x-forwarded-for':'fd04::'+randomBytes(2).toString('hex')+':'+randomBytes(2).toString('hex'),...(token?{authorization:'Bearer '+token}:{}),
+        ...(body?{'content-type':'application/json'}:{}),...(key?{'idempotency-key':key}:{})};
+      return fetch(root+path,{method,headers,body:body?JSON.stringify(body):undefined});
+    }
+    /** @param {Response} response @param {number} code */
+    async function expect(response,code) {
+      const json=await response.json();
+      assert.equal(response.status,code,JSON.stringify(json));
+      return json;
+    }
+    /** @param {string} role */
+    async function identity(role) {
+      const email=randomUUID()+'@example.test', password=randomBytes(24).toString('base64url');
+      const {id}=await expect(await request('/auth/register',{method:'POST',key:randomUUID(),
+        body:{email,password,fullName:'Synthetic commerce account'}}),201);
+      users.push(id);
+      await propertyPool.query('UPDATE users SET role=$2 WHERE id=$1',[id,role]);
+      const auth=await expect(await request('/auth/login',{method:'POST',body:{email,password}}),200);
+      return {id,token:auth.accessToken};
+    }
+    const admin=await identity('ADMIN'), broker=await identity('LISTER'), moderator=await identity('MODERATOR');
+    await expect(await request('/admin/plan-requests',{token:admin.token}),401);
+    for (const staff of [admin,moderator]) {
+      const enrollment=await expect(await request('/admin/2fa/enroll',{method:'POST',token:staff.token}),201);
+      await expect(await request('/admin/2fa/challenge',{method:'POST',token:staff.token,body:{code:currentStaffCode(enrollment.secret)}}),201);
+    }
+    if (process.env.MAILPIT_URL) {
+      const seeker=await identity('SEEKER');
+      const key=randomUUID();
+      const title='Cairo apartment '+key.slice(0,8);
+      await propertyPool.query(`UPDATE users SET phone_e164=$2,phone_verified_at=now() WHERE id=$1`,
+        [broker.id,'+2015'+String(randomInt(100000000)).padStart(8,'0')]);
+      const search=await expect(await request('/me/saved-searches',{
+        method:'POST',token:seeker.token,key:randomUUID(),
+        body:{name:'Synthetic journey',filters:{q:title,purpose:'SALE'},locale:'en',frequency:'INSTANT',active:true,notifyPriceDrops:true},
+      }),201);
+      savedSearchId=search.id;
+      const draft=await expect(await request('/me/properties',{method:'POST',token:broker.token,key:randomUUID(),body:{purpose:'SALE',categoryId:1}}),201);
+      propertyId=draft.id;
+      const {rows:[town]}=await propertyPool.query(`SELECT c.id AS city,c.governorate_id AS governorate
+        FROM cities c JOIN governorates g ON g.id=c.governorate_id WHERE c.is_active AND g.is_active ORDER BY c.id LIMIT 1`);
+      const {rows:[media]}=await propertyPool.query(`INSERT INTO media_assets
+       (property_id,owner_id,uploaded_for,status,mime,bytes,sha256,blurhash) VALUES ($1,$2,$3,'READY','image/png',8,$4,'LEHV6nWB2yk8pyo0adR*.7kCMdnj') RETURNING id`,
+      [draft.id,broker.id,draft.editor.id,'0'.repeat(64)]);
+      const edited=await expect(await request('/me/properties/'+draft.id,{method:'PATCH',token:broker.token,
+        body:{version:draft.version,revisionId:draft.editor.id,photos:[media.id],content:{
+          title,description:'Synthetic listing used for the local Phase 4 end-to-end journey.',
+          location:{governorateId:town.governorate,cityId:town.city,precision:'AREA_ONLY'},
+          priceEgp:'2500000',areaSqm:120,attributes:{bedrooms:3},amenities:[],rentPeriod:null,payment:'CASH',
+        }}}),200);
+      const submitted=await expect(await request('/me/properties/'+draft.id+'/actions',{method:'POST',token:broker.token,
+        body:{version:edited.version,action:'SUBMIT'}}),201);
+      const review='/admin/properties/'+draft.id;
+      await expect(await request(review+'/revisions/'+draft.editor.id+'/lock',{method:'POST',token:admin.token,body:{version:submitted.version}}),201);
+      await expect(await request(review+'/review',{method:'POST',token:admin.token,
+        body:{version:submitted.version,revisionId:draft.editor.id,decision:'APPROVE'}}),201);
+
+      const transport=mailpitTransport(process.env.MAILPIT_URL);
+      assert.equal(await consumePublication(draft.id),true);
+      assert.equal(await deliverSavedSearchMail(transport,{origin:'http://127.0.0.1:4300',savedSearchId:search.id}),true);
+      const {rows:[mail]}=await propertyPool.query('SELECT id,status FROM saved_search_mail WHERE saved_search_id=$1',[search.id]);
+      assert.equal(mail.status,'SENT');
+      const messageId=await transport.find(mail.id);
+      assert(messageId);
+      const received=await fetch(new URL('/api/v1/message/'+encodeURIComponent(messageId),process.env.MAILPIT_URL));
+      assert.equal(received.status,200);
+      assert.match(String((await received.json()).Text),new RegExp(draft.ref));
+
+      await expect(await request('/properties/'+draft.id+'/contact-reveal',{method:'POST',token:seeker.token,key:randomUUID(),
+        body:{channel:'PHONE'}}),200);
+      const slots=[1,2,3].map(hours=>new Date(Date.now()+hours*3600000).toISOString());
+      const viewing=await expect(await request('/properties/'+draft.id+'/viewing-requests',{method:'POST',token:seeker.token,key:randomUUID(),
+        body:{contactPhone:'+201100000004',slots}}),201);
+      const confirmed=await expect(await request('/viewing-requests/'+viewing.id+'/confirm',{method:'POST',token:broker.token,
+        body:{version:viewing.version,slotId:viewing.slots[1].id}}),200);
+      const own=await expect(await request('/me/viewing-requests',{token:seeker.token}),200);
+      const incoming=await expect(await request('/my/viewing-requests',{token:broker.token}),200);
+      assert.equal(confirmed.confirmedStartsAt,slots[1]);
+      assert.equal(own.items[0].confirmedStartsAt,confirmed.confirmedStartsAt);
+      assert.equal(incoming.items[0].confirmedStartsAt,confirmed.confirmedStartsAt);
+      assert.equal(incoming.items[0].displayTimezone,'Africa/Cairo');
+      assert.equal(confirmed.confirmedBy,broker.id);
+      assert.equal(await deliverViewingNotice(transport,'http://127.0.0.1:4300',viewing.id),true);
+      assert.equal(await deliverViewingNotice(transport,'http://127.0.0.1:4300',viewing.id),true);
+    }
+
+    const catalog=await expect(await request('/plans'),200);
+    assert.equal(catalog.length,5);
+    const chosen=catalog.find((/** @type {{code:string}} */ option)=>option.code==='BROKER_BASIC');
+    const orders={method:'POST',token:broker.token,body:{planId:chosen.id,phone:'+201100000002',agency:'Synthetic Agency'},key:randomUUID()};
+    const [a,b]=await Promise.all([request('/plan-requests',orders),request('/plan-requests',orders)]);
+    const order=await expect(a,201);
+    assert.equal((await expect(b,201)).id,order.id);
+    await expect(await request('/admin/plan-requests',{token:moderator.token}),403);
+    assert.equal((await expect(await request('/admin/plan-requests',{token:admin.token}),200)).items.find(
+      (/** @type {{id:string}} */ item)=>item.id===order.id)?.id,order.id);
+    const url='/admin/users/'+broker.id+'/plan-assignments';
+    const activate={method:'POST',key:randomUUID(),token:admin.token,body:{requestId:order.id}};
+    await expect(await request(url,{...activate,token:moderator.token}),403);
+    const [first,second]=await Promise.all([request(url,activate),request(url,activate)]);
+    const assignment=await expect(first,201);
+    assert.equal((await expect(second,201)).id,assignment.id);
+    assert.equal(assignment.planSnapshot.listingSlots,chosen.listingSlots);
+    const after=await expect(await request('/me/entitlements',{token:broker.token}),200);
+    assert.equal(after.balances.LISTING_SLOT,chosen.listingSlots);
+    const ledger=await propertyPool.query('SELECT delta FROM entitlement_ledger WHERE assignment_id=$1',[assignment.id]);
+    assert.equal(ledger.rowCount,3);
+    await propertyPool.query("UPDATE user_plan_assignments SET ends_at=now()-interval '1 hour' WHERE id=$1",[assignment.id]);
+    await Promise.all([expirePlans(),expirePlans()]);
+    assert.equal((await expect(await request('/me/entitlements',{token:broker.token}),200)).balances.LISTING_SLOT,0);
+    const reversed=await propertyPool.query('SELECT sum(delta)::int AS total,count(*)::int AS entries FROM entitlement_ledger WHERE assignment_id=$1',[assignment.id]);
+    assert.deepEqual(reversed.rows[0],{total:0,entries:6});
+    await propertyPool.query(`INSERT INTO compounds (id,city_id,slug,name_ar,name_en,developer_name) VALUES ($1,17,$2,'كمبوند اصطناعي','Synthetic compound','Synthetic developer')`,
+      [compound,slug]);
+    assert.equal((await expect(await request('/compounds/'+slug),200)).id,compound);
+    const leadRequest={method:'POST',key:randomUUID(),body:{fullName:'Synthetic lead',phone:'+201100000003',
+      budgetEgp:'2450000',unitType:'Apartment',purpose:'SALE'}};
+    const lead=await expect(await request('/compounds/'+compound+'/leads',leadRequest),201);
+    assert.equal((await expect(await request('/compounds/'+compound+'/leads',leadRequest),201)).id,lead.id);
+    await expect(await request('/admin/compound-leads',{token:moderator.token}),403);
+    const inbox=await expect(await request('/admin/compound-leads?compoundId='+compound+'&budgetMin=2000000',{token:admin.token}),200);
+    assert.equal(inbox.items[0].id,lead.id);
+    const updated=await expect(await request('/admin/compound-leads/'+lead.id,{method:'PATCH',token:admin.token,
+      body:{status:'CONTACTED',assignee:'Synthetic consultant',note:null}}),200);
+    assert.equal(updated.status,'CONTACTED');
+  } finally {
+    if (savedSearchId) {
+      await propertyPool.query('DELETE FROM outbox_events WHERE aggregate_id=$1',[savedSearchId]);
+      await propertyPool.query('DELETE FROM saved_searches WHERE id=$1',[savedSearchId]);
+    }
+    if (propertyId) {
+      await propertyPool.query('DELETE FROM outbox_events WHERE aggregate_id=$1 OR aggregate_id IN (SELECT id FROM viewing_requests WHERE property_id=$1)',[propertyId]);
+      await propertyPool.query('UPDATE viewing_requests SET confirmed_slot_id=NULL WHERE property_id=$1',[propertyId]);
+      await propertyPool.query('DELETE FROM viewing_requests WHERE property_id=$1',[propertyId]);
+      await propertyPool.query('DELETE FROM moderation_decisions WHERE property_id=$1',[propertyId]);
+      await propertyPool.query('DELETE FROM property_status_history WHERE property_id=$1',[propertyId]);
+      await propertyPool.query('DELETE FROM revision_media WHERE revision_id IN (SELECT id FROM property_revisions WHERE property_id=$1)',[propertyId]);
+      await propertyPool.query('DELETE FROM media_assets WHERE property_id=$1',[propertyId]);
+      await propertyPool.query("UPDATE properties SET status='ARCHIVED',editor_id=NULL,live_revision_id=NULL WHERE id=$1",[propertyId]);
+      await propertyPool.query('DELETE FROM property_revisions WHERE property_id=$1',[propertyId]);
+      await propertyPool.query('DELETE FROM properties WHERE id=$1',[propertyId]);
+    }
+
+    await propertyPool.query('DELETE FROM compound_leads WHERE compound_id=$1',[compound]);
+    await propertyPool.query('DELETE FROM compounds WHERE id=$1',[compound]);
+    await propertyPool.query('DELETE FROM entitlement_ledger WHERE user_id=ANY($1::uuid[])',[users]);
+    await propertyPool.query('DELETE FROM user_entitlements WHERE user_id=ANY($1::uuid[])',[users]);
+    await propertyPool.query('DELETE FROM user_plan_assignments WHERE user_id=ANY($1::uuid[])',[users]);
+    await propertyPool.query('DELETE FROM plan_requests WHERE user_id=ANY($1::uuid[])',[users]);
+    await propertyPool.query('DELETE FROM users WHERE id=ANY($1::uuid[])',[users]);
+    await app.close();
+  }
+});
