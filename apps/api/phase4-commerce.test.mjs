@@ -12,11 +12,14 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
   process.env.AUTH_SIGNING_KEY=randomBytes(32).toString('hex');
   process.env.ADMIN_TOTP_REQUIRED='1';
   process.env.ADMIN_TOTP_KEY=randomBytes(32).toString('hex');
-  const app=await createApp();
+  const app=await createApp({bullBoard:true});
   let propertyId='',savedSearchId='';
   const users=/** @type {string[]} */ ([]);
+  const rentalIds=/** @type {string[]} */ ([]);
   const compound=randomInt(1500000000,2000000000);
   const slug='phase4-'+randomUUID();
+  const duplicateCompound=compound+1;
+  const syntheticCode='TEST_'+randomBytes(6).toString('hex').toUpperCase();
   try {
     await app.listen(0,'127.0.0.1');
     const root=await app.getUrl()+'/v1';
@@ -44,10 +47,19 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     }
     const admin=await identity('ADMIN'), broker=await identity('LISTER'), moderator=await identity('MODERATOR');
     await expect(await request('/admin/plan-requests',{token:admin.token}),401);
+    const board='/admin/tools/bull-board';
+    assert.equal((await request(board)).status,401);
+    assert.equal((await request(board,{token:admin.token})).status,401);
     for (const staff of [admin,moderator]) {
       const enrollment=await expect(await request('/admin/2fa/enroll',{method:'POST',token:staff.token}),201);
       await expect(await request('/admin/2fa/challenge',{method:'POST',token:staff.token,body:{code:currentStaffCode(enrollment.secret)}}),201);
     }
+    assert.equal((await request(board,{token:moderator.token})).status,403);
+    const boardPage=await request(board,{token:admin.token});
+    assert.equal(boardPage.status,200);
+    assert.match(await boardPage.text(),/bull-board|Bull Board/i);
+    assert.equal((await request(board+'/api/queues',{token:admin.token})).status,200);
+    assert.equal((await request(board+'/api/queues/makani-commerce-maintenance/fixture/retry',{token:admin.token,method:'PUT'})).status,405);
     if (process.env.MAILPIT_URL) {
       const seeker=await identity('SEEKER');
       const key=randomUUID();
@@ -89,6 +101,19 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
       const received=await fetch(new URL('/api/v1/message/'+encodeURIComponent(messageId),process.env.MAILPIT_URL));
       assert.equal(received.status,200);
       assert.match(String((await received.json()).Text),new RegExp(draft.ref));
+
+      for (const property of [1,2]) {
+        const {rows:[rental]}=await propertyPool.query("INSERT INTO properties (owner_id,category_id,purpose,status) VALUES ($1,1,'RENT','RENTED') RETURNING id",[broker.id]);
+        rentalIds.push(rental.id);
+        const {rows:[revision]}=await propertyPool.query(`INSERT INTO property_revisions (property_id,state,content,price_egp,public_location,rent_period)
+          SELECT $1,'APPROVED',content || jsonb_build_object('title',content->>'title'||$3::text,'rentPeriod','MONTHLY'),price_egp,public_location,'MONTHLY'
+          FROM property_revisions WHERE id=$2 RETURNING id`,[rental.id,draft.editor.id,' rental '+property]);
+        await propertyPool.query('UPDATE properties SET live_revision_id=$2 WHERE id=$1',[rental.id,revision.id]);
+      }
+      const race=await Promise.all(rentalIds.map(id=>request('/me/properties/'+id+'/actions',{method:'POST',token:broker.token,body:{version:1,action:'RELIST'}})));
+      assert.deepEqual(race.map(response=>response.status).sort(),[201,409]);
+      const rejected=await expect(race.find(response=>response.status===409)??race[0],409);
+      assert.match(JSON.stringify(rejected),/LISTING_QUOTA_REACHED/);
 
       await expect(await request('/properties/'+draft.id+'/contact-reveal',{method:'POST',token:seeker.token,key:randomUUID(),
         body:{channel:'PHONE'}}),200);
@@ -139,6 +164,11 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     assert(stats.newUsers>=3);
     await expect(await request('/admin/analytics/overview',{token:moderator.token}),403);
     await expect(await request('/admin/audit-logs?actorId='+admin.id,{token:admin.token}),200);
+    await expect(await request('/admin/moderation/queue',{token:moderator.token}),200);
+    await expect(await request('/admin/taxonomy',{token:moderator.token}),403);
+    const taxonomy=await expect(await request('/admin/taxonomy',{token:admin.token}),200);
+    assert(taxonomy.some((/** @type {{kind:string}} */ item)=>item.kind==='amenity'));
+    await expect(await request('/admin/tools/queues',{token:admin.token}),200);
     const catalog=await expect(await request('/plans'),200);
     assert.equal(catalog.length,5);
     const chosen=catalog.find((/** @type {{code:string}} */ option)=>option.code==='BROKER_BASIC');
@@ -150,12 +180,14 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     assert.equal((await expect(await request('/admin/plan-requests',{token:admin.token}),200)).items.find(
       (/** @type {{id:string}} */ item)=>item.id===order.id)?.id,order.id);
     const url='/admin/users/'+broker.id+'/plan-assignments';
-    const activate={method:'POST',key:randomUUID(),token:admin.token,body:{requestId:order.id}};
+    const activate={method:'POST',key:randomUUID(),token:admin.token,body:{requestId:order.id,recordedRevenueEgp:'1950'}};
     await expect(await request(url,{...activate,token:moderator.token}),403);
     const [first,second]=await Promise.all([request(url,activate),request(url,activate)]);
     const assignment=await expect(first,201);
     assert.equal((await expect(second,201)).id,assignment.id);
     assert.equal(assignment.planSnapshot.listingSlots,chosen.listingSlots);
+    const revenue=await expect(await request('/admin/analytics/overview',{token:admin.token}),200);
+    assert(BigInt(revenue.recordedRevenueEgp)>=1950n);
     const after=await expect(await request('/me/entitlements',{token:broker.token}),200);
     assert.equal(after.balances.LISTING_SLOT,chosen.listingSlots);
     const plans=await expect(await request('/admin/plans',{token:admin.token}),200);
@@ -173,6 +205,15 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     } finally {
       await expect(await request('/admin/plans/BROKER_BASIC',{method:'PUT',token:admin.token,body:patch}),200);
     }
+    const extra=await expect(await request('/admin/plans/'+syntheticCode,{method:'PUT',token:admin.token,body:patch}),200);
+    assert.equal(extra.code,syntheticCode);
+    const toDecline=await expect(await request('/plan-requests',{...orders,key:randomUUID(),body:{...orders.body,planId:extra.id}}),201);
+    const decline={method:'PATCH',token:admin.token,body:{reason:'Synthetic decline'}};
+    await expect(await request('/admin/plan-requests/'+toDecline.id,{...decline,token:moderator.token}),403);
+    assert.equal((await expect(await request('/admin/plan-requests/'+toDecline.id,decline),200)).status,'DECLINED');
+    await expect(await request('/admin/plans/'+syntheticCode,{method:'DELETE',token:admin.token}),200);
+    const published=await expect(await request('/plans'),200);
+    assert(!published.some((/** @type {{code:string}} */ option)=>option.code===syntheticCode));
     const ledger=await propertyPool.query('SELECT delta FROM entitlement_ledger WHERE assignment_id=$1',[assignment.id]);
     assert.equal(ledger.rowCount,3);
     await propertyPool.query("UPDATE user_plan_assignments SET ends_at=now()-interval '1 hour' WHERE id=$1",[assignment.id]);
@@ -183,6 +224,14 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     await propertyPool.query(`INSERT INTO compounds (id,city_id,slug,name_ar,name_en,developer_name) VALUES ($1,17,$2,'كمبوند اصطناعي','Synthetic compound','Synthetic developer')`,
       [compound,slug]);
     assert.equal((await expect(await request('/compounds/'+slug),200)).id,compound);
+    const alias={method:'POST',token:admin.token,body:{kind:'compound',id:compound,alias:slug,locale:'en',aliasKind:'SPELLING'}};
+    await expect(await request('/admin/locations/aliases',{...alias,token:moderator.token}),403);
+    await expect(await request('/admin/locations/aliases',alias),201);
+    await expect(await request('/admin/locations/aliases',alias),201);
+    const aliasRows=await expect(await request('/locations/autocomplete?q='+slug),200);
+    assert.equal(aliasRows.filter((/** @type {{id:number}} */ row)=>row.id===compound).length,1);
+    await propertyPool.query("INSERT INTO compounds (id,city_id,slug,name_ar,name_en) VALUES ($1,17,$2,'مكرر اصطناعي','Synthetic duplicate')",
+      [duplicateCompound,slug+'-duplicate']);
     const leadRequest={method:'POST',key:randomUUID(),body:{fullName:'Synthetic lead',phone:'+201100000003',
       budgetEgp:'2450000',unitType:'Apartment',purpose:'SALE'}};
     const lead=await expect(await request('/compounds/'+compound+'/leads',leadRequest),201);
@@ -193,11 +242,21 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     const updated=await expect(await request('/admin/compound-leads/'+lead.id,{method:'PATCH',token:admin.token,
       body:{status:'CONTACTED',assignee:'Synthetic consultant',note:null}}),200);
     assert.equal(updated.status,'CONTACTED');
+    const merge={method:'POST',token:admin.token,body:{kind:'compound',source:compound,target:duplicateCompound}};
+    await expect(await request('/admin/locations/merge',merge),409);
+    await expect(await request('/admin/locations/merge',{...merge,body:{...merge.body,source:duplicateCompound,target:compound}}),201);
+    const aliasAfterMerge=await expect(await request('/locations/autocomplete?q='+slug+'-duplicate'),200);
+    assert.equal(aliasAfterMerge[0].id,compound);
   } finally {
     if (savedSearchId) {
       await propertyPool.query('DELETE FROM outbox_events WHERE aggregate_id=$1',[savedSearchId]);
       await propertyPool.query('DELETE FROM saved_searches WHERE id=$1',[savedSearchId]);
     }
+    await propertyPool.query('DELETE FROM outbox_events WHERE aggregate_id=ANY($1::uuid[])',[rentalIds]);
+    await propertyPool.query('DELETE FROM property_status_history WHERE property_id=ANY($1::uuid[])',[rentalIds]);
+    await propertyPool.query("UPDATE properties SET status='ARCHIVED',live_revision_id=NULL WHERE id=ANY($1::uuid[])",[rentalIds]);
+    await propertyPool.query('DELETE FROM property_revisions WHERE property_id=ANY($1::uuid[])',[rentalIds]);
+    await propertyPool.query('DELETE FROM properties WHERE id=ANY($1::uuid[])',[rentalIds]);
     if (propertyId) {
       await propertyPool.query('DELETE FROM outbox_events WHERE aggregate_id=$1 OR aggregate_id IN (SELECT id FROM viewing_requests WHERE property_id=$1)',[propertyId]);
       await propertyPool.query('UPDATE viewing_requests SET confirmed_slot_id=NULL WHERE property_id=$1',[propertyId]);
@@ -212,11 +271,12 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     }
 
     await propertyPool.query('DELETE FROM compound_leads WHERE compound_id=$1',[compound]);
-    await propertyPool.query('DELETE FROM compounds WHERE id=$1',[compound]);
+    await propertyPool.query('DELETE FROM compounds WHERE id=ANY($1::int[])',[[compound,duplicateCompound]]);
     await propertyPool.query('DELETE FROM entitlement_ledger WHERE user_id=ANY($1::uuid[])',[users]);
     await propertyPool.query('DELETE FROM user_entitlements WHERE user_id=ANY($1::uuid[])',[users]);
     await propertyPool.query('DELETE FROM user_plan_assignments WHERE user_id=ANY($1::uuid[])',[users]);
     await propertyPool.query('DELETE FROM plan_requests WHERE user_id=ANY($1::uuid[])',[users]);
+    await propertyPool.query('DELETE FROM plans WHERE code=$1',[syntheticCode]);
     await propertyPool.query('DELETE FROM users WHERE id=ANY($1::uuid[])',[users]);
     await app.close();
   }
