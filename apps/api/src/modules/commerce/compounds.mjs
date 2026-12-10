@@ -15,18 +15,19 @@ const allowed={
   NEW:['CONTACTED'], CONTACTED:['QUALIFIED','CLOSED_LOST'], QUALIFIED:['ASSIGNED_TO_PARTNER','CLOSED_WON','CLOSED_LOST'],
   ASSIGNED_TO_PARTNER:['CLOSED_WON','CLOSED_LOST'], CLOSED_WON:[], CLOSED_LOST:[],
 };
+const activeLocation='c.is_active AND ci.is_active AND g.is_active';
 
 /** @param {string} slug */
 export async function getCompoundPage(slug) {
   ForbiddenError.from(defineAbilityFor(null)).throwUnlessCan('read','CompoundPage');
   const {rows}=await propertyPool.query(`SELECT c.id,c.slug,c.name_ar AS "nameAr",c.name_en AS "nameEn",
     ci.name_ar AS "cityAr",ci.name_en AS "cityEn",c.developer_name AS developer FROM compounds c JOIN cities ci ON ci.id=c.city_id
-    WHERE c.slug=$1 AND c.is_active AND ci.is_active ORDER BY c.id LIMIT 2`,[slug]);
+    JOIN governorates g ON g.id=ci.governorate_id WHERE c.slug=$1 AND ${activeLocation} ORDER BY c.id LIMIT 2`,[slug]);
   if (rows.length!==1) throw new NotFoundException();
   const {rows: units}=await propertyPool.query(`SELECT p.ref,r.content->>'title' AS title,r.price_egp AS "priceEgp",
     min(r.price_egp) OVER () AS "minPrice",max(r.price_egp) OVER () AS "maxPrice"
     FROM properties p JOIN property_revisions r ON r.id=p.live_revision_id AND r.property_id=p.id JOIN users u ON u.id=p.owner_id
-    WHERE ${publicPropertyEligibility} AND r.public_location->'areaIds' @> jsonb_build_array($1::int)
+    WHERE ${publicPropertyEligibility} AND r.content #>> '{location,compoundId}'=$1::int::text
     ORDER BY p.id DESC LIMIT 12`,[rows[0].id]);
   return compoundDetail.parse({...rows[0],units,minPrice:units[0]?.minPrice??null,maxPrice:units[0]?.maxPrice??null});
 }
@@ -43,7 +44,8 @@ export function submitCompoundLead(id,input,key) {
       return compoundLeadReceipt.parse(prior);
     }
     const {rows:[created]}=await db.query(`INSERT INTO compound_leads(compound_id,full_name,phone,budget_egp,unit_type,purpose,key_hash,request_hash)
-      SELECT id,$2,$3,$4,$5,$6,$7,$8 FROM compounds WHERE id=$1 AND is_active RETURNING id,status`,
+      SELECT c.id,$2,$3,$4,$5,$6,$7,$8 FROM compounds c JOIN cities ci ON ci.id=c.city_id
+      JOIN governorates g ON g.id=ci.governorate_id WHERE c.id=$1 AND ${activeLocation} RETURNING id,status`,
     [id,input.fullName,input.phone,input.budgetEgp??null,input.unitType,input.purpose,hash,requestHash]);
     if (!created) throw new NotFoundException();
     return compoundLeadReceipt.parse(created);

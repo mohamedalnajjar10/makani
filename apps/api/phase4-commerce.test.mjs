@@ -274,6 +274,19 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     await propertyPool.query(`INSERT INTO compounds (id,city_id,slug,name_ar,name_en,developer_name) VALUES ($1,17,$2,'كمبوند اصطناعي','Synthetic compound','Synthetic developer')`,
       [compound,slug]);
     assert.equal((await expect(await request('/compounds/'+slug),200)).id,compound);
+    if(rentalIds.length) {
+      const {rows:[unit]}=await propertyPool.query(`UPDATE property_revisions r
+        SET public_location=jsonb_set(public_location,'{areaIds}',(public_location->'areaIds')||to_jsonb($2::int))
+        FROM properties p WHERE p.id=ANY($1::uuid[]) AND p.status='PUBLISHED' AND p.live_revision_id=r.id
+        RETURNING r.id,p.ref`,[rentalIds,compound]);
+      // District and compound identifiers can have the same numeric value.
+      const before=await expect(await request('/compounds/'+slug),200);
+      assert.deepEqual(before.units,[]);
+      await propertyPool.query(`UPDATE property_revisions SET content=jsonb_set(content,'{location,compoundId}',to_jsonb($2::int))
+        WHERE id=$1`,[unit.id,compound]);
+      const after=await expect(await request('/compounds/'+slug),200);
+      assert.deepEqual(after.units.map((/** @type {{ref:string}} */ item)=>item.ref),[unit.ref]);
+    }
     const alias={method:'POST',token:admin.token,body:{kind:'compound',id:compound,alias:slug,locale:'en',aliasKind:'SPELLING'}};
     await expect(await request('/admin/locations/aliases',{...alias,token:moderator.token}),403);
     await expect(await request('/admin/locations/aliases',alias),201);
