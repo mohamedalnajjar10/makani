@@ -1,0 +1,54 @@
+{
+  "ar": {
+    "title": "المعاينات",
+    "request": "اطلب معاينة",
+    "schedule": "المواعيد المقترحة",
+    "timezone": "توقيت القاهرة (Africa/Cairo)",
+    "contact": "هاتفك للتواصل",
+    "note": "ملاحظة اختيارية",
+    "confirm": "أكّد الموعد",
+    "propose": "اقترح مواعيد",
+    "cancel": "ألغِ المعاينة",
+    "decline": "ارفض المعاينة",
+    "reason": "سبب الإلغاء",
+    "empty": "لا توجد طلبات معاينة بعد.",
+    "error": "تعذّر إتمام العملية. تحقق من البيانات وأعد المحاولة.",
+    "seeker": "الباحث",
+    "lister": "المعلن",
+    "actions": {
+      "REQUESTED": "طُلبت معاينة",
+      "PROPOSED": "اقتُرحت مواعيد بديلة",
+      "CONFIRMED": "تم تأكيد المعاينة",
+      "RESCHEDULED": "طُلب تعديل الموعد",
+      "CANCELLED": "أُلغيت المعاينة",
+      "DECLINED": "رُفضت المعاينة",
+      "ALTERNATIVE_PROPOSED": "اقتُرحت مواعيد بديلة"
+    }
+  },
+  "en": {
+    "title": "Viewings",
+    "request": "Request a viewing",
+    "schedule": "Proposed times",
+    "timezone": "Cairo time (Africa/Cairo)",
+    "contact": "Your contact phone",
+    "note": "Optional note",
+    "confirm": "Confirm time",
+    "propose": "Propose times",
+    "cancel": "Cancel viewing",
+    "decline": "Decline viewing",
+    "reason": "Cancellation reason",
+    "empty": "You have no viewing requests yet.",
+    "error": "The action failed. Check the details and try again.",
+    "seeker": "Seeker",
+    "lister": "Lister",
+    "actions": {
+      "REQUESTED": "Viewing requested",
+      "PROPOSED": "Alternative times proposed",
+      "CONFIRMED": "Viewing confirmed",
+      "RESCHEDULED": "Reschedule requested",
+      "CANCELLED": "Viewing cancelled",
+      "DECLINED": "Viewing declined",
+      "ALTERNATIVE_PROPOSED": "Alternative times proposed"
+    }
+  }
+}
