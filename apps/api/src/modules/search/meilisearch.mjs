@@ -284,20 +284,22 @@ export class MeilisearchClient {
   /** @param {string} [indexName] */
   async ensureIndex(indexName = this.indexName) {
     try {
-      await this.request(`/indexes/${encodeURIComponent(indexName)}`);
+      await this.request(`/indexes/${encodeURIComponent(indexName)}`, {timeoutMs: 10000});
     } catch (error) {
       if (/** @type {any} */ (error).status !== 404) throw error;
       const created = await this.request('/indexes', {
         method: 'POST',
         body: {uid: indexName, primaryKey: 'id'},
+        timeoutMs: 10000,
       });
-      await this.waitForTask(created.taskUid);
+      await this.waitForTask(created.taskUid, 30000);
     }
     const task = await this.request(`/indexes/${encodeURIComponent(indexName)}/settings`, {
       method: 'PATCH',
       body: PROPERTIES_INDEX_SETTINGS,
+      timeoutMs: 10000,
     });
-    await this.waitForTask(task.taskUid);
+    await this.waitForTask(task.taskUid, 30000);
   }
 
   /** @param {string} [indexName] */
@@ -372,15 +374,19 @@ export class MeilisearchClient {
     const task = await this.request('/swap-indexes', {
       method: 'POST',
       body: [{indexes: [fromIndex, toIndex]}],
+      timeoutMs: 10000,
     });
-    return this.waitForTask(task.taskUid);
+    return this.waitForTask(task.taskUid, 30000);
   }
 
   /** @param {string} indexName */
   async deleteIndex(indexName) {
     try {
-      const task = await this.request(`/indexes/${encodeURIComponent(indexName)}`, {method: 'DELETE'});
-      return await this.waitForTask(task.taskUid);
+      const task = await this.request(`/indexes/${encodeURIComponent(indexName)}`, {
+        method: 'DELETE',
+        timeoutMs: 10000,
+      });
+      return await this.waitForTask(task.taskUid, 30000);
     } catch (error) {
       if (/** @type {any} */ (error).status === 404) return null;
       throw error;

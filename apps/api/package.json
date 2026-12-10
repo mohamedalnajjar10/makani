@@ -10,7 +10,7 @@
     "search:worker": "node src/search-worker.mjs",
     "search:reindex": "node src/search-worker.mjs --rebuild",
     "search:reconcile": "node src/search-worker.mjs --reconcile",
-    "test": "node --test",
+    "test": "node --test --test-concurrency=4",
     "api:openapi": "node src/openapi.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.check.json"
