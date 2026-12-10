@@ -53,6 +53,81 @@ export function resolvePriceField(query) {
 }
 
 /**
+ * Tests one discovery document with the same filters used by fallback search.
+ * @param {Record<string, any>} query
+ */
+export function discoveryMatcher(query) {
+  const priceField = resolvePriceField(query);
+  const normalizedQ = query.q ? normalizeArabicText(query.q) : '';
+  const tokens = normalizedQ ? normalizedQ.split(/\s+/).filter(Boolean) : [];
+  const bbox = query.bbox ? parseBbox(query.bbox) : null;
+
+  return (/** @type {ReturnType<typeof buildMeilisearchDocument>} */ doc) => {
+    if (query.purpose && doc.purpose !== query.purpose) return false;
+    if (query.category && doc.categorySlug !== query.category) return false;
+    if (query.categoryId && doc.categoryId !== query.categoryId) return false;
+    if (query.gov && doc.governorateSlug !== query.gov) return false;
+    if (query.governorateId && doc.governorateId !== query.governorateId) return false;
+    if (query.city && doc.citySlug !== query.city) return false;
+    if (query.cityId && doc.cityId !== query.cityId) return false;
+    if (query.district && doc.districtSlug !== query.district) return false;
+    if (query.districtId && doc.districtId !== query.districtId) return false;
+    if (query.compound && doc.compoundSlug !== query.compound) return false;
+    if (query.compoundId && doc.compoundId !== query.compoundId) return false;
+    if (query.finishing && doc.finishingType !== query.finishing) return false;
+    if (query.furnishing && doc.furnishing !== query.furnishing) return false;
+    if (query.rentPeriod && doc.rentPeriod !== query.rentPeriod) return false;
+    if (query.rentContract && doc.rentContract !== query.rentContract) return false;
+    if (typeof query.isSeasonal === 'boolean' && doc.isSeasonal !== query.isSeasonal) return false;
+    if (query.salePayment && !doc.salePayment.includes(query.salePayment)) return false;
+    if (query.listerType && doc.listerType !== query.listerType) return false;
+    if (typeof query.beds === 'number' && (doc.bedrooms ?? -1) < query.beds) return false;
+    if (typeof query.baths === 'number' && (doc.bathrooms ?? -1) < query.baths) return false;
+    if (typeof query.areaMin === 'number' && doc.areaSqm < query.areaMin) return false;
+    if (typeof query.areaMax === 'number' && doc.areaSqm > query.areaMax) return false;
+
+    if (Array.isArray(query.amenities) && query.amenities.length > 0) {
+      for (const amenityId of query.amenities) {
+        if (!doc.amenityIds.includes(amenityId)) return false;
+      }
+    }
+
+    const comparablePrice = priceField === 'monthlyEquivalentEgp'
+      ? (doc.monthlyEquivalentEgp ?? doc.priceEgp)
+      : doc.priceEgp;
+    if (typeof query.priceMin === 'number' && comparablePrice < query.priceMin) return false;
+    if (typeof query.priceMax === 'number' && comparablePrice > query.priceMax) return false;
+
+    if (bbox) {
+      if (!doc._geo) return false;
+      if (doc._geo.lat < bbox.minLat || doc._geo.lat > bbox.maxLat
+        || doc._geo.lng < bbox.minLng || doc._geo.lng > bbox.maxLng) {
+        return false;
+      }
+    }
+
+    if (typeof query.lat === 'number' && typeof query.lng === 'number' && typeof query.radiusKm === 'number') {
+      if (!doc._geo) return false;
+      if (haversineKm(query.lat, query.lng, doc._geo.lat, doc._geo.lng) > query.radiusKm) {
+        return false;
+      }
+    }
+
+    if (tokens.length > 0) {
+      const haystack = `${doc.searchText} ${doc.refCode.toLowerCase()}`;
+      for (const token of tokens) {
+        const candidates = expandTokenSynonyms(token);
+        if (!candidates.some(candidate => haystack.includes(candidate))) {
+          return false;
+        }
+      }
+    }
+
+    return true;
+  };
+}
+
+/**
  * Phase 2/3 Data Source Adapter.
  * Auto-detects whether Phase 2's PostgreSQL tables (`properties`, `property_revisions`, `outbox_events`)
  * exist; until Phase 2 merges, operates cleanly on isolated fixtures while exposing the exact same
@@ -438,73 +513,7 @@ export class PropertySearchSource {
     const docs = published.map(record => buildMeilisearchDocument(record));
     const priceField = resolvePriceField(query);
 
-    const normalizedQ = query.q ? normalizeArabicText(query.q) : '';
-    const tokens = normalizedQ ? normalizedQ.split(/\s+/).filter(Boolean) : [];
-    const bbox = query.bbox ? parseBbox(query.bbox) : null;
-
-    const filtered = docs.filter(doc => {
-      if (query.purpose && doc.purpose !== query.purpose) return false;
-      if (query.category && doc.categorySlug !== query.category) return false;
-      if (query.categoryId && doc.categoryId !== query.categoryId) return false;
-      if (query.gov && doc.governorateSlug !== query.gov) return false;
-      if (query.governorateId && doc.governorateId !== query.governorateId) return false;
-      if (query.city && doc.citySlug !== query.city) return false;
-      if (query.cityId && doc.cityId !== query.cityId) return false;
-      if (query.district && doc.districtSlug !== query.district) return false;
-      if (query.districtId && doc.districtId !== query.districtId) return false;
-      if (query.compound && doc.compoundSlug !== query.compound) return false;
-      if (query.compoundId && doc.compoundId !== query.compoundId) return false;
-      if (query.finishing && doc.finishingType !== query.finishing) return false;
-      if (query.furnishing && doc.furnishing !== query.furnishing) return false;
-      if (query.rentPeriod && doc.rentPeriod !== query.rentPeriod) return false;
-      if (query.rentContract && doc.rentContract !== query.rentContract) return false;
-      if (typeof query.isSeasonal === 'boolean' && doc.isSeasonal !== query.isSeasonal) return false;
-      if (query.salePayment && !doc.salePayment.includes(query.salePayment)) return false;
-      if (query.listerType && doc.listerType !== query.listerType) return false;
-      if (typeof query.beds === 'number' && (doc.bedrooms ?? -1) < query.beds) return false;
-      if (typeof query.baths === 'number' && (doc.bathrooms ?? -1) < query.baths) return false;
-      if (typeof query.areaMin === 'number' && doc.areaSqm < query.areaMin) return false;
-      if (typeof query.areaMax === 'number' && doc.areaSqm > query.areaMax) return false;
-
-      if (Array.isArray(query.amenities) && query.amenities.length > 0) {
-        for (const amenityId of query.amenities) {
-          if (!doc.amenityIds.includes(amenityId)) return false;
-        }
-      }
-
-      const comparablePrice = priceField === 'monthlyEquivalentEgp'
-        ? (doc.monthlyEquivalentEgp ?? doc.priceEgp)
-        : doc.priceEgp;
-      if (typeof query.priceMin === 'number' && comparablePrice < query.priceMin) return false;
-      if (typeof query.priceMax === 'number' && comparablePrice > query.priceMax) return false;
-
-      if (bbox) {
-        if (!doc._geo) return false;
-        if (doc._geo.lat < bbox.minLat || doc._geo.lat > bbox.maxLat
-          || doc._geo.lng < bbox.minLng || doc._geo.lng > bbox.maxLng) {
-          return false;
-        }
-      }
-
-      if (typeof query.lat === 'number' && typeof query.lng === 'number' && typeof query.radiusKm === 'number') {
-        if (!doc._geo) return false;
-        if (haversineKm(query.lat, query.lng, doc._geo.lat, doc._geo.lng) > query.radiusKm) {
-          return false;
-        }
-      }
-
-      if (tokens.length > 0) {
-        const haystack = `${doc.searchText} ${doc.refCode.toLowerCase()}`;
-        for (const token of tokens) {
-          const candidates = expandTokenSynonyms(token);
-          if (!candidates.some(candidate => haystack.includes(candidate))) {
-            return false;
-          }
-        }
-      }
-
-      return true;
-    });
+    const filtered = docs.filter(discoveryMatcher(query));
 
     filtered.sort((a, b) => {
       const priceA = priceField === 'monthlyEquivalentEgp' ? (a.monthlyEquivalentEgp ?? a.priceEgp) : a.priceEgp;
