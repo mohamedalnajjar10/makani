@@ -21,6 +21,7 @@ export async function listStaffPlans(actor) {
 /** @param {Actor} actor @param {string} code @param {Definition} input */
 export function updatePlanCatalog(actor,code,input) {
   ForbiddenError.from(defineAbilityFor(actor)).throwUnlessCan('manage','Plan');
+  if(code==='FREE'&&(!input.active||input.displayPriceEgp!=='0')) throw new ConflictException({code:'FREE_PLAN_REQUIRED'});
   return transaction(async db=>{
     const {rows:[row]}=await db.query(`WITH p AS (
       INSERT INTO plans(code,name_ar,name_en,display_price_egp,duration_days,listing_slots,feature_days,refresh_credits,includes_verified_badge,is_active)
@@ -32,6 +33,22 @@ export function updatePlanCatalog(actor,code,input) {
       input.durationDays,input.listingSlots,input.featureDays,input.refreshCredits,input.includesVerifiedBadge,input.active]);
     await db.query("INSERT INTO audit_logs(actor_id,event,resource_id) VALUES ($1,'plan.catalog_saved',$2)",[actor.id,row.id]);
     return {...plan.parse(row),active:row.active};
+  });
+}
+
+/** @param {Actor} actor @param {string} code */
+export function retirePlan(actor,code) {
+  ForbiddenError.from(defineAbilityFor(actor)).throwUnlessCan('manage','Plan');
+  if(code==='FREE') throw new ConflictException({code:'FREE_PLAN_REQUIRED'});
+  return transaction(async db=>{
+    const {rows:[prior]}=await db.query('SELECT id,is_active FROM plans WHERE code=$1 FOR UPDATE',[code]);
+    if(!prior) throw new NotFoundException();
+    if(prior.is_active) {
+      await db.query('UPDATE plans SET is_active=false WHERE id=$1',[prior.id]);
+      await db.query("INSERT INTO audit_logs(actor_id,event,resource_id,changes) VALUES ($1,'plan.catalog_retired',$2,$3)",
+        [actor.id,prior.id,{before:{active:true},after:{active:false}}]);
+    }
+    return {accepted:true};
   });
 }
 

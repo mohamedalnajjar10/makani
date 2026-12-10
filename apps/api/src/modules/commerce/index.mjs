@@ -1,17 +1,17 @@
-import {BadRequestException,Body,Controller,Get,Header,Headers,Inject,Module,Param,Patch,Post,Put,Query,Req} from '@nestjs/common';
+import {BadRequestException,Body,Controller,Delete,Get,Header,Headers,Inject,Module,Param,Patch,Post,Put,Query,Req} from '@nestjs/common';
 import {ApiBody,ApiHeader,ApiOperation,ApiParam,ApiQuery,ApiResponse} from '@nestjs/swagger';
 import {z} from 'zod';
 import {
   assignmentChange,assignmentHistory as assignmentHistoryShape,featureReceipt,featureRequest,planCode,planEditor,staffPlan,adminPlanRequests,assignmentInput,assignmentResponse,compoundDetail,compoundId,compoundLeadChange,compoundLeadInput,
-  compoundLeadPage,compoundLeadReceipt,compoundSlug,egpPrice,idempotencyKey,listingEntitlements,planCatalog,planRequest,planRequestInput,planRequestPage,
+  compoundLeadPage,compoundLeadReceipt,compoundSlug,egpPrice,idempotencyKey,listingEntitlements,planCatalog,planRequest,planRequestDecline,planRequestInput,planRequestPage,toolsResult,
 } from '@makani/validation';
 import {authenticate,IdentityThrottle,problemSchema,resolveClientIp} from '../identity/index.mjs';
 import {propertyPool} from '../properties/index.mjs';
 import {changeCompoundLead,getCompoundPage,listCompoundLeads,submitCompoundLead} from './compounds.mjs';
 import {SponsorMetrics} from './sponsor-metrics.mjs';
 import {SponsorsController} from './sponsors-controller.mjs';
-import {assignmentHistory,changeAssignment,featureOwnedListing,listStaffPlans,updatePlanCatalog} from './plan-admin.mjs';
-import {activatePlan,entitlements,listPlanRequests,listPlans,submitPlanRequest} from './plans.mjs';
+import {assignmentHistory,changeAssignment,featureOwnedListing,listStaffPlans,retirePlan,updatePlanCatalog} from './plan-admin.mjs';
+import {activatePlan,declinePlanRequest,entitlements,listPlanRequests,listPlans,submitPlanRequest} from './plans.mjs';
 
 const uuid=z.uuid(), cursor=uuid.optional();
 const leadFilters=z.object({cursor,compoundId:compoundId.optional(),budgetMin:egpPrice.optional(),budgetMax:egpPrice.optional()});
@@ -32,6 +32,10 @@ class CommerceController {
   async staffPlans(h) {return listStaffPlans(await auth(h));}
   /** @param {string} h @param {string} code @param {unknown} body */
   async savePlan(h,code,body) {return updatePlanCatalog(await auth(h),parse(planCode,code),parse(planEditor,body));}
+  /** @param {string} h @param {string} code */
+  async retire(h,code) {return retirePlan(await auth(h),parse(planCode,code));}
+  /** @param {string} h @param {string} id @param {unknown} body */
+  async decline(h,id,body) {return declinePlanRequest(await auth(h),parse(uuid,id),parse(planRequestDecline,body).reason);}
   /** @param {string} h @param {string} user @param {unknown} raw */
   async assignments(h,user,raw) {return assignmentHistoryShape.parse(await assignmentHistory(await auth(h),parse(uuid,user),parse(cursor,raw)));}
   /** @param {string} h @param {string} user @param {string} id @param {unknown} body @param {string} key */
@@ -109,6 +113,8 @@ function route(method,verb,path,operationId,args,response,body) {
 route('plans',Get,'plans','listPlans',[],planCatalog);
 route('staffPlans',Get,'admin/plans','listStaffPlans',['auth'],staffPlan.array());
 route('savePlan',Put,'admin/plans/:code','saveStaffPlan',['auth','code','body'],staffPlan,planEditor);
+route('retire',Delete,'admin/plans/:code','retireStaffPlan',['auth','code'],toolsResult);
+route('decline',Patch,'admin/plan-requests/:id','declineStaffPlanRequest',['auth','id','body'],planRequest,planRequestDecline);
 route('assignments',Get,'admin/users/:userId/plan-assignments','listStaffPlanAssignments',['auth','userId','cursor'],assignmentHistoryShape);
 route('changeAssignment',Patch,'admin/users/:userId/plan-assignments/:id','updateStaffPlanAssignment',['auth','userId','id','body','key'],assignmentResponse,assignmentChange);
 route('feature',Post,'my/properties/:id/feature','featureMyProperty',['auth','id','body','key'],featureReceipt,featureRequest);
@@ -124,5 +130,7 @@ route('patchLead',Patch,'admin/compound-leads/:id','patchCompoundLead',['auth','
 
 export class CommerceModule {}
 Module({controllers:[CommerceController,SponsorsController],providers:[IdentityThrottle,SponsorMetrics]})(CommerceModule);
+export {attachMaintenanceBoard} from './maintenance-board.mjs';
+export {runCommerceScheduler} from './maintenance-queue.mjs';
 export {expirePlans} from './plans.mjs';
 export {SponsorMetrics} from './sponsor-metrics.mjs';

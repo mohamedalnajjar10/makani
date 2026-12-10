@@ -77,7 +77,9 @@ export class StaffUsersController {
         INSERT INTO outbox_events(event,aggregate_id,payload)
         SELECT 'property.owner_changed',id,jsonb_build_object('schemaVersion',1,'version',version)
         FROM properties WHERE owner_id=$1 AND status='PUBLISHED'`,[id]);
-      await db.query("INSERT INTO audit_logs(actor_id,event,resource_id) VALUES ($1,'staff.user_updated',$2)",[actor.id,id]);
+      await db.query("INSERT INTO audit_logs(actor_id,event,resource_id,changes) VALUES ($1,'staff.user_updated',$2,$3)",[actor.id,id,{
+        before:{role:previous.role,status:previous.status,verified:previous.verified,trusted:previous.trusted},after:input,
+      }]);
       return staffUser.parse(row);
     });
   }

@@ -1,7 +1,7 @@
 import {createHash,createHmac} from 'node:crypto';
 import {ForbiddenError,subject} from '@casl/ability';
 import {ConflictException,ForbiddenException,NotFoundException,ServiceUnavailableException} from '@nestjs/common';
-import {adminPlanRequests,assignmentResponse,listingEntitlements,plan,planCatalog,planRequest,planRequestPage} from '@makani/validation';
+import {adminPlanRequests,assignmentResponse,freeListingSlots,listingEntitlements,plan,planCatalog,planRequest,planRequestPage} from '@makani/validation';
 import {defineAbilityFor} from '../identity/index.mjs';
 import {propertyPool,transaction} from '../properties/index.mjs';
 
@@ -83,16 +83,35 @@ export async function listPlanRequests(actor,cursor,admin) {
   return (admin?adminPlanRequests:planRequestPage).parse({items,next:rows.length>20?rows[19]?.id:null});
 }
 
+/** @param {Actor} actor @param {string} id @param {string} reason */
+export function declinePlanRequest(actor,id,reason) {
+  authorize(actor,'manage','PlanRequest');
+  return transaction(async db=>{
+    const {rows:[prior]}=await db.query(`SELECT ${requestColumns},r.handled_by FROM plan_requests r
+      JOIN plans p ON p.id=r.plan_id WHERE r.id=$1 FOR UPDATE OF r`,[id]);
+    if(!prior) throw new NotFoundException();
+    if(prior.status==='DECLINED'&&prior.handled_by===actor.id) return planRequest.parse(presentRequest(prior));
+    if(prior.status!=='NEW') throw new ConflictException({code:'PLAN_REQUEST_ALREADY_HANDLED'});
+    await db.query("UPDATE plan_requests SET status='DECLINED',handled_by=$1,handled_at=now() WHERE id=$2",[actor.id,id]);
+    await db.query("INSERT INTO audit_logs(actor_id,event,resource_id,changes) VALUES ($1,'plan.request_declined',$2,$3)",
+      [actor.id,id,{before:{status:'NEW'},after:{status:'DECLINED',reason}}]);
+    return planRequest.parse(presentRequest({...prior,status:'DECLINED'}));
+  });
+}
+
 /** @param {Actor} actor */
 export async function entitlements(actor) {
   authorize(actor,'read','PlanRequest',actor.id);
   return transaction(async db=>{
-    const credits=await db.query('SELECT credit_type,balance FROM user_entitlements WHERE user_id=$1',[actor.id]);
+    const credits=await db.query(`SELECT l.credit_type,COALESCE(sum(l.delta) FILTER (
+        WHERE a.status='ACTIVE' AND a.ends_at>statement_timestamp()),0)::int AS balance
+      FROM entitlement_ledger l JOIN user_plan_assignments a ON a.id=l.assignment_id
+      WHERE l.user_id=$1 GROUP BY l.credit_type`,[actor.id]);
     const assignments=await db.query(`SELECT id,plan_snapshot,ends_at FROM user_plan_assignments
       WHERE user_id=$1 AND status='ACTIVE' AND ends_at>now() ORDER BY ends_at,id`,[actor.id]);
     const listingCount=await db.query("SELECT count(*)::int AS count FROM properties WHERE owner_id=$1 AND status='PUBLISHED' AND expires_at>now()",[actor.id]);
     return listingEntitlements.parse({balances:Object.fromEntries(credits.rows.map(row=>[row.credit_type,row.balance])),
-      freeListingSlots:2,activeListings:listingCount.rows[0].count,
+      freeListingSlots,activeListings:listingCount.rows[0].count,
       assignments:assignments.rows.map(row=>({id:row.id,planSnapshot:row.plan_snapshot,endsAt:row.ends_at.toISOString()}))});
   });
 }
@@ -117,7 +136,7 @@ export function activatePlan(actor,userId,input,key) {
     const {rows:[request]}=await db.query(`SELECT r.*,p.is_active FROM plan_requests r JOIN plans p ON p.id=r.plan_id
       WHERE r.id=$1 AND r.user_id=$2 FOR UPDATE OF r,p`,[input.requestId,userId]);
     if (!request) throw new NotFoundException();
-    const consumingKey=privateInputHash([key,input.externalRef??null]);
+    const consumingKey=privateInputHash(input.recordedRevenueEgp?[key,input.externalRef??null,input.recordedRevenueEgp]:[key,input.externalRef??null]);
     if (request.status==='ACTIVATED') {
       const {rows:[prior]}=await db.query('SELECT * FROM user_plan_assignments WHERE request_id=$1',[request.id]);
       if (prior?.activation_key!==consumingKey) throw new ConflictException({code:'PLAN_ALREADY_ACTIVATED'});
@@ -131,9 +150,9 @@ export function activatePlan(actor,userId,input,key) {
       if (!owned.rowCount) throw new NotFoundException();
     }
     const {rows:[assignment]}=await db.query(`INSERT INTO user_plan_assignments
-      (user_id,plan_id,request_id,plan_snapshot,ends_at,created_by,external_ref,activation_key)
-      VALUES ($1,$2,$3,$4,now()+make_interval(days=>$5),$6,$7,$8) RETURNING *`,
-    [userId,snapshot.id,request.id,snapshot,snapshot.durationDays,actor.id,input.externalRef??null,consumingKey]);
+      (user_id,plan_id,request_id,plan_snapshot,ends_at,created_by,external_ref,activation_key,recorded_revenue_egp)
+      VALUES ($1,$2,$3,$4,now()+make_interval(days=>$5),$6,$7,$8,$9) RETURNING *`,
+    [userId,snapshot.id,request.id,snapshot,snapshot.durationDays,actor.id,input.externalRef??null,consumingKey,input.recordedRevenueEgp??null]);
     for (const [type,amount] of /** @type {Array<[string,number]>} */ ([
       ['LISTING_SLOT',snapshot.listingSlots],['FEATURE_DAYS',snapshot.featureDays],['REFRESH',snapshot.refreshCredits],
     ])) {
@@ -147,6 +166,7 @@ export function activatePlan(actor,userId,input,key) {
           [request.property_id,{schemaVersion:1,placementId:placement.id,entryId:consume,status:'ACTIVE'}]);
       }
     }
+    if(snapshot.includesVerifiedBadge) await queueBadgeRefresh(db,userId);
     await db.query("UPDATE plan_requests SET status='ACTIVATED',handled_by=$2,handled_at=now() WHERE id=$1",[request.id,actor.id]);
     await db.query("INSERT INTO audit_logs(actor_id,event,resource_id) VALUES ($1,'plan.activated',$2)",[actor.id,assignment.id]);
     return presentAssignment(assignment);
@@ -157,7 +177,17 @@ export function expirePlans() {
   return transaction(async db=>{
     const {rows:[row]}=await db.query(`SELECT a.* FROM user_plan_assignments a JOIN users u ON u.id=a.user_id
       WHERE a.status='ACTIVE' AND a.ends_at<=now() ORDER BY a.ends_at,a.id LIMIT 1 FOR UPDATE OF u,a SKIP LOCKED`);
-    if (!row) return false;
+    if (!row) {
+      const {rows:[placement]}=await db.query(`WITH due AS (
+        SELECT id FROM feature_placements WHERE status='ACTIVE' AND ends_at<=now()
+        ORDER BY ends_at,id LIMIT 1 FOR UPDATE SKIP LOCKED
+      ) UPDATE feature_placements SET status='ENDED' FROM due WHERE feature_placements.id=due.id
+      RETURNING feature_placements.id,property_id`);
+      if(!placement) return false;
+      await db.query("INSERT INTO outbox_events(event,aggregate_id,payload) VALUES ('feature_placement.changed',$1,$2)",
+        [placement.property_id,{schemaVersion:1,placementId:placement.id,status:'ENDED'}]);
+      return true;
+    }
     await expireAssignment(db,row,'EXPIRED',null);
     return true;
   });
@@ -175,5 +205,12 @@ export async function expireAssignment(db,row,status,actor) {
     await db.query("INSERT INTO outbox_events(event,aggregate_id,payload) VALUES ('feature_placement.changed',$1,$2)",
       [placement.property_id,{schemaVersion:1,placementId:placement.id,status:status==='REVOKED'?'REVOKED':'ENDED'}]);
   }
+  if(row.plan_snapshot.includesVerifiedBadge) await queueBadgeRefresh(db,row.user_id);
   if(status==='EXPIRED') await db.query("INSERT INTO audit_logs(event,resource_id) VALUES ('plan.expired',$1)",[row.id]);
+}
+/** @param {Client} db @param {string} user */
+async function queueBadgeRefresh(db,user) {
+  await db.query(`INSERT INTO outbox_events(event,aggregate_id,payload)
+    SELECT 'property.owner_changed',id,jsonb_build_object('schemaVersion',1,'version',version)
+    FROM properties WHERE owner_id=$1 AND status='PUBLISHED'`,[user]);
 }

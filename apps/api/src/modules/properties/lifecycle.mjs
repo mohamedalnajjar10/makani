@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {BadRequestException, ConflictException, NotFoundException} from '@nestjs/common';
 import {authorize, checkVersion, detail, propertyRow, revision, transaction} from './repository.mjs';
+import {freeListingSlots} from '@makani/validation';
 import {emitPublication} from './publication.mjs';
 import {materiallyChanged, validatedSubmission} from './content.mjs';
 
@@ -17,6 +18,9 @@ const visibility = {
 
 /** @param {Client} db @param {Row} prev @param {Row} next @param {string} action @param {string | null} actor @param {string | null} [reason] */
 async function transition(db, prev, next, action, actor, reason = null) {
+  if (next.status === 'PUBLISHED' && (prev.status !== 'PUBLISHED' || !prev.unexpired)) {
+    await enforcePublicationQuota(db,prev);
+  }
   const {rows: [saved]} = await db.query(`
     UPDATE properties SET status=$2, editor_id=$3, live_revision_id=$4, expires_at=$5, version=version+1
     WHERE id=$1 RETURNING *, expires_at > statement_timestamp() AS unexpired
@@ -27,6 +31,21 @@ async function transition(db, prev, next, action, actor, reason = null) {
   `, [prev.id, next.editor_id ?? next.live_revision_id ?? prev.editor_id, saved.version, prev.status, saved.status, action, actor, reason]);
   await emitPublication(db, prev, saved, action === 'REVOKE_MEDIA');
   return saved;
+}
+
+/** @param {Client} db @param {Row} property */
+async function enforcePublicationQuota(db,property) {
+  const args=[property.owner_id,property.id,freeListingSlots];
+  await db.query("SELECT pg_advisory_xact_lock(hashtextextended('publication-quota:'||$1,0))",[property.owner_id]);
+  const {rows:[quota]}=await db.query(`
+    SELECT (SELECT count(*) FROM properties WHERE owner_id=$1 AND id<>$2
+              AND status='PUBLISHED' AND expires_at>statement_timestamp()) <
+           GREATEST($3::int, (SELECT COALESCE(sum(l.delta),0) FROM entitlement_ledger l
+             JOIN user_plan_assignments a ON a.id=l.assignment_id
+             WHERE l.user_id=$1 AND l.credit_type='LISTING_SLOT' AND a.status='ACTIVE'
+               AND a.ends_at>statement_timestamp())) AS allowed
+  `,args);
+  if(!quota.allowed) throw new ConflictException({code:'LISTING_QUOTA_REACHED'});
 }
 
 /** @param {Client} db @param {Row} property @param {Row | null} source */
@@ -288,6 +307,9 @@ export function readReview(actor,id) {
     const p = await propertyRow(db,id,actor,'review','share');
     const r = await revision(db,p.editor_id);
     if (r?.state !== 'SUBMITTED') throw new NotFoundException();
-    return detail(db,p);
+    const {rows}=await db.query(`SELECT listed.ref,d.decision,d.created_at FROM moderation_decisions d
+      JOIN properties listed ON listed.id=d.property_id WHERE listed.owner_id=$1
+      ORDER BY d.created_at DESC,d.id DESC LIMIT 12`,[p.owner_id]);
+    return {...await detail(db,p),publisherHistory:rows.map(row=>({ref:row.ref,decision:row.decision,occurredAt:row.created_at.toISOString()}))};
   });
 }

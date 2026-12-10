@@ -4,7 +4,7 @@ import {Readable} from 'node:stream';
 import {z} from 'zod';
 import {
   editListing, listingCursor, listingDetail, listingMediaSize, listingPage, listingRef, listingStart,
-  mediaPreview, ownerTransition, photoIntent, photoRevocation, photoState, photoUpload, propertyVersion, publicPropertyV1,
+  mediaPreview, ownerTransition, photoIntent, photoRevocation, photoState, photoUpload, propertyVersion, propertyReviewDetail, publicPropertyV1,
   reviewDecision, reviewLock, reviewVisibility,
 } from '@makani/validation';
 import {authenticate, problemSchema} from '../identity/index.mjs';
@@ -142,7 +142,7 @@ route('action','me/properties/:id/actions','actOnProperty',Post,['auth','id','bo
 route('intent','me/properties/:id/photos','createPropertyPhoto',Post,['auth','id','body'],photoUpload,photoIntent);
 route('complete','me/properties/:id/photos/:mediaId/complete','completePropertyPhoto',Post,['auth','id','mediaId'],completeResponse);
 route('preview','media/:mediaId/private-url','getPropertyPhotoPreview',Get,['auth','mediaId'],mediaPreview);
-route('getReview','admin/properties/:id','getPropertyReview',Get,['auth','id'],listingDetail);
+route('getReview','admin/properties/:id','getPropertyReview',Get,['auth','id'],propertyReviewDetail);
 route('lock','admin/properties/:id/revisions/:revisionId/lock','lockPropertyReview',Post,['auth','id','revisionId','body'],reviewLock,propertyVersion);
 route('decide','admin/properties/:id/review','decidePropertyReview',Post,['auth','id','body'],listingDetail,reviewDecision);
 route('visibility','admin/properties/:id/visibility','moderatePropertyVisibility',Post,['auth','id','body'],listingDetail,reviewVisibility);

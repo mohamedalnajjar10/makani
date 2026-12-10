@@ -69,7 +69,8 @@ export async function overviewMetrics(actor) {
       (SELECT count(*)::int FROM users WHERE created_at>=(SELECT start FROM day)) AS "newUsers",
       (SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY seconds) FROM review) AS "medianReviewSeconds",
       (SELECT count(*)::int FROM lead_events WHERE created_at>=(SELECT start FROM day)) AS leads,
-      NULL AS "recordedRevenueEgp", (SELECT COALESCE(jsonb_agg(distribution),'[]') FROM distribution) AS distributions
+      (SELECT COALESCE(sum(recorded_revenue_egp),0)::text FROM user_plan_assignments
+        WHERE starts_at >= (SELECT start FROM day)) AS "recordedRevenueEgp", (SELECT COALESCE(jsonb_agg(distribution),'[]') FROM distribution) AS distributions
   `);
   return adminMetrics.parse(row);
 }
@@ -78,7 +79,7 @@ export async function overviewMetrics(actor) {
 export async function listAudit(actor,filters) {
   ForbiddenError.from(defineAbilityFor(actor)).throwUnlessCan('read','AuditLog');
   const {rows}=await propertyPool.query(`
-    SELECT id,actor_id AS "actorId",resource_id AS "resourceId",event,created_at AS "createdAt" FROM audit_logs
+    SELECT id,actor_id AS "actorId",resource_id AS "resourceId",event,created_at AS "createdAt",changes FROM audit_logs
     WHERE ($1::uuid IS NULL OR id<$1) AND ($2::uuid IS NULL OR actor_id=$2) AND ($3::uuid IS NULL OR resource_id=$3)
       AND ($4::date IS NULL OR created_at>=($4::date::timestamp AT TIME ZONE 'Africa/Cairo'))
       AND ($5::date IS NULL OR created_at<(($5::date+1)::timestamp AT TIME ZONE 'Africa/Cairo'))

@@ -1,10 +1,13 @@
 import {z} from 'zod';
+
 import {phoneChallengeInput} from './identity.mjs';
 import {egpPrice} from './property-public.mjs';
 import {referenceSlug, referenceId} from './reference.mjs';
 
+export const freeListingSlots=2;
 const id=z.uuid();
-export const planCode=z.enum(['FREE','BROKER_BASIC','BROKER_AGENCY','FEATURE_7D','FEATURE_30D']);
+export const planCode=z.string().regex(/^[A-Z][A-Z0-9_]{1,38}[A-Z0-9]$/);
+export const planRequestDecline=z.strictObject({reason:z.string().trim().min(1).max(240)});
 export const plan = z.object({
   id, code:planCode, nameAr:z.string(), nameEn:z.string(), displayPriceEgp:z.union([egpPrice,z.literal('0')]).nullable(),
   durationDays:z.number().int(), listingSlots:z.number().int(), featureDays:z.number().int(),
@@ -24,7 +27,7 @@ export const listingEntitlements=z.object({
 export const planRequestPage=z.object({items:z.array(planRequest),next:id.nullable()});
 export const adminPlanRequests=z.object({items:z.array(planRequest.extend({phone:phoneChallengeInput.shape.phone,
   agency:z.string().nullable(),note:z.string().nullable()})),next:id.nullable()});
-export const assignmentInput=z.strictObject({requestId:id, externalRef:z.string().trim().max(120).optional()});
+export const assignmentInput=z.strictObject({requestId:id, externalRef:z.string().trim().max(120).optional(),recordedRevenueEgp:egpPrice.optional()});
 export const assignmentResponse=z.object({id,status:z.enum(['ACTIVE','EXPIRED','REVOKED']),planSnapshot:plan,endsAt:z.iso.datetime()});
 export const compoundSlug=referenceSlug;
 export const compoundId=referenceId;
