@@ -121,3 +121,41 @@
 | `POST /v1/properties/:id/lead-events` | Active account; previous reveal required for call and WhatsApp |
 | `GET /v1/my/lead-events` | Own listing aggregate |
 | `GET /v1/my/properties/:id/stats` | Owner scoped, 404 foreign |
+
+### Sponsored slots
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/sponsored-slots` | Public, active slots matching target filters |
+| `POST /v1/sponsored-slots/:id/impression` | Public, active slot, throttled and replay-safe |
+| `POST /v1/sponsored-slots/:id/click` | Public, active slot, throttled and replay-safe |
+| `GET /v1/admin/sponsored-slots` | ADMIN |
+| `PUT /v1/admin/sponsored-slots/:id` | ADMIN |
+| `DELETE /v1/admin/sponsored-slots/:id` | ADMIN soft disable |
+
+### Staff overview
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/admin/moderation/queue` | MODERATOR or ADMIN with step-up |
+| `GET /v1/admin/analytics/overview` | ADMIN with step-up |
+| `GET /v1/admin/audit-logs` | ADMIN with step-up |
+
+### Staff users
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/admin/users` | ADMIN with step-up |
+| `PATCH /v1/admin/users/:id` | ADMIN with step-up, manages other accounts below ADMIN |
+| `GET /v1/admin/users/:id/sessions` | ADMIN with step-up |
+| `DELETE /v1/admin/users/:id/sessions/:sessionId` | ADMIN with step-up, target belongs to the selected non-admin account |
+
+### Plan management
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/admin/plans` | ADMIN with step-up |
+| `PUT /v1/admin/plans/:code` | ADMIN with step-up |
+| `GET /v1/admin/users/:userId/plan-assignments` | ADMIN with step-up, selected lister |
+| `PATCH /v1/admin/users/:userId/plan-assignments/:id` | ADMIN with step-up, assignment belongs to selected lister |
+| `POST /v1/my/properties/:id/feature` | LISTER, own published listing and eligible balance |

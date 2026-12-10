@@ -11,3 +11,5 @@ export * from './viewings.mjs';
 export * from './commerce.mjs';
 export * from './admin-security.mjs';
 export * from './reporting.mjs';
+export * from './sponsorships.mjs';
+export * from './admin-ops.mjs';

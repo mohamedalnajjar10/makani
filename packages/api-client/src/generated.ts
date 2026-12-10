@@ -263,6 +263,367 @@ export type VerifyAdminSecondFactor503 = {
   code: string;
 };
 
+export type ListStaffUsersParams = {
+  cursor?: string;
+  q?: string;
+};
+
+export type ListStaffUsers200ItemsItemRole = typeof ListStaffUsers200ItemsItemRole[keyof typeof ListStaffUsers200ItemsItemRole];
+
+
+export const ListStaffUsers200ItemsItemRole = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+  MODERATOR: 'MODERATOR',
+  ADMIN: 'ADMIN',
+} as const;
+
+export type ListStaffUsers200ItemsItemStatus = typeof ListStaffUsers200ItemsItemStatus[keyof typeof ListStaffUsers200ItemsItemStatus];
+
+
+export const ListStaffUsers200ItemsItemStatus = {
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  BANNED: 'BANNED',
+  PENDING_DELETION: 'PENDING_DELETION',
+  DELETED: 'DELETED',
+} as const;
+
+export type ListStaffUsers200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  name: string;
+  /**
+     * @nullable
+     * @pattern ^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
+     */
+  email: string | null;
+  /** @nullable */
+  phoneSuffix: string | null;
+  role: ListStaffUsers200ItemsItemRole;
+  status: ListStaffUsers200ItemsItemStatus;
+  verified: boolean;
+  trusted: boolean;
+};
+
+export type ListStaffUsers200 = {
+  items: ListStaffUsers200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListStaffUsers400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffUsers401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffUsers403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffUsers404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffUsers409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateStaffUserBodyRole = typeof UpdateStaffUserBodyRole[keyof typeof UpdateStaffUserBodyRole];
+
+
+export const UpdateStaffUserBodyRole = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+  MODERATOR: 'MODERATOR',
+  ADMIN: 'ADMIN',
+} as const;
+
+export type UpdateStaffUserBodyStatus = typeof UpdateStaffUserBodyStatus[keyof typeof UpdateStaffUserBodyStatus];
+
+
+export const UpdateStaffUserBodyStatus = {
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  BANNED: 'BANNED',
+} as const;
+
+export type UpdateStaffUserBody = {
+  role: UpdateStaffUserBodyRole;
+  status: UpdateStaffUserBodyStatus;
+  verified: boolean;
+  trusted: boolean;
+};
+
+export type UpdateStaffUser200Role = typeof UpdateStaffUser200Role[keyof typeof UpdateStaffUser200Role];
+
+
+export const UpdateStaffUser200Role = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+  MODERATOR: 'MODERATOR',
+  ADMIN: 'ADMIN',
+} as const;
+
+export type UpdateStaffUser200Status = typeof UpdateStaffUser200Status[keyof typeof UpdateStaffUser200Status];
+
+
+export const UpdateStaffUser200Status = {
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  BANNED: 'BANNED',
+  PENDING_DELETION: 'PENDING_DELETION',
+  DELETED: 'DELETED',
+} as const;
+
+export type UpdateStaffUser200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  name: string;
+  /**
+     * @nullable
+     * @pattern ^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
+     */
+  email: string | null;
+  /** @nullable */
+  phoneSuffix: string | null;
+  role: UpdateStaffUser200Role;
+  status: UpdateStaffUser200Status;
+  verified: boolean;
+  trusted: boolean;
+};
+
+export type UpdateStaffUser400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateStaffUser401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateStaffUser403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateStaffUser404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateStaffUser409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffUserSessionsParams = {
+  cursor?: string;
+};
+
+export type ListStaffUserSessions200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  platform: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  lastSeen: string;
+};
+
+export type ListStaffUserSessions200 = {
+  items: ListStaffUserSessions200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListStaffUserSessions400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffUserSessions401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffUserSessions403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffUserSessions404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffUserSessions409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevokeStaffUserSession200 = {
+  revoked: true;
+};
+
+export type RevokeStaffUserSession400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevokeStaffUserSession401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevokeStaffUserSession403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevokeStaffUserSession404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevokeStaffUserSession409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type GetCategories200ItemAllowedPurposesItem = typeof GetCategories200ItemAllowedPurposesItem[keyof typeof GetCategories200ItemAllowedPurposesItem];
 
 
@@ -10430,6 +10791,263 @@ export type GetPropertyLeadStats409 = {
   code: string;
 };
 
+export type ListModerationQueueParams = {
+  cursor?: string;
+};
+
+export type ListModerationQueue200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  ref: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  revisionId: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  version: number;
+  title: string;
+  publisher: string;
+  isNew: boolean;
+  duplicate: boolean;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  reports: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  priority: number;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  submittedAt: string;
+};
+
+export type ListModerationQueue200 = {
+  items: ListModerationQueue200ItemsItem[];
+  /** @nullable */
+  next: string | null;
+};
+
+export type ListModerationQueue400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListModerationQueue401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListModerationQueue403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListModerationQueue404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetAdminOverviewMetrics200DistributionsItem = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  governorate: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  category: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  count: number;
+};
+
+export type GetAdminOverviewMetrics200 = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  newListings: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  approved: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  rejected: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  newUsers: number;
+  /** @nullable */
+  medianReviewSeconds: number | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  leads: number;
+  /** @nullable */
+  recordedRevenueEgp: string | null;
+  distributions: GetAdminOverviewMetrics200DistributionsItem[];
+};
+
+export type GetAdminOverviewMetrics400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetAdminOverviewMetrics401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetAdminOverviewMetrics403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetAdminOverviewMetrics404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAuditEventsParams = {
+  cursor?: string;
+  actorId?: string;
+  resourceId?: string;
+  from?: string;
+  to?: string;
+};
+
+export type ListAuditEvents200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  actorId: string | null;
+  event: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  resourceId: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+};
+
+export type ListAuditEvents200 = {
+  items: ListAuditEvents200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListAuditEvents400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAuditEvents401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAuditEvents403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAuditEvents404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type ListPlans200ItemCode = typeof ListPlans200ItemCode[keyof typeof ListPlans200ItemCode];
 
 
@@ -10538,6 +11156,846 @@ export type ListPlans429 = {
 };
 
 export type ListPlans503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlans200ItemCode = typeof ListStaffPlans200ItemCode[keyof typeof ListStaffPlans200ItemCode];
+
+
+export const ListStaffPlans200ItemCode = {
+  FREE: 'FREE',
+  BROKER_BASIC: 'BROKER_BASIC',
+  BROKER_AGENCY: 'BROKER_AGENCY',
+  FEATURE_7D: 'FEATURE_7D',
+  FEATURE_30D: 'FEATURE_30D',
+} as const;
+
+export type ListStaffPlans200Item = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  code: ListStaffPlans200ItemCode;
+  nameAr: string;
+  nameEn: string;
+  displayPriceEgp: string | '0' | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  durationDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  listingSlots: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  featureDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  refreshCredits: number;
+  includesVerifiedBadge: boolean;
+  active: boolean;
+};
+
+export type ListStaffPlans400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlans401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlans403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlans404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlans409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlans429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlans503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SaveStaffPlanBody = {
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameAr: string;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameEn: string;
+  displayPriceEgp: string | '0' | null;
+  includesVerifiedBadge: boolean;
+  /**
+     * @minimum 1
+     * @maximum 365
+     */
+  durationDays: number;
+  /**
+     * @minimum 0
+     * @maximum 10000
+     */
+  listingSlots: number;
+  /**
+     * @minimum 0
+     * @maximum 10000
+     */
+  featureDays: number;
+  /**
+     * @minimum 0
+     * @maximum 10000
+     */
+  refreshCredits: number;
+  active: boolean;
+};
+
+export type SaveStaffPlan200Code = typeof SaveStaffPlan200Code[keyof typeof SaveStaffPlan200Code];
+
+
+export const SaveStaffPlan200Code = {
+  FREE: 'FREE',
+  BROKER_BASIC: 'BROKER_BASIC',
+  BROKER_AGENCY: 'BROKER_AGENCY',
+  FEATURE_7D: 'FEATURE_7D',
+  FEATURE_30D: 'FEATURE_30D',
+} as const;
+
+export type SaveStaffPlan200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  code: SaveStaffPlan200Code;
+  nameAr: string;
+  nameEn: string;
+  displayPriceEgp: string | '0' | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  durationDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  listingSlots: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  featureDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  refreshCredits: number;
+  includesVerifiedBadge: boolean;
+  active: boolean;
+};
+
+export type SaveStaffPlan400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SaveStaffPlan401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SaveStaffPlan403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SaveStaffPlan404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SaveStaffPlan409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SaveStaffPlan429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SaveStaffPlan503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlanAssignmentsParams = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  cursor?: string;
+};
+
+export type ListStaffPlanAssignments200ItemsItemStatus = typeof ListStaffPlanAssignments200ItemsItemStatus[keyof typeof ListStaffPlanAssignments200ItemsItemStatus];
+
+
+export const ListStaffPlanAssignments200ItemsItemStatus = {
+  ACTIVE: 'ACTIVE',
+  EXPIRED: 'EXPIRED',
+  REVOKED: 'REVOKED',
+} as const;
+
+export type ListStaffPlanAssignments200ItemsItemPlanSnapshotCode = typeof ListStaffPlanAssignments200ItemsItemPlanSnapshotCode[keyof typeof ListStaffPlanAssignments200ItemsItemPlanSnapshotCode];
+
+
+export const ListStaffPlanAssignments200ItemsItemPlanSnapshotCode = {
+  FREE: 'FREE',
+  BROKER_BASIC: 'BROKER_BASIC',
+  BROKER_AGENCY: 'BROKER_AGENCY',
+  FEATURE_7D: 'FEATURE_7D',
+  FEATURE_30D: 'FEATURE_30D',
+} as const;
+
+export type ListStaffPlanAssignments200ItemsItemPlanSnapshot = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  code: ListStaffPlanAssignments200ItemsItemPlanSnapshotCode;
+  nameAr: string;
+  nameEn: string;
+  displayPriceEgp: string | '0' | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  durationDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  listingSlots: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  featureDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  refreshCredits: number;
+  includesVerifiedBadge: boolean;
+};
+
+export type ListStaffPlanAssignments200ItemsItemLedgerItem = {
+  type: string;
+  entryType: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  delta: number;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  when: string;
+};
+
+export type ListStaffPlanAssignments200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: ListStaffPlanAssignments200ItemsItemStatus;
+  planSnapshot: ListStaffPlanAssignments200ItemsItemPlanSnapshot;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  endsAt: string;
+  ledger: ListStaffPlanAssignments200ItemsItemLedgerItem[];
+};
+
+export type ListStaffPlanAssignments200 = {
+  items: ListStaffPlanAssignments200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListStaffPlanAssignments400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlanAssignments401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlanAssignments403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlanAssignments404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlanAssignments409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlanAssignments429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListStaffPlanAssignments503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignmentBody = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  requestId: string;
+  /** @maxLength 120 */
+  externalRef?: string;
+};
+
+export type ActivatePlanAssignment201Status = typeof ActivatePlanAssignment201Status[keyof typeof ActivatePlanAssignment201Status];
+
+
+export const ActivatePlanAssignment201Status = {
+  ACTIVE: 'ACTIVE',
+  EXPIRED: 'EXPIRED',
+  REVOKED: 'REVOKED',
+} as const;
+
+export type ActivatePlanAssignment201PlanSnapshotCode = typeof ActivatePlanAssignment201PlanSnapshotCode[keyof typeof ActivatePlanAssignment201PlanSnapshotCode];
+
+
+export const ActivatePlanAssignment201PlanSnapshotCode = {
+  FREE: 'FREE',
+  BROKER_BASIC: 'BROKER_BASIC',
+  BROKER_AGENCY: 'BROKER_AGENCY',
+  FEATURE_7D: 'FEATURE_7D',
+  FEATURE_30D: 'FEATURE_30D',
+} as const;
+
+export type ActivatePlanAssignment201PlanSnapshot = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  code: ActivatePlanAssignment201PlanSnapshotCode;
+  nameAr: string;
+  nameEn: string;
+  displayPriceEgp: string | '0' | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  durationDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  listingSlots: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  featureDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  refreshCredits: number;
+  includesVerifiedBadge: boolean;
+};
+
+export type ActivatePlanAssignment201 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: ActivatePlanAssignment201Status;
+  planSnapshot: ActivatePlanAssignment201PlanSnapshot;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  endsAt: string;
+};
+
+export type ActivatePlanAssignment400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignment401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignment403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignment404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignment409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignment429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignment503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateStaffPlanAssignmentBody = {
+  action: 'REVOKE';
+  /**
+     * @minLength 1
+     * @maxLength 240
+     */
+  reason: string;
+} | {
+  action: 'EXTEND';
+  /**
+     * @minLength 1
+     * @maxLength 240
+     */
+  reason: string;
+  /**
+     * @minimum 1
+     * @maximum 365
+     */
+  days: number;
+} | {
+  action: 'ADJUST';
+  /**
+     * @minLength 1
+     * @maxLength 240
+     */
+  reason: string;
+  credit: 'LISTING_SLOT' | 'FEATURE_DAYS' | 'REFRESH';
+  /**
+     * @minimum -10000
+     * @maximum 10000
+     */
+  delta: number;
+};
+
+export type UpdateStaffPlanAssignment200Status = typeof UpdateStaffPlanAssignment200Status[keyof typeof UpdateStaffPlanAssignment200Status];
+
+
+export const UpdateStaffPlanAssignment200Status = {
+  ACTIVE: 'ACTIVE',
+  EXPIRED: 'EXPIRED',
+  REVOKED: 'REVOKED',
+} as const;
+
+export type UpdateStaffPlanAssignment200PlanSnapshotCode = typeof UpdateStaffPlanAssignment200PlanSnapshotCode[keyof typeof UpdateStaffPlanAssignment200PlanSnapshotCode];
+
+
+export const UpdateStaffPlanAssignment200PlanSnapshotCode = {
+  FREE: 'FREE',
+  BROKER_BASIC: 'BROKER_BASIC',
+  BROKER_AGENCY: 'BROKER_AGENCY',
+  FEATURE_7D: 'FEATURE_7D',
+  FEATURE_30D: 'FEATURE_30D',
+} as const;
+
+export type UpdateStaffPlanAssignment200PlanSnapshot = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  code: UpdateStaffPlanAssignment200PlanSnapshotCode;
+  nameAr: string;
+  nameEn: string;
+  displayPriceEgp: string | '0' | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  durationDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  listingSlots: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  featureDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  refreshCredits: number;
+  includesVerifiedBadge: boolean;
+};
+
+export type UpdateStaffPlanAssignment200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: UpdateStaffPlanAssignment200Status;
+  planSnapshot: UpdateStaffPlanAssignment200PlanSnapshot;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  endsAt: string;
+};
+
+export type UpdateStaffPlanAssignment400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateStaffPlanAssignment401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateStaffPlanAssignment403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateStaffPlanAssignment404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateStaffPlanAssignment409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateStaffPlanAssignment429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateStaffPlanAssignment503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type FeatureMyPropertyBody = {
+  /**
+     * @minimum 1
+     * @maximum 30
+     */
+  days: number;
+};
+
+export type FeatureMyProperty201 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+};
+
+export type FeatureMyProperty400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type FeatureMyProperty401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type FeatureMyProperty403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type FeatureMyProperty404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type FeatureMyProperty409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type FeatureMyProperty429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type FeatureMyProperty503 = {
   type: string;
   title: string;
   /**
@@ -11324,149 +12782,6 @@ export type GetEntitlements503 = {
   code: string;
 };
 
-export type ActivatePlanAssignmentBody = {
-  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
-  requestId: string;
-  /** @maxLength 120 */
-  externalRef?: string;
-};
-
-export type ActivatePlanAssignment201Status = typeof ActivatePlanAssignment201Status[keyof typeof ActivatePlanAssignment201Status];
-
-
-export const ActivatePlanAssignment201Status = {
-  ACTIVE: 'ACTIVE',
-  EXPIRED: 'EXPIRED',
-  REVOKED: 'REVOKED',
-} as const;
-
-export type ActivatePlanAssignment201PlanSnapshotCode = typeof ActivatePlanAssignment201PlanSnapshotCode[keyof typeof ActivatePlanAssignment201PlanSnapshotCode];
-
-
-export const ActivatePlanAssignment201PlanSnapshotCode = {
-  FREE: 'FREE',
-  BROKER_BASIC: 'BROKER_BASIC',
-  BROKER_AGENCY: 'BROKER_AGENCY',
-  FEATURE_7D: 'FEATURE_7D',
-  FEATURE_30D: 'FEATURE_30D',
-} as const;
-
-export type ActivatePlanAssignment201PlanSnapshot = {
-  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
-  id: string;
-  code: ActivatePlanAssignment201PlanSnapshotCode;
-  nameAr: string;
-  nameEn: string;
-  displayPriceEgp: string | '0' | null;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  durationDays: number;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  listingSlots: number;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  featureDays: number;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  refreshCredits: number;
-  includesVerifiedBadge: boolean;
-};
-
-export type ActivatePlanAssignment201 = {
-  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
-  id: string;
-  status: ActivatePlanAssignment201Status;
-  planSnapshot: ActivatePlanAssignment201PlanSnapshot;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  endsAt: string;
-};
-
-export type ActivatePlanAssignment400 = {
-  type: string;
-  title: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  status: number;
-  code: string;
-};
-
-export type ActivatePlanAssignment401 = {
-  type: string;
-  title: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  status: number;
-  code: string;
-};
-
-export type ActivatePlanAssignment403 = {
-  type: string;
-  title: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  status: number;
-  code: string;
-};
-
-export type ActivatePlanAssignment404 = {
-  type: string;
-  title: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  status: number;
-  code: string;
-};
-
-export type ActivatePlanAssignment409 = {
-  type: string;
-  title: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  status: number;
-  code: string;
-};
-
-export type ActivatePlanAssignment429 = {
-  type: string;
-  title: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  status: number;
-  code: string;
-};
-
-export type ActivatePlanAssignment503 = {
-  type: string;
-  title: string;
-  /**
-     * @minimum -9007199254740991
-     * @maximum 9007199254740991
-     */
-  status: number;
-  code: string;
-};
-
 export type ListAdminCompoundLeadsParams = {
   cursor?: string;
   compoundId?: string;
@@ -11718,6 +13033,722 @@ export type PatchCompoundLead429 = {
 };
 
 export type PatchCompoundLead503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPublicSponsorsParams = {
+  gov?: string;
+  city?: string;
+  district?: string;
+  category?: string;
+};
+
+export type ListPublicSponsors200ItemType = typeof ListPublicSponsors200ItemType[keyof typeof ListPublicSponsors200ItemType];
+
+
+export const ListPublicSponsors200ItemType = {
+  HOME_BANNER: 'HOME_BANNER',
+  AREA_FEATURED: 'AREA_FEATURED',
+  CATEGORY_SPONSOR: 'CATEGORY_SPONSOR',
+} as const;
+
+export type ListPublicSponsors200Item = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  type: ListPublicSponsors200ItemType;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  gov: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  city: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  district: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  category: number | null;
+  nameAr: string;
+  nameEn: string;
+  imageUrl: string;
+  targetUrl: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  startsAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  endsAt: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  priority: number;
+  active: boolean;
+};
+
+export type ListPublicSponsors400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPublicSponsors401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPublicSponsors403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPublicSponsors404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPublicSponsors429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPublicSponsors503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminSponsorsParams = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  cursor?: string;
+};
+
+export type ListAdminSponsors200ItemsItemType = typeof ListAdminSponsors200ItemsItemType[keyof typeof ListAdminSponsors200ItemsItemType];
+
+
+export const ListAdminSponsors200ItemsItemType = {
+  HOME_BANNER: 'HOME_BANNER',
+  AREA_FEATURED: 'AREA_FEATURED',
+  CATEGORY_SPONSOR: 'CATEGORY_SPONSOR',
+} as const;
+
+export type ListAdminSponsors200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  type: ListAdminSponsors200ItemsItemType;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  gov: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  city: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  district: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  category: number | null;
+  nameAr: string;
+  nameEn: string;
+  imageUrl: string;
+  targetUrl: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  startsAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  endsAt: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  priority: number;
+  active: boolean;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  impressions: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  clicks: number;
+};
+
+export type ListAdminSponsors200 = {
+  items: ListAdminSponsors200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListAdminSponsors400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminSponsors401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminSponsors403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminSponsors404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminSponsors429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminSponsors503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SaveAdminSponsorBodyType = typeof SaveAdminSponsorBodyType[keyof typeof SaveAdminSponsorBodyType];
+
+
+export const SaveAdminSponsorBodyType = {
+  HOME_BANNER: 'HOME_BANNER',
+  AREA_FEATURED: 'AREA_FEATURED',
+  CATEGORY_SPONSOR: 'CATEGORY_SPONSOR',
+} as const;
+
+export type SaveAdminSponsorBody = {
+  type: SaveAdminSponsorBodyType;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  gov: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  city: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  district: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  category: number | null;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameAr: string;
+  /**
+     * @minLength 1
+     * @maxLength 120
+     */
+  nameEn: string;
+  imageUrl: string;
+  targetUrl: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  startsAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  endsAt: string;
+  /**
+     * @minimum 0
+     * @maximum 100
+     */
+  priority: number;
+  active: boolean;
+};
+
+export type SaveAdminSponsor200Type = typeof SaveAdminSponsor200Type[keyof typeof SaveAdminSponsor200Type];
+
+
+export const SaveAdminSponsor200Type = {
+  HOME_BANNER: 'HOME_BANNER',
+  AREA_FEATURED: 'AREA_FEATURED',
+  CATEGORY_SPONSOR: 'CATEGORY_SPONSOR',
+} as const;
+
+export type SaveAdminSponsor200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  type: SaveAdminSponsor200Type;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  gov: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  city: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  district: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  category: number | null;
+  nameAr: string;
+  nameEn: string;
+  imageUrl: string;
+  targetUrl: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  startsAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  endsAt: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  priority: number;
+  active: boolean;
+};
+
+export type SaveAdminSponsor400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SaveAdminSponsor401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SaveAdminSponsor403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SaveAdminSponsor404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SaveAdminSponsor429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SaveAdminSponsor503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DisableAdminSponsor200Type = typeof DisableAdminSponsor200Type[keyof typeof DisableAdminSponsor200Type];
+
+
+export const DisableAdminSponsor200Type = {
+  HOME_BANNER: 'HOME_BANNER',
+  AREA_FEATURED: 'AREA_FEATURED',
+  CATEGORY_SPONSOR: 'CATEGORY_SPONSOR',
+} as const;
+
+export type DisableAdminSponsor200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  type: DisableAdminSponsor200Type;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  gov: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  city: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  district: number | null;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  category: number | null;
+  nameAr: string;
+  nameEn: string;
+  imageUrl: string;
+  targetUrl: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  startsAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$ */
+  endsAt: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  priority: number;
+  active: boolean;
+};
+
+export type DisableAdminSponsor400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DisableAdminSponsor401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DisableAdminSponsor403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DisableAdminSponsor404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DisableAdminSponsor429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DisableAdminSponsor503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordSponsorImpressionBody = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  actionId: string;
+};
+
+export type RecordSponsorImpression201 = {
+  recorded: true;
+};
+
+export type RecordSponsorImpression400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordSponsorImpression401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordSponsorImpression403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordSponsorImpression404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordSponsorImpression429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordSponsorImpression503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordSponsorClickBody = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  actionId: string;
+};
+
+export type RecordSponsorClick201 = {
+  recorded: true;
+};
+
+export type RecordSponsorClick400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordSponsorClick401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordSponsorClick403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordSponsorClick404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordSponsorClick429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordSponsorClick503 = {
   type: string;
   title: string;
   /**
@@ -12233,6 +14264,511 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getVerifyAdminSecondFactorMutationOptions(options), queryClient);
+    }
+
+export type listStaffUsersResponse200 = {
+  data: ListStaffUsers200
+  status: 200
+}
+
+export type listStaffUsersResponse400 = {
+  data: ListStaffUsers400
+  status: 400
+}
+
+export type listStaffUsersResponse401 = {
+  data: ListStaffUsers401
+  status: 401
+}
+
+export type listStaffUsersResponse403 = {
+  data: ListStaffUsers403
+  status: 403
+}
+
+export type listStaffUsersResponse404 = {
+  data: ListStaffUsers404
+  status: 404
+}
+
+export type listStaffUsersResponse409 = {
+  data: ListStaffUsers409
+  status: 409
+}
+
+export type listStaffUsersResponseSuccess = (listStaffUsersResponse200) & {
+  headers: Headers;
+};
+export type listStaffUsersResponseError = (listStaffUsersResponse400 | listStaffUsersResponse401 | listStaffUsersResponse403 | listStaffUsersResponse404 | listStaffUsersResponse409) & {
+  headers: Headers;
+};
+
+export type listStaffUsersResponse = (listStaffUsersResponseSuccess | listStaffUsersResponseError)
+
+export const getListStaffUsersUrl = (params?: ListStaffUsersParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/admin/users?${stringifiedParams}` : `/v1/admin/users`
+}
+
+export const listStaffUsers = async (params?: ListStaffUsersParams, options?: Parameters<typeof request>[1]): Promise<listStaffUsersResponse> => {
+
+  return request<listStaffUsersResponse>(getListStaffUsersUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListStaffUsersQueryKey = (params?: ListStaffUsersParams,) => {
+    return [
+    `/v1/admin/users`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListStaffUsersQueryOptions = <TData = Awaited<ReturnType<typeof listStaffUsers>>, TError = ListStaffUsers400 | ListStaffUsers401 | ListStaffUsers403 | ListStaffUsers404 | ListStaffUsers409>(params?: ListStaffUsersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffUsers>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListStaffUsersQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listStaffUsers>>> = ({ signal }) => listStaffUsers(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listStaffUsers>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListStaffUsersQueryResult = NonNullable<Awaited<ReturnType<typeof listStaffUsers>>>
+export type ListStaffUsersQueryError = ListStaffUsers400 | ListStaffUsers401 | ListStaffUsers403 | ListStaffUsers404 | ListStaffUsers409
+
+
+export function useListStaffUsers<TData = Awaited<ReturnType<typeof listStaffUsers>>, TError = ListStaffUsers400 | ListStaffUsers401 | ListStaffUsers403 | ListStaffUsers404 | ListStaffUsers409>(
+ params: undefined |  ListStaffUsersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffUsers>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listStaffUsers>>,
+          TError,
+          Awaited<ReturnType<typeof listStaffUsers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListStaffUsers<TData = Awaited<ReturnType<typeof listStaffUsers>>, TError = ListStaffUsers400 | ListStaffUsers401 | ListStaffUsers403 | ListStaffUsers404 | ListStaffUsers409>(
+ params?: ListStaffUsersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffUsers>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listStaffUsers>>,
+          TError,
+          Awaited<ReturnType<typeof listStaffUsers>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListStaffUsers<TData = Awaited<ReturnType<typeof listStaffUsers>>, TError = ListStaffUsers400 | ListStaffUsers401 | ListStaffUsers403 | ListStaffUsers404 | ListStaffUsers409>(
+ params?: ListStaffUsersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffUsers>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListStaffUsers<TData = Awaited<ReturnType<typeof listStaffUsers>>, TError = ListStaffUsers400 | ListStaffUsers401 | ListStaffUsers403 | ListStaffUsers404 | ListStaffUsers409>(
+ params?: ListStaffUsersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffUsers>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListStaffUsersQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type updateStaffUserResponse200 = {
+  data: UpdateStaffUser200
+  status: 200
+}
+
+export type updateStaffUserResponse400 = {
+  data: UpdateStaffUser400
+  status: 400
+}
+
+export type updateStaffUserResponse401 = {
+  data: UpdateStaffUser401
+  status: 401
+}
+
+export type updateStaffUserResponse403 = {
+  data: UpdateStaffUser403
+  status: 403
+}
+
+export type updateStaffUserResponse404 = {
+  data: UpdateStaffUser404
+  status: 404
+}
+
+export type updateStaffUserResponse409 = {
+  data: UpdateStaffUser409
+  status: 409
+}
+
+export type updateStaffUserResponseSuccess = (updateStaffUserResponse200) & {
+  headers: Headers;
+};
+export type updateStaffUserResponseError = (updateStaffUserResponse400 | updateStaffUserResponse401 | updateStaffUserResponse403 | updateStaffUserResponse404 | updateStaffUserResponse409) & {
+  headers: Headers;
+};
+
+export type updateStaffUserResponse = (updateStaffUserResponseSuccess | updateStaffUserResponseError)
+
+export const getUpdateStaffUserUrl = (id: string,) => {
+
+
+
+
+  return `/v1/admin/users/${id}`
+}
+
+export const updateStaffUser = async (id: string,
+    updateStaffUserBody: UpdateStaffUserBody, options?: Parameters<typeof request>[1]): Promise<updateStaffUserResponse> => {
+
+  return request<updateStaffUserResponse>(getUpdateStaffUserUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateStaffUserBody)
+  }
+);}
+
+
+
+
+
+export const getUpdateStaffUserMutationKey = () => ['updateStaffUser'] as const;
+
+export const getUpdateStaffUserMutationOptions = <TError = UpdateStaffUser400 | UpdateStaffUser401 | UpdateStaffUser403 | UpdateStaffUser404 | UpdateStaffUser409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateStaffUser>>, TError,UpdateStaffUserMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateStaffUser>>, TError,UpdateStaffUserMutationVariables, TContext> => {
+
+const mutationKey = getUpdateStaffUserMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateStaffUser>>, UpdateStaffUserMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateStaffUser(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateStaffUserMutationResult = NonNullable<Awaited<ReturnType<typeof updateStaffUser>>>
+    export type UpdateStaffUserMutationBody = UpdateStaffUserBody
+    export type UpdateStaffUserMutationError = UpdateStaffUser400 | UpdateStaffUser401 | UpdateStaffUser403 | UpdateStaffUser404 | UpdateStaffUser409
+    export type UpdateStaffUserMutationVariables = {id: string;data: UpdateStaffUserBody}
+
+    export const useUpdateStaffUser = <TError = UpdateStaffUser400 | UpdateStaffUser401 | UpdateStaffUser403 | UpdateStaffUser404 | UpdateStaffUser409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateStaffUser>>, TError,UpdateStaffUserMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateStaffUser>>,
+        TError,
+        UpdateStaffUserMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateStaffUserMutationOptions(options), queryClient);
+    }
+
+export type listStaffUserSessionsResponse200 = {
+  data: ListStaffUserSessions200
+  status: 200
+}
+
+export type listStaffUserSessionsResponse400 = {
+  data: ListStaffUserSessions400
+  status: 400
+}
+
+export type listStaffUserSessionsResponse401 = {
+  data: ListStaffUserSessions401
+  status: 401
+}
+
+export type listStaffUserSessionsResponse403 = {
+  data: ListStaffUserSessions403
+  status: 403
+}
+
+export type listStaffUserSessionsResponse404 = {
+  data: ListStaffUserSessions404
+  status: 404
+}
+
+export type listStaffUserSessionsResponse409 = {
+  data: ListStaffUserSessions409
+  status: 409
+}
+
+export type listStaffUserSessionsResponseSuccess = (listStaffUserSessionsResponse200) & {
+  headers: Headers;
+};
+export type listStaffUserSessionsResponseError = (listStaffUserSessionsResponse400 | listStaffUserSessionsResponse401 | listStaffUserSessionsResponse403 | listStaffUserSessionsResponse404 | listStaffUserSessionsResponse409) & {
+  headers: Headers;
+};
+
+export type listStaffUserSessionsResponse = (listStaffUserSessionsResponseSuccess | listStaffUserSessionsResponseError)
+
+export const getListStaffUserSessionsUrl = (id: string,
+    params?: ListStaffUserSessionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/admin/users/${id}/sessions?${stringifiedParams}` : `/v1/admin/users/${id}/sessions`
+}
+
+export const listStaffUserSessions = async (id: string,
+    params?: ListStaffUserSessionsParams, options?: Parameters<typeof request>[1]): Promise<listStaffUserSessionsResponse> => {
+
+  return request<listStaffUserSessionsResponse>(getListStaffUserSessionsUrl(id,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListStaffUserSessionsQueryKey = (id: string,
+    params?: ListStaffUserSessionsParams,) => {
+    return [
+    `/v1/admin/users/${id}/sessions`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListStaffUserSessionsQueryOptions = <TData = Awaited<ReturnType<typeof listStaffUserSessions>>, TError = ListStaffUserSessions400 | ListStaffUserSessions401 | ListStaffUserSessions403 | ListStaffUserSessions404 | ListStaffUserSessions409>(id: string,
+    params?: ListStaffUserSessionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffUserSessions>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListStaffUserSessionsQueryKey(id,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listStaffUserSessions>>> = ({ signal }) => listStaffUserSessions(id,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listStaffUserSessions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListStaffUserSessionsQueryResult = NonNullable<Awaited<ReturnType<typeof listStaffUserSessions>>>
+export type ListStaffUserSessionsQueryError = ListStaffUserSessions400 | ListStaffUserSessions401 | ListStaffUserSessions403 | ListStaffUserSessions404 | ListStaffUserSessions409
+
+
+export function useListStaffUserSessions<TData = Awaited<ReturnType<typeof listStaffUserSessions>>, TError = ListStaffUserSessions400 | ListStaffUserSessions401 | ListStaffUserSessions403 | ListStaffUserSessions404 | ListStaffUserSessions409>(
+ id: string,
+    params: undefined |  ListStaffUserSessionsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffUserSessions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listStaffUserSessions>>,
+          TError,
+          Awaited<ReturnType<typeof listStaffUserSessions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListStaffUserSessions<TData = Awaited<ReturnType<typeof listStaffUserSessions>>, TError = ListStaffUserSessions400 | ListStaffUserSessions401 | ListStaffUserSessions403 | ListStaffUserSessions404 | ListStaffUserSessions409>(
+ id: string,
+    params?: ListStaffUserSessionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffUserSessions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listStaffUserSessions>>,
+          TError,
+          Awaited<ReturnType<typeof listStaffUserSessions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListStaffUserSessions<TData = Awaited<ReturnType<typeof listStaffUserSessions>>, TError = ListStaffUserSessions400 | ListStaffUserSessions401 | ListStaffUserSessions403 | ListStaffUserSessions404 | ListStaffUserSessions409>(
+ id: string,
+    params?: ListStaffUserSessionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffUserSessions>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListStaffUserSessions<TData = Awaited<ReturnType<typeof listStaffUserSessions>>, TError = ListStaffUserSessions400 | ListStaffUserSessions401 | ListStaffUserSessions403 | ListStaffUserSessions404 | ListStaffUserSessions409>(
+ id: string,
+    params?: ListStaffUserSessionsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffUserSessions>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListStaffUserSessionsQueryOptions(id,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type revokeStaffUserSessionResponse200 = {
+  data: RevokeStaffUserSession200
+  status: 200
+}
+
+export type revokeStaffUserSessionResponse400 = {
+  data: RevokeStaffUserSession400
+  status: 400
+}
+
+export type revokeStaffUserSessionResponse401 = {
+  data: RevokeStaffUserSession401
+  status: 401
+}
+
+export type revokeStaffUserSessionResponse403 = {
+  data: RevokeStaffUserSession403
+  status: 403
+}
+
+export type revokeStaffUserSessionResponse404 = {
+  data: RevokeStaffUserSession404
+  status: 404
+}
+
+export type revokeStaffUserSessionResponse409 = {
+  data: RevokeStaffUserSession409
+  status: 409
+}
+
+export type revokeStaffUserSessionResponseSuccess = (revokeStaffUserSessionResponse200) & {
+  headers: Headers;
+};
+export type revokeStaffUserSessionResponseError = (revokeStaffUserSessionResponse400 | revokeStaffUserSessionResponse401 | revokeStaffUserSessionResponse403 | revokeStaffUserSessionResponse404 | revokeStaffUserSessionResponse409) & {
+  headers: Headers;
+};
+
+export type revokeStaffUserSessionResponse = (revokeStaffUserSessionResponseSuccess | revokeStaffUserSessionResponseError)
+
+export const getRevokeStaffUserSessionUrl = (id: string,
+    sessionId: string,) => {
+
+
+
+
+  return `/v1/admin/users/${id}/sessions/${sessionId}`
+}
+
+export const revokeStaffUserSession = async (id: string,
+    sessionId: string, options?: Parameters<typeof request>[1]): Promise<revokeStaffUserSessionResponse> => {
+
+  return request<revokeStaffUserSessionResponse>(getRevokeStaffUserSessionUrl(id,sessionId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getRevokeStaffUserSessionMutationKey = () => ['revokeStaffUserSession'] as const;
+
+export const getRevokeStaffUserSessionMutationOptions = <TError = RevokeStaffUserSession400 | RevokeStaffUserSession401 | RevokeStaffUserSession403 | RevokeStaffUserSession404 | RevokeStaffUserSession409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof revokeStaffUserSession>>, TError,RevokeStaffUserSessionMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof revokeStaffUserSession>>, TError,RevokeStaffUserSessionMutationVariables, TContext> => {
+
+const mutationKey = getRevokeStaffUserSessionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof revokeStaffUserSession>>, RevokeStaffUserSessionMutationVariables> = (props) => {
+          const {id,sessionId} = props ?? {};
+
+          return  revokeStaffUserSession(id,sessionId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RevokeStaffUserSessionMutationResult = NonNullable<Awaited<ReturnType<typeof revokeStaffUserSession>>>
+
+    export type RevokeStaffUserSessionMutationError = RevokeStaffUserSession400 | RevokeStaffUserSession401 | RevokeStaffUserSession403 | RevokeStaffUserSession404 | RevokeStaffUserSession409
+    export type RevokeStaffUserSessionMutationVariables = {id: string;sessionId: string}
+
+    export const useRevokeStaffUserSession = <TError = RevokeStaffUserSession400 | RevokeStaffUserSession401 | RevokeStaffUserSession403 | RevokeStaffUserSession404 | RevokeStaffUserSession409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof revokeStaffUserSession>>, TError,RevokeStaffUserSessionMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof revokeStaffUserSession>>,
+        TError,
+        RevokeStaffUserSessionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRevokeStaffUserSessionMutationOptions(options), queryClient);
     }
 
 export type getCategoriesResponse200 = {
@@ -20374,6 +22910,404 @@ export function useGetPropertyLeadStats<TData = Awaited<ReturnType<typeof getPro
 
 
 
+export type listModerationQueueResponse200 = {
+  data: ListModerationQueue200
+  status: 200
+}
+
+export type listModerationQueueResponse400 = {
+  data: ListModerationQueue400
+  status: 400
+}
+
+export type listModerationQueueResponse401 = {
+  data: ListModerationQueue401
+  status: 401
+}
+
+export type listModerationQueueResponse403 = {
+  data: ListModerationQueue403
+  status: 403
+}
+
+export type listModerationQueueResponse404 = {
+  data: ListModerationQueue404
+  status: 404
+}
+
+export type listModerationQueueResponseSuccess = (listModerationQueueResponse200) & {
+  headers: Headers;
+};
+export type listModerationQueueResponseError = (listModerationQueueResponse400 | listModerationQueueResponse401 | listModerationQueueResponse403 | listModerationQueueResponse404) & {
+  headers: Headers;
+};
+
+export type listModerationQueueResponse = (listModerationQueueResponseSuccess | listModerationQueueResponseError)
+
+export const getListModerationQueueUrl = (params?: ListModerationQueueParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/admin/moderation/queue?${stringifiedParams}` : `/v1/admin/moderation/queue`
+}
+
+export const listModerationQueue = async (params?: ListModerationQueueParams, options?: Parameters<typeof request>[1]): Promise<listModerationQueueResponse> => {
+
+  return request<listModerationQueueResponse>(getListModerationQueueUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListModerationQueueQueryKey = (params?: ListModerationQueueParams,) => {
+    return [
+    `/v1/admin/moderation/queue`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListModerationQueueQueryOptions = <TData = Awaited<ReturnType<typeof listModerationQueue>>, TError = ListModerationQueue400 | ListModerationQueue401 | ListModerationQueue403 | ListModerationQueue404>(params?: ListModerationQueueParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listModerationQueue>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListModerationQueueQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listModerationQueue>>> = ({ signal }) => listModerationQueue(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listModerationQueue>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListModerationQueueQueryResult = NonNullable<Awaited<ReturnType<typeof listModerationQueue>>>
+export type ListModerationQueueQueryError = ListModerationQueue400 | ListModerationQueue401 | ListModerationQueue403 | ListModerationQueue404
+
+
+export function useListModerationQueue<TData = Awaited<ReturnType<typeof listModerationQueue>>, TError = ListModerationQueue400 | ListModerationQueue401 | ListModerationQueue403 | ListModerationQueue404>(
+ params: undefined |  ListModerationQueueParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listModerationQueue>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listModerationQueue>>,
+          TError,
+          Awaited<ReturnType<typeof listModerationQueue>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListModerationQueue<TData = Awaited<ReturnType<typeof listModerationQueue>>, TError = ListModerationQueue400 | ListModerationQueue401 | ListModerationQueue403 | ListModerationQueue404>(
+ params?: ListModerationQueueParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listModerationQueue>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listModerationQueue>>,
+          TError,
+          Awaited<ReturnType<typeof listModerationQueue>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListModerationQueue<TData = Awaited<ReturnType<typeof listModerationQueue>>, TError = ListModerationQueue400 | ListModerationQueue401 | ListModerationQueue403 | ListModerationQueue404>(
+ params?: ListModerationQueueParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listModerationQueue>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListModerationQueue<TData = Awaited<ReturnType<typeof listModerationQueue>>, TError = ListModerationQueue400 | ListModerationQueue401 | ListModerationQueue403 | ListModerationQueue404>(
+ params?: ListModerationQueueParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listModerationQueue>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListModerationQueueQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getAdminOverviewMetricsResponse200 = {
+  data: GetAdminOverviewMetrics200
+  status: 200
+}
+
+export type getAdminOverviewMetricsResponse400 = {
+  data: GetAdminOverviewMetrics400
+  status: 400
+}
+
+export type getAdminOverviewMetricsResponse401 = {
+  data: GetAdminOverviewMetrics401
+  status: 401
+}
+
+export type getAdminOverviewMetricsResponse403 = {
+  data: GetAdminOverviewMetrics403
+  status: 403
+}
+
+export type getAdminOverviewMetricsResponse404 = {
+  data: GetAdminOverviewMetrics404
+  status: 404
+}
+
+export type getAdminOverviewMetricsResponseSuccess = (getAdminOverviewMetricsResponse200) & {
+  headers: Headers;
+};
+export type getAdminOverviewMetricsResponseError = (getAdminOverviewMetricsResponse400 | getAdminOverviewMetricsResponse401 | getAdminOverviewMetricsResponse403 | getAdminOverviewMetricsResponse404) & {
+  headers: Headers;
+};
+
+export type getAdminOverviewMetricsResponse = (getAdminOverviewMetricsResponseSuccess | getAdminOverviewMetricsResponseError)
+
+export const getGetAdminOverviewMetricsUrl = () => {
+
+
+
+
+  return `/v1/admin/analytics/overview`
+}
+
+export const getAdminOverviewMetrics = async ( options?: Parameters<typeof request>[1]): Promise<getAdminOverviewMetricsResponse> => {
+
+  return request<getAdminOverviewMetricsResponse>(getGetAdminOverviewMetricsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAdminOverviewMetricsQueryKey = () => {
+    return [
+    `/v1/admin/analytics/overview`
+    ] as const;
+    }
+
+
+export const getGetAdminOverviewMetricsQueryOptions = <TData = Awaited<ReturnType<typeof getAdminOverviewMetrics>>, TError = GetAdminOverviewMetrics400 | GetAdminOverviewMetrics401 | GetAdminOverviewMetrics403 | GetAdminOverviewMetrics404>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAdminOverviewMetrics>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAdminOverviewMetricsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAdminOverviewMetrics>>> = ({ signal }) => getAdminOverviewMetrics({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAdminOverviewMetrics>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAdminOverviewMetricsQueryResult = NonNullable<Awaited<ReturnType<typeof getAdminOverviewMetrics>>>
+export type GetAdminOverviewMetricsQueryError = GetAdminOverviewMetrics400 | GetAdminOverviewMetrics401 | GetAdminOverviewMetrics403 | GetAdminOverviewMetrics404
+
+
+export function useGetAdminOverviewMetrics<TData = Awaited<ReturnType<typeof getAdminOverviewMetrics>>, TError = GetAdminOverviewMetrics400 | GetAdminOverviewMetrics401 | GetAdminOverviewMetrics403 | GetAdminOverviewMetrics404>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAdminOverviewMetrics>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAdminOverviewMetrics>>,
+          TError,
+          Awaited<ReturnType<typeof getAdminOverviewMetrics>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAdminOverviewMetrics<TData = Awaited<ReturnType<typeof getAdminOverviewMetrics>>, TError = GetAdminOverviewMetrics400 | GetAdminOverviewMetrics401 | GetAdminOverviewMetrics403 | GetAdminOverviewMetrics404>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAdminOverviewMetrics>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAdminOverviewMetrics>>,
+          TError,
+          Awaited<ReturnType<typeof getAdminOverviewMetrics>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAdminOverviewMetrics<TData = Awaited<ReturnType<typeof getAdminOverviewMetrics>>, TError = GetAdminOverviewMetrics400 | GetAdminOverviewMetrics401 | GetAdminOverviewMetrics403 | GetAdminOverviewMetrics404>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAdminOverviewMetrics>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAdminOverviewMetrics<TData = Awaited<ReturnType<typeof getAdminOverviewMetrics>>, TError = GetAdminOverviewMetrics400 | GetAdminOverviewMetrics401 | GetAdminOverviewMetrics403 | GetAdminOverviewMetrics404>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAdminOverviewMetrics>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAdminOverviewMetricsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type listAuditEventsResponse200 = {
+  data: ListAuditEvents200
+  status: 200
+}
+
+export type listAuditEventsResponse400 = {
+  data: ListAuditEvents400
+  status: 400
+}
+
+export type listAuditEventsResponse401 = {
+  data: ListAuditEvents401
+  status: 401
+}
+
+export type listAuditEventsResponse403 = {
+  data: ListAuditEvents403
+  status: 403
+}
+
+export type listAuditEventsResponse404 = {
+  data: ListAuditEvents404
+  status: 404
+}
+
+export type listAuditEventsResponseSuccess = (listAuditEventsResponse200) & {
+  headers: Headers;
+};
+export type listAuditEventsResponseError = (listAuditEventsResponse400 | listAuditEventsResponse401 | listAuditEventsResponse403 | listAuditEventsResponse404) & {
+  headers: Headers;
+};
+
+export type listAuditEventsResponse = (listAuditEventsResponseSuccess | listAuditEventsResponseError)
+
+export const getListAuditEventsUrl = (params?: ListAuditEventsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/admin/audit-logs?${stringifiedParams}` : `/v1/admin/audit-logs`
+}
+
+export const listAuditEvents = async (params?: ListAuditEventsParams, options?: Parameters<typeof request>[1]): Promise<listAuditEventsResponse> => {
+
+  return request<listAuditEventsResponse>(getListAuditEventsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAuditEventsQueryKey = (params?: ListAuditEventsParams,) => {
+    return [
+    `/v1/admin/audit-logs`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListAuditEventsQueryOptions = <TData = Awaited<ReturnType<typeof listAuditEvents>>, TError = ListAuditEvents400 | ListAuditEvents401 | ListAuditEvents403 | ListAuditEvents404>(params?: ListAuditEventsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAuditEvents>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAuditEventsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAuditEvents>>> = ({ signal }) => listAuditEvents(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAuditEvents>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAuditEventsQueryResult = NonNullable<Awaited<ReturnType<typeof listAuditEvents>>>
+export type ListAuditEventsQueryError = ListAuditEvents400 | ListAuditEvents401 | ListAuditEvents403 | ListAuditEvents404
+
+
+export function useListAuditEvents<TData = Awaited<ReturnType<typeof listAuditEvents>>, TError = ListAuditEvents400 | ListAuditEvents401 | ListAuditEvents403 | ListAuditEvents404>(
+ params: undefined |  ListAuditEventsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAuditEvents>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAuditEvents>>,
+          TError,
+          Awaited<ReturnType<typeof listAuditEvents>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAuditEvents<TData = Awaited<ReturnType<typeof listAuditEvents>>, TError = ListAuditEvents400 | ListAuditEvents401 | ListAuditEvents403 | ListAuditEvents404>(
+ params?: ListAuditEventsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAuditEvents>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAuditEvents>>,
+          TError,
+          Awaited<ReturnType<typeof listAuditEvents>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAuditEvents<TData = Awaited<ReturnType<typeof listAuditEvents>>, TError = ListAuditEvents400 | ListAuditEvents401 | ListAuditEvents403 | ListAuditEvents404>(
+ params?: ListAuditEventsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAuditEvents>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAuditEvents<TData = Awaited<ReturnType<typeof listAuditEvents>>, TError = ListAuditEvents400 | ListAuditEvents401 | ListAuditEvents403 | ListAuditEvents404>(
+ params?: ListAuditEventsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAuditEvents>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAuditEventsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
 export type listPlansResponse200 = {
   data: ListPlans200Item[]
   status: 200
@@ -20516,6 +23450,781 @@ export function useListPlans<TData = Awaited<ReturnType<typeof listPlans>>, TErr
 
 
 
+
+export type listStaffPlansResponse200 = {
+  data: ListStaffPlans200Item[]
+  status: 200
+}
+
+export type listStaffPlansResponse400 = {
+  data: ListStaffPlans400
+  status: 400
+}
+
+export type listStaffPlansResponse401 = {
+  data: ListStaffPlans401
+  status: 401
+}
+
+export type listStaffPlansResponse403 = {
+  data: ListStaffPlans403
+  status: 403
+}
+
+export type listStaffPlansResponse404 = {
+  data: ListStaffPlans404
+  status: 404
+}
+
+export type listStaffPlansResponse409 = {
+  data: ListStaffPlans409
+  status: 409
+}
+
+export type listStaffPlansResponse429 = {
+  data: ListStaffPlans429
+  status: 429
+}
+
+export type listStaffPlansResponse503 = {
+  data: ListStaffPlans503
+  status: 503
+}
+
+export type listStaffPlansResponseSuccess = (listStaffPlansResponse200) & {
+  headers: Headers;
+};
+export type listStaffPlansResponseError = (listStaffPlansResponse400 | listStaffPlansResponse401 | listStaffPlansResponse403 | listStaffPlansResponse404 | listStaffPlansResponse409 | listStaffPlansResponse429 | listStaffPlansResponse503) & {
+  headers: Headers;
+};
+
+export type listStaffPlansResponse = (listStaffPlansResponseSuccess | listStaffPlansResponseError)
+
+export const getListStaffPlansUrl = () => {
+
+
+
+
+  return `/v1/admin/plans`
+}
+
+export const listStaffPlans = async ( options?: Parameters<typeof request>[1]): Promise<listStaffPlansResponse> => {
+
+  return request<listStaffPlansResponse>(getListStaffPlansUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListStaffPlansQueryKey = () => {
+    return [
+    `/v1/admin/plans`
+    ] as const;
+    }
+
+
+export const getListStaffPlansQueryOptions = <TData = Awaited<ReturnType<typeof listStaffPlans>>, TError = ListStaffPlans400 | ListStaffPlans401 | ListStaffPlans403 | ListStaffPlans404 | ListStaffPlans409 | ListStaffPlans429 | ListStaffPlans503>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffPlans>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListStaffPlansQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listStaffPlans>>> = ({ signal }) => listStaffPlans({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listStaffPlans>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListStaffPlansQueryResult = NonNullable<Awaited<ReturnType<typeof listStaffPlans>>>
+export type ListStaffPlansQueryError = ListStaffPlans400 | ListStaffPlans401 | ListStaffPlans403 | ListStaffPlans404 | ListStaffPlans409 | ListStaffPlans429 | ListStaffPlans503
+
+
+export function useListStaffPlans<TData = Awaited<ReturnType<typeof listStaffPlans>>, TError = ListStaffPlans400 | ListStaffPlans401 | ListStaffPlans403 | ListStaffPlans404 | ListStaffPlans409 | ListStaffPlans429 | ListStaffPlans503>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffPlans>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listStaffPlans>>,
+          TError,
+          Awaited<ReturnType<typeof listStaffPlans>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListStaffPlans<TData = Awaited<ReturnType<typeof listStaffPlans>>, TError = ListStaffPlans400 | ListStaffPlans401 | ListStaffPlans403 | ListStaffPlans404 | ListStaffPlans409 | ListStaffPlans429 | ListStaffPlans503>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffPlans>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listStaffPlans>>,
+          TError,
+          Awaited<ReturnType<typeof listStaffPlans>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListStaffPlans<TData = Awaited<ReturnType<typeof listStaffPlans>>, TError = ListStaffPlans400 | ListStaffPlans401 | ListStaffPlans403 | ListStaffPlans404 | ListStaffPlans409 | ListStaffPlans429 | ListStaffPlans503>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffPlans>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListStaffPlans<TData = Awaited<ReturnType<typeof listStaffPlans>>, TError = ListStaffPlans400 | ListStaffPlans401 | ListStaffPlans403 | ListStaffPlans404 | ListStaffPlans409 | ListStaffPlans429 | ListStaffPlans503>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffPlans>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListStaffPlansQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type saveStaffPlanResponse200 = {
+  data: SaveStaffPlan200
+  status: 200
+}
+
+export type saveStaffPlanResponse400 = {
+  data: SaveStaffPlan400
+  status: 400
+}
+
+export type saveStaffPlanResponse401 = {
+  data: SaveStaffPlan401
+  status: 401
+}
+
+export type saveStaffPlanResponse403 = {
+  data: SaveStaffPlan403
+  status: 403
+}
+
+export type saveStaffPlanResponse404 = {
+  data: SaveStaffPlan404
+  status: 404
+}
+
+export type saveStaffPlanResponse409 = {
+  data: SaveStaffPlan409
+  status: 409
+}
+
+export type saveStaffPlanResponse429 = {
+  data: SaveStaffPlan429
+  status: 429
+}
+
+export type saveStaffPlanResponse503 = {
+  data: SaveStaffPlan503
+  status: 503
+}
+
+export type saveStaffPlanResponseSuccess = (saveStaffPlanResponse200) & {
+  headers: Headers;
+};
+export type saveStaffPlanResponseError = (saveStaffPlanResponse400 | saveStaffPlanResponse401 | saveStaffPlanResponse403 | saveStaffPlanResponse404 | saveStaffPlanResponse409 | saveStaffPlanResponse429 | saveStaffPlanResponse503) & {
+  headers: Headers;
+};
+
+export type saveStaffPlanResponse = (saveStaffPlanResponseSuccess | saveStaffPlanResponseError)
+
+export const getSaveStaffPlanUrl = (code: string,) => {
+
+
+
+
+  return `/v1/admin/plans/${code}`
+}
+
+export const saveStaffPlan = async (code: string,
+    saveStaffPlanBody: SaveStaffPlanBody, options?: Parameters<typeof request>[1]): Promise<saveStaffPlanResponse> => {
+
+  return request<saveStaffPlanResponse>(getSaveStaffPlanUrl(code),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(saveStaffPlanBody)
+  }
+);}
+
+
+
+
+
+export const getSaveStaffPlanMutationKey = () => ['saveStaffPlan'] as const;
+
+export const getSaveStaffPlanMutationOptions = <TError = SaveStaffPlan400 | SaveStaffPlan401 | SaveStaffPlan403 | SaveStaffPlan404 | SaveStaffPlan409 | SaveStaffPlan429 | SaveStaffPlan503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveStaffPlan>>, TError,SaveStaffPlanMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof saveStaffPlan>>, TError,SaveStaffPlanMutationVariables, TContext> => {
+
+const mutationKey = getSaveStaffPlanMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveStaffPlan>>, SaveStaffPlanMutationVariables> = (props) => {
+          const {code,data} = props ?? {};
+
+          return  saveStaffPlan(code,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SaveStaffPlanMutationResult = NonNullable<Awaited<ReturnType<typeof saveStaffPlan>>>
+    export type SaveStaffPlanMutationBody = SaveStaffPlanBody
+    export type SaveStaffPlanMutationError = SaveStaffPlan400 | SaveStaffPlan401 | SaveStaffPlan403 | SaveStaffPlan404 | SaveStaffPlan409 | SaveStaffPlan429 | SaveStaffPlan503
+    export type SaveStaffPlanMutationVariables = {code: string;data: SaveStaffPlanBody}
+
+    export const useSaveStaffPlan = <TError = SaveStaffPlan400 | SaveStaffPlan401 | SaveStaffPlan403 | SaveStaffPlan404 | SaveStaffPlan409 | SaveStaffPlan429 | SaveStaffPlan503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveStaffPlan>>, TError,SaveStaffPlanMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof saveStaffPlan>>,
+        TError,
+        SaveStaffPlanMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSaveStaffPlanMutationOptions(options), queryClient);
+    }
+
+export type listStaffPlanAssignmentsResponse200 = {
+  data: ListStaffPlanAssignments200
+  status: 200
+}
+
+export type listStaffPlanAssignmentsResponse400 = {
+  data: ListStaffPlanAssignments400
+  status: 400
+}
+
+export type listStaffPlanAssignmentsResponse401 = {
+  data: ListStaffPlanAssignments401
+  status: 401
+}
+
+export type listStaffPlanAssignmentsResponse403 = {
+  data: ListStaffPlanAssignments403
+  status: 403
+}
+
+export type listStaffPlanAssignmentsResponse404 = {
+  data: ListStaffPlanAssignments404
+  status: 404
+}
+
+export type listStaffPlanAssignmentsResponse409 = {
+  data: ListStaffPlanAssignments409
+  status: 409
+}
+
+export type listStaffPlanAssignmentsResponse429 = {
+  data: ListStaffPlanAssignments429
+  status: 429
+}
+
+export type listStaffPlanAssignmentsResponse503 = {
+  data: ListStaffPlanAssignments503
+  status: 503
+}
+
+export type listStaffPlanAssignmentsResponseSuccess = (listStaffPlanAssignmentsResponse200) & {
+  headers: Headers;
+};
+export type listStaffPlanAssignmentsResponseError = (listStaffPlanAssignmentsResponse400 | listStaffPlanAssignmentsResponse401 | listStaffPlanAssignmentsResponse403 | listStaffPlanAssignmentsResponse404 | listStaffPlanAssignmentsResponse409 | listStaffPlanAssignmentsResponse429 | listStaffPlanAssignmentsResponse503) & {
+  headers: Headers;
+};
+
+export type listStaffPlanAssignmentsResponse = (listStaffPlanAssignmentsResponseSuccess | listStaffPlanAssignmentsResponseError)
+
+export const getListStaffPlanAssignmentsUrl = (userId: string,
+    params?: ListStaffPlanAssignmentsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/admin/users/${userId}/plan-assignments?${stringifiedParams}` : `/v1/admin/users/${userId}/plan-assignments`
+}
+
+export const listStaffPlanAssignments = async (userId: string,
+    params?: ListStaffPlanAssignmentsParams, options?: Parameters<typeof request>[1]): Promise<listStaffPlanAssignmentsResponse> => {
+
+  return request<listStaffPlanAssignmentsResponse>(getListStaffPlanAssignmentsUrl(userId,params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListStaffPlanAssignmentsQueryKey = (userId: string,
+    params?: ListStaffPlanAssignmentsParams,) => {
+    return [
+    `/v1/admin/users/${userId}/plan-assignments`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListStaffPlanAssignmentsQueryOptions = <TData = Awaited<ReturnType<typeof listStaffPlanAssignments>>, TError = ListStaffPlanAssignments400 | ListStaffPlanAssignments401 | ListStaffPlanAssignments403 | ListStaffPlanAssignments404 | ListStaffPlanAssignments409 | ListStaffPlanAssignments429 | ListStaffPlanAssignments503>(userId: string,
+    params?: ListStaffPlanAssignmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffPlanAssignments>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListStaffPlanAssignmentsQueryKey(userId,params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listStaffPlanAssignments>>> = ({ signal }) => listStaffPlanAssignments(userId,params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: userId !== null && userId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listStaffPlanAssignments>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListStaffPlanAssignmentsQueryResult = NonNullable<Awaited<ReturnType<typeof listStaffPlanAssignments>>>
+export type ListStaffPlanAssignmentsQueryError = ListStaffPlanAssignments400 | ListStaffPlanAssignments401 | ListStaffPlanAssignments403 | ListStaffPlanAssignments404 | ListStaffPlanAssignments409 | ListStaffPlanAssignments429 | ListStaffPlanAssignments503
+
+
+export function useListStaffPlanAssignments<TData = Awaited<ReturnType<typeof listStaffPlanAssignments>>, TError = ListStaffPlanAssignments400 | ListStaffPlanAssignments401 | ListStaffPlanAssignments403 | ListStaffPlanAssignments404 | ListStaffPlanAssignments409 | ListStaffPlanAssignments429 | ListStaffPlanAssignments503>(
+ userId: string,
+    params: undefined |  ListStaffPlanAssignmentsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffPlanAssignments>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listStaffPlanAssignments>>,
+          TError,
+          Awaited<ReturnType<typeof listStaffPlanAssignments>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListStaffPlanAssignments<TData = Awaited<ReturnType<typeof listStaffPlanAssignments>>, TError = ListStaffPlanAssignments400 | ListStaffPlanAssignments401 | ListStaffPlanAssignments403 | ListStaffPlanAssignments404 | ListStaffPlanAssignments409 | ListStaffPlanAssignments429 | ListStaffPlanAssignments503>(
+ userId: string,
+    params?: ListStaffPlanAssignmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffPlanAssignments>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listStaffPlanAssignments>>,
+          TError,
+          Awaited<ReturnType<typeof listStaffPlanAssignments>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListStaffPlanAssignments<TData = Awaited<ReturnType<typeof listStaffPlanAssignments>>, TError = ListStaffPlanAssignments400 | ListStaffPlanAssignments401 | ListStaffPlanAssignments403 | ListStaffPlanAssignments404 | ListStaffPlanAssignments409 | ListStaffPlanAssignments429 | ListStaffPlanAssignments503>(
+ userId: string,
+    params?: ListStaffPlanAssignmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffPlanAssignments>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListStaffPlanAssignments<TData = Awaited<ReturnType<typeof listStaffPlanAssignments>>, TError = ListStaffPlanAssignments400 | ListStaffPlanAssignments401 | ListStaffPlanAssignments403 | ListStaffPlanAssignments404 | ListStaffPlanAssignments409 | ListStaffPlanAssignments429 | ListStaffPlanAssignments503>(
+ userId: string,
+    params?: ListStaffPlanAssignmentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listStaffPlanAssignments>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListStaffPlanAssignmentsQueryOptions(userId,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type activatePlanAssignmentResponse201 = {
+  data: ActivatePlanAssignment201
+  status: 201
+}
+
+export type activatePlanAssignmentResponse400 = {
+  data: ActivatePlanAssignment400
+  status: 400
+}
+
+export type activatePlanAssignmentResponse401 = {
+  data: ActivatePlanAssignment401
+  status: 401
+}
+
+export type activatePlanAssignmentResponse403 = {
+  data: ActivatePlanAssignment403
+  status: 403
+}
+
+export type activatePlanAssignmentResponse404 = {
+  data: ActivatePlanAssignment404
+  status: 404
+}
+
+export type activatePlanAssignmentResponse409 = {
+  data: ActivatePlanAssignment409
+  status: 409
+}
+
+export type activatePlanAssignmentResponse429 = {
+  data: ActivatePlanAssignment429
+  status: 429
+}
+
+export type activatePlanAssignmentResponse503 = {
+  data: ActivatePlanAssignment503
+  status: 503
+}
+
+export type activatePlanAssignmentResponseSuccess = (activatePlanAssignmentResponse201) & {
+  headers: Headers;
+};
+export type activatePlanAssignmentResponseError = (activatePlanAssignmentResponse400 | activatePlanAssignmentResponse401 | activatePlanAssignmentResponse403 | activatePlanAssignmentResponse404 | activatePlanAssignmentResponse409 | activatePlanAssignmentResponse429 | activatePlanAssignmentResponse503) & {
+  headers: Headers;
+};
+
+export type activatePlanAssignmentResponse = (activatePlanAssignmentResponseSuccess | activatePlanAssignmentResponseError)
+
+export const getActivatePlanAssignmentUrl = (userId: string,) => {
+
+
+
+
+  return `/v1/admin/users/${userId}/plan-assignments`
+}
+
+export const activatePlanAssignment = async (userId: string,
+    activatePlanAssignmentBody: ActivatePlanAssignmentBody, options?: Parameters<typeof request>[1]): Promise<activatePlanAssignmentResponse> => {
+
+  return request<activatePlanAssignmentResponse>(getActivatePlanAssignmentUrl(userId),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(activatePlanAssignmentBody)
+  }
+);}
+
+
+
+
+
+export const getActivatePlanAssignmentMutationKey = () => ['activatePlanAssignment'] as const;
+
+export const getActivatePlanAssignmentMutationOptions = <TError = ActivatePlanAssignment400 | ActivatePlanAssignment401 | ActivatePlanAssignment403 | ActivatePlanAssignment404 | ActivatePlanAssignment409 | ActivatePlanAssignment429 | ActivatePlanAssignment503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof activatePlanAssignment>>, TError,ActivatePlanAssignmentMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof activatePlanAssignment>>, TError,ActivatePlanAssignmentMutationVariables, TContext> => {
+
+const mutationKey = getActivatePlanAssignmentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof activatePlanAssignment>>, ActivatePlanAssignmentMutationVariables> = (props) => {
+          const {userId,data} = props ?? {};
+
+          return  activatePlanAssignment(userId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ActivatePlanAssignmentMutationResult = NonNullable<Awaited<ReturnType<typeof activatePlanAssignment>>>
+    export type ActivatePlanAssignmentMutationBody = ActivatePlanAssignmentBody
+    export type ActivatePlanAssignmentMutationError = ActivatePlanAssignment400 | ActivatePlanAssignment401 | ActivatePlanAssignment403 | ActivatePlanAssignment404 | ActivatePlanAssignment409 | ActivatePlanAssignment429 | ActivatePlanAssignment503
+    export type ActivatePlanAssignmentMutationVariables = {userId: string;data: ActivatePlanAssignmentBody}
+
+    export const useActivatePlanAssignment = <TError = ActivatePlanAssignment400 | ActivatePlanAssignment401 | ActivatePlanAssignment403 | ActivatePlanAssignment404 | ActivatePlanAssignment409 | ActivatePlanAssignment429 | ActivatePlanAssignment503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof activatePlanAssignment>>, TError,ActivatePlanAssignmentMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof activatePlanAssignment>>,
+        TError,
+        ActivatePlanAssignmentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getActivatePlanAssignmentMutationOptions(options), queryClient);
+    }
+
+export type updateStaffPlanAssignmentResponse200 = {
+  data: UpdateStaffPlanAssignment200
+  status: 200
+}
+
+export type updateStaffPlanAssignmentResponse400 = {
+  data: UpdateStaffPlanAssignment400
+  status: 400
+}
+
+export type updateStaffPlanAssignmentResponse401 = {
+  data: UpdateStaffPlanAssignment401
+  status: 401
+}
+
+export type updateStaffPlanAssignmentResponse403 = {
+  data: UpdateStaffPlanAssignment403
+  status: 403
+}
+
+export type updateStaffPlanAssignmentResponse404 = {
+  data: UpdateStaffPlanAssignment404
+  status: 404
+}
+
+export type updateStaffPlanAssignmentResponse409 = {
+  data: UpdateStaffPlanAssignment409
+  status: 409
+}
+
+export type updateStaffPlanAssignmentResponse429 = {
+  data: UpdateStaffPlanAssignment429
+  status: 429
+}
+
+export type updateStaffPlanAssignmentResponse503 = {
+  data: UpdateStaffPlanAssignment503
+  status: 503
+}
+
+export type updateStaffPlanAssignmentResponseSuccess = (updateStaffPlanAssignmentResponse200) & {
+  headers: Headers;
+};
+export type updateStaffPlanAssignmentResponseError = (updateStaffPlanAssignmentResponse400 | updateStaffPlanAssignmentResponse401 | updateStaffPlanAssignmentResponse403 | updateStaffPlanAssignmentResponse404 | updateStaffPlanAssignmentResponse409 | updateStaffPlanAssignmentResponse429 | updateStaffPlanAssignmentResponse503) & {
+  headers: Headers;
+};
+
+export type updateStaffPlanAssignmentResponse = (updateStaffPlanAssignmentResponseSuccess | updateStaffPlanAssignmentResponseError)
+
+export const getUpdateStaffPlanAssignmentUrl = (userId: string,
+    id: string,) => {
+
+
+
+
+  return `/v1/admin/users/${userId}/plan-assignments/${id}`
+}
+
+export const updateStaffPlanAssignment = async (userId: string,
+    id: string,
+    updateStaffPlanAssignmentBody: UpdateStaffPlanAssignmentBody, options?: Parameters<typeof request>[1]): Promise<updateStaffPlanAssignmentResponse> => {
+
+  return request<updateStaffPlanAssignmentResponse>(getUpdateStaffPlanAssignmentUrl(userId,id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateStaffPlanAssignmentBody)
+  }
+);}
+
+
+
+
+
+export const getUpdateStaffPlanAssignmentMutationKey = () => ['updateStaffPlanAssignment'] as const;
+
+export const getUpdateStaffPlanAssignmentMutationOptions = <TError = UpdateStaffPlanAssignment400 | UpdateStaffPlanAssignment401 | UpdateStaffPlanAssignment403 | UpdateStaffPlanAssignment404 | UpdateStaffPlanAssignment409 | UpdateStaffPlanAssignment429 | UpdateStaffPlanAssignment503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateStaffPlanAssignment>>, TError,UpdateStaffPlanAssignmentMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateStaffPlanAssignment>>, TError,UpdateStaffPlanAssignmentMutationVariables, TContext> => {
+
+const mutationKey = getUpdateStaffPlanAssignmentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateStaffPlanAssignment>>, UpdateStaffPlanAssignmentMutationVariables> = (props) => {
+          const {userId,id,data} = props ?? {};
+
+          return  updateStaffPlanAssignment(userId,id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateStaffPlanAssignmentMutationResult = NonNullable<Awaited<ReturnType<typeof updateStaffPlanAssignment>>>
+    export type UpdateStaffPlanAssignmentMutationBody = UpdateStaffPlanAssignmentBody
+    export type UpdateStaffPlanAssignmentMutationError = UpdateStaffPlanAssignment400 | UpdateStaffPlanAssignment401 | UpdateStaffPlanAssignment403 | UpdateStaffPlanAssignment404 | UpdateStaffPlanAssignment409 | UpdateStaffPlanAssignment429 | UpdateStaffPlanAssignment503
+    export type UpdateStaffPlanAssignmentMutationVariables = {userId: string;id: string;data: UpdateStaffPlanAssignmentBody}
+
+    export const useUpdateStaffPlanAssignment = <TError = UpdateStaffPlanAssignment400 | UpdateStaffPlanAssignment401 | UpdateStaffPlanAssignment403 | UpdateStaffPlanAssignment404 | UpdateStaffPlanAssignment409 | UpdateStaffPlanAssignment429 | UpdateStaffPlanAssignment503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateStaffPlanAssignment>>, TError,UpdateStaffPlanAssignmentMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateStaffPlanAssignment>>,
+        TError,
+        UpdateStaffPlanAssignmentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateStaffPlanAssignmentMutationOptions(options), queryClient);
+    }
+
+export type featureMyPropertyResponse201 = {
+  data: FeatureMyProperty201
+  status: 201
+}
+
+export type featureMyPropertyResponse400 = {
+  data: FeatureMyProperty400
+  status: 400
+}
+
+export type featureMyPropertyResponse401 = {
+  data: FeatureMyProperty401
+  status: 401
+}
+
+export type featureMyPropertyResponse403 = {
+  data: FeatureMyProperty403
+  status: 403
+}
+
+export type featureMyPropertyResponse404 = {
+  data: FeatureMyProperty404
+  status: 404
+}
+
+export type featureMyPropertyResponse409 = {
+  data: FeatureMyProperty409
+  status: 409
+}
+
+export type featureMyPropertyResponse429 = {
+  data: FeatureMyProperty429
+  status: 429
+}
+
+export type featureMyPropertyResponse503 = {
+  data: FeatureMyProperty503
+  status: 503
+}
+
+export type featureMyPropertyResponseSuccess = (featureMyPropertyResponse201) & {
+  headers: Headers;
+};
+export type featureMyPropertyResponseError = (featureMyPropertyResponse400 | featureMyPropertyResponse401 | featureMyPropertyResponse403 | featureMyPropertyResponse404 | featureMyPropertyResponse409 | featureMyPropertyResponse429 | featureMyPropertyResponse503) & {
+  headers: Headers;
+};
+
+export type featureMyPropertyResponse = (featureMyPropertyResponseSuccess | featureMyPropertyResponseError)
+
+export const getFeatureMyPropertyUrl = (id: string,) => {
+
+
+
+
+  return `/v1/my/properties/${id}/feature`
+}
+
+export const featureMyProperty = async (id: string,
+    featureMyPropertyBody: FeatureMyPropertyBody, options?: Parameters<typeof request>[1]): Promise<featureMyPropertyResponse> => {
+
+  return request<featureMyPropertyResponse>(getFeatureMyPropertyUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(featureMyPropertyBody)
+  }
+);}
+
+
+
+
+
+export const getFeatureMyPropertyMutationKey = () => ['featureMyProperty'] as const;
+
+export const getFeatureMyPropertyMutationOptions = <TError = FeatureMyProperty400 | FeatureMyProperty401 | FeatureMyProperty403 | FeatureMyProperty404 | FeatureMyProperty409 | FeatureMyProperty429 | FeatureMyProperty503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof featureMyProperty>>, TError,FeatureMyPropertyMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof featureMyProperty>>, TError,FeatureMyPropertyMutationVariables, TContext> => {
+
+const mutationKey = getFeatureMyPropertyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof featureMyProperty>>, FeatureMyPropertyMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  featureMyProperty(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type FeatureMyPropertyMutationResult = NonNullable<Awaited<ReturnType<typeof featureMyProperty>>>
+    export type FeatureMyPropertyMutationBody = FeatureMyPropertyBody
+    export type FeatureMyPropertyMutationError = FeatureMyProperty400 | FeatureMyProperty401 | FeatureMyProperty403 | FeatureMyProperty404 | FeatureMyProperty409 | FeatureMyProperty429 | FeatureMyProperty503
+    export type FeatureMyPropertyMutationVariables = {id: string;data: FeatureMyPropertyBody}
+
+    export const useFeatureMyProperty = <TError = FeatureMyProperty400 | FeatureMyProperty401 | FeatureMyProperty403 | FeatureMyProperty404 | FeatureMyProperty409 | FeatureMyProperty429 | FeatureMyProperty503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof featureMyProperty>>, TError,FeatureMyPropertyMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof featureMyProperty>>,
+        TError,
+        FeatureMyPropertyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getFeatureMyPropertyMutationOptions(options), queryClient);
+    }
 
 export type getCompoundPageResponse200 = {
   data: GetCompoundPage200
@@ -21338,124 +25047,6 @@ export function useGetEntitlements<TData = Awaited<ReturnType<typeof getEntitlem
 
 
 
-export type activatePlanAssignmentResponse201 = {
-  data: ActivatePlanAssignment201
-  status: 201
-}
-
-export type activatePlanAssignmentResponse400 = {
-  data: ActivatePlanAssignment400
-  status: 400
-}
-
-export type activatePlanAssignmentResponse401 = {
-  data: ActivatePlanAssignment401
-  status: 401
-}
-
-export type activatePlanAssignmentResponse403 = {
-  data: ActivatePlanAssignment403
-  status: 403
-}
-
-export type activatePlanAssignmentResponse404 = {
-  data: ActivatePlanAssignment404
-  status: 404
-}
-
-export type activatePlanAssignmentResponse409 = {
-  data: ActivatePlanAssignment409
-  status: 409
-}
-
-export type activatePlanAssignmentResponse429 = {
-  data: ActivatePlanAssignment429
-  status: 429
-}
-
-export type activatePlanAssignmentResponse503 = {
-  data: ActivatePlanAssignment503
-  status: 503
-}
-
-export type activatePlanAssignmentResponseSuccess = (activatePlanAssignmentResponse201) & {
-  headers: Headers;
-};
-export type activatePlanAssignmentResponseError = (activatePlanAssignmentResponse400 | activatePlanAssignmentResponse401 | activatePlanAssignmentResponse403 | activatePlanAssignmentResponse404 | activatePlanAssignmentResponse409 | activatePlanAssignmentResponse429 | activatePlanAssignmentResponse503) & {
-  headers: Headers;
-};
-
-export type activatePlanAssignmentResponse = (activatePlanAssignmentResponseSuccess | activatePlanAssignmentResponseError)
-
-export const getActivatePlanAssignmentUrl = (userId: string,) => {
-
-
-
-
-  return `/v1/admin/users/${userId}/plan-assignments`
-}
-
-export const activatePlanAssignment = async (userId: string,
-    activatePlanAssignmentBody: ActivatePlanAssignmentBody, options?: Parameters<typeof request>[1]): Promise<activatePlanAssignmentResponse> => {
-
-  return request<activatePlanAssignmentResponse>(getActivatePlanAssignmentUrl(userId),
-  {
-    ...options,
-    method: 'POST',
-    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(activatePlanAssignmentBody)
-  }
-);}
-
-
-
-
-
-export const getActivatePlanAssignmentMutationKey = () => ['activatePlanAssignment'] as const;
-
-export const getActivatePlanAssignmentMutationOptions = <TError = ActivatePlanAssignment400 | ActivatePlanAssignment401 | ActivatePlanAssignment403 | ActivatePlanAssignment404 | ActivatePlanAssignment409 | ActivatePlanAssignment429 | ActivatePlanAssignment503,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof activatePlanAssignment>>, TError,ActivatePlanAssignmentMutationVariables, TContext>, request?: SecondParameter<typeof request>}
-): UseMutationOptions<Awaited<ReturnType<typeof activatePlanAssignment>>, TError,ActivatePlanAssignmentMutationVariables, TContext> => {
-
-const mutationKey = getActivatePlanAssignmentMutationKey();
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof activatePlanAssignment>>, ActivatePlanAssignmentMutationVariables> = (props) => {
-          const {userId,data} = props ?? {};
-
-          return  activatePlanAssignment(userId,data,requestOptions)
-        }
-
-
-
-
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type ActivatePlanAssignmentMutationResult = NonNullable<Awaited<ReturnType<typeof activatePlanAssignment>>>
-    export type ActivatePlanAssignmentMutationBody = ActivatePlanAssignmentBody
-    export type ActivatePlanAssignmentMutationError = ActivatePlanAssignment400 | ActivatePlanAssignment401 | ActivatePlanAssignment403 | ActivatePlanAssignment404 | ActivatePlanAssignment409 | ActivatePlanAssignment429 | ActivatePlanAssignment503
-    export type ActivatePlanAssignmentMutationVariables = {userId: string;data: ActivatePlanAssignmentBody}
-
-    export const useActivatePlanAssignment = <TError = ActivatePlanAssignment400 | ActivatePlanAssignment401 | ActivatePlanAssignment403 | ActivatePlanAssignment404 | ActivatePlanAssignment409 | ActivatePlanAssignment429 | ActivatePlanAssignment503,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof activatePlanAssignment>>, TError,ActivatePlanAssignmentMutationVariables, TContext>, request?: SecondParameter<typeof request>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof activatePlanAssignment>>,
-        TError,
-        ActivatePlanAssignmentMutationVariables,
-        TContext
-      > => {
-      return useMutation(getActivatePlanAssignmentMutationOptions(options), queryClient);
-    }
-
 export type listAdminCompoundLeadsResponse200 = {
   data: ListAdminCompoundLeads200
   status: 200
@@ -21722,4 +25313,745 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getPatchCompoundLeadMutationOptions(options), queryClient);
+    }
+
+export type listPublicSponsorsResponse200 = {
+  data: ListPublicSponsors200Item[]
+  status: 200
+}
+
+export type listPublicSponsorsResponse400 = {
+  data: ListPublicSponsors400
+  status: 400
+}
+
+export type listPublicSponsorsResponse401 = {
+  data: ListPublicSponsors401
+  status: 401
+}
+
+export type listPublicSponsorsResponse403 = {
+  data: ListPublicSponsors403
+  status: 403
+}
+
+export type listPublicSponsorsResponse404 = {
+  data: ListPublicSponsors404
+  status: 404
+}
+
+export type listPublicSponsorsResponse429 = {
+  data: ListPublicSponsors429
+  status: 429
+}
+
+export type listPublicSponsorsResponse503 = {
+  data: ListPublicSponsors503
+  status: 503
+}
+
+export type listPublicSponsorsResponseSuccess = (listPublicSponsorsResponse200) & {
+  headers: Headers;
+};
+export type listPublicSponsorsResponseError = (listPublicSponsorsResponse400 | listPublicSponsorsResponse401 | listPublicSponsorsResponse403 | listPublicSponsorsResponse404 | listPublicSponsorsResponse429 | listPublicSponsorsResponse503) & {
+  headers: Headers;
+};
+
+export type listPublicSponsorsResponse = (listPublicSponsorsResponseSuccess | listPublicSponsorsResponseError)
+
+export const getListPublicSponsorsUrl = (params?: ListPublicSponsorsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/sponsored-slots?${stringifiedParams}` : `/v1/sponsored-slots`
+}
+
+export const listPublicSponsors = async (params?: ListPublicSponsorsParams, options?: Parameters<typeof request>[1]): Promise<listPublicSponsorsResponse> => {
+
+  return request<listPublicSponsorsResponse>(getListPublicSponsorsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListPublicSponsorsQueryKey = (params?: ListPublicSponsorsParams,) => {
+    return [
+    `/v1/sponsored-slots`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListPublicSponsorsQueryOptions = <TData = Awaited<ReturnType<typeof listPublicSponsors>>, TError = ListPublicSponsors400 | ListPublicSponsors401 | ListPublicSponsors403 | ListPublicSponsors404 | ListPublicSponsors429 | ListPublicSponsors503>(params?: ListPublicSponsorsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPublicSponsors>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListPublicSponsorsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listPublicSponsors>>> = ({ signal }) => listPublicSponsors(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listPublicSponsors>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListPublicSponsorsQueryResult = NonNullable<Awaited<ReturnType<typeof listPublicSponsors>>>
+export type ListPublicSponsorsQueryError = ListPublicSponsors400 | ListPublicSponsors401 | ListPublicSponsors403 | ListPublicSponsors404 | ListPublicSponsors429 | ListPublicSponsors503
+
+
+export function useListPublicSponsors<TData = Awaited<ReturnType<typeof listPublicSponsors>>, TError = ListPublicSponsors400 | ListPublicSponsors401 | ListPublicSponsors403 | ListPublicSponsors404 | ListPublicSponsors429 | ListPublicSponsors503>(
+ params: undefined |  ListPublicSponsorsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPublicSponsors>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listPublicSponsors>>,
+          TError,
+          Awaited<ReturnType<typeof listPublicSponsors>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListPublicSponsors<TData = Awaited<ReturnType<typeof listPublicSponsors>>, TError = ListPublicSponsors400 | ListPublicSponsors401 | ListPublicSponsors403 | ListPublicSponsors404 | ListPublicSponsors429 | ListPublicSponsors503>(
+ params?: ListPublicSponsorsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPublicSponsors>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listPublicSponsors>>,
+          TError,
+          Awaited<ReturnType<typeof listPublicSponsors>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListPublicSponsors<TData = Awaited<ReturnType<typeof listPublicSponsors>>, TError = ListPublicSponsors400 | ListPublicSponsors401 | ListPublicSponsors403 | ListPublicSponsors404 | ListPublicSponsors429 | ListPublicSponsors503>(
+ params?: ListPublicSponsorsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPublicSponsors>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListPublicSponsors<TData = Awaited<ReturnType<typeof listPublicSponsors>>, TError = ListPublicSponsors400 | ListPublicSponsors401 | ListPublicSponsors403 | ListPublicSponsors404 | ListPublicSponsors429 | ListPublicSponsors503>(
+ params?: ListPublicSponsorsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPublicSponsors>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListPublicSponsorsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type listAdminSponsorsResponse200 = {
+  data: ListAdminSponsors200
+  status: 200
+}
+
+export type listAdminSponsorsResponse400 = {
+  data: ListAdminSponsors400
+  status: 400
+}
+
+export type listAdminSponsorsResponse401 = {
+  data: ListAdminSponsors401
+  status: 401
+}
+
+export type listAdminSponsorsResponse403 = {
+  data: ListAdminSponsors403
+  status: 403
+}
+
+export type listAdminSponsorsResponse404 = {
+  data: ListAdminSponsors404
+  status: 404
+}
+
+export type listAdminSponsorsResponse429 = {
+  data: ListAdminSponsors429
+  status: 429
+}
+
+export type listAdminSponsorsResponse503 = {
+  data: ListAdminSponsors503
+  status: 503
+}
+
+export type listAdminSponsorsResponseSuccess = (listAdminSponsorsResponse200) & {
+  headers: Headers;
+};
+export type listAdminSponsorsResponseError = (listAdminSponsorsResponse400 | listAdminSponsorsResponse401 | listAdminSponsorsResponse403 | listAdminSponsorsResponse404 | listAdminSponsorsResponse429 | listAdminSponsorsResponse503) & {
+  headers: Headers;
+};
+
+export type listAdminSponsorsResponse = (listAdminSponsorsResponseSuccess | listAdminSponsorsResponseError)
+
+export const getListAdminSponsorsUrl = (params?: ListAdminSponsorsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/admin/sponsored-slots?${stringifiedParams}` : `/v1/admin/sponsored-slots`
+}
+
+export const listAdminSponsors = async (params?: ListAdminSponsorsParams, options?: Parameters<typeof request>[1]): Promise<listAdminSponsorsResponse> => {
+
+  return request<listAdminSponsorsResponse>(getListAdminSponsorsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAdminSponsorsQueryKey = (params?: ListAdminSponsorsParams,) => {
+    return [
+    `/v1/admin/sponsored-slots`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListAdminSponsorsQueryOptions = <TData = Awaited<ReturnType<typeof listAdminSponsors>>, TError = ListAdminSponsors400 | ListAdminSponsors401 | ListAdminSponsors403 | ListAdminSponsors404 | ListAdminSponsors429 | ListAdminSponsors503>(params?: ListAdminSponsorsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminSponsors>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAdminSponsorsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAdminSponsors>>> = ({ signal }) => listAdminSponsors(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAdminSponsors>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAdminSponsorsQueryResult = NonNullable<Awaited<ReturnType<typeof listAdminSponsors>>>
+export type ListAdminSponsorsQueryError = ListAdminSponsors400 | ListAdminSponsors401 | ListAdminSponsors403 | ListAdminSponsors404 | ListAdminSponsors429 | ListAdminSponsors503
+
+
+export function useListAdminSponsors<TData = Awaited<ReturnType<typeof listAdminSponsors>>, TError = ListAdminSponsors400 | ListAdminSponsors401 | ListAdminSponsors403 | ListAdminSponsors404 | ListAdminSponsors429 | ListAdminSponsors503>(
+ params: undefined |  ListAdminSponsorsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminSponsors>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminSponsors>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminSponsors>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminSponsors<TData = Awaited<ReturnType<typeof listAdminSponsors>>, TError = ListAdminSponsors400 | ListAdminSponsors401 | ListAdminSponsors403 | ListAdminSponsors404 | ListAdminSponsors429 | ListAdminSponsors503>(
+ params?: ListAdminSponsorsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminSponsors>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminSponsors>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminSponsors>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminSponsors<TData = Awaited<ReturnType<typeof listAdminSponsors>>, TError = ListAdminSponsors400 | ListAdminSponsors401 | ListAdminSponsors403 | ListAdminSponsors404 | ListAdminSponsors429 | ListAdminSponsors503>(
+ params?: ListAdminSponsorsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminSponsors>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminSponsors<TData = Awaited<ReturnType<typeof listAdminSponsors>>, TError = ListAdminSponsors400 | ListAdminSponsors401 | ListAdminSponsors403 | ListAdminSponsors404 | ListAdminSponsors429 | ListAdminSponsors503>(
+ params?: ListAdminSponsorsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminSponsors>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAdminSponsorsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type saveAdminSponsorResponse200 = {
+  data: SaveAdminSponsor200
+  status: 200
+}
+
+export type saveAdminSponsorResponse400 = {
+  data: SaveAdminSponsor400
+  status: 400
+}
+
+export type saveAdminSponsorResponse401 = {
+  data: SaveAdminSponsor401
+  status: 401
+}
+
+export type saveAdminSponsorResponse403 = {
+  data: SaveAdminSponsor403
+  status: 403
+}
+
+export type saveAdminSponsorResponse404 = {
+  data: SaveAdminSponsor404
+  status: 404
+}
+
+export type saveAdminSponsorResponse429 = {
+  data: SaveAdminSponsor429
+  status: 429
+}
+
+export type saveAdminSponsorResponse503 = {
+  data: SaveAdminSponsor503
+  status: 503
+}
+
+export type saveAdminSponsorResponseSuccess = (saveAdminSponsorResponse200) & {
+  headers: Headers;
+};
+export type saveAdminSponsorResponseError = (saveAdminSponsorResponse400 | saveAdminSponsorResponse401 | saveAdminSponsorResponse403 | saveAdminSponsorResponse404 | saveAdminSponsorResponse429 | saveAdminSponsorResponse503) & {
+  headers: Headers;
+};
+
+export type saveAdminSponsorResponse = (saveAdminSponsorResponseSuccess | saveAdminSponsorResponseError)
+
+export const getSaveAdminSponsorUrl = (id: string,) => {
+
+
+
+
+  return `/v1/admin/sponsored-slots/${id}`
+}
+
+export const saveAdminSponsor = async (id: string,
+    saveAdminSponsorBody: SaveAdminSponsorBody, options?: Parameters<typeof request>[1]): Promise<saveAdminSponsorResponse> => {
+
+  return request<saveAdminSponsorResponse>(getSaveAdminSponsorUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(saveAdminSponsorBody)
+  }
+);}
+
+
+
+
+
+export const getSaveAdminSponsorMutationKey = () => ['saveAdminSponsor'] as const;
+
+export const getSaveAdminSponsorMutationOptions = <TError = SaveAdminSponsor400 | SaveAdminSponsor401 | SaveAdminSponsor403 | SaveAdminSponsor404 | SaveAdminSponsor429 | SaveAdminSponsor503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveAdminSponsor>>, TError,SaveAdminSponsorMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof saveAdminSponsor>>, TError,SaveAdminSponsorMutationVariables, TContext> => {
+
+const mutationKey = getSaveAdminSponsorMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof saveAdminSponsor>>, SaveAdminSponsorMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  saveAdminSponsor(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SaveAdminSponsorMutationResult = NonNullable<Awaited<ReturnType<typeof saveAdminSponsor>>>
+    export type SaveAdminSponsorMutationBody = SaveAdminSponsorBody
+    export type SaveAdminSponsorMutationError = SaveAdminSponsor400 | SaveAdminSponsor401 | SaveAdminSponsor403 | SaveAdminSponsor404 | SaveAdminSponsor429 | SaveAdminSponsor503
+    export type SaveAdminSponsorMutationVariables = {id: string;data: SaveAdminSponsorBody}
+
+    export const useSaveAdminSponsor = <TError = SaveAdminSponsor400 | SaveAdminSponsor401 | SaveAdminSponsor403 | SaveAdminSponsor404 | SaveAdminSponsor429 | SaveAdminSponsor503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof saveAdminSponsor>>, TError,SaveAdminSponsorMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof saveAdminSponsor>>,
+        TError,
+        SaveAdminSponsorMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSaveAdminSponsorMutationOptions(options), queryClient);
+    }
+
+export type disableAdminSponsorResponse200 = {
+  data: DisableAdminSponsor200
+  status: 200
+}
+
+export type disableAdminSponsorResponse400 = {
+  data: DisableAdminSponsor400
+  status: 400
+}
+
+export type disableAdminSponsorResponse401 = {
+  data: DisableAdminSponsor401
+  status: 401
+}
+
+export type disableAdminSponsorResponse403 = {
+  data: DisableAdminSponsor403
+  status: 403
+}
+
+export type disableAdminSponsorResponse404 = {
+  data: DisableAdminSponsor404
+  status: 404
+}
+
+export type disableAdminSponsorResponse429 = {
+  data: DisableAdminSponsor429
+  status: 429
+}
+
+export type disableAdminSponsorResponse503 = {
+  data: DisableAdminSponsor503
+  status: 503
+}
+
+export type disableAdminSponsorResponseSuccess = (disableAdminSponsorResponse200) & {
+  headers: Headers;
+};
+export type disableAdminSponsorResponseError = (disableAdminSponsorResponse400 | disableAdminSponsorResponse401 | disableAdminSponsorResponse403 | disableAdminSponsorResponse404 | disableAdminSponsorResponse429 | disableAdminSponsorResponse503) & {
+  headers: Headers;
+};
+
+export type disableAdminSponsorResponse = (disableAdminSponsorResponseSuccess | disableAdminSponsorResponseError)
+
+export const getDisableAdminSponsorUrl = (id: string,) => {
+
+
+
+
+  return `/v1/admin/sponsored-slots/${id}`
+}
+
+export const disableAdminSponsor = async (id: string, options?: Parameters<typeof request>[1]): Promise<disableAdminSponsorResponse> => {
+
+  return request<disableAdminSponsorResponse>(getDisableAdminSponsorUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDisableAdminSponsorMutationKey = () => ['disableAdminSponsor'] as const;
+
+export const getDisableAdminSponsorMutationOptions = <TError = DisableAdminSponsor400 | DisableAdminSponsor401 | DisableAdminSponsor403 | DisableAdminSponsor404 | DisableAdminSponsor429 | DisableAdminSponsor503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof disableAdminSponsor>>, TError,DisableAdminSponsorMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof disableAdminSponsor>>, TError,DisableAdminSponsorMutationVariables, TContext> => {
+
+const mutationKey = getDisableAdminSponsorMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof disableAdminSponsor>>, DisableAdminSponsorMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  disableAdminSponsor(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DisableAdminSponsorMutationResult = NonNullable<Awaited<ReturnType<typeof disableAdminSponsor>>>
+
+    export type DisableAdminSponsorMutationError = DisableAdminSponsor400 | DisableAdminSponsor401 | DisableAdminSponsor403 | DisableAdminSponsor404 | DisableAdminSponsor429 | DisableAdminSponsor503
+    export type DisableAdminSponsorMutationVariables = {id: string}
+
+    export const useDisableAdminSponsor = <TError = DisableAdminSponsor400 | DisableAdminSponsor401 | DisableAdminSponsor403 | DisableAdminSponsor404 | DisableAdminSponsor429 | DisableAdminSponsor503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof disableAdminSponsor>>, TError,DisableAdminSponsorMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof disableAdminSponsor>>,
+        TError,
+        DisableAdminSponsorMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDisableAdminSponsorMutationOptions(options), queryClient);
+    }
+
+export type recordSponsorImpressionResponse201 = {
+  data: RecordSponsorImpression201
+  status: 201
+}
+
+export type recordSponsorImpressionResponse400 = {
+  data: RecordSponsorImpression400
+  status: 400
+}
+
+export type recordSponsorImpressionResponse401 = {
+  data: RecordSponsorImpression401
+  status: 401
+}
+
+export type recordSponsorImpressionResponse403 = {
+  data: RecordSponsorImpression403
+  status: 403
+}
+
+export type recordSponsorImpressionResponse404 = {
+  data: RecordSponsorImpression404
+  status: 404
+}
+
+export type recordSponsorImpressionResponse429 = {
+  data: RecordSponsorImpression429
+  status: 429
+}
+
+export type recordSponsorImpressionResponse503 = {
+  data: RecordSponsorImpression503
+  status: 503
+}
+
+export type recordSponsorImpressionResponseSuccess = (recordSponsorImpressionResponse201) & {
+  headers: Headers;
+};
+export type recordSponsorImpressionResponseError = (recordSponsorImpressionResponse400 | recordSponsorImpressionResponse401 | recordSponsorImpressionResponse403 | recordSponsorImpressionResponse404 | recordSponsorImpressionResponse429 | recordSponsorImpressionResponse503) & {
+  headers: Headers;
+};
+
+export type recordSponsorImpressionResponse = (recordSponsorImpressionResponseSuccess | recordSponsorImpressionResponseError)
+
+export const getRecordSponsorImpressionUrl = (id: string,) => {
+
+
+
+
+  return `/v1/sponsored-slots/${id}/impression`
+}
+
+export const recordSponsorImpression = async (id: string,
+    recordSponsorImpressionBody: RecordSponsorImpressionBody, options?: Parameters<typeof request>[1]): Promise<recordSponsorImpressionResponse> => {
+
+  return request<recordSponsorImpressionResponse>(getRecordSponsorImpressionUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(recordSponsorImpressionBody)
+  }
+);}
+
+
+
+
+
+export const getRecordSponsorImpressionMutationKey = () => ['recordSponsorImpression'] as const;
+
+export const getRecordSponsorImpressionMutationOptions = <TError = RecordSponsorImpression400 | RecordSponsorImpression401 | RecordSponsorImpression403 | RecordSponsorImpression404 | RecordSponsorImpression429 | RecordSponsorImpression503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordSponsorImpression>>, TError,RecordSponsorImpressionMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof recordSponsorImpression>>, TError,RecordSponsorImpressionMutationVariables, TContext> => {
+
+const mutationKey = getRecordSponsorImpressionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof recordSponsorImpression>>, RecordSponsorImpressionMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  recordSponsorImpression(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RecordSponsorImpressionMutationResult = NonNullable<Awaited<ReturnType<typeof recordSponsorImpression>>>
+    export type RecordSponsorImpressionMutationBody = RecordSponsorImpressionBody
+    export type RecordSponsorImpressionMutationError = RecordSponsorImpression400 | RecordSponsorImpression401 | RecordSponsorImpression403 | RecordSponsorImpression404 | RecordSponsorImpression429 | RecordSponsorImpression503
+    export type RecordSponsorImpressionMutationVariables = {id: string;data: RecordSponsorImpressionBody}
+
+    export const useRecordSponsorImpression = <TError = RecordSponsorImpression400 | RecordSponsorImpression401 | RecordSponsorImpression403 | RecordSponsorImpression404 | RecordSponsorImpression429 | RecordSponsorImpression503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordSponsorImpression>>, TError,RecordSponsorImpressionMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof recordSponsorImpression>>,
+        TError,
+        RecordSponsorImpressionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRecordSponsorImpressionMutationOptions(options), queryClient);
+    }
+
+export type recordSponsorClickResponse201 = {
+  data: RecordSponsorClick201
+  status: 201
+}
+
+export type recordSponsorClickResponse400 = {
+  data: RecordSponsorClick400
+  status: 400
+}
+
+export type recordSponsorClickResponse401 = {
+  data: RecordSponsorClick401
+  status: 401
+}
+
+export type recordSponsorClickResponse403 = {
+  data: RecordSponsorClick403
+  status: 403
+}
+
+export type recordSponsorClickResponse404 = {
+  data: RecordSponsorClick404
+  status: 404
+}
+
+export type recordSponsorClickResponse429 = {
+  data: RecordSponsorClick429
+  status: 429
+}
+
+export type recordSponsorClickResponse503 = {
+  data: RecordSponsorClick503
+  status: 503
+}
+
+export type recordSponsorClickResponseSuccess = (recordSponsorClickResponse201) & {
+  headers: Headers;
+};
+export type recordSponsorClickResponseError = (recordSponsorClickResponse400 | recordSponsorClickResponse401 | recordSponsorClickResponse403 | recordSponsorClickResponse404 | recordSponsorClickResponse429 | recordSponsorClickResponse503) & {
+  headers: Headers;
+};
+
+export type recordSponsorClickResponse = (recordSponsorClickResponseSuccess | recordSponsorClickResponseError)
+
+export const getRecordSponsorClickUrl = (id: string,) => {
+
+
+
+
+  return `/v1/sponsored-slots/${id}/click`
+}
+
+export const recordSponsorClick = async (id: string,
+    recordSponsorClickBody: RecordSponsorClickBody, options?: Parameters<typeof request>[1]): Promise<recordSponsorClickResponse> => {
+
+  return request<recordSponsorClickResponse>(getRecordSponsorClickUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(recordSponsorClickBody)
+  }
+);}
+
+
+
+
+
+export const getRecordSponsorClickMutationKey = () => ['recordSponsorClick'] as const;
+
+export const getRecordSponsorClickMutationOptions = <TError = RecordSponsorClick400 | RecordSponsorClick401 | RecordSponsorClick403 | RecordSponsorClick404 | RecordSponsorClick429 | RecordSponsorClick503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordSponsorClick>>, TError,RecordSponsorClickMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof recordSponsorClick>>, TError,RecordSponsorClickMutationVariables, TContext> => {
+
+const mutationKey = getRecordSponsorClickMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof recordSponsorClick>>, RecordSponsorClickMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  recordSponsorClick(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RecordSponsorClickMutationResult = NonNullable<Awaited<ReturnType<typeof recordSponsorClick>>>
+    export type RecordSponsorClickMutationBody = RecordSponsorClickBody
+    export type RecordSponsorClickMutationError = RecordSponsorClick400 | RecordSponsorClick401 | RecordSponsorClick403 | RecordSponsorClick404 | RecordSponsorClick429 | RecordSponsorClick503
+    export type RecordSponsorClickMutationVariables = {id: string;data: RecordSponsorClickBody}
+
+    export const useRecordSponsorClick = <TError = RecordSponsorClick400 | RecordSponsorClick401 | RecordSponsorClick403 | RecordSponsorClick404 | RecordSponsorClick429 | RecordSponsorClick503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordSponsorClick>>, TError,RecordSponsorClickMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof recordSponsorClick>>,
+        TError,
+        RecordSponsorClickMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRecordSponsorClickMutationOptions(options), queryClient);
     }

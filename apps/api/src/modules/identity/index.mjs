@@ -9,3 +9,4 @@ export {
 export {configuredOtpAdapters, configuredOtpSender} from './otp-providers.mjs';
 export {authenticate} from './access.mjs';
 export {AdminFactorController, AdminStepUpGuard} from './admin-factor-http.mjs';
+export {StaffUsersController} from './staff-users.mjs';

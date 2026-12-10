@@ -8,7 +8,7 @@ import {ForbiddenError} from '@casl/ability';
 import {z} from 'zod';
 import {healthResponse} from '@makani/validation';
 import {ReferenceModule} from './modules/reference/index.mjs';
-import {AdminFactorController, AdminStepUpGuard, defineAbilityFor, IdentityModule, IdentityProblems, IdentityThrottle} from './modules/identity/index.mjs';
+import {AdminFactorController, AdminStepUpGuard, defineAbilityFor, IdentityModule, IdentityProblems, IdentityThrottle, StaffUsersController} from './modules/identity/index.mjs';
 import {CommerceModule} from './modules/commerce/index.mjs';
 import {EngagementModule} from './modules/engagement/index.mjs';
 import {SearchModule} from './modules/search/index.mjs';
@@ -80,7 +80,7 @@ ApiOkResponse({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (sc
 class AppModule {}
 Module({
   imports: [ReferenceModule, IdentityModule, PropertiesModule, SearchModule, EngagementModule, CommerceModule],
-  controllers: [HealthController, AdminFactorController],
+  controllers: [HealthController, AdminFactorController, StaffUsersController],
   providers: [IdentityThrottle, {provide: APP_FILTER, useClass: IdentityProblems}, {provide: APP_GUARD, useClass: AdminStepUpGuard}],
 })(AppModule);
 

@@ -1,13 +1,16 @@
-import {BadRequestException,Body,Controller,Get,Header,Headers,Inject,Module,Param,Patch,Post,Query,Req} from '@nestjs/common';
+import {BadRequestException,Body,Controller,Get,Header,Headers,Inject,Module,Param,Patch,Post,Put,Query,Req} from '@nestjs/common';
 import {ApiBody,ApiHeader,ApiOperation,ApiParam,ApiQuery,ApiResponse} from '@nestjs/swagger';
 import {z} from 'zod';
 import {
-  adminPlanRequests,assignmentInput,assignmentResponse,compoundDetail,compoundId,compoundLeadChange,compoundLeadInput,
+  assignmentChange,assignmentHistory as assignmentHistoryShape,featureReceipt,featureRequest,planCode,planEditor,staffPlan,adminPlanRequests,assignmentInput,assignmentResponse,compoundDetail,compoundId,compoundLeadChange,compoundLeadInput,
   compoundLeadPage,compoundLeadReceipt,compoundSlug,egpPrice,idempotencyKey,listingEntitlements,planCatalog,planRequest,planRequestInput,planRequestPage,
 } from '@makani/validation';
 import {authenticate,IdentityThrottle,problemSchema,resolveClientIp} from '../identity/index.mjs';
 import {propertyPool} from '../properties/index.mjs';
 import {changeCompoundLead,getCompoundPage,listCompoundLeads,submitCompoundLead} from './compounds.mjs';
+import {SponsorMetrics} from './sponsor-metrics.mjs';
+import {SponsorsController} from './sponsors-controller.mjs';
+import {assignmentHistory,changeAssignment,featureOwnedListing,listStaffPlans,updatePlanCatalog} from './plan-admin.mjs';
 import {activatePlan,entitlements,listPlanRequests,listPlans,submitPlanRequest} from './plans.mjs';
 
 const uuid=z.uuid(), cursor=uuid.optional();
@@ -25,6 +28,16 @@ class CommerceController {
   /** @param {IdentityThrottle} throttle */
   constructor(throttle) { this.throttle=throttle; }
   async plans() { return listPlans(); }
+  /** @param {string} h */
+  async staffPlans(h) {return listStaffPlans(await auth(h));}
+  /** @param {string} h @param {string} code @param {unknown} body */
+  async savePlan(h,code,body) {return updatePlanCatalog(await auth(h),parse(planCode,code),parse(planEditor,body));}
+  /** @param {string} h @param {string} user @param {unknown} raw */
+  async assignments(h,user,raw) {return assignmentHistoryShape.parse(await assignmentHistory(await auth(h),parse(uuid,user),parse(cursor,raw)));}
+  /** @param {string} h @param {string} user @param {string} id @param {unknown} body @param {string} key */
+  async changeAssignment(h,user,id,body,key) {return changeAssignment(await auth(h),parse(uuid,user),parse(uuid,id),parse(assignmentChange,body),parse(idempotencyKey,key));}
+  /** @param {string} h @param {string} id @param {unknown} body @param {string} key */
+  async feature(h,id,body,key) {return featureReceipt.parse(await featureOwnedListing(await auth(h),parse(uuid,id),parse(featureRequest,body),parse(idempotencyKey,key)));}
   /** @param {string} slug */
   async compound(slug) { return getCompoundPage(parse(compoundSlug,slug)); }
   /** @param {import('fastify').FastifyRequest} req @param {string} id @param {unknown} body @param {string} key */
@@ -56,7 +69,7 @@ function shape(definition) {
   return /** @type {import('@nestjs/swagger').SchemaObject} */ (rest);
 }
 
-/** @typedef {'auth'|'req'|'id'|'userId'|'slug'|'cursor'|'filters'|'body'|'key'} Arg */
+/** @typedef {'auth'|'req'|'id'|'userId'|'code'|'slug'|'cursor'|'filters'|'body'|'key'} Arg */
 /** @param {keyof CommerceController} method @param {typeof Get} verb @param {string} path @param {string} operationId
  * @param {Arg[]} args @param {z.ZodType} response @param {z.ZodType} [body] */
 function route(method,verb,path,operationId,args,response,body) {
@@ -94,6 +107,11 @@ function route(method,verb,path,operationId,args,response,body) {
 }
 
 route('plans',Get,'plans','listPlans',[],planCatalog);
+route('staffPlans',Get,'admin/plans','listStaffPlans',['auth'],staffPlan.array());
+route('savePlan',Put,'admin/plans/:code','saveStaffPlan',['auth','code','body'],staffPlan,planEditor);
+route('assignments',Get,'admin/users/:userId/plan-assignments','listStaffPlanAssignments',['auth','userId','cursor'],assignmentHistoryShape);
+route('changeAssignment',Patch,'admin/users/:userId/plan-assignments/:id','updateStaffPlanAssignment',['auth','userId','id','body','key'],assignmentResponse,assignmentChange);
+route('feature',Post,'my/properties/:id/feature','featureMyProperty',['auth','id','body','key'],featureReceipt,featureRequest);
 route('request',Post,'plan-requests','submitPlanRequest',['auth','body','key'],planRequest,planRequestInput);
 route('history',Get,'me/plan-requests','listMyPlanRequests',['auth','cursor'],planRequestPage);
 route('balance',Get,'me/entitlements','getEntitlements',['auth'],listingEntitlements);
@@ -105,5 +123,6 @@ route('leads',Get,'admin/compound-leads','listAdminCompoundLeads',['auth','filte
 route('patchLead',Patch,'admin/compound-leads/:id','patchCompoundLead',['auth','id','body'],compoundLeadReceipt,compoundLeadChange);
 
 export class CommerceModule {}
-Module({controllers:[CommerceController],providers:[IdentityThrottle]})(CommerceModule);
+Module({controllers:[CommerceController,SponsorsController],providers:[IdentityThrottle,SponsorMetrics]})(CommerceModule);
 export {expirePlans} from './plans.mjs';
+export {SponsorMetrics} from './sponsor-metrics.mjs';
