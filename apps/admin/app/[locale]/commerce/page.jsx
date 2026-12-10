@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {getAdminFactorStatus,getMe} from '@makani/api-client';
 import copy from '@makani/i18n/commerce.json';
+import reporting from '@makani/i18n/reporting.json';
 import messages from '@makani/i18n/messages.json';
 import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
@@ -25,6 +26,7 @@ export default async function CommerceHome({params,searchParams}) {
     {error && <p role="alert">{labels.error}</p>}
     {profile?.status===200 && <form action={signOutStaff.bind(null,locale)}><button type="submit" className={buttonClasses({variant:'outline'})}>{common.logout}</button></form>}
     {factor?.status===200 && factor.data.required && !factor.data.verifiedUntil && <StaffSecondFactor locale={locale} enrolled={factor.data.enrolled} />}
+    {permitted && <Link href={`/${locale}/reports`} className="w-fit underline">{reporting[locale].queue}</Link>}
     {profile?.status===200 && profile.data.role==='ADMIN' && permitted && <Card className="grid gap-3 p-5">
       <Link className="underline" href={`/${locale}/commerce/plans`}>{labels.planQueue}</Link>
       <Link className="underline" href={`/${locale}/commerce/compound-leads`}>{labels.leadQueue}</Link>

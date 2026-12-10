@@ -1,7 +1,7 @@
 'use server';
 
-import {activatePlanAssignment,enrollAdminSecondFactor,getMe,login,logout,patchCompoundLead,verifyAdminSecondFactor} from '@makani/api-client';
-import {adminChallenge,assignmentInput,compoundLeadChange,idempotencyKey,viewingId} from '@makani/validation';
+import {activatePlanAssignment,enrollAdminSecondFactor,getMe,login,logout,patchCompoundLead,resolvePropertyReport,verifyAdminSecondFactor} from '@makani/api-client';
+import {adminChallenge,assignmentInput,compoundLeadChange,idempotencyKey,reportDecision,viewingId} from '@makani/validation';
 import {cookies} from 'next/headers';
 import {redirect} from 'next/navigation';
 import {apiOptions,staffCookie,staffRefresh,staffOptions,staffOrigin} from './session.mjs';
@@ -78,4 +78,15 @@ export async function verifyStaffFactor(locale,_state,form) {
   const result=await verifyAdminSecondFactor(input.data,await staffOptions()).catch(()=>null);
   if (result?.status!==201) return {error:true};
   redirect(`/${locale}/commerce`);
+}
+
+/** @param {'ar'|'en'} locale @param {string} reportId @param {FormData} form */
+export async function handleReport(locale,reportId,form) {
+  if (locale!=='ar'&&locale!=='en') redirect('/ar/commerce');
+  const path=`/${locale}/reports`;
+  const decision=reportDecision.safeParse({action:form.get('action'),note:form.get('note')});
+  if (!decision.success||!viewingId.safeParse(reportId).success||!(await staffOrigin())) redirect(path+'?error=1');
+  const response=await resolvePropertyReport(reportId,decision.data,await staffOptions()).catch(()=>null);
+  if (response?.status===401) redirect(`/${locale}/commerce`);
+  redirect(path+(response?.status===200?'?done=1':'?error=1'));
 }
