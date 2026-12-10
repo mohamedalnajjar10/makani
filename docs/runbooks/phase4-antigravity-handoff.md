@@ -29,3 +29,36 @@ Use isolated local data. Hosted services, origin/edge and provider verification 
 - The plan catalog uses `GET /v1/admin/plans`, `PUT /v1/admin/plans/:code` for upsert, and `DELETE /v1/admin/plans/:code` for retirement. `PATCH /v1/admin/plan-requests/:id` declines a new request. Assignment actions use `GET /v1/admin/users/:userId/plan-assignments` and `PATCH /v1/admin/users/:userId/plan-assignments/:id`. Recheck two publishers racing for the same user's last slot, the retained activation snapshot, and feature expiry or revocation in search. Offline amounts are written as whole EGP.
 - Staff metadata uses `/v1/admin/taxonomy`, `/v1/admin/synonyms`, `/v1/admin/locations/{aliases,merge}`, `/v1/admin/analytics/overview` and `/v1/admin/audit-logs`. Applying synonyms and clearing the eligible cache enqueue `search.synonyms_apply` and `search.cache_invalidate`; those rows become processed after the worker completes the side effect. Confirm aliases and duplicate merges preserve historical references.
 - The Admin tools page exposes a read-only Bull Board for commercial expiry and reconciliation at `/v1/admin/tools/bull-board`. Outbox state is reported separately at `/v1/admin/tools/queues`. Repeat denial checks for the board HTML, static assets and JSON API without current step-up.
+
+## Draft stack review
+
+GitHub listed all 33 draft PRs from #69 through #101 as open with the expected parent branches. There were no current unresolved review threads or change requests. CodeRabbit's GitHub comments recorded that automatic review skipped these drafts. The CLI reported that it was signed out, so this review used the GitHub checks and a local code review.
+
+| Finding | Disposition |
+| --- | --- |
+| GitHub reported a CodeQL URL flow in the shared API client on several slices. | Requests now accept root-relative API paths and bind server calls to the configured HTTP(S) origin. Fetch rejects redirects. The regression test covers path and query preservation, forwarded headers and absolute URL rejection. |
+| Listings on a compound page could match the numerical ID of an unrelated area. | Unit membership now uses the approved revision's explicit compound ID. The public page and new consultation requests both require an active compound, city and governorate. The localhost test covers both a colliding area ID and a true compound unit. |
+| Several intermediate heads failed Foundation. | Old lint and type errors were corrected later in the stack. #88–#89 referenced an export wired later, and #96 referenced maintenance files added in #97. #100 reported a required-property removal against its intermediate base when it restored the Phase 3 review response. #101 passed Foundation, CodeQL and the secrets check. |
+| Compatibility with the release base | `oasdiff breaking` reported zero breaking changes against `main` at `2e5467d`. Publisher history remains on its own endpoint. |
+
+### Verification after the fixes
+
+| Command | Result on Node 26.15.0 |
+| --- | --- |
+| `pnpm --filter @makani/api exec node --test --test-concurrency=1 --test-reporter=dot` | 29 passed against isolated PostgreSQL, Valkey, Meilisearch and Mailpit. Includes the compound regression, API client regression and saved-search delivery recovery. |
+| `pnpm exec playwright test --workers=1` | All 10 browser regression tests passed. |
+| `node --test apps/api/test-support/phase4-browser.mjs` | The standalone Chrome journey passed, including the protected Admin queue. |
+| `pnpm lint --concurrency=1`, `pnpm typecheck --concurrency=1`, `pnpm build --concurrency=1`, `pnpm boundaries` and `pnpm exec knip --include files` | Passed. |
+
+### Proposed integration order
+
+Use the small drafts to review these groups in dependency order.
+
+1. #69 for the acceptance contracts and isolated local environment.
+2. #70–#75 for favorites, saved searches, and the alert storage, worker and Mailpit evidence.
+3. #76–#79 for audited contact and viewing requests, email and web screens.
+4. #80–#89 for commercial storage, administration, the localhost journey, reports, leads and sponsorship.
+5. #90–#99 for staff operations, catalog controls, settings and maintenance.
+6. #100–#101 for the cumulative application fixes, preserved Phase 3 API contract and acceptance evidence. Apply the follow-up from `codex/phase4-review-fixes` last.
+
+For the release, approve the cumulative reviewed head against the current `main` and integrate it in one operation. Treat the intermediate drafts as review slices since some depend on later files or contract corrections. If `main` advances, rerun contract compatibility and CI against the updated base before integration. Phase 5 should rerun the scenarios above on the integrated revision, using the [local runbook](phase4-local.md).
