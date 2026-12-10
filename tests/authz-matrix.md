@@ -43,3 +43,9 @@
 | `POST /v1/admin/properties/:id/photos/revoke` | Moderator or admin | Photo attached to this property | CASL review Property; version, row lock, and lookup scoped to property, with audited reason | `apps/api/property-lifecycle.test.mjs` |
 | `GET /v1/public/properties/:ref` | Anonymous | Eligible approved projection or safe availability status | CASL read PublicProperty; 410 carries status only for previously approved listings. Drafts and suspended listings return 404. | `apps/api/property-lifecycle.test.mjs` |
 | `GET /v1/public/property-media/:id/:size` | Anonymous | Eligible ready variant | CASL read PublicProperty; ready photo attached to eligible live revision | `apps/api/property-lifecycle.test.mjs` |
+| `GET /v1/search/properties` | Anonymous | Published properties only (public coordinates) | CASL `read Search` + Valkey IP rate limit (60/min), never returns unpublished listings or `locationExact` | `apps/api/search.test.mjs` |
+| `GET /v1/search/facets` | Anonymous | Facet counts over published properties | CASL `read Search` + Valkey IP rate limit (60/min) | `apps/api/search.test.mjs` |
+| `GET /v1/search/map-clusters` | Anonymous | Public map clusters & pins (`locationPublic`) | CASL `read Search` + Valkey IP rate limit (60/min), never exposes `locationExact` | `apps/api/search.test.mjs` |
+| `GET /v1/search/properties/:refCode` | Anonymous | Live property detail & similar published listings | CASL `read Search`; reads live source (404 for draft/pending/suspended, 410 for archived/expired) | `apps/api/search.test.mjs` |
+| `GET /v1/search/sitemap` | Anonymous | Published property slugs and indexable location paths (≥3 listings) | CASL `read Search` | `apps/api/search.test.mjs` |
+| `POST /v1/admin/search/reindex` | Admin | Zero-downtime Meilisearch index rebuild | CASL `manage Search` (401 guest, 403 non-admin, 200 admin) | `apps/api/search.test.mjs`, `apps/api/authz-matrix.test.mjs` |

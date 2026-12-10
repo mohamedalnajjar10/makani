@@ -29,6 +29,8 @@ function assertProblem(response, status, locale, expectedCode) {
 test('authorization matrix, RFC 9457 problems, token lifecycle and concurrent upgrade/refresh are enforced', async () => {
   const signingHex = randomBytes(32).toString('hex');
   process.env.AUTH_SIGNING_KEY = signingHex;
+  process.env.SEARCH_SOURCE_MODE = 'fixture';
+  process.env.MEILISEARCH_INDEX = `properties_authz_${Date.now()}`;
   const pool = new pg.Pool({connectionString: process.env.DATABASE_URL ||
     'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev'});
   const app = await createApp();
@@ -111,6 +113,15 @@ test('authorization matrix, RFC 9457 problems, token lifecycle and concurrent up
     }
     assert.equal((await api.inject({method: 'PUT', url: `/v1/admin/locations/district/${districtId}`,
       headers: {authorization: `Bearer ${admin.accessToken}`}, payload: adminPayload})).statusCode, 200);
+
+    // Role matrix on Admin Search reindex route: GUEST=401, SEEKER/LISTER/MODERATOR=403, ADMIN=200
+    assertProblem(await api.inject({method: 'POST', url: '/v1/admin/search/reindex'}), 401, 'ar', 'UNAUTHORIZED');
+    for (const actor of [seeker, lister, moderator]) {
+      assertProblem(await api.inject({method: 'POST', url: '/v1/admin/search/reindex',
+        headers: {authorization: `Bearer ${actor.accessToken}`}}), 403, 'ar', 'FORBIDDEN');
+    }
+    assert.equal((await api.inject({method: 'POST', url: '/v1/admin/search/reindex',
+      headers: {authorization: `Bearer ${admin.accessToken}`}})).statusCode, 200);
 
     // Suspended and banned users are immediately rejected on private routes
     assertProblem(await api.inject({method: 'GET', url: '/v1/me', headers: {authorization: `Bearer ${suspended.accessToken}`}}), 401, 'ar', 'UNAUTHORIZED');

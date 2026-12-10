@@ -1,1 +1,22 @@
-{"ci":{"collect":{"startServerCommand":"pnpm --filter @makani/web exec next start -p 3102","url":["http://localhost:3102/ar"],"numberOfRuns":1},"assert":{"assertions":{"categories:accessibility":["error",{"minScore":0.9}]}},"upload":{"target":"filesystem","outputDir":".lighthouseci"}}}
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "pnpm --filter @makani/web exec next start -p 3102",
+      "url": [
+        "http://localhost:3102/ar"
+      ],
+      "numberOfRuns": 3
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["error", {"minScore": 0.9}],
+        "categories:accessibility": ["error", {"minScore": 0.9}],
+        "categories:seo": ["error", {"minScore": 0.9}]
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci"
+    }
+  }
+}

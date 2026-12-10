@@ -1,15 +1,31 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {createTranslator} from 'next-intl';
-import {getCategories, getGovernorates} from '@makani/api-client';
+import {getCategories, getGovernorates, searchProperties} from '@makani/api-client';
 import messages from '@makani/i18n/messages.json';
 import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
 import {BuildingIcon, HomeIcon, MapPinIcon, PhoneIcon, ShieldCheckIcon} from '@makani/ui/components/icons';
 import {StatusBadge} from '@makani/ui/components/status-badge';
 import {WebHeader} from '@makani/ui/components/web-header';
+import {PropertyCard} from '#components/property-card';
+import {QuickSearchBar} from '#components/quick-search-bar';
+import {apiBaseUrl, buildAlternates, buildRobots} from '#lib/seo';
 
-const apiBaseUrl = process.env.MAKANI_API_URL || 'http://127.0.0.1:3002';
+export const revalidate = 300;
+
+/** @param {{params: Promise<{locale: string}>}} props */
+export async function generateMetadata({params}) {
+  const {locale} = await params;
+  const safeLocale = locale === 'en' ? 'en' : 'ar';
+  const t = createTranslator({locale: safeLocale, messages: messages[safeLocale]});
+  return {
+    title: `${t('web')} — ${t('home.tagline')}`,
+    description: t('home.description'),
+    alternates: buildAlternates(safeLocale, ''),
+    robots: buildRobots(),
+  };
+}
 
 /** @param {{params: Promise<{locale: string}>}} props */
 export default async function Page({params}) {
@@ -19,9 +35,10 @@ export default async function Page({params}) {
   const t = createTranslator({locale, messages: messages[locale]});
   const otherLocale = locale === 'ar' ? 'en' : 'ar';
 
-  const [governoratesRes, categoriesRes] = await Promise.all([
-    getGovernorates({baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
-    getCategories({baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
+  const [governoratesRes, categoriesRes, featuredRes] = await Promise.all([
+    getGovernorates({baseUrl: apiBaseUrl}).catch(() => null),
+    getCategories({baseUrl: apiBaseUrl}).catch(() => null),
+    searchProperties({sort: 'featured', limit: '6'}, {baseUrl: apiBaseUrl}).catch(() => null),
   ]);
 
   const governorates = governoratesRes?.status === 200 && Array.isArray(governoratesRes.data)
@@ -29,6 +46,9 @@ export default async function Page({params}) {
     : [];
   const categories = categoriesRes?.status === 200 && Array.isArray(categoriesRes.data)
     ? categoriesRes.data
+    : [];
+  const featuredProperties = featuredRes?.status === 200 && Array.isArray(featuredRes.data?.items)
+    ? featuredRes.data.items
     : [];
 
   return (
@@ -42,8 +62,9 @@ export default async function Page({params}) {
         switchLocaleLabel={t('nav.switchLocale')}
         navItems={[
           {label: t('nav.home'), href: `/${locale}`, active: true},
-          {label: t('nav.categories'), href: `/${locale}#categories`},
-          {label: t('nav.governorates'), href: `/${locale}#governorates`},
+          {label: t('search.navSale'), href: `/${locale}/sale`},
+          {label: t('search.navRent'), href: `/${locale}/rent`},
+          {label: t('search.navMap'), href: `/${locale}/map`},
         ]}
         accountHref={`/${locale}/account`}
         accountLabel={t('identity.account')}
@@ -58,7 +79,7 @@ export default async function Page({params}) {
             aria-hidden="true"
             className="pointer-events-none absolute -end-20 -top-24 h-72 w-72 rounded-full bg-[var(--pine-800)]/60 blur-3xl"
           />
-          <div className="relative grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
+          <div className="relative grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-center">
             <div className="flex flex-col items-start gap-4">
               <span className="inline-flex items-center gap-2 rounded-full bg-[var(--gold-100)] px-3.5 py-1 text-[12px] font-semibold text-[var(--gold-700)]">
                 <ShieldCheckIcon size={15} />
@@ -77,27 +98,40 @@ export default async function Page({params}) {
                 {t('home.description')}
               </p>
 
-              <div className="mt-2 flex flex-wrap items-center gap-3">
+              <QuickSearchBar
+                locale={locale}
+                categories={categories}
+                labels={{
+                  purposeRent: t('home.purposeRent'),
+                  purposeSale: t('home.purposeSale'),
+                  openMap: t('search.openMap'),
+                  queryPlaceholder: t('search.queryPlaceholder'),
+                  allCategories: t('search.allCategories'),
+                  searchButton: t('search.searchButton'),
+                }}
+              />
+
+              <div className="mt-1 flex flex-wrap items-center gap-3">
                 <Link
                   href={`/${locale}/account`}
                   className={buttonClasses({
-                    variant: 'primary',
-                    size: 'lg',
-                    className: 'bg-[var(--gold-300)] text-[var(--pine-950)] hover:bg-[#fde07a] no-underline',
+                    variant: 'outline',
+                    size: 'md',
+                    className: 'border-white/25 bg-white/10 text-white hover:bg-white/20 no-underline',
                   })}
                 >
                   {t('home.primaryCta')}
                 </Link>
-                <a
-                  href="#categories"
+                <Link
+                  href={`/${locale}/rent/apartments/cairo/new-cairo/fifth-settlement`}
                   className={buttonClasses({
                     variant: 'outline',
-                    size: 'lg',
+                    size: 'md',
                     className: 'border-white/25 bg-white/10 text-white hover:bg-white/20 no-underline',
                   })}
                 >
                   {t('home.secondaryCta')}
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -130,6 +164,26 @@ export default async function Page({params}) {
           </div>
         </section>
 
+        {/* Featured Properties */}
+        {featuredProperties.length > 0 && (
+          <section id="featured" className="grid gap-4">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 className="text-[24px] font-semibold text-[var(--foreground)]">{t('search.featuredTitle')}</h2>
+                <p className="mt-1 text-[14px] text-[var(--muted-foreground)]">{t('search.featuredSubtitle')}</p>
+              </div>
+              <Link href={`/${locale}/search`} className={buttonClasses({variant: 'outline', size: 'sm', className: 'no-underline'})}>
+                {t('search.navSearch')}
+              </Link>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {featuredProperties.map((/** @type {Record<string, any>} */ property) => (
+                <PropertyCard key={property.id} property={property} locale={locale} t={t} />
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Live Property Categories */}
         <section id="categories" className="grid gap-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
@@ -159,10 +213,14 @@ export default async function Page({params}) {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {category.allowedPurposes?.includes('SALE') && (
-                      <StatusBadge status="brand">{t('home.purposeSale')}</StatusBadge>
+                      <Link href={`/${locale}/sale/${category.slug}`} className="no-underline">
+                        <StatusBadge status="brand">{t('home.purposeSale')}</StatusBadge>
+                      </Link>
                     )}
                     {category.allowedPurposes?.includes('RENT') && (
-                      <StatusBadge status="featured">{t('home.purposeRent')}</StatusBadge>
+                      <Link href={`/${locale}/rent/${category.slug}`} className="no-underline">
+                        <StatusBadge status="featured">{t('home.purposeRent')}</StatusBadge>
+                      </Link>
                     )}
                   </div>
                 </Card>
@@ -186,9 +244,10 @@ export default async function Page({params}) {
           {governorates.length > 0 ? (
             <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {governorates.map(gov => (
-                <div
+                <Link
                   key={gov.id}
-                  className="flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] px-4 py-3.5 shadow-[var(--shadow-subtle)]"
+                  href={`/${locale}/sale/apartments/${gov.slug}`}
+                  className="flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] px-4 py-3.5 no-underline shadow-[var(--shadow-subtle)] transition-colors hover:border-[var(--primary)]"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <MapPinIcon size={18} className="text-[var(--primary)]" />
@@ -199,7 +258,7 @@ export default async function Page({params}) {
                   <span className="shrink-0 rounded-[var(--radius-sm)] bg-[var(--muted)] px-2 py-0.5 font-mono text-[11px] text-[var(--muted-foreground)]">
                     {gov.slug}
                   </span>
-                </div>
+                </Link>
               ))}
             </div>
           ) : (
@@ -207,39 +266,28 @@ export default async function Page({params}) {
           )}
         </section>
 
-        {/* Trust & Compliance Strip */}
-        <section className="grid gap-4">
-          <h2 className="text-[22px] font-semibold text-[var(--foreground)]">{t('home.trustTitle')}</h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            <Card className="grid gap-2.5 p-5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--status-published-bg)] text-[var(--status-published-fg)]">
-                <ShieldCheckIcon size={20} />
-              </span>
-              <h3 className="text-[16px] font-semibold text-[var(--foreground)]">{t('home.trustPrivacyTitle')}</h3>
-              <p className="text-[14px] leading-[1.55] text-[var(--muted-foreground)]">{t('home.trustPrivacyDesc')}</p>
-            </Card>
-            <Card className="grid gap-2.5 p-5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--accent)] text-[var(--primary)]">
-                <PhoneIcon size={20} />
-              </span>
-              <h3 className="text-[16px] font-semibold text-[var(--foreground)]">{t('home.trustOtpTitle')}</h3>
-              <p className="text-[14px] leading-[1.55] text-[var(--muted-foreground)]">{t('home.trustOtpDesc')}</p>
-            </Card>
-            <Card className="grid gap-2.5 p-5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--featured-bg)] text-[var(--featured)]">
-                <HomeIcon size={20} />
-              </span>
-              <h3 className="text-[16px] font-semibold text-[var(--foreground)]">{t('home.trustPricingTitle')}</h3>
-              <p className="text-[14px] leading-[1.55] text-[var(--muted-foreground)]">{t('home.trustPricingDesc')}</p>
-            </Card>
-          </div>
+        {/* Trust Pillars */}
+        <section className="grid gap-4 border-t border-[var(--border)] pt-6 md:grid-cols-3">
+          <Card className="p-5">
+            <ShieldCheckIcon size={20} className="text-[var(--primary)]" />
+            <h3 className="mt-3 text-[16px] font-semibold text-[var(--foreground)]">{t('home.trustPrivacyTitle')}</h3>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--muted-foreground)]">{t('home.trustPrivacyDesc')}</p>
+          </Card>
+          <Card className="p-5">
+            <PhoneIcon size={20} className="text-[var(--primary)]" />
+            <h3 className="mt-3 text-[16px] font-semibold text-[var(--foreground)]">{t('home.trustOtpTitle')}</h3>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--muted-foreground)]">{t('home.trustOtpDesc')}</p>
+          </Card>
+          <Card className="p-5">
+            <BuildingIcon size={20} className="text-[var(--primary)]" />
+            <h3 className="mt-3 text-[16px] font-semibold text-[var(--foreground)]">{t('home.trustPricingTitle')}</h3>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--muted-foreground)]">{t('home.trustPricingDesc')}</p>
+          </Card>
         </section>
       </main>
 
-      <footer className="mt-8 border-t border-[var(--border)] bg-[var(--card)] py-6">
-        <div className="mx-auto max-w-7xl px-4 text-center text-[13px] text-[var(--muted-foreground)] sm:px-6 lg:px-10">
-          {t('home.footerNote')}
-        </div>
+      <footer className="border-t border-[var(--border)] bg-[var(--card)] px-4 py-5 text-center text-[12px] text-[var(--muted-foreground)]">
+        {t('home.footerNote')}
       </footer>
     </div>
   );
