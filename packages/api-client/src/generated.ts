@@ -35,6 +35,234 @@ export type GetHealth200 = {
   status: GetHealth200Status;
 };
 
+export type GetAdminFactorStatus200 = {
+  required: boolean;
+  enrolled: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  verifiedUntil: string | null;
+};
+
+export type GetAdminFactorStatus400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetAdminFactorStatus401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetAdminFactorStatus403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetAdminFactorStatus409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetAdminFactorStatus429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetAdminFactorStatus503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type EnrollAdminSecondFactor201 = {
+  secret: string;
+  uri: string;
+};
+
+export type EnrollAdminSecondFactor400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type EnrollAdminSecondFactor401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type EnrollAdminSecondFactor403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type EnrollAdminSecondFactor409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type EnrollAdminSecondFactor429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type EnrollAdminSecondFactor503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type VerifyAdminSecondFactorBody = {
+  /** @pattern ^\d{6}$ */
+  code: string;
+};
+
+export type VerifyAdminSecondFactor201 = {
+  required: boolean;
+  enrolled: boolean;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  verifiedUntil: string | null;
+};
+
+export type VerifyAdminSecondFactor400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type VerifyAdminSecondFactor401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type VerifyAdminSecondFactor403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type VerifyAdminSecondFactor409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type VerifyAdminSecondFactor429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type VerifyAdminSecondFactor503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type GetCategories200ItemAllowedPurposesItem = typeof GetCategories200ItemAllowedPurposesItem[keyof typeof GetCategories200ItemAllowedPurposesItem];
 
 
@@ -9644,6 +9872,1304 @@ export type DeclineViewingRequest503 = {
   code: string;
 };
 
+export type ListPlans200ItemCode = typeof ListPlans200ItemCode[keyof typeof ListPlans200ItemCode];
+
+
+export const ListPlans200ItemCode = {
+  FREE: 'FREE',
+  BROKER_BASIC: 'BROKER_BASIC',
+  BROKER_AGENCY: 'BROKER_AGENCY',
+  FEATURE_7D: 'FEATURE_7D',
+  FEATURE_30D: 'FEATURE_30D',
+} as const;
+
+export type ListPlans200Item = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  code: ListPlans200ItemCode;
+  nameAr: string;
+  nameEn: string;
+  displayPriceEgp: string | '0' | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  durationDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  listingSlots: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  featureDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  refreshCredits: number;
+  includesVerifiedBadge: boolean;
+};
+
+export type ListPlans400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPlans401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPlans403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPlans404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPlans409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPlans429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPlans503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetCompoundPage200UnitsItem = {
+  ref: string;
+  title: string;
+  /** @pattern ^[1-9][0-9]{0,18}$ */
+  priceEgp: string;
+};
+
+export type GetCompoundPage200 = {
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  id: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  slug: string;
+  nameAr: string;
+  nameEn: string;
+  cityAr: string;
+  cityEn: string;
+  /** @nullable */
+  developer: string | null;
+  /**
+     * @nullable
+     * @pattern ^[1-9][0-9]{0,18}$
+     */
+  minPrice: string | null;
+  /**
+     * @nullable
+     * @pattern ^[1-9][0-9]{0,18}$
+     */
+  maxPrice: string | null;
+  units: GetCompoundPage200UnitsItem[];
+};
+
+export type GetCompoundPage400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetCompoundPage401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetCompoundPage403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetCompoundPage404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetCompoundPage409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetCompoundPage429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetCompoundPage503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitCompoundLeadBodyPurpose = typeof SubmitCompoundLeadBodyPurpose[keyof typeof SubmitCompoundLeadBodyPurpose];
+
+
+export const SubmitCompoundLeadBodyPurpose = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type SubmitCompoundLeadBody = {
+  /**
+     * @minLength 2
+     * @maxLength 120
+     */
+  fullName: string;
+  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
+  phone: string;
+  /** @pattern ^[1-9][0-9]{0,18}$ */
+  budgetEgp?: string;
+  /**
+     * @minLength 1
+     * @maxLength 80
+     */
+  unitType: string;
+  purpose: SubmitCompoundLeadBodyPurpose;
+};
+
+export type SubmitCompoundLead201Status = typeof SubmitCompoundLead201Status[keyof typeof SubmitCompoundLead201Status];
+
+
+export const SubmitCompoundLead201Status = {
+  NEW: 'NEW',
+  CONTACTED: 'CONTACTED',
+  QUALIFIED: 'QUALIFIED',
+  ASSIGNED_TO_PARTNER: 'ASSIGNED_TO_PARTNER',
+  CLOSED_WON: 'CLOSED_WON',
+  CLOSED_LOST: 'CLOSED_LOST',
+} as const;
+
+export type SubmitCompoundLead201 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: SubmitCompoundLead201Status;
+};
+
+export type SubmitCompoundLead400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitCompoundLead401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitCompoundLead403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitCompoundLead404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitCompoundLead409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitCompoundLead429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitCompoundLead503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitPlanRequestBody = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  planId: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  propertyId?: string;
+  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
+  phone: string;
+  /** @maxLength 120 */
+  agency?: string;
+  /** @maxLength 500 */
+  note?: string;
+};
+
+export type SubmitPlanRequest201Status = typeof SubmitPlanRequest201Status[keyof typeof SubmitPlanRequest201Status];
+
+
+export const SubmitPlanRequest201Status = {
+  NEW: 'NEW',
+  ACTIVATED: 'ACTIVATED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type SubmitPlanRequest201PlanCode = typeof SubmitPlanRequest201PlanCode[keyof typeof SubmitPlanRequest201PlanCode];
+
+
+export const SubmitPlanRequest201PlanCode = {
+  FREE: 'FREE',
+  BROKER_BASIC: 'BROKER_BASIC',
+  BROKER_AGENCY: 'BROKER_AGENCY',
+  FEATURE_7D: 'FEATURE_7D',
+  FEATURE_30D: 'FEATURE_30D',
+} as const;
+
+export type SubmitPlanRequest201 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  userId: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  planId: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  propertyId: string | null;
+  status: SubmitPlanRequest201Status;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  planCode: SubmitPlanRequest201PlanCode;
+  nameAr: string;
+  nameEn: string;
+};
+
+export type SubmitPlanRequest400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitPlanRequest401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitPlanRequest403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitPlanRequest404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitPlanRequest409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitPlanRequest429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type SubmitPlanRequest503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListMyPlanRequestsParams = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  cursor?: string;
+};
+
+export type ListMyPlanRequests200ItemsItemStatus = typeof ListMyPlanRequests200ItemsItemStatus[keyof typeof ListMyPlanRequests200ItemsItemStatus];
+
+
+export const ListMyPlanRequests200ItemsItemStatus = {
+  NEW: 'NEW',
+  ACTIVATED: 'ACTIVATED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type ListMyPlanRequests200ItemsItemPlanCode = typeof ListMyPlanRequests200ItemsItemPlanCode[keyof typeof ListMyPlanRequests200ItemsItemPlanCode];
+
+
+export const ListMyPlanRequests200ItemsItemPlanCode = {
+  FREE: 'FREE',
+  BROKER_BASIC: 'BROKER_BASIC',
+  BROKER_AGENCY: 'BROKER_AGENCY',
+  FEATURE_7D: 'FEATURE_7D',
+  FEATURE_30D: 'FEATURE_30D',
+} as const;
+
+export type ListMyPlanRequests200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  userId: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  planId: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  propertyId: string | null;
+  status: ListMyPlanRequests200ItemsItemStatus;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  planCode: ListMyPlanRequests200ItemsItemPlanCode;
+  nameAr: string;
+  nameEn: string;
+};
+
+export type ListMyPlanRequests200 = {
+  items: ListMyPlanRequests200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListMyPlanRequests400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListMyPlanRequests401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListMyPlanRequests403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListMyPlanRequests404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListMyPlanRequests409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListMyPlanRequests429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListMyPlanRequests503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminPlanRequestsParams = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  cursor?: string;
+};
+
+export type ListAdminPlanRequests200ItemsItemStatus = typeof ListAdminPlanRequests200ItemsItemStatus[keyof typeof ListAdminPlanRequests200ItemsItemStatus];
+
+
+export const ListAdminPlanRequests200ItemsItemStatus = {
+  NEW: 'NEW',
+  ACTIVATED: 'ACTIVATED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type ListAdminPlanRequests200ItemsItemPlanCode = typeof ListAdminPlanRequests200ItemsItemPlanCode[keyof typeof ListAdminPlanRequests200ItemsItemPlanCode];
+
+
+export const ListAdminPlanRequests200ItemsItemPlanCode = {
+  FREE: 'FREE',
+  BROKER_BASIC: 'BROKER_BASIC',
+  BROKER_AGENCY: 'BROKER_AGENCY',
+  FEATURE_7D: 'FEATURE_7D',
+  FEATURE_30D: 'FEATURE_30D',
+} as const;
+
+export type ListAdminPlanRequests200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  userId: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  planId: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  propertyId: string | null;
+  status: ListAdminPlanRequests200ItemsItemStatus;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  planCode: ListAdminPlanRequests200ItemsItemPlanCode;
+  nameAr: string;
+  nameEn: string;
+  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
+  phone: string;
+  /** @nullable */
+  agency: string | null;
+  /** @nullable */
+  note: string | null;
+};
+
+export type ListAdminPlanRequests200 = {
+  items: ListAdminPlanRequests200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListAdminPlanRequests400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminPlanRequests401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminPlanRequests403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminPlanRequests404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminPlanRequests409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminPlanRequests429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminPlanRequests503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetEntitlements200Balances = {[key: string]: number};
+
+export type GetEntitlements200AssignmentsItemPlanSnapshotCode = typeof GetEntitlements200AssignmentsItemPlanSnapshotCode[keyof typeof GetEntitlements200AssignmentsItemPlanSnapshotCode];
+
+
+export const GetEntitlements200AssignmentsItemPlanSnapshotCode = {
+  FREE: 'FREE',
+  BROKER_BASIC: 'BROKER_BASIC',
+  BROKER_AGENCY: 'BROKER_AGENCY',
+  FEATURE_7D: 'FEATURE_7D',
+  FEATURE_30D: 'FEATURE_30D',
+} as const;
+
+export type GetEntitlements200AssignmentsItemPlanSnapshot = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  code: GetEntitlements200AssignmentsItemPlanSnapshotCode;
+  nameAr: string;
+  nameEn: string;
+  displayPriceEgp: string | '0' | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  durationDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  listingSlots: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  featureDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  refreshCredits: number;
+  includesVerifiedBadge: boolean;
+};
+
+export type GetEntitlements200AssignmentsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  planSnapshot: GetEntitlements200AssignmentsItemPlanSnapshot;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  endsAt: string;
+};
+
+export type GetEntitlements200 = {
+  balances: GetEntitlements200Balances;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  freeListingSlots: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  activeListings: number;
+  assignments: GetEntitlements200AssignmentsItem[];
+};
+
+export type GetEntitlements400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetEntitlements401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetEntitlements403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetEntitlements404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetEntitlements409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetEntitlements429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetEntitlements503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignmentBody = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  requestId: string;
+  /** @maxLength 120 */
+  externalRef?: string;
+};
+
+export type ActivatePlanAssignment201Status = typeof ActivatePlanAssignment201Status[keyof typeof ActivatePlanAssignment201Status];
+
+
+export const ActivatePlanAssignment201Status = {
+  ACTIVE: 'ACTIVE',
+  EXPIRED: 'EXPIRED',
+  REVOKED: 'REVOKED',
+} as const;
+
+export type ActivatePlanAssignment201PlanSnapshotCode = typeof ActivatePlanAssignment201PlanSnapshotCode[keyof typeof ActivatePlanAssignment201PlanSnapshotCode];
+
+
+export const ActivatePlanAssignment201PlanSnapshotCode = {
+  FREE: 'FREE',
+  BROKER_BASIC: 'BROKER_BASIC',
+  BROKER_AGENCY: 'BROKER_AGENCY',
+  FEATURE_7D: 'FEATURE_7D',
+  FEATURE_30D: 'FEATURE_30D',
+} as const;
+
+export type ActivatePlanAssignment201PlanSnapshot = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  code: ActivatePlanAssignment201PlanSnapshotCode;
+  nameAr: string;
+  nameEn: string;
+  displayPriceEgp: string | '0' | null;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  durationDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  listingSlots: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  featureDays: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  refreshCredits: number;
+  includesVerifiedBadge: boolean;
+};
+
+export type ActivatePlanAssignment201 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: ActivatePlanAssignment201Status;
+  planSnapshot: ActivatePlanAssignment201PlanSnapshot;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  endsAt: string;
+};
+
+export type ActivatePlanAssignment400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignment401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignment403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignment404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignment409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignment429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ActivatePlanAssignment503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminCompoundLeadsParams = {
+  cursor?: string;
+  compoundId?: string;
+  budgetMin?: string;
+  budgetMax?: string;
+};
+
+export type ListAdminCompoundLeads200ItemsItemStatus = typeof ListAdminCompoundLeads200ItemsItemStatus[keyof typeof ListAdminCompoundLeads200ItemsItemStatus];
+
+
+export const ListAdminCompoundLeads200ItemsItemStatus = {
+  NEW: 'NEW',
+  CONTACTED: 'CONTACTED',
+  QUALIFIED: 'QUALIFIED',
+  ASSIGNED_TO_PARTNER: 'ASSIGNED_TO_PARTNER',
+  CLOSED_WON: 'CLOSED_WON',
+  CLOSED_LOST: 'CLOSED_LOST',
+} as const;
+
+export type ListAdminCompoundLeads200ItemsItemPurpose = typeof ListAdminCompoundLeads200ItemsItemPurpose[keyof typeof ListAdminCompoundLeads200ItemsItemPurpose];
+
+
+export const ListAdminCompoundLeads200ItemsItemPurpose = {
+  SALE: 'SALE',
+  RENT: 'RENT',
+} as const;
+
+export type ListAdminCompoundLeads200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: ListAdminCompoundLeads200ItemsItemStatus;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  compoundId: number;
+  fullName: string;
+  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
+  phone: string;
+  /**
+     * @nullable
+     * @pattern ^[1-9][0-9]{0,18}$
+     */
+  budgetEgp: string | null;
+  unitType: string;
+  purpose: ListAdminCompoundLeads200ItemsItemPurpose;
+  /** @nullable */
+  assignee: string | null;
+  /** @nullable */
+  note: string | null;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+};
+
+export type ListAdminCompoundLeads200 = {
+  items: ListAdminCompoundLeads200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListAdminCompoundLeads400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminCompoundLeads401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminCompoundLeads403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminCompoundLeads404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminCompoundLeads409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminCompoundLeads429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListAdminCompoundLeads503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PatchCompoundLeadBodyStatus = typeof PatchCompoundLeadBodyStatus[keyof typeof PatchCompoundLeadBodyStatus];
+
+
+export const PatchCompoundLeadBodyStatus = {
+  NEW: 'NEW',
+  CONTACTED: 'CONTACTED',
+  QUALIFIED: 'QUALIFIED',
+  ASSIGNED_TO_PARTNER: 'ASSIGNED_TO_PARTNER',
+  CLOSED_WON: 'CLOSED_WON',
+  CLOSED_LOST: 'CLOSED_LOST',
+} as const;
+
+export type PatchCompoundLeadBody = {
+  status: PatchCompoundLeadBodyStatus;
+  /**
+     * @maxLength 120
+     * @nullable
+     */
+  assignee: string | null;
+  /**
+     * @maxLength 500
+     * @nullable
+     */
+  note: string | null;
+};
+
+export type PatchCompoundLead200Status = typeof PatchCompoundLead200Status[keyof typeof PatchCompoundLead200Status];
+
+
+export const PatchCompoundLead200Status = {
+  NEW: 'NEW',
+  CONTACTED: 'CONTACTED',
+  QUALIFIED: 'QUALIFIED',
+  ASSIGNED_TO_PARTNER: 'ASSIGNED_TO_PARTNER',
+  CLOSED_WON: 'CLOSED_WON',
+  CLOSED_LOST: 'CLOSED_LOST',
+} as const;
+
+export type PatchCompoundLead200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: PatchCompoundLead200Status;
+};
+
+export type PatchCompoundLead400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PatchCompoundLead401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PatchCompoundLead403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PatchCompoundLead404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PatchCompoundLead409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PatchCompoundLead429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PatchCompoundLead503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
@@ -9788,6 +11314,368 @@ export function useGetHealth<TData = Awaited<ReturnType<typeof getHealth>>, TErr
 
 
 
+
+export type getAdminFactorStatusResponse200 = {
+  data: GetAdminFactorStatus200
+  status: 200
+}
+
+export type getAdminFactorStatusResponse400 = {
+  data: GetAdminFactorStatus400
+  status: 400
+}
+
+export type getAdminFactorStatusResponse401 = {
+  data: GetAdminFactorStatus401
+  status: 401
+}
+
+export type getAdminFactorStatusResponse403 = {
+  data: GetAdminFactorStatus403
+  status: 403
+}
+
+export type getAdminFactorStatusResponse409 = {
+  data: GetAdminFactorStatus409
+  status: 409
+}
+
+export type getAdminFactorStatusResponse429 = {
+  data: GetAdminFactorStatus429
+  status: 429
+}
+
+export type getAdminFactorStatusResponse503 = {
+  data: GetAdminFactorStatus503
+  status: 503
+}
+
+export type getAdminFactorStatusResponseSuccess = (getAdminFactorStatusResponse200) & {
+  headers: Headers;
+};
+export type getAdminFactorStatusResponseError = (getAdminFactorStatusResponse400 | getAdminFactorStatusResponse401 | getAdminFactorStatusResponse403 | getAdminFactorStatusResponse409 | getAdminFactorStatusResponse429 | getAdminFactorStatusResponse503) & {
+  headers: Headers;
+};
+
+export type getAdminFactorStatusResponse = (getAdminFactorStatusResponseSuccess | getAdminFactorStatusResponseError)
+
+export const getGetAdminFactorStatusUrl = () => {
+
+
+
+
+  return `/v1/admin/2fa/status`
+}
+
+export const getAdminFactorStatus = async ( options?: Parameters<typeof request>[1]): Promise<getAdminFactorStatusResponse> => {
+
+  return request<getAdminFactorStatusResponse>(getGetAdminFactorStatusUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAdminFactorStatusQueryKey = () => {
+    return [
+    `/v1/admin/2fa/status`
+    ] as const;
+    }
+
+
+export const getGetAdminFactorStatusQueryOptions = <TData = Awaited<ReturnType<typeof getAdminFactorStatus>>, TError = GetAdminFactorStatus400 | GetAdminFactorStatus401 | GetAdminFactorStatus403 | GetAdminFactorStatus409 | GetAdminFactorStatus429 | GetAdminFactorStatus503>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAdminFactorStatus>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAdminFactorStatusQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAdminFactorStatus>>> = ({ signal }) => getAdminFactorStatus({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAdminFactorStatus>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAdminFactorStatusQueryResult = NonNullable<Awaited<ReturnType<typeof getAdminFactorStatus>>>
+export type GetAdminFactorStatusQueryError = GetAdminFactorStatus400 | GetAdminFactorStatus401 | GetAdminFactorStatus403 | GetAdminFactorStatus409 | GetAdminFactorStatus429 | GetAdminFactorStatus503
+
+
+export function useGetAdminFactorStatus<TData = Awaited<ReturnType<typeof getAdminFactorStatus>>, TError = GetAdminFactorStatus400 | GetAdminFactorStatus401 | GetAdminFactorStatus403 | GetAdminFactorStatus409 | GetAdminFactorStatus429 | GetAdminFactorStatus503>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAdminFactorStatus>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAdminFactorStatus>>,
+          TError,
+          Awaited<ReturnType<typeof getAdminFactorStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAdminFactorStatus<TData = Awaited<ReturnType<typeof getAdminFactorStatus>>, TError = GetAdminFactorStatus400 | GetAdminFactorStatus401 | GetAdminFactorStatus403 | GetAdminFactorStatus409 | GetAdminFactorStatus429 | GetAdminFactorStatus503>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAdminFactorStatus>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAdminFactorStatus>>,
+          TError,
+          Awaited<ReturnType<typeof getAdminFactorStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAdminFactorStatus<TData = Awaited<ReturnType<typeof getAdminFactorStatus>>, TError = GetAdminFactorStatus400 | GetAdminFactorStatus401 | GetAdminFactorStatus403 | GetAdminFactorStatus409 | GetAdminFactorStatus429 | GetAdminFactorStatus503>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAdminFactorStatus>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetAdminFactorStatus<TData = Awaited<ReturnType<typeof getAdminFactorStatus>>, TError = GetAdminFactorStatus400 | GetAdminFactorStatus401 | GetAdminFactorStatus403 | GetAdminFactorStatus409 | GetAdminFactorStatus429 | GetAdminFactorStatus503>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAdminFactorStatus>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAdminFactorStatusQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type enrollAdminSecondFactorResponse201 = {
+  data: EnrollAdminSecondFactor201
+  status: 201
+}
+
+export type enrollAdminSecondFactorResponse400 = {
+  data: EnrollAdminSecondFactor400
+  status: 400
+}
+
+export type enrollAdminSecondFactorResponse401 = {
+  data: EnrollAdminSecondFactor401
+  status: 401
+}
+
+export type enrollAdminSecondFactorResponse403 = {
+  data: EnrollAdminSecondFactor403
+  status: 403
+}
+
+export type enrollAdminSecondFactorResponse409 = {
+  data: EnrollAdminSecondFactor409
+  status: 409
+}
+
+export type enrollAdminSecondFactorResponse429 = {
+  data: EnrollAdminSecondFactor429
+  status: 429
+}
+
+export type enrollAdminSecondFactorResponse503 = {
+  data: EnrollAdminSecondFactor503
+  status: 503
+}
+
+export type enrollAdminSecondFactorResponseSuccess = (enrollAdminSecondFactorResponse201) & {
+  headers: Headers;
+};
+export type enrollAdminSecondFactorResponseError = (enrollAdminSecondFactorResponse400 | enrollAdminSecondFactorResponse401 | enrollAdminSecondFactorResponse403 | enrollAdminSecondFactorResponse409 | enrollAdminSecondFactorResponse429 | enrollAdminSecondFactorResponse503) & {
+  headers: Headers;
+};
+
+export type enrollAdminSecondFactorResponse = (enrollAdminSecondFactorResponseSuccess | enrollAdminSecondFactorResponseError)
+
+export const getEnrollAdminSecondFactorUrl = () => {
+
+
+
+
+  return `/v1/admin/2fa/enroll`
+}
+
+export const enrollAdminSecondFactor = async ( options?: Parameters<typeof request>[1]): Promise<enrollAdminSecondFactorResponse> => {
+
+  return request<enrollAdminSecondFactorResponse>(getEnrollAdminSecondFactorUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getEnrollAdminSecondFactorMutationKey = () => ['enrollAdminSecondFactor'] as const;
+
+export const getEnrollAdminSecondFactorMutationOptions = <TError = EnrollAdminSecondFactor400 | EnrollAdminSecondFactor401 | EnrollAdminSecondFactor403 | EnrollAdminSecondFactor409 | EnrollAdminSecondFactor429 | EnrollAdminSecondFactor503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof enrollAdminSecondFactor>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof enrollAdminSecondFactor>>, TError,void, TContext> => {
+
+const mutationKey = getEnrollAdminSecondFactorMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof enrollAdminSecondFactor>>, void> = () => {
+
+
+          return  enrollAdminSecondFactor(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type EnrollAdminSecondFactorMutationResult = NonNullable<Awaited<ReturnType<typeof enrollAdminSecondFactor>>>
+
+    export type EnrollAdminSecondFactorMutationError = EnrollAdminSecondFactor400 | EnrollAdminSecondFactor401 | EnrollAdminSecondFactor403 | EnrollAdminSecondFactor409 | EnrollAdminSecondFactor429 | EnrollAdminSecondFactor503
+
+
+    export const useEnrollAdminSecondFactor = <TError = EnrollAdminSecondFactor400 | EnrollAdminSecondFactor401 | EnrollAdminSecondFactor403 | EnrollAdminSecondFactor409 | EnrollAdminSecondFactor429 | EnrollAdminSecondFactor503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof enrollAdminSecondFactor>>, TError,void, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof enrollAdminSecondFactor>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getEnrollAdminSecondFactorMutationOptions(options), queryClient);
+    }
+
+export type verifyAdminSecondFactorResponse201 = {
+  data: VerifyAdminSecondFactor201
+  status: 201
+}
+
+export type verifyAdminSecondFactorResponse400 = {
+  data: VerifyAdminSecondFactor400
+  status: 400
+}
+
+export type verifyAdminSecondFactorResponse401 = {
+  data: VerifyAdminSecondFactor401
+  status: 401
+}
+
+export type verifyAdminSecondFactorResponse403 = {
+  data: VerifyAdminSecondFactor403
+  status: 403
+}
+
+export type verifyAdminSecondFactorResponse409 = {
+  data: VerifyAdminSecondFactor409
+  status: 409
+}
+
+export type verifyAdminSecondFactorResponse429 = {
+  data: VerifyAdminSecondFactor429
+  status: 429
+}
+
+export type verifyAdminSecondFactorResponse503 = {
+  data: VerifyAdminSecondFactor503
+  status: 503
+}
+
+export type verifyAdminSecondFactorResponseSuccess = (verifyAdminSecondFactorResponse201) & {
+  headers: Headers;
+};
+export type verifyAdminSecondFactorResponseError = (verifyAdminSecondFactorResponse400 | verifyAdminSecondFactorResponse401 | verifyAdminSecondFactorResponse403 | verifyAdminSecondFactorResponse409 | verifyAdminSecondFactorResponse429 | verifyAdminSecondFactorResponse503) & {
+  headers: Headers;
+};
+
+export type verifyAdminSecondFactorResponse = (verifyAdminSecondFactorResponseSuccess | verifyAdminSecondFactorResponseError)
+
+export const getVerifyAdminSecondFactorUrl = () => {
+
+
+
+
+  return `/v1/admin/2fa/challenge`
+}
+
+export const verifyAdminSecondFactor = async (verifyAdminSecondFactorBody: VerifyAdminSecondFactorBody, options?: Parameters<typeof request>[1]): Promise<verifyAdminSecondFactorResponse> => {
+
+  return request<verifyAdminSecondFactorResponse>(getVerifyAdminSecondFactorUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(verifyAdminSecondFactorBody)
+  }
+);}
+
+
+
+
+
+export const getVerifyAdminSecondFactorMutationKey = () => ['verifyAdminSecondFactor'] as const;
+
+export const getVerifyAdminSecondFactorMutationOptions = <TError = VerifyAdminSecondFactor400 | VerifyAdminSecondFactor401 | VerifyAdminSecondFactor403 | VerifyAdminSecondFactor409 | VerifyAdminSecondFactor429 | VerifyAdminSecondFactor503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyAdminSecondFactor>>, TError,VerifyAdminSecondFactorMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof verifyAdminSecondFactor>>, TError,VerifyAdminSecondFactorMutationVariables, TContext> => {
+
+const mutationKey = getVerifyAdminSecondFactorMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyAdminSecondFactor>>, VerifyAdminSecondFactorMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  verifyAdminSecondFactor(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type VerifyAdminSecondFactorMutationResult = NonNullable<Awaited<ReturnType<typeof verifyAdminSecondFactor>>>
+    export type VerifyAdminSecondFactorMutationBody = VerifyAdminSecondFactorBody
+    export type VerifyAdminSecondFactorMutationError = VerifyAdminSecondFactor400 | VerifyAdminSecondFactor401 | VerifyAdminSecondFactor403 | VerifyAdminSecondFactor409 | VerifyAdminSecondFactor429 | VerifyAdminSecondFactor503
+    export type VerifyAdminSecondFactorMutationVariables = {data: VerifyAdminSecondFactorBody}
+
+    export const useVerifyAdminSecondFactor = <TError = VerifyAdminSecondFactor400 | VerifyAdminSecondFactor401 | VerifyAdminSecondFactor403 | VerifyAdminSecondFactor409 | VerifyAdminSecondFactor429 | VerifyAdminSecondFactor503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyAdminSecondFactor>>, TError,VerifyAdminSecondFactorMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof verifyAdminSecondFactor>>,
+        TError,
+        VerifyAdminSecondFactorMutationVariables,
+        TContext
+      > => {
+      return useMutation(getVerifyAdminSecondFactorMutationOptions(options), queryClient);
+    }
 
 export type getCategoriesResponse200 = {
   data: GetCategories200Item[]
@@ -17189,4 +19077,1354 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getDeclineViewingRequestMutationOptions(options), queryClient);
+    }
+
+export type listPlansResponse200 = {
+  data: ListPlans200Item[]
+  status: 200
+}
+
+export type listPlansResponse400 = {
+  data: ListPlans400
+  status: 400
+}
+
+export type listPlansResponse401 = {
+  data: ListPlans401
+  status: 401
+}
+
+export type listPlansResponse403 = {
+  data: ListPlans403
+  status: 403
+}
+
+export type listPlansResponse404 = {
+  data: ListPlans404
+  status: 404
+}
+
+export type listPlansResponse409 = {
+  data: ListPlans409
+  status: 409
+}
+
+export type listPlansResponse429 = {
+  data: ListPlans429
+  status: 429
+}
+
+export type listPlansResponse503 = {
+  data: ListPlans503
+  status: 503
+}
+
+export type listPlansResponseSuccess = (listPlansResponse200) & {
+  headers: Headers;
+};
+export type listPlansResponseError = (listPlansResponse400 | listPlansResponse401 | listPlansResponse403 | listPlansResponse404 | listPlansResponse409 | listPlansResponse429 | listPlansResponse503) & {
+  headers: Headers;
+};
+
+export type listPlansResponse = (listPlansResponseSuccess | listPlansResponseError)
+
+export const getListPlansUrl = () => {
+
+
+
+
+  return `/v1/plans`
+}
+
+export const listPlans = async ( options?: Parameters<typeof request>[1]): Promise<listPlansResponse> => {
+
+  return request<listPlansResponse>(getListPlansUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListPlansQueryKey = () => {
+    return [
+    `/v1/plans`
+    ] as const;
+    }
+
+
+export const getListPlansQueryOptions = <TData = Awaited<ReturnType<typeof listPlans>>, TError = ListPlans400 | ListPlans401 | ListPlans403 | ListPlans404 | ListPlans409 | ListPlans429 | ListPlans503>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPlans>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListPlansQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listPlans>>> = ({ signal }) => listPlans({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listPlans>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListPlansQueryResult = NonNullable<Awaited<ReturnType<typeof listPlans>>>
+export type ListPlansQueryError = ListPlans400 | ListPlans401 | ListPlans403 | ListPlans404 | ListPlans409 | ListPlans429 | ListPlans503
+
+
+export function useListPlans<TData = Awaited<ReturnType<typeof listPlans>>, TError = ListPlans400 | ListPlans401 | ListPlans403 | ListPlans404 | ListPlans409 | ListPlans429 | ListPlans503>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPlans>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listPlans>>,
+          TError,
+          Awaited<ReturnType<typeof listPlans>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListPlans<TData = Awaited<ReturnType<typeof listPlans>>, TError = ListPlans400 | ListPlans401 | ListPlans403 | ListPlans404 | ListPlans409 | ListPlans429 | ListPlans503>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPlans>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listPlans>>,
+          TError,
+          Awaited<ReturnType<typeof listPlans>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListPlans<TData = Awaited<ReturnType<typeof listPlans>>, TError = ListPlans400 | ListPlans401 | ListPlans403 | ListPlans404 | ListPlans409 | ListPlans429 | ListPlans503>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPlans>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListPlans<TData = Awaited<ReturnType<typeof listPlans>>, TError = ListPlans400 | ListPlans401 | ListPlans403 | ListPlans404 | ListPlans409 | ListPlans429 | ListPlans503>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPlans>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListPlansQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getCompoundPageResponse200 = {
+  data: GetCompoundPage200
+  status: 200
+}
+
+export type getCompoundPageResponse400 = {
+  data: GetCompoundPage400
+  status: 400
+}
+
+export type getCompoundPageResponse401 = {
+  data: GetCompoundPage401
+  status: 401
+}
+
+export type getCompoundPageResponse403 = {
+  data: GetCompoundPage403
+  status: 403
+}
+
+export type getCompoundPageResponse404 = {
+  data: GetCompoundPage404
+  status: 404
+}
+
+export type getCompoundPageResponse409 = {
+  data: GetCompoundPage409
+  status: 409
+}
+
+export type getCompoundPageResponse429 = {
+  data: GetCompoundPage429
+  status: 429
+}
+
+export type getCompoundPageResponse503 = {
+  data: GetCompoundPage503
+  status: 503
+}
+
+export type getCompoundPageResponseSuccess = (getCompoundPageResponse200) & {
+  headers: Headers;
+};
+export type getCompoundPageResponseError = (getCompoundPageResponse400 | getCompoundPageResponse401 | getCompoundPageResponse403 | getCompoundPageResponse404 | getCompoundPageResponse409 | getCompoundPageResponse429 | getCompoundPageResponse503) & {
+  headers: Headers;
+};
+
+export type getCompoundPageResponse = (getCompoundPageResponseSuccess | getCompoundPageResponseError)
+
+export const getGetCompoundPageUrl = (slug: string,) => {
+
+
+
+
+  return `/v1/compounds/${slug}`
+}
+
+export const getCompoundPage = async (slug: string, options?: Parameters<typeof request>[1]): Promise<getCompoundPageResponse> => {
+
+  return request<getCompoundPageResponse>(getGetCompoundPageUrl(slug),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetCompoundPageQueryKey = (slug: string,) => {
+    return [
+    `/v1/compounds/${slug}`
+    ] as const;
+    }
+
+
+export const getGetCompoundPageQueryOptions = <TData = Awaited<ReturnType<typeof getCompoundPage>>, TError = GetCompoundPage400 | GetCompoundPage401 | GetCompoundPage403 | GetCompoundPage404 | GetCompoundPage409 | GetCompoundPage429 | GetCompoundPage503>(slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompoundPage>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetCompoundPageQueryKey(slug);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getCompoundPage>>> = ({ signal }) => getCompoundPage(slug, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: slug !== null && slug !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getCompoundPage>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCompoundPageQueryResult = NonNullable<Awaited<ReturnType<typeof getCompoundPage>>>
+export type GetCompoundPageQueryError = GetCompoundPage400 | GetCompoundPage401 | GetCompoundPage403 | GetCompoundPage404 | GetCompoundPage409 | GetCompoundPage429 | GetCompoundPage503
+
+
+export function useGetCompoundPage<TData = Awaited<ReturnType<typeof getCompoundPage>>, TError = GetCompoundPage400 | GetCompoundPage401 | GetCompoundPage403 | GetCompoundPage404 | GetCompoundPage409 | GetCompoundPage429 | GetCompoundPage503>(
+ slug: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompoundPage>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCompoundPage>>,
+          TError,
+          Awaited<ReturnType<typeof getCompoundPage>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCompoundPage<TData = Awaited<ReturnType<typeof getCompoundPage>>, TError = GetCompoundPage400 | GetCompoundPage401 | GetCompoundPage403 | GetCompoundPage404 | GetCompoundPage409 | GetCompoundPage429 | GetCompoundPage503>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompoundPage>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getCompoundPage>>,
+          TError,
+          Awaited<ReturnType<typeof getCompoundPage>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCompoundPage<TData = Awaited<ReturnType<typeof getCompoundPage>>, TError = GetCompoundPage400 | GetCompoundPage401 | GetCompoundPage403 | GetCompoundPage404 | GetCompoundPage409 | GetCompoundPage429 | GetCompoundPage503>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompoundPage>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetCompoundPage<TData = Awaited<ReturnType<typeof getCompoundPage>>, TError = GetCompoundPage400 | GetCompoundPage401 | GetCompoundPage403 | GetCompoundPage404 | GetCompoundPage409 | GetCompoundPage429 | GetCompoundPage503>(
+ slug: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getCompoundPage>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetCompoundPageQueryOptions(slug,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type submitCompoundLeadResponse201 = {
+  data: SubmitCompoundLead201
+  status: 201
+}
+
+export type submitCompoundLeadResponse400 = {
+  data: SubmitCompoundLead400
+  status: 400
+}
+
+export type submitCompoundLeadResponse401 = {
+  data: SubmitCompoundLead401
+  status: 401
+}
+
+export type submitCompoundLeadResponse403 = {
+  data: SubmitCompoundLead403
+  status: 403
+}
+
+export type submitCompoundLeadResponse404 = {
+  data: SubmitCompoundLead404
+  status: 404
+}
+
+export type submitCompoundLeadResponse409 = {
+  data: SubmitCompoundLead409
+  status: 409
+}
+
+export type submitCompoundLeadResponse429 = {
+  data: SubmitCompoundLead429
+  status: 429
+}
+
+export type submitCompoundLeadResponse503 = {
+  data: SubmitCompoundLead503
+  status: 503
+}
+
+export type submitCompoundLeadResponseSuccess = (submitCompoundLeadResponse201) & {
+  headers: Headers;
+};
+export type submitCompoundLeadResponseError = (submitCompoundLeadResponse400 | submitCompoundLeadResponse401 | submitCompoundLeadResponse403 | submitCompoundLeadResponse404 | submitCompoundLeadResponse409 | submitCompoundLeadResponse429 | submitCompoundLeadResponse503) & {
+  headers: Headers;
+};
+
+export type submitCompoundLeadResponse = (submitCompoundLeadResponseSuccess | submitCompoundLeadResponseError)
+
+export const getSubmitCompoundLeadUrl = (id: string,) => {
+
+
+
+
+  return `/v1/compounds/${id}/leads`
+}
+
+export const submitCompoundLead = async (id: string,
+    submitCompoundLeadBody: SubmitCompoundLeadBody, options?: Parameters<typeof request>[1]): Promise<submitCompoundLeadResponse> => {
+
+  return request<submitCompoundLeadResponse>(getSubmitCompoundLeadUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(submitCompoundLeadBody)
+  }
+);}
+
+
+
+
+
+export const getSubmitCompoundLeadMutationKey = () => ['submitCompoundLead'] as const;
+
+export const getSubmitCompoundLeadMutationOptions = <TError = SubmitCompoundLead400 | SubmitCompoundLead401 | SubmitCompoundLead403 | SubmitCompoundLead404 | SubmitCompoundLead409 | SubmitCompoundLead429 | SubmitCompoundLead503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitCompoundLead>>, TError,SubmitCompoundLeadMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof submitCompoundLead>>, TError,SubmitCompoundLeadMutationVariables, TContext> => {
+
+const mutationKey = getSubmitCompoundLeadMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof submitCompoundLead>>, SubmitCompoundLeadMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  submitCompoundLead(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SubmitCompoundLeadMutationResult = NonNullable<Awaited<ReturnType<typeof submitCompoundLead>>>
+    export type SubmitCompoundLeadMutationBody = SubmitCompoundLeadBody
+    export type SubmitCompoundLeadMutationError = SubmitCompoundLead400 | SubmitCompoundLead401 | SubmitCompoundLead403 | SubmitCompoundLead404 | SubmitCompoundLead409 | SubmitCompoundLead429 | SubmitCompoundLead503
+    export type SubmitCompoundLeadMutationVariables = {id: string;data: SubmitCompoundLeadBody}
+
+    export const useSubmitCompoundLead = <TError = SubmitCompoundLead400 | SubmitCompoundLead401 | SubmitCompoundLead403 | SubmitCompoundLead404 | SubmitCompoundLead409 | SubmitCompoundLead429 | SubmitCompoundLead503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitCompoundLead>>, TError,SubmitCompoundLeadMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof submitCompoundLead>>,
+        TError,
+        SubmitCompoundLeadMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSubmitCompoundLeadMutationOptions(options), queryClient);
+    }
+
+export type submitPlanRequestResponse201 = {
+  data: SubmitPlanRequest201
+  status: 201
+}
+
+export type submitPlanRequestResponse400 = {
+  data: SubmitPlanRequest400
+  status: 400
+}
+
+export type submitPlanRequestResponse401 = {
+  data: SubmitPlanRequest401
+  status: 401
+}
+
+export type submitPlanRequestResponse403 = {
+  data: SubmitPlanRequest403
+  status: 403
+}
+
+export type submitPlanRequestResponse404 = {
+  data: SubmitPlanRequest404
+  status: 404
+}
+
+export type submitPlanRequestResponse409 = {
+  data: SubmitPlanRequest409
+  status: 409
+}
+
+export type submitPlanRequestResponse429 = {
+  data: SubmitPlanRequest429
+  status: 429
+}
+
+export type submitPlanRequestResponse503 = {
+  data: SubmitPlanRequest503
+  status: 503
+}
+
+export type submitPlanRequestResponseSuccess = (submitPlanRequestResponse201) & {
+  headers: Headers;
+};
+export type submitPlanRequestResponseError = (submitPlanRequestResponse400 | submitPlanRequestResponse401 | submitPlanRequestResponse403 | submitPlanRequestResponse404 | submitPlanRequestResponse409 | submitPlanRequestResponse429 | submitPlanRequestResponse503) & {
+  headers: Headers;
+};
+
+export type submitPlanRequestResponse = (submitPlanRequestResponseSuccess | submitPlanRequestResponseError)
+
+export const getSubmitPlanRequestUrl = () => {
+
+
+
+
+  return `/v1/plan-requests`
+}
+
+export const submitPlanRequest = async (submitPlanRequestBody: SubmitPlanRequestBody, options?: Parameters<typeof request>[1]): Promise<submitPlanRequestResponse> => {
+
+  return request<submitPlanRequestResponse>(getSubmitPlanRequestUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(submitPlanRequestBody)
+  }
+);}
+
+
+
+
+
+export const getSubmitPlanRequestMutationKey = () => ['submitPlanRequest'] as const;
+
+export const getSubmitPlanRequestMutationOptions = <TError = SubmitPlanRequest400 | SubmitPlanRequest401 | SubmitPlanRequest403 | SubmitPlanRequest404 | SubmitPlanRequest409 | SubmitPlanRequest429 | SubmitPlanRequest503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitPlanRequest>>, TError,SubmitPlanRequestMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof submitPlanRequest>>, TError,SubmitPlanRequestMutationVariables, TContext> => {
+
+const mutationKey = getSubmitPlanRequestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof submitPlanRequest>>, SubmitPlanRequestMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  submitPlanRequest(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SubmitPlanRequestMutationResult = NonNullable<Awaited<ReturnType<typeof submitPlanRequest>>>
+    export type SubmitPlanRequestMutationBody = SubmitPlanRequestBody
+    export type SubmitPlanRequestMutationError = SubmitPlanRequest400 | SubmitPlanRequest401 | SubmitPlanRequest403 | SubmitPlanRequest404 | SubmitPlanRequest409 | SubmitPlanRequest429 | SubmitPlanRequest503
+    export type SubmitPlanRequestMutationVariables = {data: SubmitPlanRequestBody}
+
+    export const useSubmitPlanRequest = <TError = SubmitPlanRequest400 | SubmitPlanRequest401 | SubmitPlanRequest403 | SubmitPlanRequest404 | SubmitPlanRequest409 | SubmitPlanRequest429 | SubmitPlanRequest503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitPlanRequest>>, TError,SubmitPlanRequestMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof submitPlanRequest>>,
+        TError,
+        SubmitPlanRequestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSubmitPlanRequestMutationOptions(options), queryClient);
+    }
+
+export type listMyPlanRequestsResponse200 = {
+  data: ListMyPlanRequests200
+  status: 200
+}
+
+export type listMyPlanRequestsResponse400 = {
+  data: ListMyPlanRequests400
+  status: 400
+}
+
+export type listMyPlanRequestsResponse401 = {
+  data: ListMyPlanRequests401
+  status: 401
+}
+
+export type listMyPlanRequestsResponse403 = {
+  data: ListMyPlanRequests403
+  status: 403
+}
+
+export type listMyPlanRequestsResponse404 = {
+  data: ListMyPlanRequests404
+  status: 404
+}
+
+export type listMyPlanRequestsResponse409 = {
+  data: ListMyPlanRequests409
+  status: 409
+}
+
+export type listMyPlanRequestsResponse429 = {
+  data: ListMyPlanRequests429
+  status: 429
+}
+
+export type listMyPlanRequestsResponse503 = {
+  data: ListMyPlanRequests503
+  status: 503
+}
+
+export type listMyPlanRequestsResponseSuccess = (listMyPlanRequestsResponse200) & {
+  headers: Headers;
+};
+export type listMyPlanRequestsResponseError = (listMyPlanRequestsResponse400 | listMyPlanRequestsResponse401 | listMyPlanRequestsResponse403 | listMyPlanRequestsResponse404 | listMyPlanRequestsResponse409 | listMyPlanRequestsResponse429 | listMyPlanRequestsResponse503) & {
+  headers: Headers;
+};
+
+export type listMyPlanRequestsResponse = (listMyPlanRequestsResponseSuccess | listMyPlanRequestsResponseError)
+
+export const getListMyPlanRequestsUrl = (params?: ListMyPlanRequestsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/me/plan-requests?${stringifiedParams}` : `/v1/me/plan-requests`
+}
+
+export const listMyPlanRequests = async (params?: ListMyPlanRequestsParams, options?: Parameters<typeof request>[1]): Promise<listMyPlanRequestsResponse> => {
+
+  return request<listMyPlanRequestsResponse>(getListMyPlanRequestsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListMyPlanRequestsQueryKey = (params?: ListMyPlanRequestsParams,) => {
+    return [
+    `/v1/me/plan-requests`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListMyPlanRequestsQueryOptions = <TData = Awaited<ReturnType<typeof listMyPlanRequests>>, TError = ListMyPlanRequests400 | ListMyPlanRequests401 | ListMyPlanRequests403 | ListMyPlanRequests404 | ListMyPlanRequests409 | ListMyPlanRequests429 | ListMyPlanRequests503>(params?: ListMyPlanRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyPlanRequests>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListMyPlanRequestsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listMyPlanRequests>>> = ({ signal }) => listMyPlanRequests(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listMyPlanRequests>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListMyPlanRequestsQueryResult = NonNullable<Awaited<ReturnType<typeof listMyPlanRequests>>>
+export type ListMyPlanRequestsQueryError = ListMyPlanRequests400 | ListMyPlanRequests401 | ListMyPlanRequests403 | ListMyPlanRequests404 | ListMyPlanRequests409 | ListMyPlanRequests429 | ListMyPlanRequests503
+
+
+export function useListMyPlanRequests<TData = Awaited<ReturnType<typeof listMyPlanRequests>>, TError = ListMyPlanRequests400 | ListMyPlanRequests401 | ListMyPlanRequests403 | ListMyPlanRequests404 | ListMyPlanRequests409 | ListMyPlanRequests429 | ListMyPlanRequests503>(
+ params: undefined |  ListMyPlanRequestsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyPlanRequests>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyPlanRequests>>,
+          TError,
+          Awaited<ReturnType<typeof listMyPlanRequests>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListMyPlanRequests<TData = Awaited<ReturnType<typeof listMyPlanRequests>>, TError = ListMyPlanRequests400 | ListMyPlanRequests401 | ListMyPlanRequests403 | ListMyPlanRequests404 | ListMyPlanRequests409 | ListMyPlanRequests429 | ListMyPlanRequests503>(
+ params?: ListMyPlanRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyPlanRequests>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listMyPlanRequests>>,
+          TError,
+          Awaited<ReturnType<typeof listMyPlanRequests>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListMyPlanRequests<TData = Awaited<ReturnType<typeof listMyPlanRequests>>, TError = ListMyPlanRequests400 | ListMyPlanRequests401 | ListMyPlanRequests403 | ListMyPlanRequests404 | ListMyPlanRequests409 | ListMyPlanRequests429 | ListMyPlanRequests503>(
+ params?: ListMyPlanRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyPlanRequests>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListMyPlanRequests<TData = Awaited<ReturnType<typeof listMyPlanRequests>>, TError = ListMyPlanRequests400 | ListMyPlanRequests401 | ListMyPlanRequests403 | ListMyPlanRequests404 | ListMyPlanRequests409 | ListMyPlanRequests429 | ListMyPlanRequests503>(
+ params?: ListMyPlanRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listMyPlanRequests>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListMyPlanRequestsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type listAdminPlanRequestsResponse200 = {
+  data: ListAdminPlanRequests200
+  status: 200
+}
+
+export type listAdminPlanRequestsResponse400 = {
+  data: ListAdminPlanRequests400
+  status: 400
+}
+
+export type listAdminPlanRequestsResponse401 = {
+  data: ListAdminPlanRequests401
+  status: 401
+}
+
+export type listAdminPlanRequestsResponse403 = {
+  data: ListAdminPlanRequests403
+  status: 403
+}
+
+export type listAdminPlanRequestsResponse404 = {
+  data: ListAdminPlanRequests404
+  status: 404
+}
+
+export type listAdminPlanRequestsResponse409 = {
+  data: ListAdminPlanRequests409
+  status: 409
+}
+
+export type listAdminPlanRequestsResponse429 = {
+  data: ListAdminPlanRequests429
+  status: 429
+}
+
+export type listAdminPlanRequestsResponse503 = {
+  data: ListAdminPlanRequests503
+  status: 503
+}
+
+export type listAdminPlanRequestsResponseSuccess = (listAdminPlanRequestsResponse200) & {
+  headers: Headers;
+};
+export type listAdminPlanRequestsResponseError = (listAdminPlanRequestsResponse400 | listAdminPlanRequestsResponse401 | listAdminPlanRequestsResponse403 | listAdminPlanRequestsResponse404 | listAdminPlanRequestsResponse409 | listAdminPlanRequestsResponse429 | listAdminPlanRequestsResponse503) & {
+  headers: Headers;
+};
+
+export type listAdminPlanRequestsResponse = (listAdminPlanRequestsResponseSuccess | listAdminPlanRequestsResponseError)
+
+export const getListAdminPlanRequestsUrl = (params?: ListAdminPlanRequestsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/admin/plan-requests?${stringifiedParams}` : `/v1/admin/plan-requests`
+}
+
+export const listAdminPlanRequests = async (params?: ListAdminPlanRequestsParams, options?: Parameters<typeof request>[1]): Promise<listAdminPlanRequestsResponse> => {
+
+  return request<listAdminPlanRequestsResponse>(getListAdminPlanRequestsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAdminPlanRequestsQueryKey = (params?: ListAdminPlanRequestsParams,) => {
+    return [
+    `/v1/admin/plan-requests`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListAdminPlanRequestsQueryOptions = <TData = Awaited<ReturnType<typeof listAdminPlanRequests>>, TError = ListAdminPlanRequests400 | ListAdminPlanRequests401 | ListAdminPlanRequests403 | ListAdminPlanRequests404 | ListAdminPlanRequests409 | ListAdminPlanRequests429 | ListAdminPlanRequests503>(params?: ListAdminPlanRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminPlanRequests>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAdminPlanRequestsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAdminPlanRequests>>> = ({ signal }) => listAdminPlanRequests(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAdminPlanRequests>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAdminPlanRequestsQueryResult = NonNullable<Awaited<ReturnType<typeof listAdminPlanRequests>>>
+export type ListAdminPlanRequestsQueryError = ListAdminPlanRequests400 | ListAdminPlanRequests401 | ListAdminPlanRequests403 | ListAdminPlanRequests404 | ListAdminPlanRequests409 | ListAdminPlanRequests429 | ListAdminPlanRequests503
+
+
+export function useListAdminPlanRequests<TData = Awaited<ReturnType<typeof listAdminPlanRequests>>, TError = ListAdminPlanRequests400 | ListAdminPlanRequests401 | ListAdminPlanRequests403 | ListAdminPlanRequests404 | ListAdminPlanRequests409 | ListAdminPlanRequests429 | ListAdminPlanRequests503>(
+ params: undefined |  ListAdminPlanRequestsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminPlanRequests>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminPlanRequests>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminPlanRequests>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminPlanRequests<TData = Awaited<ReturnType<typeof listAdminPlanRequests>>, TError = ListAdminPlanRequests400 | ListAdminPlanRequests401 | ListAdminPlanRequests403 | ListAdminPlanRequests404 | ListAdminPlanRequests409 | ListAdminPlanRequests429 | ListAdminPlanRequests503>(
+ params?: ListAdminPlanRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminPlanRequests>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminPlanRequests>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminPlanRequests>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminPlanRequests<TData = Awaited<ReturnType<typeof listAdminPlanRequests>>, TError = ListAdminPlanRequests400 | ListAdminPlanRequests401 | ListAdminPlanRequests403 | ListAdminPlanRequests404 | ListAdminPlanRequests409 | ListAdminPlanRequests429 | ListAdminPlanRequests503>(
+ params?: ListAdminPlanRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminPlanRequests>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminPlanRequests<TData = Awaited<ReturnType<typeof listAdminPlanRequests>>, TError = ListAdminPlanRequests400 | ListAdminPlanRequests401 | ListAdminPlanRequests403 | ListAdminPlanRequests404 | ListAdminPlanRequests409 | ListAdminPlanRequests429 | ListAdminPlanRequests503>(
+ params?: ListAdminPlanRequestsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminPlanRequests>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAdminPlanRequestsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getEntitlementsResponse200 = {
+  data: GetEntitlements200
+  status: 200
+}
+
+export type getEntitlementsResponse400 = {
+  data: GetEntitlements400
+  status: 400
+}
+
+export type getEntitlementsResponse401 = {
+  data: GetEntitlements401
+  status: 401
+}
+
+export type getEntitlementsResponse403 = {
+  data: GetEntitlements403
+  status: 403
+}
+
+export type getEntitlementsResponse404 = {
+  data: GetEntitlements404
+  status: 404
+}
+
+export type getEntitlementsResponse409 = {
+  data: GetEntitlements409
+  status: 409
+}
+
+export type getEntitlementsResponse429 = {
+  data: GetEntitlements429
+  status: 429
+}
+
+export type getEntitlementsResponse503 = {
+  data: GetEntitlements503
+  status: 503
+}
+
+export type getEntitlementsResponseSuccess = (getEntitlementsResponse200) & {
+  headers: Headers;
+};
+export type getEntitlementsResponseError = (getEntitlementsResponse400 | getEntitlementsResponse401 | getEntitlementsResponse403 | getEntitlementsResponse404 | getEntitlementsResponse409 | getEntitlementsResponse429 | getEntitlementsResponse503) & {
+  headers: Headers;
+};
+
+export type getEntitlementsResponse = (getEntitlementsResponseSuccess | getEntitlementsResponseError)
+
+export const getGetEntitlementsUrl = () => {
+
+
+
+
+  return `/v1/me/entitlements`
+}
+
+export const getEntitlements = async ( options?: Parameters<typeof request>[1]): Promise<getEntitlementsResponse> => {
+
+  return request<getEntitlementsResponse>(getGetEntitlementsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetEntitlementsQueryKey = () => {
+    return [
+    `/v1/me/entitlements`
+    ] as const;
+    }
+
+
+export const getGetEntitlementsQueryOptions = <TData = Awaited<ReturnType<typeof getEntitlements>>, TError = GetEntitlements400 | GetEntitlements401 | GetEntitlements403 | GetEntitlements404 | GetEntitlements409 | GetEntitlements429 | GetEntitlements503>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEntitlements>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetEntitlementsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getEntitlements>>> = ({ signal }) => getEntitlements({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getEntitlements>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetEntitlementsQueryResult = NonNullable<Awaited<ReturnType<typeof getEntitlements>>>
+export type GetEntitlementsQueryError = GetEntitlements400 | GetEntitlements401 | GetEntitlements403 | GetEntitlements404 | GetEntitlements409 | GetEntitlements429 | GetEntitlements503
+
+
+export function useGetEntitlements<TData = Awaited<ReturnType<typeof getEntitlements>>, TError = GetEntitlements400 | GetEntitlements401 | GetEntitlements403 | GetEntitlements404 | GetEntitlements409 | GetEntitlements429 | GetEntitlements503>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEntitlements>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getEntitlements>>,
+          TError,
+          Awaited<ReturnType<typeof getEntitlements>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetEntitlements<TData = Awaited<ReturnType<typeof getEntitlements>>, TError = GetEntitlements400 | GetEntitlements401 | GetEntitlements403 | GetEntitlements404 | GetEntitlements409 | GetEntitlements429 | GetEntitlements503>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEntitlements>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getEntitlements>>,
+          TError,
+          Awaited<ReturnType<typeof getEntitlements>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetEntitlements<TData = Awaited<ReturnType<typeof getEntitlements>>, TError = GetEntitlements400 | GetEntitlements401 | GetEntitlements403 | GetEntitlements404 | GetEntitlements409 | GetEntitlements429 | GetEntitlements503>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEntitlements>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetEntitlements<TData = Awaited<ReturnType<typeof getEntitlements>>, TError = GetEntitlements400 | GetEntitlements401 | GetEntitlements403 | GetEntitlements404 | GetEntitlements409 | GetEntitlements429 | GetEntitlements503>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getEntitlements>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetEntitlementsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type activatePlanAssignmentResponse201 = {
+  data: ActivatePlanAssignment201
+  status: 201
+}
+
+export type activatePlanAssignmentResponse400 = {
+  data: ActivatePlanAssignment400
+  status: 400
+}
+
+export type activatePlanAssignmentResponse401 = {
+  data: ActivatePlanAssignment401
+  status: 401
+}
+
+export type activatePlanAssignmentResponse403 = {
+  data: ActivatePlanAssignment403
+  status: 403
+}
+
+export type activatePlanAssignmentResponse404 = {
+  data: ActivatePlanAssignment404
+  status: 404
+}
+
+export type activatePlanAssignmentResponse409 = {
+  data: ActivatePlanAssignment409
+  status: 409
+}
+
+export type activatePlanAssignmentResponse429 = {
+  data: ActivatePlanAssignment429
+  status: 429
+}
+
+export type activatePlanAssignmentResponse503 = {
+  data: ActivatePlanAssignment503
+  status: 503
+}
+
+export type activatePlanAssignmentResponseSuccess = (activatePlanAssignmentResponse201) & {
+  headers: Headers;
+};
+export type activatePlanAssignmentResponseError = (activatePlanAssignmentResponse400 | activatePlanAssignmentResponse401 | activatePlanAssignmentResponse403 | activatePlanAssignmentResponse404 | activatePlanAssignmentResponse409 | activatePlanAssignmentResponse429 | activatePlanAssignmentResponse503) & {
+  headers: Headers;
+};
+
+export type activatePlanAssignmentResponse = (activatePlanAssignmentResponseSuccess | activatePlanAssignmentResponseError)
+
+export const getActivatePlanAssignmentUrl = (userId: string,) => {
+
+
+
+
+  return `/v1/admin/users/${userId}/plan-assignments`
+}
+
+export const activatePlanAssignment = async (userId: string,
+    activatePlanAssignmentBody: ActivatePlanAssignmentBody, options?: Parameters<typeof request>[1]): Promise<activatePlanAssignmentResponse> => {
+
+  return request<activatePlanAssignmentResponse>(getActivatePlanAssignmentUrl(userId),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(activatePlanAssignmentBody)
+  }
+);}
+
+
+
+
+
+export const getActivatePlanAssignmentMutationKey = () => ['activatePlanAssignment'] as const;
+
+export const getActivatePlanAssignmentMutationOptions = <TError = ActivatePlanAssignment400 | ActivatePlanAssignment401 | ActivatePlanAssignment403 | ActivatePlanAssignment404 | ActivatePlanAssignment409 | ActivatePlanAssignment429 | ActivatePlanAssignment503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof activatePlanAssignment>>, TError,ActivatePlanAssignmentMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof activatePlanAssignment>>, TError,ActivatePlanAssignmentMutationVariables, TContext> => {
+
+const mutationKey = getActivatePlanAssignmentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof activatePlanAssignment>>, ActivatePlanAssignmentMutationVariables> = (props) => {
+          const {userId,data} = props ?? {};
+
+          return  activatePlanAssignment(userId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ActivatePlanAssignmentMutationResult = NonNullable<Awaited<ReturnType<typeof activatePlanAssignment>>>
+    export type ActivatePlanAssignmentMutationBody = ActivatePlanAssignmentBody
+    export type ActivatePlanAssignmentMutationError = ActivatePlanAssignment400 | ActivatePlanAssignment401 | ActivatePlanAssignment403 | ActivatePlanAssignment404 | ActivatePlanAssignment409 | ActivatePlanAssignment429 | ActivatePlanAssignment503
+    export type ActivatePlanAssignmentMutationVariables = {userId: string;data: ActivatePlanAssignmentBody}
+
+    export const useActivatePlanAssignment = <TError = ActivatePlanAssignment400 | ActivatePlanAssignment401 | ActivatePlanAssignment403 | ActivatePlanAssignment404 | ActivatePlanAssignment409 | ActivatePlanAssignment429 | ActivatePlanAssignment503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof activatePlanAssignment>>, TError,ActivatePlanAssignmentMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof activatePlanAssignment>>,
+        TError,
+        ActivatePlanAssignmentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getActivatePlanAssignmentMutationOptions(options), queryClient);
+    }
+
+export type listAdminCompoundLeadsResponse200 = {
+  data: ListAdminCompoundLeads200
+  status: 200
+}
+
+export type listAdminCompoundLeadsResponse400 = {
+  data: ListAdminCompoundLeads400
+  status: 400
+}
+
+export type listAdminCompoundLeadsResponse401 = {
+  data: ListAdminCompoundLeads401
+  status: 401
+}
+
+export type listAdminCompoundLeadsResponse403 = {
+  data: ListAdminCompoundLeads403
+  status: 403
+}
+
+export type listAdminCompoundLeadsResponse404 = {
+  data: ListAdminCompoundLeads404
+  status: 404
+}
+
+export type listAdminCompoundLeadsResponse409 = {
+  data: ListAdminCompoundLeads409
+  status: 409
+}
+
+export type listAdminCompoundLeadsResponse429 = {
+  data: ListAdminCompoundLeads429
+  status: 429
+}
+
+export type listAdminCompoundLeadsResponse503 = {
+  data: ListAdminCompoundLeads503
+  status: 503
+}
+
+export type listAdminCompoundLeadsResponseSuccess = (listAdminCompoundLeadsResponse200) & {
+  headers: Headers;
+};
+export type listAdminCompoundLeadsResponseError = (listAdminCompoundLeadsResponse400 | listAdminCompoundLeadsResponse401 | listAdminCompoundLeadsResponse403 | listAdminCompoundLeadsResponse404 | listAdminCompoundLeadsResponse409 | listAdminCompoundLeadsResponse429 | listAdminCompoundLeadsResponse503) & {
+  headers: Headers;
+};
+
+export type listAdminCompoundLeadsResponse = (listAdminCompoundLeadsResponseSuccess | listAdminCompoundLeadsResponseError)
+
+export const getListAdminCompoundLeadsUrl = (params?: ListAdminCompoundLeadsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/admin/compound-leads?${stringifiedParams}` : `/v1/admin/compound-leads`
+}
+
+export const listAdminCompoundLeads = async (params?: ListAdminCompoundLeadsParams, options?: Parameters<typeof request>[1]): Promise<listAdminCompoundLeadsResponse> => {
+
+  return request<listAdminCompoundLeadsResponse>(getListAdminCompoundLeadsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListAdminCompoundLeadsQueryKey = (params?: ListAdminCompoundLeadsParams,) => {
+    return [
+    `/v1/admin/compound-leads`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListAdminCompoundLeadsQueryOptions = <TData = Awaited<ReturnType<typeof listAdminCompoundLeads>>, TError = ListAdminCompoundLeads400 | ListAdminCompoundLeads401 | ListAdminCompoundLeads403 | ListAdminCompoundLeads404 | ListAdminCompoundLeads409 | ListAdminCompoundLeads429 | ListAdminCompoundLeads503>(params?: ListAdminCompoundLeadsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminCompoundLeads>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListAdminCompoundLeadsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listAdminCompoundLeads>>> = ({ signal }) => listAdminCompoundLeads(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listAdminCompoundLeads>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListAdminCompoundLeadsQueryResult = NonNullable<Awaited<ReturnType<typeof listAdminCompoundLeads>>>
+export type ListAdminCompoundLeadsQueryError = ListAdminCompoundLeads400 | ListAdminCompoundLeads401 | ListAdminCompoundLeads403 | ListAdminCompoundLeads404 | ListAdminCompoundLeads409 | ListAdminCompoundLeads429 | ListAdminCompoundLeads503
+
+
+export function useListAdminCompoundLeads<TData = Awaited<ReturnType<typeof listAdminCompoundLeads>>, TError = ListAdminCompoundLeads400 | ListAdminCompoundLeads401 | ListAdminCompoundLeads403 | ListAdminCompoundLeads404 | ListAdminCompoundLeads409 | ListAdminCompoundLeads429 | ListAdminCompoundLeads503>(
+ params: undefined |  ListAdminCompoundLeadsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminCompoundLeads>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminCompoundLeads>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminCompoundLeads>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminCompoundLeads<TData = Awaited<ReturnType<typeof listAdminCompoundLeads>>, TError = ListAdminCompoundLeads400 | ListAdminCompoundLeads401 | ListAdminCompoundLeads403 | ListAdminCompoundLeads404 | ListAdminCompoundLeads409 | ListAdminCompoundLeads429 | ListAdminCompoundLeads503>(
+ params?: ListAdminCompoundLeadsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminCompoundLeads>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listAdminCompoundLeads>>,
+          TError,
+          Awaited<ReturnType<typeof listAdminCompoundLeads>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminCompoundLeads<TData = Awaited<ReturnType<typeof listAdminCompoundLeads>>, TError = ListAdminCompoundLeads400 | ListAdminCompoundLeads401 | ListAdminCompoundLeads403 | ListAdminCompoundLeads404 | ListAdminCompoundLeads409 | ListAdminCompoundLeads429 | ListAdminCompoundLeads503>(
+ params?: ListAdminCompoundLeadsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminCompoundLeads>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListAdminCompoundLeads<TData = Awaited<ReturnType<typeof listAdminCompoundLeads>>, TError = ListAdminCompoundLeads400 | ListAdminCompoundLeads401 | ListAdminCompoundLeads403 | ListAdminCompoundLeads404 | ListAdminCompoundLeads409 | ListAdminCompoundLeads429 | ListAdminCompoundLeads503>(
+ params?: ListAdminCompoundLeadsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listAdminCompoundLeads>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListAdminCompoundLeadsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type patchCompoundLeadResponse200 = {
+  data: PatchCompoundLead200
+  status: 200
+}
+
+export type patchCompoundLeadResponse400 = {
+  data: PatchCompoundLead400
+  status: 400
+}
+
+export type patchCompoundLeadResponse401 = {
+  data: PatchCompoundLead401
+  status: 401
+}
+
+export type patchCompoundLeadResponse403 = {
+  data: PatchCompoundLead403
+  status: 403
+}
+
+export type patchCompoundLeadResponse404 = {
+  data: PatchCompoundLead404
+  status: 404
+}
+
+export type patchCompoundLeadResponse409 = {
+  data: PatchCompoundLead409
+  status: 409
+}
+
+export type patchCompoundLeadResponse429 = {
+  data: PatchCompoundLead429
+  status: 429
+}
+
+export type patchCompoundLeadResponse503 = {
+  data: PatchCompoundLead503
+  status: 503
+}
+
+export type patchCompoundLeadResponseSuccess = (patchCompoundLeadResponse200) & {
+  headers: Headers;
+};
+export type patchCompoundLeadResponseError = (patchCompoundLeadResponse400 | patchCompoundLeadResponse401 | patchCompoundLeadResponse403 | patchCompoundLeadResponse404 | patchCompoundLeadResponse409 | patchCompoundLeadResponse429 | patchCompoundLeadResponse503) & {
+  headers: Headers;
+};
+
+export type patchCompoundLeadResponse = (patchCompoundLeadResponseSuccess | patchCompoundLeadResponseError)
+
+export const getPatchCompoundLeadUrl = (id: string,) => {
+
+
+
+
+  return `/v1/admin/compound-leads/${id}`
+}
+
+export const patchCompoundLead = async (id: string,
+    patchCompoundLeadBody: PatchCompoundLeadBody, options?: Parameters<typeof request>[1]): Promise<patchCompoundLeadResponse> => {
+
+  return request<patchCompoundLeadResponse>(getPatchCompoundLeadUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(patchCompoundLeadBody)
+  }
+);}
+
+
+
+
+
+export const getPatchCompoundLeadMutationKey = () => ['patchCompoundLead'] as const;
+
+export const getPatchCompoundLeadMutationOptions = <TError = PatchCompoundLead400 | PatchCompoundLead401 | PatchCompoundLead403 | PatchCompoundLead404 | PatchCompoundLead409 | PatchCompoundLead429 | PatchCompoundLead503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchCompoundLead>>, TError,PatchCompoundLeadMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof patchCompoundLead>>, TError,PatchCompoundLeadMutationVariables, TContext> => {
+
+const mutationKey = getPatchCompoundLeadMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof patchCompoundLead>>, PatchCompoundLeadMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  patchCompoundLead(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PatchCompoundLeadMutationResult = NonNullable<Awaited<ReturnType<typeof patchCompoundLead>>>
+    export type PatchCompoundLeadMutationBody = PatchCompoundLeadBody
+    export type PatchCompoundLeadMutationError = PatchCompoundLead400 | PatchCompoundLead401 | PatchCompoundLead403 | PatchCompoundLead404 | PatchCompoundLead409 | PatchCompoundLead429 | PatchCompoundLead503
+    export type PatchCompoundLeadMutationVariables = {id: string;data: PatchCompoundLeadBody}
+
+    export const usePatchCompoundLead = <TError = PatchCompoundLead400 | PatchCompoundLead401 | PatchCompoundLead403 | PatchCompoundLead404 | PatchCompoundLead409 | PatchCompoundLead429 | PatchCompoundLead503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchCompoundLead>>, TError,PatchCompoundLeadMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof patchCompoundLead>>,
+        TError,
+        PatchCompoundLeadMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPatchCompoundLeadMutationOptions(options), queryClient);
     }

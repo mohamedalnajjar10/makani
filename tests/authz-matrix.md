@@ -87,3 +87,26 @@
 | `POST /v1/viewing-requests/:id/confirm` | 401 | Recipient of current proposal; 404 foreign |
 | `POST /v1/viewing-requests/:id/cancel` | 401 | Participant only; 404 foreign |
 | `POST /v1/viewing-requests/:id/decline` | 401 | Recipient of current proposal; 404 foreign |
+
+### Commerce and consultation
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/plans` | Public catalog |
+| `POST /v1/plan-requests` | LISTER, private and owner scoped when a property is attached |
+| `GET /v1/me/plan-requests` | LISTER, own requests |
+| `GET /v1/me/entitlements` | LISTER, own balances |
+| `GET /v1/admin/plan-requests` | ADMIN queue |
+| `POST /v1/admin/users/:userId/plan-assignments` | ADMIN, selected request must match the selected lister |
+| `GET /v1/compounds/:slug` | Public for active reference entries |
+| `POST /v1/compounds/:id/leads` | Public, bounded and idempotent |
+| `GET /v1/admin/compound-leads` | ADMIN |
+| `PATCH /v1/admin/compound-leads/:id` | ADMIN |
+
+### Staff TOTP
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/admin/2fa/status` | ADMIN or MODERATOR, own session |
+| `POST /v1/admin/2fa/enroll` | ADMIN or MODERATOR, own account, unverified enrollment only |
+| `POST /v1/admin/2fa/challenge` | ADMIN or MODERATOR, own session; single use per time step |

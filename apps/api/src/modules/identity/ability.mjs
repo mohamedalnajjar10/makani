@@ -8,7 +8,8 @@ export function defineAbilityFor(user) {
   const {can, cannot, build} = new AbilityBuilder(createMongoAbility);
 
   // Public / anonymous abilities
-  can('read', ['Health', 'Location', 'Category', 'PublicProperty', 'Search']);
+  can('read', ['Health', 'Location', 'Category', 'PublicProperty', 'Search', 'Plan', 'CompoundPage']);
+  can('create', 'CompoundLead');
   can(['register', 'login', 'refresh', 'logout'], 'Session');
   can('update', 'OtpDelivery');
   can('verify', 'WhatsappWebhook');
@@ -25,11 +26,15 @@ export function defineAbilityFor(user) {
   can(['create', 'read', 'update'], 'ViewingRequest', {seekerId: user.id});
   can(['read', 'update'], 'ViewingRequest', {ownerId: user.id});
 
+  if (user.role === 'LISTER') can(['read','create'], 'PlanRequest', {userId:user.id});
   if (user.role === 'LISTER' && user.phone_verified_at) {
     can('create', 'Property');
     can('update', 'Property', {ownerId: user.id});
   }
-  if (user.role === 'MODERATOR') can('review', 'Property');
+  if (user.role === 'MODERATOR') {
+    can('review', 'Property');
+    can('verify', 'StaffSecondFactor');
+  }
 
   if (user.role === 'ADMIN') {
     can('manage', 'all');
