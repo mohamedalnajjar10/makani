@@ -85,6 +85,20 @@
       "when": 1796927762370,
       "tag": "0011_viewing_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796928303947,
+      "tag": "0012_commerce",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796928716429,
+      "tag": "0013_admin_totp",
+      "breakpoints": true
     }
   ]
 }
