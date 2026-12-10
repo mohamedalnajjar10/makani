@@ -106,6 +106,27 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
       assert.equal(confirmed.confirmedBy,broker.id);
       assert.equal(await deliverViewingNotice(transport,'http://127.0.0.1:4300',viewing.id),true);
       assert.equal(await deliverViewingNotice(transport,'http://127.0.0.1:4300',viewing.id),true);
+      const action={actionId:randomUUID(),type:'CALL_CLICK'};
+      const track={method:'POST',token:seeker.token,body:action};
+      const clickPath='/properties/'+draft.id+'/lead-events';
+      await expect(await request(clickPath,track),201);
+      await expect(await request(clickPath,track),201);
+      const stats=await expect(await request('/my/properties/'+draft.id+'/stats',{token:broker.token}),200);
+      assert.deepEqual([stats.items[0].phoneReveals,stats.items[0].callClicks,stats.items[0].viewings],[1,1,1]);
+
+      const reportPath='/properties/'+draft.id+'/reports';
+      const report={method:'POST',token:seeker.token,body:{reason:'FAKE',details:'Synthetic report'}};
+      await expect(await request(reportPath,{...report,body:{...report.body,mediaId:randomUUID()}}),404);
+      const duplicates=await Promise.all([request(reportPath,report),request(reportPath,report)]);
+      const firstReport=await expect(duplicates[0],201);
+      assert.equal((await expect(duplicates[1],201)).id,firstReport.id);
+      const moderation=await expect(await request('/admin/reports',{token:moderator.token}),200);
+      assert.equal(moderation.items.find((/** @type {{propertyId:string}} */ item)=>item.propertyId===draft.id)?.count,1);
+      const reportAdmin='/admin/reports/'+firstReport.id;
+      await expect(await request(reportAdmin,{method:'PATCH',token:moderator.token,body:{action:'BAN',note:'Synthetic action'}}),403);
+      await expect(await request(reportAdmin,{method:'PATCH',token:moderator.token,body:{action:'HIDE',note:'Synthetic action'}}),200);
+      await expect(await request('/public/properties/'+draft.ref),404);
+
     }
 
     const catalog=await expect(await request('/plans'),200);
