@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "node --watch src/main.mjs",
     "start": "node src/main.mjs",
+    "engagement:worker": "node src/engagement-worker.mjs",
     "property:worker": "node src/property-worker.mjs",
     "otp:worker": "node src/otp-worker.mjs",
     "otp:local": "node --env-file=.env src/otp-terminal.mjs",

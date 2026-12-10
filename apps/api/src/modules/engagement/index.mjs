@@ -69,3 +69,7 @@ register('remove', Delete, 'deleteFavorite');
 
 export class EngagementModule {}
 Module({controllers: [FavoritesController, SavedSearchController]})(EngagementModule);
+
+export {consumePublication} from './alert-matching.mjs';
+export {deliverSavedSearchMail} from './alert-mail.mjs';
+export {mailpitTransport} from './mailpit.mjs';

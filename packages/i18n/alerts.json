@@ -1,0 +1,14 @@
+{
+  "ar": {
+    "instant": "تنبيه البحث المحفوظ",
+    "daily": "ملخص البحث اليومي",
+    "newMatch": "إعلان مطابق جديد",
+    "priceDrop": "انخفاض السعر"
+  },
+  "en": {
+    "instant": "Saved search alert",
+    "daily": "Daily saved search digest",
+    "newMatch": "New listing match",
+    "priceDrop": "Price drop"
+  }
+}
