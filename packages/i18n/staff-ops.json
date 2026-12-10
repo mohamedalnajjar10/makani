@@ -1,5 +1,6 @@
 {
   "ar": {
+    "bullBoard": "Bull Board",
     "moderation": "طابور المراجعة",
     "metrics": "المؤشرات",
     "audit": "سجل التدقيق",
@@ -53,9 +54,22 @@
       "BANNED": "محظور",
       "PENDING_DELETION": "بانتظار الحذف",
       "DELETED": "محذوف"
-    }
+    },
+    "taxonomy": "الفئات والمرافق",
+    "synonyms": "مرادفات البحث",
+    "category": "فئة",
+    "amenity": "مرفق",
+    "order": "الترتيب",
+    "applySynonyms": "طبّق على محرك البحث",
+    "term": "الكلمة",
+    "words": "المرادفات، مرادف في كل سطر",
+    "delete": "احذف",
+    "clearCache": "نظّف كاش البحث",
+    "queues": "الأحداث المنتظرة",
+    "diff": "التغييرات"
   },
   "en": {
+    "bullBoard": "Bull Board",
     "moderation": "Moderation queue",
     "metrics": "Metrics",
     "audit": "Audit log",
@@ -109,6 +123,18 @@
       "BANNED": "Banned",
       "PENDING_DELETION": "Pending deletion",
       "DELETED": "Deleted"
-    }
+    },
+    "taxonomy": "Categories and amenities",
+    "synonyms": "Search synonyms",
+    "category": "Category",
+    "amenity": "Amenity",
+    "order": "Display order",
+    "applySynonyms": "Apply to search",
+    "term": "Term",
+    "words": "Synonyms, one per line",
+    "delete": "Delete",
+    "clearCache": "Clear search cache",
+    "queues": "Pending events",
+    "diff": "Changes"
   }
 }

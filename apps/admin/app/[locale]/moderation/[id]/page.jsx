@@ -8,6 +8,8 @@ import {Card} from '@makani/ui/components/card';
 import {buttonClasses} from '@makani/ui/components/button';
 import {staffOptions} from '../../commerce/session.mjs';
 import {updateReview} from '../actions.mjs';
+import curation from '@makani/i18n/location-curation.json';
+import {StaffLocationMap} from '../../../../components/staff-location-map.jsx';
 import {ReviewShortcuts} from '../shortcuts.jsx';
 
 /** @param {{params:Promise<{locale:string,id:string}>,searchParams:Promise<{error?:string,leased?:string}>}} props */
@@ -32,7 +34,12 @@ export default async function ReviewPage({params,searchParams}) {
         <p>{editor.content?.description}</p>
         {editor.content?.priceEgp&&<p>{new Intl.NumberFormat(locale,{style:'currency',currency:'EGP'}).format(BigInt(editor.content.priceEgp))}</p>}
         {location&&<p>{labels.location} · {[location.governorateId,location.cityId,location.districtId,location.compoundId].filter(Boolean).join(' / ')}</p>}
-        {location?.pin&&<Link href={`https://www.openstreetmap.org/?mlat=${location.pin.lat}&mlon=${location.pin.lng}#map=16/${location.pin.lat}/${location.pin.lng}`} target="_blank" rel="noopener noreferrer" className="underline">{labels.location}</Link>}
+        {location?.pin&&<StaffLocationMap label={labels.location} lat={location.pin.lat} lng={location.pin.lng} />}
+        <h2 className="font-semibold">{curation[locale].publisher}</h2>
+        {row.publisherHistory?.length?<ul className="grid gap-2">{row.publisherHistory.map(item=><li key={item.ref+':'+item.occurredAt}>
+          {item.ref} · {new Intl.DateTimeFormat(locale,{dateStyle:'short',timeZone:'Africa/Cairo'}).format(new Date(item.occurredAt))} ·
+          {item.decision==='APPROVE'?labels.publish:item.decision==='REJECT'?labels.reject:labels.changes}
+        </li>)}</ul>:<p>{common[locale].none}</p>}
         <h2 className="font-semibold">{labels.history}</h2>
         <ol className="grid gap-2">{row.history.map(entry=><li key={entry.version}>{entry.occurredAt} · {entry.action}{entry.reason&&` · ${entry.reason}`}</li>)}</ol>
       </Card>
@@ -50,6 +57,12 @@ export default async function ReviewPage({params,searchParams}) {
     </div>
     <ReviewShortcuts action={action}>
       <label className="grid gap-1">{labels.reason}<textarea name="reason" className="rounded border p-2" maxLength={240} /></label>
+      <label className="grid gap-1">{curation[locale].decisionPreset}<select name="preset" className="rounded border p-2">
+        <option value="" />
+        {/** @type {const} */ (['presetDuplicate','presetMissing','presetLocation']).map(preset=><option key={preset} value={curation[locale][preset]}>
+          {curation[locale][preset]}
+        </option>)}
+      </select></label>
       <div className="flex flex-wrap gap-2">
         <button type="submit" name="action" value="lock" className={buttonClasses({variant:'outline'})}>{labels.lock}</button>
         <button type="submit" name="action" value="APPROVE" className={buttonClasses()}>{labels.publish}</button>

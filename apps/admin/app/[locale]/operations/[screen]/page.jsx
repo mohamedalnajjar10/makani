@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {notFound,redirect} from 'next/navigation';
-import {getAdminOverviewMetrics,listAuditEvents} from '@makani/api-client';
+import {getAdminOverviewMetrics,getStaffQueues,listAuditEvents} from '@makani/api-client';
 import {auditFilters} from '@makani/validation';
 import copy from '@makani/i18n/staff-ops.json';
 import common from '@makani/i18n/commerce.json';
@@ -22,6 +22,7 @@ export default async function OperationsPage({params,searchParams}) {
   const metrics=screen!=='audit'?await getAdminOverviewMetrics(options).catch(()=>null):null;
   const events=screen==='audit'&&normalized.success?await listAuditEvents(normalized.data,options).catch(()=>null):null;
   if(metrics?.status===401||metrics?.status===403||events?.status===401||events?.status===403) redirect(`/${locale}/commerce`);
+  const queues=screen==='tools'&&metrics?.status===200?await getStaffQueues(options).catch(()=>null):null;
   const hasError=Boolean(query.error)||(screen==='audit'?events?.status!==200:metrics?.status!==200);
   const next=new URLSearchParams(Object.entries(query).flatMap(([key,value])=>key!=='cursor'&&value?[[key,value]]:[]));
   if(events?.status===200&&events.data.next) next.set('cursor',events.data.next);
@@ -53,11 +54,23 @@ export default async function OperationsPage({params,searchParams}) {
         <p>{event.event} · {event.createdAt}</p>
         <p>{labels.actor} · {event.actorId??'—'}</p>
         <p>{labels.entity} · {event.resourceId??'—'}</p>
+        {event.changes&&<details>
+          <summary className="cursor-pointer">{labels.diff}</summary>
+          <pre dir="ltr" className="overflow-auto text-sm">{JSON.stringify(event.changes,null,2)}</pre>
+        </details>}
       </Card>)}
       {events?.status===200&&events.data.next&&<Link href={`/${locale}/operations/audit?${next}`}>{shared.next}</Link>}
     </>}
-    {screen==='tools'&&metrics?.status===200&&<form action={reindex.bind(null,locale)}>
-      <button type="submit" className={buttonClasses()}>{labels.reindex}</button>
-    </form>}
+    {screen==='tools'&&metrics?.status===200&&<>
+      <form action={reindex.bind(null,locale)} className="flex flex-wrap gap-2">
+        <button type="submit" name="action" value="reindex" className={buttonClasses()}>{labels.reindex}</button>
+        <button type="submit" name="action" value="cache" className={buttonClasses({variant:'outline'})}>{labels.clearCache}</button>
+      </form>
+      <Card className="grid gap-2 p-4">
+        <h2 className="font-semibold">{labels.queues}</h2>
+        <Link href="/v1/admin/tools/bull-board" className="w-fit underline">{labels.bullBoard}</Link>
+        {queues?.status===200?queues.data.pending.map(row=><p key={row.event}>{row.event} · {row.count}</p>):<p>{labels.unavailable}</p>}
+      </Card>
+    </>}
   </main>;
 }

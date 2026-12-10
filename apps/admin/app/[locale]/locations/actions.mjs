@@ -4,6 +4,7 @@ import {cookies, headers} from 'next/headers';
 import {revalidatePath} from 'next/cache';
 import {getMe, login, logout, putAdminLocation} from '@makani/api-client';
 import {adminLocationInput, referenceId} from '@makani/validation';
+import {staffCookie} from '../commerce/session.mjs';
 
 /** @param {FormData} form @param {string} key */
 const value = (form, key) => String(form.get(key) ?? '');
@@ -40,7 +41,7 @@ export async function locationAction(previous, form) {
         jar.set(name, '', {path: `/${locale}/locations`, maxAge: 0});
       }
     } else if (action === 'save') {
-      const token = jar.get('makani_admin_access')?.value;
+      const token = jar.get(staffCookie)?.value ?? jar.get('makani_admin_access')?.value;
       if (!token) return {status: 'error'};
       const kind = value(form, 'kind');
       const latitude = value(form, 'latitude');

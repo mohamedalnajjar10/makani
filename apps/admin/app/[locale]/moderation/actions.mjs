@@ -21,7 +21,7 @@ export async function updateReview(locale,id,revisionId,version,form) {
     const result=await revokePropertyPhoto(id,input.data,options).catch(()=>null);
     redirect(path+(result?.status===201?'':'?error=1'));
   }
-  const input=reviewDecision.safeParse({version,revisionId,decision:action,reason:form.get('reason')||undefined});
+  const input=reviewDecision.safeParse({version,revisionId,decision:action,reason:String(form.get('reason')??'').trim()||form.get('preset')||undefined});
   if(!input.success) redirect(path+'?error=1');
   const result=await decidePropertyReview(id,input.data,options).catch(()=>null);
   redirect(result?.status===201?`/${locale}/moderation`:path+'?error=1');
