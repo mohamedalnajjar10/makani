@@ -1,6 +1,6 @@
 # Phase 4 contract handoff to Antigravity
 
-This first commit is the contract baseline for Phase 5 test preparation. Obtain its exact SHA with `git log -1 --format=%H -- docs/runbooks/phase4-antigravity-handoff.md`. The Phase 3 base is `2e5467d`. The paths below are planned for Phase 4. Track implementation results in the [acceptance matrix](../../specs/phase4-acceptance.md).
+The first contract handoff for Phase 5 test preparation is commit `90c45d8b461115025b083c49e3c672ebd8861593`. The Phase 3 base is `2e5467d`. The table records the original contract. The implemented updates are below it, and the [acceptance matrix](../../specs/phase4-acceptance.md) records verification.
 
 | Surface | Planned /v1 operations | Roles and states |
 |---|---|---|
@@ -22,3 +22,10 @@ Rerun after merge
 5. Replay Phase 2 withdrawal and Phase 3 stale publication events. Validate account deletion treatment for Phase 4 activity during Phase 5 and record Cairo-day viewing response/conversion and confirmed fraud-report rates for §24 launch gates.
 
 Use isolated local data. Hosted services, origin/edge and provider verification run during deployment rehearsal. Mobile Push follows the mobile phase.
+
+## Implemented contract updates for Phase 5
+
+- Review operations are `GET /v1/admin/moderation/queue`, `GET /v1/admin/properties/:id/publisher-history` and the existing `/v1/admin/properties/:id` review, lock and media routes. Recheck lock contention, role separation and origin revocation.
+- The plan catalog uses `GET /v1/admin/plans`, `PUT /v1/admin/plans/:code` for upsert, and `DELETE /v1/admin/plans/:code` for retirement. `PATCH /v1/admin/plan-requests/:id` declines a new request. Assignment actions use `GET /v1/admin/users/:userId/plan-assignments` and `PATCH /v1/admin/users/:userId/plan-assignments/:id`. Recheck two publishers racing for the same user's last slot, the retained activation snapshot, and feature expiry or revocation in search. Offline amounts are written as whole EGP.
+- Staff metadata uses `/v1/admin/taxonomy`, `/v1/admin/synonyms`, `/v1/admin/locations/{aliases,merge}`, `/v1/admin/analytics/overview` and `/v1/admin/audit-logs`. Applying synonyms and clearing the eligible cache enqueue `search.synonyms_apply` and `search.cache_invalidate`; those rows become processed after the worker completes the side effect. Confirm aliases and duplicate merges preserve historical references.
+- The Admin tools page exposes a read-only Bull Board for commercial expiry and reconciliation at `/v1/admin/tools/bull-board`. Outbox state is reported separately at `/v1/admin/tools/queues`. Repeat denial checks for the board HTML, static assets and JSON API without current step-up.

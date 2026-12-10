@@ -23,3 +23,33 @@ Set `MAILPIT_URL=http://127.0.0.1:38025` and `MAKANI_WEB_ORIGIN=http://127.0.0.1
 Run `pnpm --filter @makani/api exec node --test phase4-alerts.test.mjs` with the isolated endpoints. The test uses synthetic recipients and terminates a worker after Mailpit accepts a message. It advances the expired claim in PostgreSQL and verifies that the recovering worker records success with exactly one inbox message.
 
 Hosted mail needs a production transport with acceptance lookup or provider idempotency. The Mailpit adapter is for localhost development and integration tests. [Mailpit runtime options](https://mailpit.axllent.org/docs/configuration/runtime-options/)
+
+## Review the localhost journey
+
+Keep the commands in the Phase 4 checkout and use the environment above. On an empty database, load the reference data before starting the fixtures.
+
+```powershell
+$env:MAILPIT_URL = 'http://127.0.0.1:38025'
+node specs/003-property-lifecycle/contracts/verify.mjs
+pnpm --filter @makani/api exec node --test --test-concurrency=1 --test-reporter=spec
+pnpm --filter @makani/database test:int
+```
+
+The full HTTP journey lives in `apps/api/phase4-commerce.test.mjs`. It starts its own local API, enrolls synthetic staff, uses the normal review lease and approval, and inspects the name and listing reference delivered to the isolated mailbox. It seeds READY media metadata for approval. Property lifecycle tests exercise the media files separately.
+
+For the browser journey, start the API on 4302 and the web and admin on 4300 and 4301 in separate terminals. Set `MAKANI_WEB_ORIGIN=http://127.0.0.1:4300` and `MAKANI_ADMIN_ORIGIN=http://127.0.0.1:4301`. Start the API with `ADMIN_TOTP_REQUIRED=1`, a synthetic random 32-byte hexadecimal `ADMIN_TOTP_KEY` and a different synthetic `AUTH_SIGNING_KEY`. Reuse those values for that API process only.
+
+```powershell
+pnpm --filter @makani/api start
+pnpm --filter @makani/web exec next dev --webpack -p 4300
+pnpm --filter @makani/admin exec next dev --webpack -p 4301
+node --test apps/api/test-support/phase4-browser.mjs
+```
+
+Set `PHASE4_SCREENSHOTS` to save PNG evidence and `CHROME_PATH` to use a locally installed Chrome instead of Playwright-managed Chromium.
+
+If Windows reserves the default application ports, set `PHASE4_WEB_PORT`, `PHASE4_ADMIN_PORT` and `PHASE4_API_PORT` to the alternate loopback ports. Use those same ports when starting the servers and setting `MAKANI_API_URL` and origin variables.
+
+## Commercial operations
+
+Run `pnpm --filter @makani/api commerce:expire --watch` for the minute-based expiry and sponsorship flush and for nightly ledger reconciliation in Cairo. Run `pnpm --filter @makani/api commerce:expire` for a manual pass. Under the verified admin session, **Operations → Tools** exposes Outbox counts, the search-cache operation, reindexing and the read-only Bull Board for the actual commercial scheduler. Queue jobs have empty business payloads. Verify that anonymous sessions and Moderators are denied before opening the board.
