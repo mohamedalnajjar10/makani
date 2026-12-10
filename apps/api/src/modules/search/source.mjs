@@ -441,7 +441,7 @@ export class PropertySearchSource {
                COALESCE((payload->>'version')::int, 0) AS "stateVersion",
                EXTRACT(EPOCH FROM created_at)::bigint AS "createdAt"
         FROM outbox_events
-        WHERE event IN ('property.published', 'property.updated', 'property.hidden', 'feature_placement.changed')
+        WHERE event IN ('property.published', 'property.updated', 'property.hidden', 'feature_placement.changed', 'property.owner_banned')
           AND ($1::uuid[] IS NULL OR NOT (id = ANY($1::uuid[])))
         ORDER BY CASE WHEN event = 'property.hidden' THEN 0 ELSE 1 END, created_at ASC
         LIMIT $2

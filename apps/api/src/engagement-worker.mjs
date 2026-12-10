@@ -1,6 +1,6 @@
 import {setTimeout as delay} from 'node:timers/promises';
 import {propertyPool} from './modules/properties/index.mjs';
-import {consumePublication, deliverSavedSearchMail, deliverViewingNotice, mailpitTransport} from './modules/engagement/index.mjs';
+import {consumePublication, deliverSavedSearchMail, deliverReportWarning, deliverViewingNotice, mailpitTransport} from './modules/engagement/index.mjs';
 
 const origin = process.env.MAKANI_WEB_ORIGIN || 'http://127.0.0.1:4300';
 const transport = mailpitTransport(process.env.MAILPIT_URL || 'http://127.0.0.1:38025');
@@ -16,8 +16,10 @@ try {
       while (running && sends < 100 && await deliverSavedSearchMail(transport, {origin})) sends++;
       let notices = 0;
       while (running && notices < 100 && await deliverViewingNotice(transport, origin)) notices++;
-      if (!once && count < 100 && sends < 100 && notices < 100) await delay(1000);
-      if (once && running && (count === 100 || sends === 100 || notices === 100)) continue;
+      let warnings = 0;
+      while (running && warnings < 100 && await deliverReportWarning(transport, origin)) warnings++;
+      if (!once && count < 100 && sends < 100 && notices < 100 && warnings < 100) await delay(1000);
+      if (once && running && (count === 100 || sends === 100 || notices === 100 || warnings === 100)) continue;
       if (once) break;
     } catch (error) {
       if (once) throw error;

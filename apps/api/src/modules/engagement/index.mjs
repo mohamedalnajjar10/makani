@@ -5,6 +5,7 @@ import {z} from 'zod';
 import {authenticate, problemSchema} from '../identity/index.mjs';
 import {propertyPool} from '../properties/index.mjs';
 import {deleteFavorite, getFavorite, listFavorites, putFavorite} from './favorites.mjs';
+import {ReportingController} from './reporting-controller.mjs';
 import {ViewingsController} from './viewings-controller.mjs';
 import {ContactController} from './contact-controller.mjs';
 import {SavedSearchController} from './saved-search-controller.mjs';
@@ -70,9 +71,10 @@ register('put', Put, 'putFavorite');
 register('remove', Delete, 'deleteFavorite');
 
 export class EngagementModule {}
-Module({controllers: [FavoritesController, SavedSearchController, ContactController, ViewingsController]})(EngagementModule);
+Module({controllers: [FavoritesController, SavedSearchController, ContactController, ViewingsController, ReportingController]})(EngagementModule);
 
 export {consumePublication} from './alert-matching.mjs';
 export {deliverSavedSearchMail} from './alert-mail.mjs';
 export {mailpitTransport} from './mailpit.mjs';
 export {deliverViewingNotice} from './viewing-mail.mjs';
+export {deliverReportWarning} from './report-mail.mjs';

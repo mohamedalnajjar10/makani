@@ -56,6 +56,9 @@ export async function revealContact(actor, propertyId, input, key, ip) {
       INSERT INTO contact_reveals (property_id,viewer_id,ip_hash,key_hash,channel,created_at)
       VALUES ($1,$2,$3,$4,$5,statement_timestamp()) RETURNING id
     `, [propertyId, actor.id, ipHash, keyHash, input.channel]);
+    if (target.owner_id !== actor.id) await db.query(`
+      INSERT INTO lead_events(property_id,owner_id,actor_id,action_id,type) VALUES ($1,$2,$3,$4,'VIEW_PHONE')
+    `, [propertyId,target.owner_id,actor.id,audit.id]);
     await db.query(`
       INSERT INTO outbox_events (event,aggregate_id,payload) VALUES ('contact.revealed',$1,$2)
     `, [propertyId, {schemaVersion: 1, revealId: audit.id, viewerId: actor.id, propertyId,

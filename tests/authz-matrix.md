@@ -110,3 +110,14 @@
 | `GET /v1/admin/2fa/status` | ADMIN or MODERATOR, own session |
 | `POST /v1/admin/2fa/enroll` | ADMIN or MODERATOR, own account, unverified enrollment only |
 | `POST /v1/admin/2fa/challenge` | ADMIN or MODERATOR, own session; single use per time step |
+
+### Reports and lead events
+
+| Endpoint | Permissions |
+| --- | --- |
+| `POST /v1/properties/:id/reports` | Active account, eligible listing or its public photo |
+| `GET /v1/admin/reports` | MODERATOR and ADMIN |
+| `PATCH /v1/admin/reports/:id` | MODERATOR and ADMIN for moderation; ADMIN only for account ban |
+| `POST /v1/properties/:id/lead-events` | Active account; previous reveal required for call and WhatsApp |
+| `GET /v1/my/lead-events` | Own listing aggregate |
+| `GET /v1/my/properties/:id/stats` | Owner scoped, 404 foreign |

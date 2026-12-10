@@ -9872,6 +9872,564 @@ export type DeclineViewingRequest503 = {
   code: string;
 };
 
+export type ReportPropertyBodyReason = typeof ReportPropertyBodyReason[keyof typeof ReportPropertyBodyReason];
+
+
+export const ReportPropertyBodyReason = {
+  FAKE: 'FAKE',
+  WRONG_PRICE: 'WRONG_PRICE',
+  WRONG_LOCATION: 'WRONG_LOCATION',
+  DUPLICATE: 'DUPLICATE',
+  ALREADY_TAKEN: 'ALREADY_TAKEN',
+  SCAM: 'SCAM',
+  OFFENSIVE: 'OFFENSIVE',
+  PRIVACY: 'PRIVACY',
+  OTHER: 'OTHER',
+} as const;
+
+export type ReportPropertyBody = {
+  reason: ReportPropertyBodyReason;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  mediaId?: string;
+  /** @maxLength 500 */
+  details?: string;
+};
+
+export type ReportProperty201Status = typeof ReportProperty201Status[keyof typeof ReportProperty201Status];
+
+
+export const ReportProperty201Status = {
+  OPEN: 'OPEN',
+  RESOLVED: 'RESOLVED',
+} as const;
+
+export type ReportProperty201 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: ReportProperty201Status;
+};
+
+export type ReportProperty400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ReportProperty401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ReportProperty403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ReportProperty404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ReportProperty409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListReportedPropertiesParams = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  cursor?: string;
+};
+
+export type ListReportedProperties200ItemsItemReportsItemReason = typeof ListReportedProperties200ItemsItemReportsItemReason[keyof typeof ListReportedProperties200ItemsItemReportsItemReason];
+
+
+export const ListReportedProperties200ItemsItemReportsItemReason = {
+  FAKE: 'FAKE',
+  WRONG_PRICE: 'WRONG_PRICE',
+  WRONG_LOCATION: 'WRONG_LOCATION',
+  DUPLICATE: 'DUPLICATE',
+  ALREADY_TAKEN: 'ALREADY_TAKEN',
+  SCAM: 'SCAM',
+  OFFENSIVE: 'OFFENSIVE',
+  PRIVACY: 'PRIVACY',
+  OTHER: 'OTHER',
+} as const;
+
+export type ListReportedProperties200ItemsItemReportsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  reason: ListReportedProperties200ItemsItemReportsItemReason;
+  /** @nullable */
+  details: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  mediaId: string | null;
+};
+
+export type ListReportedProperties200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  propertyId: string;
+  ref: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  count: number;
+  reports: ListReportedProperties200ItemsItemReportsItem[];
+};
+
+export type ListReportedProperties200 = {
+  items: ListReportedProperties200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListReportedProperties400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListReportedProperties401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListReportedProperties403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListReportedProperties404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListReportedProperties409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ResolvePropertyReportBodyAction = typeof ResolvePropertyReportBodyAction[keyof typeof ResolvePropertyReportBodyAction];
+
+
+export const ResolvePropertyReportBodyAction = {
+  HIDE: 'HIDE',
+  WARN: 'WARN',
+  BAN: 'BAN',
+  DISMISS: 'DISMISS',
+} as const;
+
+export type ResolvePropertyReportBody = {
+  action: ResolvePropertyReportBodyAction;
+  /**
+     * @minLength 1
+     * @maxLength 240
+     */
+  note: string;
+};
+
+export type ResolvePropertyReport200Status = typeof ResolvePropertyReport200Status[keyof typeof ResolvePropertyReport200Status];
+
+
+export const ResolvePropertyReport200Status = {
+  OPEN: 'OPEN',
+  RESOLVED: 'RESOLVED',
+} as const;
+
+export type ResolvePropertyReport200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  status: ResolvePropertyReport200Status;
+};
+
+export type ResolvePropertyReport400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ResolvePropertyReport401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ResolvePropertyReport403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ResolvePropertyReport404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ResolvePropertyReport409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordLeadActionBodyType = typeof RecordLeadActionBodyType[keyof typeof RecordLeadActionBodyType];
+
+
+export const RecordLeadActionBodyType = {
+  CALL_CLICK: 'CALL_CLICK',
+  WHATSAPP_CLICK: 'WHATSAPP_CLICK',
+  SHARE: 'SHARE',
+} as const;
+
+export type RecordLeadActionBody = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  actionId: string;
+  type: RecordLeadActionBodyType;
+};
+
+export type RecordLeadAction201 = {
+  accepted: true;
+};
+
+export type RecordLeadAction400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordLeadAction401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordLeadAction403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordLeadAction404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RecordLeadAction409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListLeadDashboardParams = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  cursor?: string;
+};
+
+export type ListLeadDashboard200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  propertyId: string;
+  ref: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  phoneReveals: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  callClicks: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  whatsAppClicks: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  viewings: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  shares: number;
+};
+
+export type ListLeadDashboard200 = {
+  items: ListLeadDashboard200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListLeadDashboard400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListLeadDashboard401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListLeadDashboard403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListLeadDashboard404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListLeadDashboard409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyLeadStats200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  propertyId: string;
+  ref: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  phoneReveals: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  callClicks: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  whatsAppClicks: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  viewings: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  shares: number;
+};
+
+export type GetPropertyLeadStats200 = {
+  items: GetPropertyLeadStats200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type GetPropertyLeadStats400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyLeadStats401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyLeadStats403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyLeadStats404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetPropertyLeadStats409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type ListPlans200ItemCode = typeof ListPlans200ItemCode[keyof typeof ListPlans200ItemCode];
 
 
@@ -19078,6 +19636,743 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getDeclineViewingRequestMutationOptions(options), queryClient);
     }
+
+export type reportPropertyResponse201 = {
+  data: ReportProperty201
+  status: 201
+}
+
+export type reportPropertyResponse400 = {
+  data: ReportProperty400
+  status: 400
+}
+
+export type reportPropertyResponse401 = {
+  data: ReportProperty401
+  status: 401
+}
+
+export type reportPropertyResponse403 = {
+  data: ReportProperty403
+  status: 403
+}
+
+export type reportPropertyResponse404 = {
+  data: ReportProperty404
+  status: 404
+}
+
+export type reportPropertyResponse409 = {
+  data: ReportProperty409
+  status: 409
+}
+
+export type reportPropertyResponseSuccess = (reportPropertyResponse201) & {
+  headers: Headers;
+};
+export type reportPropertyResponseError = (reportPropertyResponse400 | reportPropertyResponse401 | reportPropertyResponse403 | reportPropertyResponse404 | reportPropertyResponse409) & {
+  headers: Headers;
+};
+
+export type reportPropertyResponse = (reportPropertyResponseSuccess | reportPropertyResponseError)
+
+export const getReportPropertyUrl = (id: string,) => {
+
+
+
+
+  return `/v1/properties/${id}/reports`
+}
+
+export const reportProperty = async (id: string,
+    reportPropertyBody: ReportPropertyBody, options?: Parameters<typeof request>[1]): Promise<reportPropertyResponse> => {
+
+  return request<reportPropertyResponse>(getReportPropertyUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(reportPropertyBody)
+  }
+);}
+
+
+
+
+
+export const getReportPropertyMutationKey = () => ['reportProperty'] as const;
+
+export const getReportPropertyMutationOptions = <TError = ReportProperty400 | ReportProperty401 | ReportProperty403 | ReportProperty404 | ReportProperty409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reportProperty>>, TError,ReportPropertyMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof reportProperty>>, TError,ReportPropertyMutationVariables, TContext> => {
+
+const mutationKey = getReportPropertyMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof reportProperty>>, ReportPropertyMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  reportProperty(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ReportPropertyMutationResult = NonNullable<Awaited<ReturnType<typeof reportProperty>>>
+    export type ReportPropertyMutationBody = ReportPropertyBody
+    export type ReportPropertyMutationError = ReportProperty400 | ReportProperty401 | ReportProperty403 | ReportProperty404 | ReportProperty409
+    export type ReportPropertyMutationVariables = {id: string;data: ReportPropertyBody}
+
+    export const useReportProperty = <TError = ReportProperty400 | ReportProperty401 | ReportProperty403 | ReportProperty404 | ReportProperty409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reportProperty>>, TError,ReportPropertyMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof reportProperty>>,
+        TError,
+        ReportPropertyMutationVariables,
+        TContext
+      > => {
+      return useMutation(getReportPropertyMutationOptions(options), queryClient);
+    }
+
+export type listReportedPropertiesResponse200 = {
+  data: ListReportedProperties200
+  status: 200
+}
+
+export type listReportedPropertiesResponse400 = {
+  data: ListReportedProperties400
+  status: 400
+}
+
+export type listReportedPropertiesResponse401 = {
+  data: ListReportedProperties401
+  status: 401
+}
+
+export type listReportedPropertiesResponse403 = {
+  data: ListReportedProperties403
+  status: 403
+}
+
+export type listReportedPropertiesResponse404 = {
+  data: ListReportedProperties404
+  status: 404
+}
+
+export type listReportedPropertiesResponse409 = {
+  data: ListReportedProperties409
+  status: 409
+}
+
+export type listReportedPropertiesResponseSuccess = (listReportedPropertiesResponse200) & {
+  headers: Headers;
+};
+export type listReportedPropertiesResponseError = (listReportedPropertiesResponse400 | listReportedPropertiesResponse401 | listReportedPropertiesResponse403 | listReportedPropertiesResponse404 | listReportedPropertiesResponse409) & {
+  headers: Headers;
+};
+
+export type listReportedPropertiesResponse = (listReportedPropertiesResponseSuccess | listReportedPropertiesResponseError)
+
+export const getListReportedPropertiesUrl = (params?: ListReportedPropertiesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/admin/reports?${stringifiedParams}` : `/v1/admin/reports`
+}
+
+export const listReportedProperties = async (params?: ListReportedPropertiesParams, options?: Parameters<typeof request>[1]): Promise<listReportedPropertiesResponse> => {
+
+  return request<listReportedPropertiesResponse>(getListReportedPropertiesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListReportedPropertiesQueryKey = (params?: ListReportedPropertiesParams,) => {
+    return [
+    `/v1/admin/reports`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListReportedPropertiesQueryOptions = <TData = Awaited<ReturnType<typeof listReportedProperties>>, TError = ListReportedProperties400 | ListReportedProperties401 | ListReportedProperties403 | ListReportedProperties404 | ListReportedProperties409>(params?: ListReportedPropertiesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReportedProperties>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListReportedPropertiesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listReportedProperties>>> = ({ signal }) => listReportedProperties(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listReportedProperties>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListReportedPropertiesQueryResult = NonNullable<Awaited<ReturnType<typeof listReportedProperties>>>
+export type ListReportedPropertiesQueryError = ListReportedProperties400 | ListReportedProperties401 | ListReportedProperties403 | ListReportedProperties404 | ListReportedProperties409
+
+
+export function useListReportedProperties<TData = Awaited<ReturnType<typeof listReportedProperties>>, TError = ListReportedProperties400 | ListReportedProperties401 | ListReportedProperties403 | ListReportedProperties404 | ListReportedProperties409>(
+ params: undefined |  ListReportedPropertiesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReportedProperties>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listReportedProperties>>,
+          TError,
+          Awaited<ReturnType<typeof listReportedProperties>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListReportedProperties<TData = Awaited<ReturnType<typeof listReportedProperties>>, TError = ListReportedProperties400 | ListReportedProperties401 | ListReportedProperties403 | ListReportedProperties404 | ListReportedProperties409>(
+ params?: ListReportedPropertiesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReportedProperties>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listReportedProperties>>,
+          TError,
+          Awaited<ReturnType<typeof listReportedProperties>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListReportedProperties<TData = Awaited<ReturnType<typeof listReportedProperties>>, TError = ListReportedProperties400 | ListReportedProperties401 | ListReportedProperties403 | ListReportedProperties404 | ListReportedProperties409>(
+ params?: ListReportedPropertiesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReportedProperties>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListReportedProperties<TData = Awaited<ReturnType<typeof listReportedProperties>>, TError = ListReportedProperties400 | ListReportedProperties401 | ListReportedProperties403 | ListReportedProperties404 | ListReportedProperties409>(
+ params?: ListReportedPropertiesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listReportedProperties>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListReportedPropertiesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type resolvePropertyReportResponse200 = {
+  data: ResolvePropertyReport200
+  status: 200
+}
+
+export type resolvePropertyReportResponse400 = {
+  data: ResolvePropertyReport400
+  status: 400
+}
+
+export type resolvePropertyReportResponse401 = {
+  data: ResolvePropertyReport401
+  status: 401
+}
+
+export type resolvePropertyReportResponse403 = {
+  data: ResolvePropertyReport403
+  status: 403
+}
+
+export type resolvePropertyReportResponse404 = {
+  data: ResolvePropertyReport404
+  status: 404
+}
+
+export type resolvePropertyReportResponse409 = {
+  data: ResolvePropertyReport409
+  status: 409
+}
+
+export type resolvePropertyReportResponseSuccess = (resolvePropertyReportResponse200) & {
+  headers: Headers;
+};
+export type resolvePropertyReportResponseError = (resolvePropertyReportResponse400 | resolvePropertyReportResponse401 | resolvePropertyReportResponse403 | resolvePropertyReportResponse404 | resolvePropertyReportResponse409) & {
+  headers: Headers;
+};
+
+export type resolvePropertyReportResponse = (resolvePropertyReportResponseSuccess | resolvePropertyReportResponseError)
+
+export const getResolvePropertyReportUrl = (id: string,) => {
+
+
+
+
+  return `/v1/admin/reports/${id}`
+}
+
+export const resolvePropertyReport = async (id: string,
+    resolvePropertyReportBody: ResolvePropertyReportBody, options?: Parameters<typeof request>[1]): Promise<resolvePropertyReportResponse> => {
+
+  return request<resolvePropertyReportResponse>(getResolvePropertyReportUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(resolvePropertyReportBody)
+  }
+);}
+
+
+
+
+
+export const getResolvePropertyReportMutationKey = () => ['resolvePropertyReport'] as const;
+
+export const getResolvePropertyReportMutationOptions = <TError = ResolvePropertyReport400 | ResolvePropertyReport401 | ResolvePropertyReport403 | ResolvePropertyReport404 | ResolvePropertyReport409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resolvePropertyReport>>, TError,ResolvePropertyReportMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof resolvePropertyReport>>, TError,ResolvePropertyReportMutationVariables, TContext> => {
+
+const mutationKey = getResolvePropertyReportMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof resolvePropertyReport>>, ResolvePropertyReportMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  resolvePropertyReport(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ResolvePropertyReportMutationResult = NonNullable<Awaited<ReturnType<typeof resolvePropertyReport>>>
+    export type ResolvePropertyReportMutationBody = ResolvePropertyReportBody
+    export type ResolvePropertyReportMutationError = ResolvePropertyReport400 | ResolvePropertyReport401 | ResolvePropertyReport403 | ResolvePropertyReport404 | ResolvePropertyReport409
+    export type ResolvePropertyReportMutationVariables = {id: string;data: ResolvePropertyReportBody}
+
+    export const useResolvePropertyReport = <TError = ResolvePropertyReport400 | ResolvePropertyReport401 | ResolvePropertyReport403 | ResolvePropertyReport404 | ResolvePropertyReport409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof resolvePropertyReport>>, TError,ResolvePropertyReportMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof resolvePropertyReport>>,
+        TError,
+        ResolvePropertyReportMutationVariables,
+        TContext
+      > => {
+      return useMutation(getResolvePropertyReportMutationOptions(options), queryClient);
+    }
+
+export type recordLeadActionResponse201 = {
+  data: RecordLeadAction201
+  status: 201
+}
+
+export type recordLeadActionResponse400 = {
+  data: RecordLeadAction400
+  status: 400
+}
+
+export type recordLeadActionResponse401 = {
+  data: RecordLeadAction401
+  status: 401
+}
+
+export type recordLeadActionResponse403 = {
+  data: RecordLeadAction403
+  status: 403
+}
+
+export type recordLeadActionResponse404 = {
+  data: RecordLeadAction404
+  status: 404
+}
+
+export type recordLeadActionResponse409 = {
+  data: RecordLeadAction409
+  status: 409
+}
+
+export type recordLeadActionResponseSuccess = (recordLeadActionResponse201) & {
+  headers: Headers;
+};
+export type recordLeadActionResponseError = (recordLeadActionResponse400 | recordLeadActionResponse401 | recordLeadActionResponse403 | recordLeadActionResponse404 | recordLeadActionResponse409) & {
+  headers: Headers;
+};
+
+export type recordLeadActionResponse = (recordLeadActionResponseSuccess | recordLeadActionResponseError)
+
+export const getRecordLeadActionUrl = (id: string,) => {
+
+
+
+
+  return `/v1/properties/${id}/lead-events`
+}
+
+export const recordLeadAction = async (id: string,
+    recordLeadActionBody: RecordLeadActionBody, options?: Parameters<typeof request>[1]): Promise<recordLeadActionResponse> => {
+
+  return request<recordLeadActionResponse>(getRecordLeadActionUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(recordLeadActionBody)
+  }
+);}
+
+
+
+
+
+export const getRecordLeadActionMutationKey = () => ['recordLeadAction'] as const;
+
+export const getRecordLeadActionMutationOptions = <TError = RecordLeadAction400 | RecordLeadAction401 | RecordLeadAction403 | RecordLeadAction404 | RecordLeadAction409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordLeadAction>>, TError,RecordLeadActionMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof recordLeadAction>>, TError,RecordLeadActionMutationVariables, TContext> => {
+
+const mutationKey = getRecordLeadActionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof recordLeadAction>>, RecordLeadActionMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  recordLeadAction(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RecordLeadActionMutationResult = NonNullable<Awaited<ReturnType<typeof recordLeadAction>>>
+    export type RecordLeadActionMutationBody = RecordLeadActionBody
+    export type RecordLeadActionMutationError = RecordLeadAction400 | RecordLeadAction401 | RecordLeadAction403 | RecordLeadAction404 | RecordLeadAction409
+    export type RecordLeadActionMutationVariables = {id: string;data: RecordLeadActionBody}
+
+    export const useRecordLeadAction = <TError = RecordLeadAction400 | RecordLeadAction401 | RecordLeadAction403 | RecordLeadAction404 | RecordLeadAction409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordLeadAction>>, TError,RecordLeadActionMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof recordLeadAction>>,
+        TError,
+        RecordLeadActionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRecordLeadActionMutationOptions(options), queryClient);
+    }
+
+export type listLeadDashboardResponse200 = {
+  data: ListLeadDashboard200
+  status: 200
+}
+
+export type listLeadDashboardResponse400 = {
+  data: ListLeadDashboard400
+  status: 400
+}
+
+export type listLeadDashboardResponse401 = {
+  data: ListLeadDashboard401
+  status: 401
+}
+
+export type listLeadDashboardResponse403 = {
+  data: ListLeadDashboard403
+  status: 403
+}
+
+export type listLeadDashboardResponse404 = {
+  data: ListLeadDashboard404
+  status: 404
+}
+
+export type listLeadDashboardResponse409 = {
+  data: ListLeadDashboard409
+  status: 409
+}
+
+export type listLeadDashboardResponseSuccess = (listLeadDashboardResponse200) & {
+  headers: Headers;
+};
+export type listLeadDashboardResponseError = (listLeadDashboardResponse400 | listLeadDashboardResponse401 | listLeadDashboardResponse403 | listLeadDashboardResponse404 | listLeadDashboardResponse409) & {
+  headers: Headers;
+};
+
+export type listLeadDashboardResponse = (listLeadDashboardResponseSuccess | listLeadDashboardResponseError)
+
+export const getListLeadDashboardUrl = (params?: ListLeadDashboardParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/my/lead-events?${stringifiedParams}` : `/v1/my/lead-events`
+}
+
+export const listLeadDashboard = async (params?: ListLeadDashboardParams, options?: Parameters<typeof request>[1]): Promise<listLeadDashboardResponse> => {
+
+  return request<listLeadDashboardResponse>(getListLeadDashboardUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListLeadDashboardQueryKey = (params?: ListLeadDashboardParams,) => {
+    return [
+    `/v1/my/lead-events`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListLeadDashboardQueryOptions = <TData = Awaited<ReturnType<typeof listLeadDashboard>>, TError = ListLeadDashboard400 | ListLeadDashboard401 | ListLeadDashboard403 | ListLeadDashboard404 | ListLeadDashboard409>(params?: ListLeadDashboardParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeadDashboard>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListLeadDashboardQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listLeadDashboard>>> = ({ signal }) => listLeadDashboard(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listLeadDashboard>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListLeadDashboardQueryResult = NonNullable<Awaited<ReturnType<typeof listLeadDashboard>>>
+export type ListLeadDashboardQueryError = ListLeadDashboard400 | ListLeadDashboard401 | ListLeadDashboard403 | ListLeadDashboard404 | ListLeadDashboard409
+
+
+export function useListLeadDashboard<TData = Awaited<ReturnType<typeof listLeadDashboard>>, TError = ListLeadDashboard400 | ListLeadDashboard401 | ListLeadDashboard403 | ListLeadDashboard404 | ListLeadDashboard409>(
+ params: undefined |  ListLeadDashboardParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeadDashboard>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listLeadDashboard>>,
+          TError,
+          Awaited<ReturnType<typeof listLeadDashboard>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListLeadDashboard<TData = Awaited<ReturnType<typeof listLeadDashboard>>, TError = ListLeadDashboard400 | ListLeadDashboard401 | ListLeadDashboard403 | ListLeadDashboard404 | ListLeadDashboard409>(
+ params?: ListLeadDashboardParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeadDashboard>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listLeadDashboard>>,
+          TError,
+          Awaited<ReturnType<typeof listLeadDashboard>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListLeadDashboard<TData = Awaited<ReturnType<typeof listLeadDashboard>>, TError = ListLeadDashboard400 | ListLeadDashboard401 | ListLeadDashboard403 | ListLeadDashboard404 | ListLeadDashboard409>(
+ params?: ListLeadDashboardParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeadDashboard>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListLeadDashboard<TData = Awaited<ReturnType<typeof listLeadDashboard>>, TError = ListLeadDashboard400 | ListLeadDashboard401 | ListLeadDashboard403 | ListLeadDashboard404 | ListLeadDashboard409>(
+ params?: ListLeadDashboardParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listLeadDashboard>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListLeadDashboardQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getPropertyLeadStatsResponse200 = {
+  data: GetPropertyLeadStats200
+  status: 200
+}
+
+export type getPropertyLeadStatsResponse400 = {
+  data: GetPropertyLeadStats400
+  status: 400
+}
+
+export type getPropertyLeadStatsResponse401 = {
+  data: GetPropertyLeadStats401
+  status: 401
+}
+
+export type getPropertyLeadStatsResponse403 = {
+  data: GetPropertyLeadStats403
+  status: 403
+}
+
+export type getPropertyLeadStatsResponse404 = {
+  data: GetPropertyLeadStats404
+  status: 404
+}
+
+export type getPropertyLeadStatsResponse409 = {
+  data: GetPropertyLeadStats409
+  status: 409
+}
+
+export type getPropertyLeadStatsResponseSuccess = (getPropertyLeadStatsResponse200) & {
+  headers: Headers;
+};
+export type getPropertyLeadStatsResponseError = (getPropertyLeadStatsResponse400 | getPropertyLeadStatsResponse401 | getPropertyLeadStatsResponse403 | getPropertyLeadStatsResponse404 | getPropertyLeadStatsResponse409) & {
+  headers: Headers;
+};
+
+export type getPropertyLeadStatsResponse = (getPropertyLeadStatsResponseSuccess | getPropertyLeadStatsResponseError)
+
+export const getGetPropertyLeadStatsUrl = (id: string,) => {
+
+
+
+
+  return `/v1/my/properties/${id}/stats`
+}
+
+export const getPropertyLeadStats = async (id: string, options?: Parameters<typeof request>[1]): Promise<getPropertyLeadStatsResponse> => {
+
+  return request<getPropertyLeadStatsResponse>(getGetPropertyLeadStatsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPropertyLeadStatsQueryKey = (id: string,) => {
+    return [
+    `/v1/my/properties/${id}/stats`
+    ] as const;
+    }
+
+
+export const getGetPropertyLeadStatsQueryOptions = <TData = Awaited<ReturnType<typeof getPropertyLeadStats>>, TError = GetPropertyLeadStats400 | GetPropertyLeadStats401 | GetPropertyLeadStats403 | GetPropertyLeadStats404 | GetPropertyLeadStats409>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyLeadStats>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPropertyLeadStatsQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPropertyLeadStats>>> = ({ signal }) => getPropertyLeadStats(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPropertyLeadStats>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPropertyLeadStatsQueryResult = NonNullable<Awaited<ReturnType<typeof getPropertyLeadStats>>>
+export type GetPropertyLeadStatsQueryError = GetPropertyLeadStats400 | GetPropertyLeadStats401 | GetPropertyLeadStats403 | GetPropertyLeadStats404 | GetPropertyLeadStats409
+
+
+export function useGetPropertyLeadStats<TData = Awaited<ReturnType<typeof getPropertyLeadStats>>, TError = GetPropertyLeadStats400 | GetPropertyLeadStats401 | GetPropertyLeadStats403 | GetPropertyLeadStats404 | GetPropertyLeadStats409>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyLeadStats>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPropertyLeadStats>>,
+          TError,
+          Awaited<ReturnType<typeof getPropertyLeadStats>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPropertyLeadStats<TData = Awaited<ReturnType<typeof getPropertyLeadStats>>, TError = GetPropertyLeadStats400 | GetPropertyLeadStats401 | GetPropertyLeadStats403 | GetPropertyLeadStats404 | GetPropertyLeadStats409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyLeadStats>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPropertyLeadStats>>,
+          TError,
+          Awaited<ReturnType<typeof getPropertyLeadStats>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPropertyLeadStats<TData = Awaited<ReturnType<typeof getPropertyLeadStats>>, TError = GetPropertyLeadStats400 | GetPropertyLeadStats401 | GetPropertyLeadStats403 | GetPropertyLeadStats404 | GetPropertyLeadStats409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyLeadStats>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetPropertyLeadStats<TData = Awaited<ReturnType<typeof getPropertyLeadStats>>, TError = GetPropertyLeadStats400 | GetPropertyLeadStats401 | GetPropertyLeadStats403 | GetPropertyLeadStats404 | GetPropertyLeadStats409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPropertyLeadStats>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPropertyLeadStatsQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 
 export type listPlansResponse200 = {
   data: ListPlans200Item[]

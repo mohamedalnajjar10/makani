@@ -251,17 +251,20 @@ export async function expireListings(db) {
 
 /** @param {Actor} actor @param {string} id @param {import('zod').infer<typeof import('@makani/validation').reviewVisibility>} input */
 export function moderateVisibility(actor,id,input) {
-  return transaction(async db => {
-    const p = await propertyRow(db,id,actor,'review',true);
-    checkVersion(p,input.version);
-    const suspend = input.action === 'SUSPEND';
-    if ((suspend && (p.status !== 'PUBLISHED' || !p.unexpired)) || (!suspend && p.status !== 'SUSPENDED')) {
-      throw new ConflictException({code:'INVALID_PROPERTY_TRANSITION'});
-    }
-    const status = suspend ? 'SUSPENDED' : p.unexpired ? 'PUBLISHED' : 'EXPIRED';
-    await db.query('INSERT INTO audit_logs (actor_id,event,resource_id) VALUES ($1,$2,$3)',[actor.id,'property.'+input.action.toLowerCase(),id]);
-    return detail(db,await transition(db,p,{...p,status},input.action,actor.id,input.reason));
-  });
+  return transaction(db => moderateVisibilityInTransaction(db,actor,id,input));
+}
+
+/** @param {Client} db @param {Actor} actor @param {string} id @param {import('zod').infer<typeof import('@makani/validation').reviewVisibility>} input */
+export async function moderateVisibilityInTransaction(db,actor,id,input) {
+  const p = await propertyRow(db,id,actor,'review',true);
+  checkVersion(p,input.version);
+  const suspend = input.action === 'SUSPEND';
+  if ((suspend && (p.status !== 'PUBLISHED' || !p.unexpired)) || (!suspend && p.status !== 'SUSPENDED')) {
+    throw new ConflictException({code:'INVALID_PROPERTY_TRANSITION'});
+  }
+  const status = suspend ? 'SUSPENDED' : p.unexpired ? 'PUBLISHED' : 'EXPIRED';
+  await db.query('INSERT INTO audit_logs (actor_id,event,resource_id) VALUES ($1,$2,$3)',[actor.id,'property.'+input.action.toLowerCase(),id]);
+  return detail(db,await transition(db,p,{...p,status},input.action,actor.id,input.reason));
 }
 
 /** @param {Actor} actor @param {string} id @param {import('zod').infer<typeof import('@makani/validation').photoRevocation>} input */

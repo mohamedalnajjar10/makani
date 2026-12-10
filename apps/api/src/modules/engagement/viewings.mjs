@@ -74,6 +74,8 @@ async function event(db, row, actorId, action, slotId = null) {
   const {rows: [entry]} = await db.query(`
     INSERT INTO viewing_events (request_id,actor_id,action,version,slot_id) VALUES ($1,$2,$3,$4,$5) RETURNING id
   `, [row.id, actorId, action, row.version, slotId]);
+  if (action==='REQUESTED') await db.query(`INSERT INTO lead_events(property_id,owner_id,actor_id,action_id,type)
+    VALUES ($1,$2,$3,$4,'VIEWING_REQUEST')`,[row.property_id,row.owner_id,actorId,entry.id]);
   await db.query("INSERT INTO outbox_events (id,event,aggregate_id,payload) VALUES ($1,'viewing.changed',$2,$3)",
     [entry.id, row.id, {schemaVersion:1, requestId:row.id, actorId, action, version:row.version,
       recipientId: actorId === row.seeker_id ? row.owner_id : row.seeker_id, slotId}]);

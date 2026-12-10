@@ -152,3 +152,5 @@ route('publicPhoto','public/property-media/:id/:size','getPublicPropertyPhoto',G
 
 export class PropertiesModule {}
 Module({controllers:[PropertiesController]})(PropertiesModule);
+
+export {moderateVisibilityInTransaction} from './lifecycle.mjs';

@@ -23,6 +23,8 @@ export function defineAbilityFor(user) {
   can(['read', 'update', 'delete'], 'Favorite', {userId: user.id});
   can(['create', 'read', 'update', 'delete'], 'SavedSearch', {userId: user.id});
   can('reveal', 'Contact');
+  can('create', ['Report','LeadEvent']);
+  if (user.role === 'LISTER') can('read','LeadEvent',{ownerId:user.id});
   can(['create', 'read', 'update'], 'ViewingRequest', {seekerId: user.id});
   can(['read', 'update'], 'ViewingRequest', {ownerId: user.id});
 
@@ -33,6 +35,7 @@ export function defineAbilityFor(user) {
   }
   if (user.role === 'MODERATOR') {
     can('review', 'Property');
+    can('triage', 'Report');
     can('verify', 'StaffSecondFactor');
   }
 
