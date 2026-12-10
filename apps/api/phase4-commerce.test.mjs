@@ -6,6 +6,7 @@ import {consumePublication,deliverSavedSearchMail,deliverViewingNotice,mailpitTr
 import {createApp} from './src/app.mjs';
 import {expirePlans} from './src/modules/commerce/index.mjs';
 import {propertyPool} from './src/modules/properties/index.mjs';
+import {applyNextSearchSetting,SearchService} from './src/modules/search/index.mjs';
 
 test('Plan request, Activate, Ledger, Expiry and compound consultation on localhost',async()=>{
   process.env.TRUSTED_PROXY_IPS='127.0.0.1,::1';
@@ -20,6 +21,8 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
   const slug='phase4-'+randomUUID();
   const duplicateCompound=compound+1;
   const syntheticCode='TEST_'+randomBytes(6).toString('hex').toUpperCase();
+  const synonym='phasefour'+randomBytes(6).toString('hex');
+  const searchSettings=process.env.MEILISEARCH_URL==='http://127.0.0.1:37700'?new SearchService():null;
   try {
     await app.listen(0,'127.0.0.1');
     const root=await app.getUrl()+'/v1';
@@ -169,6 +172,31 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     const taxonomy=await expect(await request('/admin/taxonomy',{token:admin.token}),200);
     assert(taxonomy.some((/** @type {{kind:string}} */ item)=>item.kind==='amenity'));
     await expect(await request('/admin/tools/queues',{token:admin.token}),200);
+    if(searchSettings) {
+      const search=searchSettings;
+      const path='/admin/synonyms/'+synonym, apply='/admin/synonyms/apply';
+      const save={method:'PUT',token:admin.token,body:{values:[synonym+'alias']}};
+      await expect(await request(path,{...save,token:moderator.token}),403);
+      await expect(await request(path,save),200);
+      const changes=await expect(await request('/admin/synonyms?cursor=phasefour',{token:admin.token}),200);
+      assert(changes.items.some((/** @type {{term:string}} */ row)=>row.term===synonym));
+      await search.meili.ensureIndex();
+      try {
+        await expect(await request(apply,{method:'POST',token:admin.token}),201);
+        await expect(await request('/admin/tools/search-cache',{method:'POST',token:admin.token}),201);
+        for(let i=0;i<10&&await applyNextSearchSetting(search);i++) {
+          // Drain the isolated operations queue.
+        }
+        assert.deepEqual((await search.meili.getSettings()).synonyms[synonym],[synonym+'alias']);
+      } finally {
+        await expect(await request(path,{method:'DELETE',token:admin.token}),200);
+        await expect(await request(apply,{method:'POST',token:admin.token}),201);
+        for(let i=0;i<10&&await applyNextSearchSetting(search);i++) {
+          // Restore the settings after deleting the synthetic term.
+        }
+        assert.equal((await search.meili.getSettings()).synonyms[synonym],undefined);
+      }
+    }
     const catalog=await expect(await request('/plans'),200);
     assert.equal(catalog.length,5);
     const chosen=catalog.find((/** @type {{code:string}} */ option)=>option.code==='BROKER_BASIC');
@@ -216,11 +244,31 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     assert(!published.some((/** @type {{code:string}} */ option)=>option.code===syntheticCode));
     const ledger=await propertyPool.query('SELECT delta FROM entitlement_ledger WHERE assignment_id=$1',[assignment.id]);
     assert.equal(ledger.rowCount,3);
+    let featuringUsed=false;
+    if(rentalIds.length) {
+      const {rows:[publishedRental]}=await propertyPool.query(
+        "SELECT id FROM properties WHERE id=ANY($1::uuid[]) AND status='PUBLISHED'",[rentalIds]);
+      const outsider=await identity('LISTER');
+      const placement='/my/properties/'+publishedRental.id+'/feature';
+      const feature={method:'POST',key:randomUUID(),token:broker.token,body:{days:2}};
+      await expect(await request(placement,{...feature,token:outsider.token}),404);
+      const attempts=await Promise.all([request(placement,feature),request(placement,feature)]);
+      const placed=await expect(attempts[0],201);
+      assert.equal((await expect(attempts[1],201)).id,placed.id);
+      await expect(await request(placement,{...feature,key:randomUUID()}),409);
+      const remaining=await expect(await request('/me/entitlements',{token:broker.token}),200);
+      assert.equal(remaining.balances.FEATURE_DAYS,chosen.featureDays-2);
+      featuringUsed=true;
+    }
     await propertyPool.query("UPDATE user_plan_assignments SET ends_at=now()-interval '1 hour' WHERE id=$1",[assignment.id]);
     await Promise.all([expirePlans(),expirePlans()]);
     assert.equal((await expect(await request('/me/entitlements',{token:broker.token}),200)).balances.LISTING_SLOT,0);
     const reversed=await propertyPool.query('SELECT sum(delta)::int AS total,count(*)::int AS entries FROM entitlement_ledger WHERE assignment_id=$1',[assignment.id]);
-    assert.deepEqual(reversed.rows[0],{total:0,entries:6});
+    assert.deepEqual(reversed.rows[0],{total:0,entries:featuringUsed?7:6});
+    if(featuringUsed) {
+      const {rows:[placement]}=await propertyPool.query('SELECT status FROM feature_placements WHERE assignment_id=$1',[assignment.id]);
+      assert.equal(placement.status,'ENDED');
+    }
     await propertyPool.query(`INSERT INTO compounds (id,city_id,slug,name_ar,name_en,developer_name) VALUES ($1,17,$2,'كمبوند اصطناعي','Synthetic compound','Synthetic developer')`,
       [compound,slug]);
     assert.equal((await expect(await request('/compounds/'+slug),200)).id,compound);
@@ -248,11 +296,13 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     const aliasAfterMerge=await expect(await request('/locations/autocomplete?q='+slug+'-duplicate'),200);
     assert.equal(aliasAfterMerge[0].id,compound);
   } finally {
+    await searchSettings?.cache.close();
     if (savedSearchId) {
       await propertyPool.query('DELETE FROM outbox_events WHERE aggregate_id=$1',[savedSearchId]);
       await propertyPool.query('DELETE FROM saved_searches WHERE id=$1',[savedSearchId]);
     }
     await propertyPool.query('DELETE FROM outbox_events WHERE aggregate_id=ANY($1::uuid[])',[rentalIds]);
+    await propertyPool.query('DELETE FROM feature_placements WHERE property_id=ANY($1::uuid[])',[rentalIds]);
     await propertyPool.query('DELETE FROM property_status_history WHERE property_id=ANY($1::uuid[])',[rentalIds]);
     await propertyPool.query("UPDATE properties SET status='ARCHIVED',live_revision_id=NULL WHERE id=ANY($1::uuid[])",[rentalIds]);
     await propertyPool.query('DELETE FROM property_revisions WHERE property_id=ANY($1::uuid[])',[rentalIds]);
@@ -277,6 +327,7 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     await propertyPool.query('DELETE FROM user_plan_assignments WHERE user_id=ANY($1::uuid[])',[users]);
     await propertyPool.query('DELETE FROM plan_requests WHERE user_id=ANY($1::uuid[])',[users]);
     await propertyPool.query('DELETE FROM plans WHERE code=$1',[syntheticCode]);
+    await propertyPool.query('DELETE FROM search_synonyms WHERE term=$1',[synonym]);
     await propertyPool.query('DELETE FROM users WHERE id=ANY($1::uuid[])',[users]);
     await app.close();
   }

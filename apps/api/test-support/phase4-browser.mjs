@@ -7,7 +7,14 @@ import {chromium} from '@playwright/test';
 import pg from 'pg';
 import {currentStaffCode} from './staff-totp.mjs';
 
-const web='http://127.0.0.1:4300',admin='http://127.0.0.1:4301',api='http://127.0.0.1:4302/v1';
+/** @param {string|undefined} override @param {number} fallback */
+function localhost(override,fallback) {
+  const port=Number(override??fallback);
+  if(!Number.isInteger(port)||port<1024||port>65535) throw new Error('Invalid Phase 4 application port');
+  return 'http://127.0.0.1:'+port;
+}
+const web=localhost(process.env.PHASE4_WEB_PORT,4300),admin=localhost(process.env.PHASE4_ADMIN_PORT,4301);
+const api=localhost(process.env.PHASE4_API_PORT,4302)+'/v1';
 const output=process.env.PHASE4_SCREENSHOTS;
 const database=process.env.DATABASE_URL;
 if(!database||new URL(database).host!=='127.0.0.1:35432') {
@@ -139,6 +146,13 @@ test('Saved-search, viewing, staff activation and compound consultation in the b
     await navigate(admin+'/en/commerce/compound-leads?compoundId='+compound);
     await page.getByRole('heading',{name:lead+' · Apartment'}).waitFor();
     await capture(page,'admin-compound-en');
+    const board=admin+'/v1/admin/tools/bull-board';
+    const queues=await page.request.get(board+'/api/queues');
+    assert.equal(queues.status(),200);
+    assert.match(await queues.text(),/makani-commerce-maintenance/);
+    await navigate(board);
+    await page.getByText('makani-commerce-maintenance',{exact:true}).first().waitFor();
+    await capture(page,'admin-queues-en');
   } finally {
     await browser?.close();
     await pool.query('DELETE FROM compound_leads WHERE compound_id=$1',[compound]);

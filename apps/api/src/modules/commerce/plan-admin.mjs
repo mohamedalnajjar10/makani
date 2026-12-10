@@ -113,8 +113,8 @@ export function featureOwnedListing(actor,property,input,key) {
     if((await db.query("SELECT 1 FROM feature_placements WHERE property_id=$1 AND status='ACTIVE' AND ends_at>now()",[property])).rowCount) {
       throw new ConflictException({code:'FEATURE_ALREADY_ACTIVE'});
     }
-    const {rows:[budget]}=await db.query(`SELECT a.*,grant.id AS grant_id FROM user_plan_assignments a
-      JOIN entitlement_ledger grant ON grant.assignment_id=a.id AND grant.credit_type='FEATURE_DAYS' AND grant.entry_type='GRANT'
+    const {rows:[budget]}=await db.query(`SELECT a.*,issued.id AS grant_id FROM user_plan_assignments a
+      JOIN entitlement_ledger issued ON issued.assignment_id=a.id AND issued.credit_type='FEATURE_DAYS' AND issued.entry_type='GRANT'
       WHERE a.user_id=$1 AND a.status='ACTIVE' AND a.ends_at>=now()+make_interval(days=>$2) AND
         (SELECT COALESCE(sum(delta),0) FROM entitlement_ledger WHERE assignment_id=a.id AND credit_type='FEATURE_DAYS') >= $2
       ORDER BY a.ends_at,a.id LIMIT 1 FOR UPDATE OF a`,[actor.id,input.days]);
