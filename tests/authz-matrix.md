@@ -74,3 +74,16 @@
 | Endpoint | Guest / inactive | Active account |
 | --- | --- | --- |
 | `POST /v1/properties/:id/contact-reveal` | 401 | 200 for public listings with an eligible contact, 404 otherwise, 429 over daily quota |
+
+### Viewing appointments
+
+| Endpoint | Guest / inactive | Authenticated active |
+| --- | --- | --- |
+| `POST /v1/properties/:id/viewing-requests` | 401 | 201 for a public listing owned by another account |
+| `GET /v1/me/viewing-requests` | 401 | 200, own seeker-side requests |
+| `GET /v1/my/viewing-requests` | 401 | 200 for a lister, own incoming requests; 403 for other roles |
+| `GET /v1/viewing-requests/:id` | 401 | Participant only, 404 foreign |
+| `POST /v1/viewing-requests/:id/propose-slots` | 401 | Participant on eligible round; 404 foreign |
+| `POST /v1/viewing-requests/:id/confirm` | 401 | Recipient of current proposal; 404 foreign |
+| `POST /v1/viewing-requests/:id/cancel` | 401 | Participant only; 404 foreign |
+| `POST /v1/viewing-requests/:id/decline` | 401 | Recipient of current proposal; 404 foreign |

@@ -8068,6 +8068,1582 @@ export type RevealContact503 = {
   code: string;
 };
 
+export type CreateViewingRequestBody = {
+  /**
+     * @minItems 1
+     * @maxItems 3
+     * @items.pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  slots: string[];
+  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
+  contactPhone: string;
+  /** @maxLength 500 */
+  message?: string;
+};
+
+export type CreateViewingRequest201Status = typeof CreateViewingRequest201Status[keyof typeof CreateViewingRequest201Status];
+
+
+export const CreateViewingRequest201Status = {
+  REQUESTED: 'REQUESTED',
+  ALTERNATIVE_PROPOSED: 'ALTERNATIVE_PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type CreateViewingRequest201DisplayTimezone = typeof CreateViewingRequest201DisplayTimezone[keyof typeof CreateViewingRequest201DisplayTimezone];
+
+
+export const CreateViewingRequest201DisplayTimezone = {
+  'Africa/Cairo': 'Africa/Cairo',
+} as const;
+
+export type CreateViewingRequest201Participant = typeof CreateViewingRequest201Participant[keyof typeof CreateViewingRequest201Participant];
+
+
+export const CreateViewingRequest201Participant = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type CreateViewingRequest201SlotsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startsAt: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  proposedBy: string;
+};
+
+export type CreateViewingRequest201EventsItemActor = typeof CreateViewingRequest201EventsItemActor[keyof typeof CreateViewingRequest201EventsItemActor];
+
+
+export const CreateViewingRequest201EventsItemActor = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type CreateViewingRequest201EventsItemAction = typeof CreateViewingRequest201EventsItemAction[keyof typeof CreateViewingRequest201EventsItemAction];
+
+
+export const CreateViewingRequest201EventsItemAction = {
+  REQUESTED: 'REQUESTED',
+  PROPOSED: 'PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  RESCHEDULED: 'RESCHEDULED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type CreateViewingRequest201EventsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  actorId: string;
+  actor: CreateViewingRequest201EventsItemActor;
+  action: CreateViewingRequest201EventsItemAction;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  slotId: string | null;
+};
+
+export type CreateViewingRequest201 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  ref: string;
+  status: CreateViewingRequest201Status;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  version: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  displayTimezone: CreateViewingRequest201DisplayTimezone;
+  participant: CreateViewingRequest201Participant;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  updatedAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedSlotId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedAt: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedBy: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  cancelledBy: string | null;
+  /** @nullable */
+  cancelReason: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedStartsAt: string | null;
+  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
+  contactPhone: string;
+  /** @nullable */
+  message: string | null;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  proposerId: string;
+  canRespond: boolean;
+  slots: CreateViewingRequest201SlotsItem[];
+  events: CreateViewingRequest201EventsItem[];
+};
+
+export type CreateViewingRequest400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateViewingRequest401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateViewingRequest403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateViewingRequest404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateViewingRequest409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateViewingRequest503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListSeekerViewingsParams = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  cursor?: string;
+};
+
+export type ListSeekerViewings200ItemsItemStatus = typeof ListSeekerViewings200ItemsItemStatus[keyof typeof ListSeekerViewings200ItemsItemStatus];
+
+
+export const ListSeekerViewings200ItemsItemStatus = {
+  REQUESTED: 'REQUESTED',
+  ALTERNATIVE_PROPOSED: 'ALTERNATIVE_PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type ListSeekerViewings200ItemsItemDisplayTimezone = typeof ListSeekerViewings200ItemsItemDisplayTimezone[keyof typeof ListSeekerViewings200ItemsItemDisplayTimezone];
+
+
+export const ListSeekerViewings200ItemsItemDisplayTimezone = {
+  'Africa/Cairo': 'Africa/Cairo',
+} as const;
+
+export type ListSeekerViewings200ItemsItemParticipant = typeof ListSeekerViewings200ItemsItemParticipant[keyof typeof ListSeekerViewings200ItemsItemParticipant];
+
+
+export const ListSeekerViewings200ItemsItemParticipant = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type ListSeekerViewings200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  ref: string;
+  status: ListSeekerViewings200ItemsItemStatus;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  version: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  displayTimezone: ListSeekerViewings200ItemsItemDisplayTimezone;
+  participant: ListSeekerViewings200ItemsItemParticipant;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  updatedAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedSlotId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedAt: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedBy: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  cancelledBy: string | null;
+  /** @nullable */
+  cancelReason: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedStartsAt: string | null;
+};
+
+export type ListSeekerViewings200 = {
+  items: ListSeekerViewings200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListSeekerViewings400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListSeekerViewings401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListSeekerViewings403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListSeekerViewings404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListSeekerViewings409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListSeekerViewings503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListListerViewingsParams = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  cursor?: string;
+};
+
+export type ListListerViewings200ItemsItemStatus = typeof ListListerViewings200ItemsItemStatus[keyof typeof ListListerViewings200ItemsItemStatus];
+
+
+export const ListListerViewings200ItemsItemStatus = {
+  REQUESTED: 'REQUESTED',
+  ALTERNATIVE_PROPOSED: 'ALTERNATIVE_PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type ListListerViewings200ItemsItemDisplayTimezone = typeof ListListerViewings200ItemsItemDisplayTimezone[keyof typeof ListListerViewings200ItemsItemDisplayTimezone];
+
+
+export const ListListerViewings200ItemsItemDisplayTimezone = {
+  'Africa/Cairo': 'Africa/Cairo',
+} as const;
+
+export type ListListerViewings200ItemsItemParticipant = typeof ListListerViewings200ItemsItemParticipant[keyof typeof ListListerViewings200ItemsItemParticipant];
+
+
+export const ListListerViewings200ItemsItemParticipant = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type ListListerViewings200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  ref: string;
+  status: ListListerViewings200ItemsItemStatus;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  version: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  displayTimezone: ListListerViewings200ItemsItemDisplayTimezone;
+  participant: ListListerViewings200ItemsItemParticipant;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  updatedAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedSlotId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedAt: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedBy: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  cancelledBy: string | null;
+  /** @nullable */
+  cancelReason: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedStartsAt: string | null;
+};
+
+export type ListListerViewings200 = {
+  items: ListListerViewings200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListListerViewings400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListListerViewings401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListListerViewings403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListListerViewings404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListListerViewings409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListListerViewings503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetViewingRequest200Status = typeof GetViewingRequest200Status[keyof typeof GetViewingRequest200Status];
+
+
+export const GetViewingRequest200Status = {
+  REQUESTED: 'REQUESTED',
+  ALTERNATIVE_PROPOSED: 'ALTERNATIVE_PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type GetViewingRequest200DisplayTimezone = typeof GetViewingRequest200DisplayTimezone[keyof typeof GetViewingRequest200DisplayTimezone];
+
+
+export const GetViewingRequest200DisplayTimezone = {
+  'Africa/Cairo': 'Africa/Cairo',
+} as const;
+
+export type GetViewingRequest200Participant = typeof GetViewingRequest200Participant[keyof typeof GetViewingRequest200Participant];
+
+
+export const GetViewingRequest200Participant = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type GetViewingRequest200SlotsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startsAt: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  proposedBy: string;
+};
+
+export type GetViewingRequest200EventsItemActor = typeof GetViewingRequest200EventsItemActor[keyof typeof GetViewingRequest200EventsItemActor];
+
+
+export const GetViewingRequest200EventsItemActor = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type GetViewingRequest200EventsItemAction = typeof GetViewingRequest200EventsItemAction[keyof typeof GetViewingRequest200EventsItemAction];
+
+
+export const GetViewingRequest200EventsItemAction = {
+  REQUESTED: 'REQUESTED',
+  PROPOSED: 'PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  RESCHEDULED: 'RESCHEDULED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type GetViewingRequest200EventsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  actorId: string;
+  actor: GetViewingRequest200EventsItemActor;
+  action: GetViewingRequest200EventsItemAction;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  slotId: string | null;
+};
+
+export type GetViewingRequest200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  ref: string;
+  status: GetViewingRequest200Status;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  version: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  displayTimezone: GetViewingRequest200DisplayTimezone;
+  participant: GetViewingRequest200Participant;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  updatedAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedSlotId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedAt: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedBy: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  cancelledBy: string | null;
+  /** @nullable */
+  cancelReason: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedStartsAt: string | null;
+  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
+  contactPhone: string;
+  /** @nullable */
+  message: string | null;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  proposerId: string;
+  canRespond: boolean;
+  slots: GetViewingRequest200SlotsItem[];
+  events: GetViewingRequest200EventsItem[];
+};
+
+export type GetViewingRequest400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetViewingRequest401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetViewingRequest403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetViewingRequest404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetViewingRequest409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetViewingRequest503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ProposeViewingSlotsBody = {
+  /**
+     * @minItems 1
+     * @maxItems 3
+     * @items.pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+     */
+  slots: string[];
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  version: number;
+};
+
+export type ProposeViewingSlots200Status = typeof ProposeViewingSlots200Status[keyof typeof ProposeViewingSlots200Status];
+
+
+export const ProposeViewingSlots200Status = {
+  REQUESTED: 'REQUESTED',
+  ALTERNATIVE_PROPOSED: 'ALTERNATIVE_PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type ProposeViewingSlots200DisplayTimezone = typeof ProposeViewingSlots200DisplayTimezone[keyof typeof ProposeViewingSlots200DisplayTimezone];
+
+
+export const ProposeViewingSlots200DisplayTimezone = {
+  'Africa/Cairo': 'Africa/Cairo',
+} as const;
+
+export type ProposeViewingSlots200Participant = typeof ProposeViewingSlots200Participant[keyof typeof ProposeViewingSlots200Participant];
+
+
+export const ProposeViewingSlots200Participant = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type ProposeViewingSlots200SlotsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startsAt: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  proposedBy: string;
+};
+
+export type ProposeViewingSlots200EventsItemActor = typeof ProposeViewingSlots200EventsItemActor[keyof typeof ProposeViewingSlots200EventsItemActor];
+
+
+export const ProposeViewingSlots200EventsItemActor = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type ProposeViewingSlots200EventsItemAction = typeof ProposeViewingSlots200EventsItemAction[keyof typeof ProposeViewingSlots200EventsItemAction];
+
+
+export const ProposeViewingSlots200EventsItemAction = {
+  REQUESTED: 'REQUESTED',
+  PROPOSED: 'PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  RESCHEDULED: 'RESCHEDULED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type ProposeViewingSlots200EventsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  actorId: string;
+  actor: ProposeViewingSlots200EventsItemActor;
+  action: ProposeViewingSlots200EventsItemAction;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  slotId: string | null;
+};
+
+export type ProposeViewingSlots200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  ref: string;
+  status: ProposeViewingSlots200Status;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  version: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  displayTimezone: ProposeViewingSlots200DisplayTimezone;
+  participant: ProposeViewingSlots200Participant;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  updatedAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedSlotId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedAt: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedBy: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  cancelledBy: string | null;
+  /** @nullable */
+  cancelReason: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedStartsAt: string | null;
+  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
+  contactPhone: string;
+  /** @nullable */
+  message: string | null;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  proposerId: string;
+  canRespond: boolean;
+  slots: ProposeViewingSlots200SlotsItem[];
+  events: ProposeViewingSlots200EventsItem[];
+};
+
+export type ProposeViewingSlots400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ProposeViewingSlots401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ProposeViewingSlots403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ProposeViewingSlots404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ProposeViewingSlots409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ProposeViewingSlots503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ConfirmViewingRequestBody = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  slotId: string;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  version: number;
+};
+
+export type ConfirmViewingRequest200Status = typeof ConfirmViewingRequest200Status[keyof typeof ConfirmViewingRequest200Status];
+
+
+export const ConfirmViewingRequest200Status = {
+  REQUESTED: 'REQUESTED',
+  ALTERNATIVE_PROPOSED: 'ALTERNATIVE_PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type ConfirmViewingRequest200DisplayTimezone = typeof ConfirmViewingRequest200DisplayTimezone[keyof typeof ConfirmViewingRequest200DisplayTimezone];
+
+
+export const ConfirmViewingRequest200DisplayTimezone = {
+  'Africa/Cairo': 'Africa/Cairo',
+} as const;
+
+export type ConfirmViewingRequest200Participant = typeof ConfirmViewingRequest200Participant[keyof typeof ConfirmViewingRequest200Participant];
+
+
+export const ConfirmViewingRequest200Participant = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type ConfirmViewingRequest200SlotsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startsAt: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  proposedBy: string;
+};
+
+export type ConfirmViewingRequest200EventsItemActor = typeof ConfirmViewingRequest200EventsItemActor[keyof typeof ConfirmViewingRequest200EventsItemActor];
+
+
+export const ConfirmViewingRequest200EventsItemActor = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type ConfirmViewingRequest200EventsItemAction = typeof ConfirmViewingRequest200EventsItemAction[keyof typeof ConfirmViewingRequest200EventsItemAction];
+
+
+export const ConfirmViewingRequest200EventsItemAction = {
+  REQUESTED: 'REQUESTED',
+  PROPOSED: 'PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  RESCHEDULED: 'RESCHEDULED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type ConfirmViewingRequest200EventsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  actorId: string;
+  actor: ConfirmViewingRequest200EventsItemActor;
+  action: ConfirmViewingRequest200EventsItemAction;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  slotId: string | null;
+};
+
+export type ConfirmViewingRequest200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  ref: string;
+  status: ConfirmViewingRequest200Status;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  version: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  displayTimezone: ConfirmViewingRequest200DisplayTimezone;
+  participant: ConfirmViewingRequest200Participant;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  updatedAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedSlotId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedAt: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedBy: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  cancelledBy: string | null;
+  /** @nullable */
+  cancelReason: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedStartsAt: string | null;
+  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
+  contactPhone: string;
+  /** @nullable */
+  message: string | null;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  proposerId: string;
+  canRespond: boolean;
+  slots: ConfirmViewingRequest200SlotsItem[];
+  events: ConfirmViewingRequest200EventsItem[];
+};
+
+export type ConfirmViewingRequest400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ConfirmViewingRequest401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ConfirmViewingRequest403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ConfirmViewingRequest404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ConfirmViewingRequest409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ConfirmViewingRequest503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CancelViewingRequestBody = {
+  /**
+     * @minLength 1
+     * @maxLength 240
+     */
+  reason: string;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  version: number;
+};
+
+export type CancelViewingRequest200Status = typeof CancelViewingRequest200Status[keyof typeof CancelViewingRequest200Status];
+
+
+export const CancelViewingRequest200Status = {
+  REQUESTED: 'REQUESTED',
+  ALTERNATIVE_PROPOSED: 'ALTERNATIVE_PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type CancelViewingRequest200DisplayTimezone = typeof CancelViewingRequest200DisplayTimezone[keyof typeof CancelViewingRequest200DisplayTimezone];
+
+
+export const CancelViewingRequest200DisplayTimezone = {
+  'Africa/Cairo': 'Africa/Cairo',
+} as const;
+
+export type CancelViewingRequest200Participant = typeof CancelViewingRequest200Participant[keyof typeof CancelViewingRequest200Participant];
+
+
+export const CancelViewingRequest200Participant = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type CancelViewingRequest200SlotsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startsAt: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  proposedBy: string;
+};
+
+export type CancelViewingRequest200EventsItemActor = typeof CancelViewingRequest200EventsItemActor[keyof typeof CancelViewingRequest200EventsItemActor];
+
+
+export const CancelViewingRequest200EventsItemActor = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type CancelViewingRequest200EventsItemAction = typeof CancelViewingRequest200EventsItemAction[keyof typeof CancelViewingRequest200EventsItemAction];
+
+
+export const CancelViewingRequest200EventsItemAction = {
+  REQUESTED: 'REQUESTED',
+  PROPOSED: 'PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  RESCHEDULED: 'RESCHEDULED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type CancelViewingRequest200EventsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  actorId: string;
+  actor: CancelViewingRequest200EventsItemActor;
+  action: CancelViewingRequest200EventsItemAction;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  slotId: string | null;
+};
+
+export type CancelViewingRequest200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  ref: string;
+  status: CancelViewingRequest200Status;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  version: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  displayTimezone: CancelViewingRequest200DisplayTimezone;
+  participant: CancelViewingRequest200Participant;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  updatedAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedSlotId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedAt: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedBy: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  cancelledBy: string | null;
+  /** @nullable */
+  cancelReason: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedStartsAt: string | null;
+  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
+  contactPhone: string;
+  /** @nullable */
+  message: string | null;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  proposerId: string;
+  canRespond: boolean;
+  slots: CancelViewingRequest200SlotsItem[];
+  events: CancelViewingRequest200EventsItem[];
+};
+
+export type CancelViewingRequest400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CancelViewingRequest401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CancelViewingRequest403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CancelViewingRequest404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CancelViewingRequest409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CancelViewingRequest503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeclineViewingRequestBody = {
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  version: number;
+};
+
+export type DeclineViewingRequest200Status = typeof DeclineViewingRequest200Status[keyof typeof DeclineViewingRequest200Status];
+
+
+export const DeclineViewingRequest200Status = {
+  REQUESTED: 'REQUESTED',
+  ALTERNATIVE_PROPOSED: 'ALTERNATIVE_PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type DeclineViewingRequest200DisplayTimezone = typeof DeclineViewingRequest200DisplayTimezone[keyof typeof DeclineViewingRequest200DisplayTimezone];
+
+
+export const DeclineViewingRequest200DisplayTimezone = {
+  'Africa/Cairo': 'Africa/Cairo',
+} as const;
+
+export type DeclineViewingRequest200Participant = typeof DeclineViewingRequest200Participant[keyof typeof DeclineViewingRequest200Participant];
+
+
+export const DeclineViewingRequest200Participant = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type DeclineViewingRequest200SlotsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  startsAt: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  proposedBy: string;
+};
+
+export type DeclineViewingRequest200EventsItemActor = typeof DeclineViewingRequest200EventsItemActor[keyof typeof DeclineViewingRequest200EventsItemActor];
+
+
+export const DeclineViewingRequest200EventsItemActor = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+} as const;
+
+export type DeclineViewingRequest200EventsItemAction = typeof DeclineViewingRequest200EventsItemAction[keyof typeof DeclineViewingRequest200EventsItemAction];
+
+
+export const DeclineViewingRequest200EventsItemAction = {
+  REQUESTED: 'REQUESTED',
+  PROPOSED: 'PROPOSED',
+  CONFIRMED: 'CONFIRMED',
+  RESCHEDULED: 'RESCHEDULED',
+  CANCELLED: 'CANCELLED',
+  DECLINED: 'DECLINED',
+} as const;
+
+export type DeclineViewingRequest200EventsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  actorId: string;
+  actor: DeclineViewingRequest200EventsItemActor;
+  action: DeclineViewingRequest200EventsItemAction;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  slotId: string | null;
+};
+
+export type DeclineViewingRequest200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  ref: string;
+  status: DeclineViewingRequest200Status;
+  /**
+     * @maximum 9007199254740991
+     * @exclusiveMinimum 0
+     */
+  version: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  round: number;
+  displayTimezone: DeclineViewingRequest200DisplayTimezone;
+  participant: DeclineViewingRequest200Participant;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  updatedAt: string;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedSlotId: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedAt: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  confirmedBy: string | null;
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  cancelledBy: string | null;
+  /** @nullable */
+  cancelReason: string | null;
+  /**
+     * @nullable
+     * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+     */
+  confirmedStartsAt: string | null;
+  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
+  contactPhone: string;
+  /** @nullable */
+  message: string | null;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  proposerId: string;
+  canRespond: boolean;
+  slots: DeclineViewingRequest200SlotsItem[];
+  events: DeclineViewingRequest200EventsItem[];
+};
+
+export type DeclineViewingRequest400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeclineViewingRequest401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeclineViewingRequest403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeclineViewingRequest404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeclineViewingRequest409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeclineViewingRequest503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
@@ -14620,4 +16196,997 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getRevealContactMutationOptions(options), queryClient);
+    }
+
+export type createViewingRequestResponse201 = {
+  data: CreateViewingRequest201
+  status: 201
+}
+
+export type createViewingRequestResponse400 = {
+  data: CreateViewingRequest400
+  status: 400
+}
+
+export type createViewingRequestResponse401 = {
+  data: CreateViewingRequest401
+  status: 401
+}
+
+export type createViewingRequestResponse403 = {
+  data: CreateViewingRequest403
+  status: 403
+}
+
+export type createViewingRequestResponse404 = {
+  data: CreateViewingRequest404
+  status: 404
+}
+
+export type createViewingRequestResponse409 = {
+  data: CreateViewingRequest409
+  status: 409
+}
+
+export type createViewingRequestResponse503 = {
+  data: CreateViewingRequest503
+  status: 503
+}
+
+export type createViewingRequestResponseSuccess = (createViewingRequestResponse201) & {
+  headers: Headers;
+};
+export type createViewingRequestResponseError = (createViewingRequestResponse400 | createViewingRequestResponse401 | createViewingRequestResponse403 | createViewingRequestResponse404 | createViewingRequestResponse409 | createViewingRequestResponse503) & {
+  headers: Headers;
+};
+
+export type createViewingRequestResponse = (createViewingRequestResponseSuccess | createViewingRequestResponseError)
+
+export const getCreateViewingRequestUrl = (id: string,) => {
+
+
+
+
+  return `/v1/properties/${id}/viewing-requests`
+}
+
+export const createViewingRequest = async (id: string,
+    createViewingRequestBody: CreateViewingRequestBody, options?: Parameters<typeof request>[1]): Promise<createViewingRequestResponse> => {
+
+  return request<createViewingRequestResponse>(getCreateViewingRequestUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createViewingRequestBody)
+  }
+);}
+
+
+
+
+
+export const getCreateViewingRequestMutationKey = () => ['createViewingRequest'] as const;
+
+export const getCreateViewingRequestMutationOptions = <TError = CreateViewingRequest400 | CreateViewingRequest401 | CreateViewingRequest403 | CreateViewingRequest404 | CreateViewingRequest409 | CreateViewingRequest503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createViewingRequest>>, TError,CreateViewingRequestMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof createViewingRequest>>, TError,CreateViewingRequestMutationVariables, TContext> => {
+
+const mutationKey = getCreateViewingRequestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createViewingRequest>>, CreateViewingRequestMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  createViewingRequest(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateViewingRequestMutationResult = NonNullable<Awaited<ReturnType<typeof createViewingRequest>>>
+    export type CreateViewingRequestMutationBody = CreateViewingRequestBody
+    export type CreateViewingRequestMutationError = CreateViewingRequest400 | CreateViewingRequest401 | CreateViewingRequest403 | CreateViewingRequest404 | CreateViewingRequest409 | CreateViewingRequest503
+    export type CreateViewingRequestMutationVariables = {id: string;data: CreateViewingRequestBody}
+
+    export const useCreateViewingRequest = <TError = CreateViewingRequest400 | CreateViewingRequest401 | CreateViewingRequest403 | CreateViewingRequest404 | CreateViewingRequest409 | CreateViewingRequest503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createViewingRequest>>, TError,CreateViewingRequestMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createViewingRequest>>,
+        TError,
+        CreateViewingRequestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateViewingRequestMutationOptions(options), queryClient);
+    }
+
+export type listSeekerViewingsResponse200 = {
+  data: ListSeekerViewings200
+  status: 200
+}
+
+export type listSeekerViewingsResponse400 = {
+  data: ListSeekerViewings400
+  status: 400
+}
+
+export type listSeekerViewingsResponse401 = {
+  data: ListSeekerViewings401
+  status: 401
+}
+
+export type listSeekerViewingsResponse403 = {
+  data: ListSeekerViewings403
+  status: 403
+}
+
+export type listSeekerViewingsResponse404 = {
+  data: ListSeekerViewings404
+  status: 404
+}
+
+export type listSeekerViewingsResponse409 = {
+  data: ListSeekerViewings409
+  status: 409
+}
+
+export type listSeekerViewingsResponse503 = {
+  data: ListSeekerViewings503
+  status: 503
+}
+
+export type listSeekerViewingsResponseSuccess = (listSeekerViewingsResponse200) & {
+  headers: Headers;
+};
+export type listSeekerViewingsResponseError = (listSeekerViewingsResponse400 | listSeekerViewingsResponse401 | listSeekerViewingsResponse403 | listSeekerViewingsResponse404 | listSeekerViewingsResponse409 | listSeekerViewingsResponse503) & {
+  headers: Headers;
+};
+
+export type listSeekerViewingsResponse = (listSeekerViewingsResponseSuccess | listSeekerViewingsResponseError)
+
+export const getListSeekerViewingsUrl = (params?: ListSeekerViewingsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/me/viewing-requests?${stringifiedParams}` : `/v1/me/viewing-requests`
+}
+
+export const listSeekerViewings = async (params?: ListSeekerViewingsParams, options?: Parameters<typeof request>[1]): Promise<listSeekerViewingsResponse> => {
+
+  return request<listSeekerViewingsResponse>(getListSeekerViewingsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListSeekerViewingsQueryKey = (params?: ListSeekerViewingsParams,) => {
+    return [
+    `/v1/me/viewing-requests`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListSeekerViewingsQueryOptions = <TData = Awaited<ReturnType<typeof listSeekerViewings>>, TError = ListSeekerViewings400 | ListSeekerViewings401 | ListSeekerViewings403 | ListSeekerViewings404 | ListSeekerViewings409 | ListSeekerViewings503>(params?: ListSeekerViewingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSeekerViewings>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListSeekerViewingsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listSeekerViewings>>> = ({ signal }) => listSeekerViewings(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listSeekerViewings>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListSeekerViewingsQueryResult = NonNullable<Awaited<ReturnType<typeof listSeekerViewings>>>
+export type ListSeekerViewingsQueryError = ListSeekerViewings400 | ListSeekerViewings401 | ListSeekerViewings403 | ListSeekerViewings404 | ListSeekerViewings409 | ListSeekerViewings503
+
+
+export function useListSeekerViewings<TData = Awaited<ReturnType<typeof listSeekerViewings>>, TError = ListSeekerViewings400 | ListSeekerViewings401 | ListSeekerViewings403 | ListSeekerViewings404 | ListSeekerViewings409 | ListSeekerViewings503>(
+ params: undefined |  ListSeekerViewingsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSeekerViewings>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listSeekerViewings>>,
+          TError,
+          Awaited<ReturnType<typeof listSeekerViewings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListSeekerViewings<TData = Awaited<ReturnType<typeof listSeekerViewings>>, TError = ListSeekerViewings400 | ListSeekerViewings401 | ListSeekerViewings403 | ListSeekerViewings404 | ListSeekerViewings409 | ListSeekerViewings503>(
+ params?: ListSeekerViewingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSeekerViewings>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listSeekerViewings>>,
+          TError,
+          Awaited<ReturnType<typeof listSeekerViewings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListSeekerViewings<TData = Awaited<ReturnType<typeof listSeekerViewings>>, TError = ListSeekerViewings400 | ListSeekerViewings401 | ListSeekerViewings403 | ListSeekerViewings404 | ListSeekerViewings409 | ListSeekerViewings503>(
+ params?: ListSeekerViewingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSeekerViewings>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListSeekerViewings<TData = Awaited<ReturnType<typeof listSeekerViewings>>, TError = ListSeekerViewings400 | ListSeekerViewings401 | ListSeekerViewings403 | ListSeekerViewings404 | ListSeekerViewings409 | ListSeekerViewings503>(
+ params?: ListSeekerViewingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSeekerViewings>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListSeekerViewingsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type listListerViewingsResponse200 = {
+  data: ListListerViewings200
+  status: 200
+}
+
+export type listListerViewingsResponse400 = {
+  data: ListListerViewings400
+  status: 400
+}
+
+export type listListerViewingsResponse401 = {
+  data: ListListerViewings401
+  status: 401
+}
+
+export type listListerViewingsResponse403 = {
+  data: ListListerViewings403
+  status: 403
+}
+
+export type listListerViewingsResponse404 = {
+  data: ListListerViewings404
+  status: 404
+}
+
+export type listListerViewingsResponse409 = {
+  data: ListListerViewings409
+  status: 409
+}
+
+export type listListerViewingsResponse503 = {
+  data: ListListerViewings503
+  status: 503
+}
+
+export type listListerViewingsResponseSuccess = (listListerViewingsResponse200) & {
+  headers: Headers;
+};
+export type listListerViewingsResponseError = (listListerViewingsResponse400 | listListerViewingsResponse401 | listListerViewingsResponse403 | listListerViewingsResponse404 | listListerViewingsResponse409 | listListerViewingsResponse503) & {
+  headers: Headers;
+};
+
+export type listListerViewingsResponse = (listListerViewingsResponseSuccess | listListerViewingsResponseError)
+
+export const getListListerViewingsUrl = (params?: ListListerViewingsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/my/viewing-requests?${stringifiedParams}` : `/v1/my/viewing-requests`
+}
+
+export const listListerViewings = async (params?: ListListerViewingsParams, options?: Parameters<typeof request>[1]): Promise<listListerViewingsResponse> => {
+
+  return request<listListerViewingsResponse>(getListListerViewingsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListListerViewingsQueryKey = (params?: ListListerViewingsParams,) => {
+    return [
+    `/v1/my/viewing-requests`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListListerViewingsQueryOptions = <TData = Awaited<ReturnType<typeof listListerViewings>>, TError = ListListerViewings400 | ListListerViewings401 | ListListerViewings403 | ListListerViewings404 | ListListerViewings409 | ListListerViewings503>(params?: ListListerViewingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listListerViewings>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListListerViewingsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listListerViewings>>> = ({ signal }) => listListerViewings(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listListerViewings>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListListerViewingsQueryResult = NonNullable<Awaited<ReturnType<typeof listListerViewings>>>
+export type ListListerViewingsQueryError = ListListerViewings400 | ListListerViewings401 | ListListerViewings403 | ListListerViewings404 | ListListerViewings409 | ListListerViewings503
+
+
+export function useListListerViewings<TData = Awaited<ReturnType<typeof listListerViewings>>, TError = ListListerViewings400 | ListListerViewings401 | ListListerViewings403 | ListListerViewings404 | ListListerViewings409 | ListListerViewings503>(
+ params: undefined |  ListListerViewingsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listListerViewings>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listListerViewings>>,
+          TError,
+          Awaited<ReturnType<typeof listListerViewings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListListerViewings<TData = Awaited<ReturnType<typeof listListerViewings>>, TError = ListListerViewings400 | ListListerViewings401 | ListListerViewings403 | ListListerViewings404 | ListListerViewings409 | ListListerViewings503>(
+ params?: ListListerViewingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listListerViewings>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listListerViewings>>,
+          TError,
+          Awaited<ReturnType<typeof listListerViewings>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListListerViewings<TData = Awaited<ReturnType<typeof listListerViewings>>, TError = ListListerViewings400 | ListListerViewings401 | ListListerViewings403 | ListListerViewings404 | ListListerViewings409 | ListListerViewings503>(
+ params?: ListListerViewingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listListerViewings>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListListerViewings<TData = Awaited<ReturnType<typeof listListerViewings>>, TError = ListListerViewings400 | ListListerViewings401 | ListListerViewings403 | ListListerViewings404 | ListListerViewings409 | ListListerViewings503>(
+ params?: ListListerViewingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listListerViewings>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListListerViewingsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getViewingRequestResponse200 = {
+  data: GetViewingRequest200
+  status: 200
+}
+
+export type getViewingRequestResponse400 = {
+  data: GetViewingRequest400
+  status: 400
+}
+
+export type getViewingRequestResponse401 = {
+  data: GetViewingRequest401
+  status: 401
+}
+
+export type getViewingRequestResponse403 = {
+  data: GetViewingRequest403
+  status: 403
+}
+
+export type getViewingRequestResponse404 = {
+  data: GetViewingRequest404
+  status: 404
+}
+
+export type getViewingRequestResponse409 = {
+  data: GetViewingRequest409
+  status: 409
+}
+
+export type getViewingRequestResponse503 = {
+  data: GetViewingRequest503
+  status: 503
+}
+
+export type getViewingRequestResponseSuccess = (getViewingRequestResponse200) & {
+  headers: Headers;
+};
+export type getViewingRequestResponseError = (getViewingRequestResponse400 | getViewingRequestResponse401 | getViewingRequestResponse403 | getViewingRequestResponse404 | getViewingRequestResponse409 | getViewingRequestResponse503) & {
+  headers: Headers;
+};
+
+export type getViewingRequestResponse = (getViewingRequestResponseSuccess | getViewingRequestResponseError)
+
+export const getGetViewingRequestUrl = (id: string,) => {
+
+
+
+
+  return `/v1/viewing-requests/${id}`
+}
+
+export const getViewingRequest = async (id: string, options?: Parameters<typeof request>[1]): Promise<getViewingRequestResponse> => {
+
+  return request<getViewingRequestResponse>(getGetViewingRequestUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetViewingRequestQueryKey = (id: string,) => {
+    return [
+    `/v1/viewing-requests/${id}`
+    ] as const;
+    }
+
+
+export const getGetViewingRequestQueryOptions = <TData = Awaited<ReturnType<typeof getViewingRequest>>, TError = GetViewingRequest400 | GetViewingRequest401 | GetViewingRequest403 | GetViewingRequest404 | GetViewingRequest409 | GetViewingRequest503>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getViewingRequest>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetViewingRequestQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getViewingRequest>>> = ({ signal }) => getViewingRequest(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getViewingRequest>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetViewingRequestQueryResult = NonNullable<Awaited<ReturnType<typeof getViewingRequest>>>
+export type GetViewingRequestQueryError = GetViewingRequest400 | GetViewingRequest401 | GetViewingRequest403 | GetViewingRequest404 | GetViewingRequest409 | GetViewingRequest503
+
+
+export function useGetViewingRequest<TData = Awaited<ReturnType<typeof getViewingRequest>>, TError = GetViewingRequest400 | GetViewingRequest401 | GetViewingRequest403 | GetViewingRequest404 | GetViewingRequest409 | GetViewingRequest503>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getViewingRequest>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getViewingRequest>>,
+          TError,
+          Awaited<ReturnType<typeof getViewingRequest>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetViewingRequest<TData = Awaited<ReturnType<typeof getViewingRequest>>, TError = GetViewingRequest400 | GetViewingRequest401 | GetViewingRequest403 | GetViewingRequest404 | GetViewingRequest409 | GetViewingRequest503>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getViewingRequest>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getViewingRequest>>,
+          TError,
+          Awaited<ReturnType<typeof getViewingRequest>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetViewingRequest<TData = Awaited<ReturnType<typeof getViewingRequest>>, TError = GetViewingRequest400 | GetViewingRequest401 | GetViewingRequest403 | GetViewingRequest404 | GetViewingRequest409 | GetViewingRequest503>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getViewingRequest>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetViewingRequest<TData = Awaited<ReturnType<typeof getViewingRequest>>, TError = GetViewingRequest400 | GetViewingRequest401 | GetViewingRequest403 | GetViewingRequest404 | GetViewingRequest409 | GetViewingRequest503>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getViewingRequest>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetViewingRequestQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type proposeViewingSlotsResponse200 = {
+  data: ProposeViewingSlots200
+  status: 200
+}
+
+export type proposeViewingSlotsResponse400 = {
+  data: ProposeViewingSlots400
+  status: 400
+}
+
+export type proposeViewingSlotsResponse401 = {
+  data: ProposeViewingSlots401
+  status: 401
+}
+
+export type proposeViewingSlotsResponse403 = {
+  data: ProposeViewingSlots403
+  status: 403
+}
+
+export type proposeViewingSlotsResponse404 = {
+  data: ProposeViewingSlots404
+  status: 404
+}
+
+export type proposeViewingSlotsResponse409 = {
+  data: ProposeViewingSlots409
+  status: 409
+}
+
+export type proposeViewingSlotsResponse503 = {
+  data: ProposeViewingSlots503
+  status: 503
+}
+
+export type proposeViewingSlotsResponseSuccess = (proposeViewingSlotsResponse200) & {
+  headers: Headers;
+};
+export type proposeViewingSlotsResponseError = (proposeViewingSlotsResponse400 | proposeViewingSlotsResponse401 | proposeViewingSlotsResponse403 | proposeViewingSlotsResponse404 | proposeViewingSlotsResponse409 | proposeViewingSlotsResponse503) & {
+  headers: Headers;
+};
+
+export type proposeViewingSlotsResponse = (proposeViewingSlotsResponseSuccess | proposeViewingSlotsResponseError)
+
+export const getProposeViewingSlotsUrl = (id: string,) => {
+
+
+
+
+  return `/v1/viewing-requests/${id}/propose-slots`
+}
+
+export const proposeViewingSlots = async (id: string,
+    proposeViewingSlotsBody: ProposeViewingSlotsBody, options?: Parameters<typeof request>[1]): Promise<proposeViewingSlotsResponse> => {
+
+  return request<proposeViewingSlotsResponse>(getProposeViewingSlotsUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(proposeViewingSlotsBody)
+  }
+);}
+
+
+
+
+
+export const getProposeViewingSlotsMutationKey = () => ['proposeViewingSlots'] as const;
+
+export const getProposeViewingSlotsMutationOptions = <TError = ProposeViewingSlots400 | ProposeViewingSlots401 | ProposeViewingSlots403 | ProposeViewingSlots404 | ProposeViewingSlots409 | ProposeViewingSlots503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof proposeViewingSlots>>, TError,ProposeViewingSlotsMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof proposeViewingSlots>>, TError,ProposeViewingSlotsMutationVariables, TContext> => {
+
+const mutationKey = getProposeViewingSlotsMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof proposeViewingSlots>>, ProposeViewingSlotsMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  proposeViewingSlots(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ProposeViewingSlotsMutationResult = NonNullable<Awaited<ReturnType<typeof proposeViewingSlots>>>
+    export type ProposeViewingSlotsMutationBody = ProposeViewingSlotsBody
+    export type ProposeViewingSlotsMutationError = ProposeViewingSlots400 | ProposeViewingSlots401 | ProposeViewingSlots403 | ProposeViewingSlots404 | ProposeViewingSlots409 | ProposeViewingSlots503
+    export type ProposeViewingSlotsMutationVariables = {id: string;data: ProposeViewingSlotsBody}
+
+    export const useProposeViewingSlots = <TError = ProposeViewingSlots400 | ProposeViewingSlots401 | ProposeViewingSlots403 | ProposeViewingSlots404 | ProposeViewingSlots409 | ProposeViewingSlots503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof proposeViewingSlots>>, TError,ProposeViewingSlotsMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof proposeViewingSlots>>,
+        TError,
+        ProposeViewingSlotsMutationVariables,
+        TContext
+      > => {
+      return useMutation(getProposeViewingSlotsMutationOptions(options), queryClient);
+    }
+
+export type confirmViewingRequestResponse200 = {
+  data: ConfirmViewingRequest200
+  status: 200
+}
+
+export type confirmViewingRequestResponse400 = {
+  data: ConfirmViewingRequest400
+  status: 400
+}
+
+export type confirmViewingRequestResponse401 = {
+  data: ConfirmViewingRequest401
+  status: 401
+}
+
+export type confirmViewingRequestResponse403 = {
+  data: ConfirmViewingRequest403
+  status: 403
+}
+
+export type confirmViewingRequestResponse404 = {
+  data: ConfirmViewingRequest404
+  status: 404
+}
+
+export type confirmViewingRequestResponse409 = {
+  data: ConfirmViewingRequest409
+  status: 409
+}
+
+export type confirmViewingRequestResponse503 = {
+  data: ConfirmViewingRequest503
+  status: 503
+}
+
+export type confirmViewingRequestResponseSuccess = (confirmViewingRequestResponse200) & {
+  headers: Headers;
+};
+export type confirmViewingRequestResponseError = (confirmViewingRequestResponse400 | confirmViewingRequestResponse401 | confirmViewingRequestResponse403 | confirmViewingRequestResponse404 | confirmViewingRequestResponse409 | confirmViewingRequestResponse503) & {
+  headers: Headers;
+};
+
+export type confirmViewingRequestResponse = (confirmViewingRequestResponseSuccess | confirmViewingRequestResponseError)
+
+export const getConfirmViewingRequestUrl = (id: string,) => {
+
+
+
+
+  return `/v1/viewing-requests/${id}/confirm`
+}
+
+export const confirmViewingRequest = async (id: string,
+    confirmViewingRequestBody: ConfirmViewingRequestBody, options?: Parameters<typeof request>[1]): Promise<confirmViewingRequestResponse> => {
+
+  return request<confirmViewingRequestResponse>(getConfirmViewingRequestUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(confirmViewingRequestBody)
+  }
+);}
+
+
+
+
+
+export const getConfirmViewingRequestMutationKey = () => ['confirmViewingRequest'] as const;
+
+export const getConfirmViewingRequestMutationOptions = <TError = ConfirmViewingRequest400 | ConfirmViewingRequest401 | ConfirmViewingRequest403 | ConfirmViewingRequest404 | ConfirmViewingRequest409 | ConfirmViewingRequest503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmViewingRequest>>, TError,ConfirmViewingRequestMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof confirmViewingRequest>>, TError,ConfirmViewingRequestMutationVariables, TContext> => {
+
+const mutationKey = getConfirmViewingRequestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof confirmViewingRequest>>, ConfirmViewingRequestMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  confirmViewingRequest(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ConfirmViewingRequestMutationResult = NonNullable<Awaited<ReturnType<typeof confirmViewingRequest>>>
+    export type ConfirmViewingRequestMutationBody = ConfirmViewingRequestBody
+    export type ConfirmViewingRequestMutationError = ConfirmViewingRequest400 | ConfirmViewingRequest401 | ConfirmViewingRequest403 | ConfirmViewingRequest404 | ConfirmViewingRequest409 | ConfirmViewingRequest503
+    export type ConfirmViewingRequestMutationVariables = {id: string;data: ConfirmViewingRequestBody}
+
+    export const useConfirmViewingRequest = <TError = ConfirmViewingRequest400 | ConfirmViewingRequest401 | ConfirmViewingRequest403 | ConfirmViewingRequest404 | ConfirmViewingRequest409 | ConfirmViewingRequest503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof confirmViewingRequest>>, TError,ConfirmViewingRequestMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof confirmViewingRequest>>,
+        TError,
+        ConfirmViewingRequestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getConfirmViewingRequestMutationOptions(options), queryClient);
+    }
+
+export type cancelViewingRequestResponse200 = {
+  data: CancelViewingRequest200
+  status: 200
+}
+
+export type cancelViewingRequestResponse400 = {
+  data: CancelViewingRequest400
+  status: 400
+}
+
+export type cancelViewingRequestResponse401 = {
+  data: CancelViewingRequest401
+  status: 401
+}
+
+export type cancelViewingRequestResponse403 = {
+  data: CancelViewingRequest403
+  status: 403
+}
+
+export type cancelViewingRequestResponse404 = {
+  data: CancelViewingRequest404
+  status: 404
+}
+
+export type cancelViewingRequestResponse409 = {
+  data: CancelViewingRequest409
+  status: 409
+}
+
+export type cancelViewingRequestResponse503 = {
+  data: CancelViewingRequest503
+  status: 503
+}
+
+export type cancelViewingRequestResponseSuccess = (cancelViewingRequestResponse200) & {
+  headers: Headers;
+};
+export type cancelViewingRequestResponseError = (cancelViewingRequestResponse400 | cancelViewingRequestResponse401 | cancelViewingRequestResponse403 | cancelViewingRequestResponse404 | cancelViewingRequestResponse409 | cancelViewingRequestResponse503) & {
+  headers: Headers;
+};
+
+export type cancelViewingRequestResponse = (cancelViewingRequestResponseSuccess | cancelViewingRequestResponseError)
+
+export const getCancelViewingRequestUrl = (id: string,) => {
+
+
+
+
+  return `/v1/viewing-requests/${id}/cancel`
+}
+
+export const cancelViewingRequest = async (id: string,
+    cancelViewingRequestBody: CancelViewingRequestBody, options?: Parameters<typeof request>[1]): Promise<cancelViewingRequestResponse> => {
+
+  return request<cancelViewingRequestResponse>(getCancelViewingRequestUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(cancelViewingRequestBody)
+  }
+);}
+
+
+
+
+
+export const getCancelViewingRequestMutationKey = () => ['cancelViewingRequest'] as const;
+
+export const getCancelViewingRequestMutationOptions = <TError = CancelViewingRequest400 | CancelViewingRequest401 | CancelViewingRequest403 | CancelViewingRequest404 | CancelViewingRequest409 | CancelViewingRequest503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelViewingRequest>>, TError,CancelViewingRequestMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof cancelViewingRequest>>, TError,CancelViewingRequestMutationVariables, TContext> => {
+
+const mutationKey = getCancelViewingRequestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof cancelViewingRequest>>, CancelViewingRequestMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  cancelViewingRequest(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CancelViewingRequestMutationResult = NonNullable<Awaited<ReturnType<typeof cancelViewingRequest>>>
+    export type CancelViewingRequestMutationBody = CancelViewingRequestBody
+    export type CancelViewingRequestMutationError = CancelViewingRequest400 | CancelViewingRequest401 | CancelViewingRequest403 | CancelViewingRequest404 | CancelViewingRequest409 | CancelViewingRequest503
+    export type CancelViewingRequestMutationVariables = {id: string;data: CancelViewingRequestBody}
+
+    export const useCancelViewingRequest = <TError = CancelViewingRequest400 | CancelViewingRequest401 | CancelViewingRequest403 | CancelViewingRequest404 | CancelViewingRequest409 | CancelViewingRequest503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof cancelViewingRequest>>, TError,CancelViewingRequestMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof cancelViewingRequest>>,
+        TError,
+        CancelViewingRequestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCancelViewingRequestMutationOptions(options), queryClient);
+    }
+
+export type declineViewingRequestResponse200 = {
+  data: DeclineViewingRequest200
+  status: 200
+}
+
+export type declineViewingRequestResponse400 = {
+  data: DeclineViewingRequest400
+  status: 400
+}
+
+export type declineViewingRequestResponse401 = {
+  data: DeclineViewingRequest401
+  status: 401
+}
+
+export type declineViewingRequestResponse403 = {
+  data: DeclineViewingRequest403
+  status: 403
+}
+
+export type declineViewingRequestResponse404 = {
+  data: DeclineViewingRequest404
+  status: 404
+}
+
+export type declineViewingRequestResponse409 = {
+  data: DeclineViewingRequest409
+  status: 409
+}
+
+export type declineViewingRequestResponse503 = {
+  data: DeclineViewingRequest503
+  status: 503
+}
+
+export type declineViewingRequestResponseSuccess = (declineViewingRequestResponse200) & {
+  headers: Headers;
+};
+export type declineViewingRequestResponseError = (declineViewingRequestResponse400 | declineViewingRequestResponse401 | declineViewingRequestResponse403 | declineViewingRequestResponse404 | declineViewingRequestResponse409 | declineViewingRequestResponse503) & {
+  headers: Headers;
+};
+
+export type declineViewingRequestResponse = (declineViewingRequestResponseSuccess | declineViewingRequestResponseError)
+
+export const getDeclineViewingRequestUrl = (id: string,) => {
+
+
+
+
+  return `/v1/viewing-requests/${id}/decline`
+}
+
+export const declineViewingRequest = async (id: string,
+    declineViewingRequestBody: DeclineViewingRequestBody, options?: Parameters<typeof request>[1]): Promise<declineViewingRequestResponse> => {
+
+  return request<declineViewingRequestResponse>(getDeclineViewingRequestUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(declineViewingRequestBody)
+  }
+);}
+
+
+
+
+
+export const getDeclineViewingRequestMutationKey = () => ['declineViewingRequest'] as const;
+
+export const getDeclineViewingRequestMutationOptions = <TError = DeclineViewingRequest400 | DeclineViewingRequest401 | DeclineViewingRequest403 | DeclineViewingRequest404 | DeclineViewingRequest409 | DeclineViewingRequest503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof declineViewingRequest>>, TError,DeclineViewingRequestMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof declineViewingRequest>>, TError,DeclineViewingRequestMutationVariables, TContext> => {
+
+const mutationKey = getDeclineViewingRequestMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof declineViewingRequest>>, DeclineViewingRequestMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  declineViewingRequest(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeclineViewingRequestMutationResult = NonNullable<Awaited<ReturnType<typeof declineViewingRequest>>>
+    export type DeclineViewingRequestMutationBody = DeclineViewingRequestBody
+    export type DeclineViewingRequestMutationError = DeclineViewingRequest400 | DeclineViewingRequest401 | DeclineViewingRequest403 | DeclineViewingRequest404 | DeclineViewingRequest409 | DeclineViewingRequest503
+    export type DeclineViewingRequestMutationVariables = {id: string;data: DeclineViewingRequestBody}
+
+    export const useDeclineViewingRequest = <TError = DeclineViewingRequest400 | DeclineViewingRequest401 | DeclineViewingRequest403 | DeclineViewingRequest404 | DeclineViewingRequest409 | DeclineViewingRequest503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof declineViewingRequest>>, TError,DeclineViewingRequestMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof declineViewingRequest>>,
+        TError,
+        DeclineViewingRequestMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeclineViewingRequestMutationOptions(options), queryClient);
     }
