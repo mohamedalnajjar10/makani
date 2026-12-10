@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {buttonClasses} from '@makani/ui/components/button';
 import copy from '@makani/i18n/property.json';
+import viewingCopy from '@makani/i18n/viewings.json';
 
 /** @typedef {keyof typeof copy} Locale */
 /** @typedef {typeof copy.en} Copy */
@@ -20,6 +21,7 @@ export function ListingFrame({locale,children}) {
       <Link className={buttonClasses({variant:'outline'})} href={'/'+locale}>{t.home}</Link>
       <Link className={buttonClasses({variant:'outline'})} href={'/'+locale+'/lister/dashboard'}>{t.dashboard}</Link>
       <Link className={buttonClasses({variant:'outline'})} href={'/'+locale+'/account'}>{t.account}</Link>
+      <Link className={buttonClasses({variant:'outline'})} href={'/'+locale+'/lister/leads'}>{(locale==='en'?viewingCopy.en:viewingCopy.ar).title}</Link>
     </nav>
     {children}
   </main>;

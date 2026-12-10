@@ -1,6 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import Link from 'next/link';
 import {ContactControls} from './contact-controls.jsx';
+import {RequestViewing} from '../../../viewings/controls.jsx';
 import {notFound, permanentRedirect} from 'next/navigation';
 import {createTranslator} from 'next-intl';
 import {authenticatedOptions} from '../../../account/session.mjs';
@@ -405,6 +406,9 @@ export default async function PropertyDetailPage({params}) {
                 <Link href={`/${locale}/account`} className={buttonClasses({variant: 'primary', size: 'lg', className: 'w-full justify-center no-underline'})}>
                   {t('property.contactCta')}
                 </Link>
+              )}
+              {loaded.kind === 'phase2' && favorite?.status === 200 && (
+                <RequestViewing locale={locale} propertyId={loaded.propertyId} />
               )}
               {loaded.kind === 'phase2' && (favorite?.status === 200
                 ? <FavoriteButton id={loaded.propertyId} locale={locale} saved={favorite.data.saved} />

@@ -1,4 +1,5 @@
 import propertyLabels from '@makani/i18n/property.json';
+import viewingCopy from '@makani/i18n/viewings.json';
 import {randomUUID} from 'node:crypto';
 import {cookies} from 'next/headers';
 import Link from 'next/link';
@@ -200,6 +201,7 @@ export default async function AccountPage({params}) {
                     <h1 className="text-[22px] font-bold text-white">{copy.account}</h1>
                     <Link href={`/${locale}/favorites`} className="w-fit text-white underline">{dict.favorites.title}</Link>
                     <Link href={`/${locale}/saved-searches`} className="w-fit text-white underline">{dict.savedSearches.title}</Link>
+                    <Link href={`/${locale}/viewings`} className="w-fit text-white underline">{viewingCopy[locale].title}</Link>
                     <StatusBadge status="published">{authUi.signedInBadge}</StatusBadge>
                     <StatusBadge status={user.phoneVerified ? 'published' : 'pending'}>
                       {user.phoneVerified ? authUi.phoneVerifiedBadge : authUi.phonePendingBadge}
