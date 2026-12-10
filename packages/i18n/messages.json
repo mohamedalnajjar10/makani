@@ -1,5 +1,6 @@
 {
   "ar": {
+    "contact": {"reveal":"أظهر رقم التواصل","whatsApp":"واتساب","limit":"بلغت حد إظهار الأرقام لهذا اليوم بتوقيت القاهرة.","error":"تعذّر إظهار رقم التواصل. أعد المحاولة بعد إكمال التحقق.","whatsAppMessage":"مرحبًا، أود الاستفسار عن إعلان مكاني {ref}: {url}"},
     "savedSearches": {"title":"عمليات البحث المحفوظة","add":"احفظ هذا البحث","name":"اسم البحث","frequency":"وتيرة البريد","instant":"فوري","daily":"يومي","priceDrop":"تنبيهات انخفاض السعر","active":"التنبيهات مفعّلة","update":"احفظ التغييرات","remove":"احذف البحث","empty":"لم تحفظ أي بحث بعد.","error":"تعذّر حفظ التغييرات أو تحميل البحث."},
     "favorites": {"title":"المفضلة","add":"أضف إلى المفضلة","remove":"إزالة من المفضلة","empty":"لم تحفظ أي إعلانات بعد.","next":"الصفحة التالية","error":"تعذّر إتمام العملية. حاول مرة أخرى."},
     "web": "مكاني",
@@ -304,6 +305,7 @@
     }
   },
   "en": {
+    "contact": {"reveal":"Show contact number","whatsApp":"WhatsApp","limit":"You have reached today’s reveal limit in Cairo time.","error":"The contact number could not be shown. Complete the verification and try again.","whatsAppMessage":"Hi, I’m interested in Makani listing {ref}: {url}"},
     "savedSearches": {"title":"Saved searches","add":"Save this search","name":"Search name","frequency":"Email frequency","instant":"Instant","daily":"Daily","priceDrop":"Price-drop alerts","active":"Alerts enabled","update":"Save changes","remove":"Delete search","empty":"You have no saved searches yet.","error":"Your changes or saved searches could not be loaded."},
     "favorites": {"title":"Favorites","add":"Save to favorites","remove":"Remove from favorites","empty":"You have no saved listings yet.","next":"Next page","error":"Something went wrong. Try again."},
     "web": "Makani",

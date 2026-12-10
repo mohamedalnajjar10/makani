@@ -1,4 +1,6 @@
+import {randomUUID} from 'node:crypto';
 import Link from 'next/link';
+import {ContactControls} from './contact-controls.jsx';
 import {notFound, permanentRedirect} from 'next/navigation';
 import {createTranslator} from 'next-intl';
 import {authenticatedOptions} from '../../../account/session.mjs';
@@ -396,12 +398,14 @@ export default async function PropertyDetailPage({params}) {
                 <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">{t('property.contactCardDesc')}</p>
               </div>
 
-              <Link
-                href={`/${locale}/account`}
-                className={buttonClasses({variant: 'primary', size: 'lg', className: 'w-full justify-center no-underline'})}
-              >
-                {t('property.contactCta')}
-              </Link>
+              {loaded.kind === 'phase2' && favorite?.status === 200 ? (
+                <ContactControls locale={locale} propertyId={loaded.propertyId} operationKey={randomUUID()}
+                  refCode={property.refCode} publicUrl={canonicalUrl} siteKey={process.env.TURNSTILE_SITE_KEY} />
+              ) : (
+                <Link href={`/${locale}/account`} className={buttonClasses({variant: 'primary', size: 'lg', className: 'w-full justify-center no-underline'})}>
+                  {t('property.contactCta')}
+                </Link>
+              )}
               {loaded.kind === 'phase2' && (favorite?.status === 200
                 ? <FavoriteButton id={loaded.propertyId} locale={locale} saved={favorite.data.saved} />
                 : <Link href={`/${locale}/account`} className="underline">{t('favorites.add')}</Link>)}
