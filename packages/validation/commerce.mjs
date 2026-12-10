@@ -41,3 +41,22 @@ export const compoundLeadPage=z.object({items:z.array(compoundLeadReceipt.extend
   compoundId:z.number().int(),fullName:z.string(),phone:phoneChallengeInput.shape.phone,budgetEgp:egpPrice.nullable(),
   unitType:z.string(), purpose:z.enum(['SALE','RENT']),assignee:z.string().nullable(), note:z.string().nullable(), createdAt:z.iso.datetime(),
 })),next:id.nullable()});
+
+export const planEditor=plan.pick({nameAr:true,nameEn:true,displayPriceEgp:true,includesVerifiedBadge:true}).extend({
+  durationDays:z.number().int().min(1).max(365),listingSlots:z.number().int().min(0).max(10000),
+  featureDays:z.number().int().min(0).max(10000),refreshCredits:z.number().int().min(0).max(10000),
+  nameAr:z.string().trim().min(1).max(120),nameEn:z.string().trim().min(1).max(120),active:z.boolean(),
+}).strict();
+export const staffPlan=plan.extend({active:z.boolean()});
+const decisionReason=z.string().trim().min(1).max(240);
+export const assignmentChange=z.discriminatedUnion('action',[
+  z.strictObject({action:z.literal('REVOKE'),reason:decisionReason}),
+  z.strictObject({action:z.literal('EXTEND'),reason:decisionReason,days:z.number().int().min(1).max(365)}),
+  z.strictObject({action:z.literal('ADJUST'),reason:decisionReason,
+    credit:z.enum(['LISTING_SLOT','FEATURE_DAYS','REFRESH']),delta:z.number().int().min(-10000).max(10000).refine(delta=>delta!==0)}),
+]);
+export const assignmentHistory=z.object({items:z.array(assignmentResponse.extend({
+  ledger:z.array(z.object({type:z.string(),entryType:z.string(),delta:z.number().int(),when:z.iso.datetime()})),
+})),next:id.nullable()});
+export const featureRequest=z.strictObject({days:z.number().int().min(1).max(30)});
+export const featureReceipt=z.object({id});

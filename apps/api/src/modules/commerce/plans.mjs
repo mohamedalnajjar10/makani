@@ -11,7 +11,7 @@ import {propertyPool,transaction} from '../properties/index.mjs';
 /** @typedef {import('zod').infer<typeof import('@makani/validation').planRequestInput>} RequestInput */
 /** @typedef {import('zod').infer<typeof import('@makani/validation').assignmentInput>} AssignmentInput */
 
-const planColumns=`p.id,p.code,p.name_ar AS "nameAr",p.name_en AS "nameEn",p.display_price_egp AS "displayPriceEgp",
+export const planColumns=`p.id,p.code,p.name_ar AS "nameAr",p.name_en AS "nameEn",p.display_price_egp AS "displayPriceEgp",
   p.duration_days AS "durationDays",p.listing_slots AS "listingSlots",p.feature_days AS "featureDays",
   p.refresh_credits AS "refreshCredits",p.includes_verified_badge AS "includesVerifiedBadge"`;
 const requestColumns=`r.id,r.user_id AS "userId",r.plan_id AS "planId",r.property_id AS "propertyId", r.status,
@@ -33,7 +33,7 @@ export function privateInputHash(value) {
 /** @param {Row} row */
 const presentRequest=row=>({...row,createdAt:row.createdAt.toISOString()});
 /** @param {Row} row */
-const presentAssignment=row=>assignmentResponse.parse({id:row.id,status:row.status,planSnapshot:row.plan_snapshot,endsAt:row.ends_at.toISOString()});
+export const presentAssignment=row=>assignmentResponse.parse({id:row.id,status:row.status,planSnapshot:row.plan_snapshot,endsAt:row.ends_at.toISOString()});
 
 /** @returns {Promise<import('zod').infer<typeof planCatalog>>} */
 export async function listPlans() {
@@ -97,12 +97,12 @@ export async function entitlements(actor) {
   });
 }
 
-/** @param {Client} db @param {Row} assignment @param {string} type @param {number} delta @param {string} entryType @param {string|null} actor */
-async function credit(db,assignment,type,delta,entryType,actor) {
+/** @param {Client} db @param {Row} assignment @param {string} type @param {number} delta @param {string} entryType @param {string|null} actor @param {string} [activity] */
+export async function credit(db,assignment,type,delta,entryType,actor,activity) {
   const {rows:[entry]}=await db.query(`INSERT INTO entitlement_ledger
     (user_id,credit_type,entry_type,delta,assignment_id,activity_key,actor_id)
     VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id`,
-  [assignment.user_id,type,entryType,delta,assignment.id,`${assignment.id}:${entryType}:${type}`,actor]);
+  [assignment.user_id,type,entryType,delta,assignment.id,activity??`${assignment.id}:${entryType}:${type}`,actor]);
   await db.query(`INSERT INTO user_entitlements (user_id,credit_type,balance) VALUES ($1,$2,GREATEST($3,0))
     ON CONFLICT(user_id,credit_type) DO UPDATE SET balance=user_entitlements.balance+$3,updated_at=now()`,[assignment.user_id,type,delta]);
   return entry.id;
@@ -158,16 +158,22 @@ export function expirePlans() {
     const {rows:[row]}=await db.query(`SELECT a.* FROM user_plan_assignments a JOIN users u ON u.id=a.user_id
       WHERE a.status='ACTIVE' AND a.ends_at<=now() ORDER BY a.ends_at,a.id LIMIT 1 FOR UPDATE OF u,a SKIP LOCKED`);
     if (!row) return false;
-    await db.query("UPDATE user_plan_assignments SET status='EXPIRED' WHERE id=$1",[row.id]);
-    const {rows:remaining}=await db.query(`SELECT credit_type,sum(delta)::int AS amount FROM entitlement_ledger
-      WHERE assignment_id=$1 GROUP BY credit_type HAVING sum(delta)>0`,[row.id]);
-    for (const item of remaining) await credit(db,row,item.credit_type,-item.amount,'EXPIRE',null);
-    const {rows:placements}=await db.query("UPDATE feature_placements SET status='ENDED' WHERE assignment_id=$1 AND status='ACTIVE' RETURNING id,property_id",[row.id]);
-    for (const placement of placements) {
-      await db.query("INSERT INTO outbox_events(event,aggregate_id,payload) VALUES ('feature_placement.changed',$1,$2)",
-        [placement.property_id,{schemaVersion:1,placementId:placement.id,status:'ENDED'}]);
-    }
-    await db.query("INSERT INTO audit_logs(event,resource_id) VALUES ('plan.expired',$1)",[row.id]);
+    await expireAssignment(db,row,'EXPIRED',null);
     return true;
   });
+}
+
+/** @param {Client} db @param {Row} row @param {'EXPIRED'|'REVOKED'} status @param {string|null} actor */
+export async function expireAssignment(db,row,status,actor) {
+  await db.query('UPDATE user_plan_assignments SET status=$2 WHERE id=$1',[row.id,status]);
+  const {rows:remaining}=await db.query(`SELECT credit_type,sum(delta)::int AS amount FROM entitlement_ledger
+    WHERE assignment_id=$1 GROUP BY credit_type HAVING sum(delta)>0`,[row.id]);
+  for(const item of remaining) await credit(db,row,item.credit_type,-item.amount,status==='REVOKED'?'REVOKE':'EXPIRE',actor);
+  const {rows:placements}=await db.query("UPDATE feature_placements SET status=$2 WHERE assignment_id=$1 AND status='ACTIVE' RETURNING id,property_id",
+    [row.id,status==='REVOKED'?'REVOKED':'ENDED']);
+  for(const placement of placements) {
+    await db.query("INSERT INTO outbox_events(event,aggregate_id,payload) VALUES ('feature_placement.changed',$1,$2)",
+      [placement.property_id,{schemaVersion:1,placementId:placement.id,status:status==='REVOKED'?'REVOKED':'ENDED'}]);
+  }
+  if(status==='EXPIRED') await db.query("INSERT INTO audit_logs(event,resource_id) VALUES ('plan.expired',$1)",[row.id]);
 }
