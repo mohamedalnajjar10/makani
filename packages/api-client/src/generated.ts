@@ -6196,6 +6196,214 @@ export type PostAdminSearchReindex403 = {
   code: string;
 };
 
+export type ListFavoritesParams = {
+  cursor?: string;
+};
+
+export type ListFavorites200ItemsItem = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  propertyId: string;
+  ref: string;
+  title: string;
+};
+
+export type ListFavorites200 = {
+  items: ListFavorites200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListFavorites400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListFavorites401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListFavorites403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListFavorites404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetFavorite200 = {
+  saved: boolean;
+};
+
+export type GetFavorite400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetFavorite401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetFavorite403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetFavorite404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PutFavorite200 = {
+  saved: boolean;
+};
+
+export type PutFavorite400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PutFavorite401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PutFavorite403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PutFavorite404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeleteFavorite200 = {
+  saved: boolean;
+};
+
+export type DeleteFavorite400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeleteFavorite401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeleteFavorite403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeleteFavorite404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
@@ -11568,4 +11776,471 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getPostAdminSearchReindexMutationOptions(options), queryClient);
+    }
+
+export type listFavoritesResponse200 = {
+  data: ListFavorites200
+  status: 200
+}
+
+export type listFavoritesResponse400 = {
+  data: ListFavorites400
+  status: 400
+}
+
+export type listFavoritesResponse401 = {
+  data: ListFavorites401
+  status: 401
+}
+
+export type listFavoritesResponse403 = {
+  data: ListFavorites403
+  status: 403
+}
+
+export type listFavoritesResponse404 = {
+  data: ListFavorites404
+  status: 404
+}
+
+export type listFavoritesResponseSuccess = (listFavoritesResponse200) & {
+  headers: Headers;
+};
+export type listFavoritesResponseError = (listFavoritesResponse400 | listFavoritesResponse401 | listFavoritesResponse403 | listFavoritesResponse404) & {
+  headers: Headers;
+};
+
+export type listFavoritesResponse = (listFavoritesResponseSuccess | listFavoritesResponseError)
+
+export const getListFavoritesUrl = (params?: ListFavoritesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/me/favorites?${stringifiedParams}` : `/v1/me/favorites`
+}
+
+export const listFavorites = async (params?: ListFavoritesParams, options?: Parameters<typeof request>[1]): Promise<listFavoritesResponse> => {
+
+  return request<listFavoritesResponse>(getListFavoritesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListFavoritesQueryKey = (params?: ListFavoritesParams,) => {
+    return [
+    `/v1/me/favorites`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListFavoritesQueryOptions = <TData = Awaited<ReturnType<typeof listFavorites>>, TError = ListFavorites400 | ListFavorites401 | ListFavorites403 | ListFavorites404>(params?: ListFavoritesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFavorites>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListFavoritesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listFavorites>>> = ({ signal }) => listFavorites(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listFavorites>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListFavoritesQueryResult = NonNullable<Awaited<ReturnType<typeof listFavorites>>>
+export type ListFavoritesQueryError = ListFavorites400 | ListFavorites401 | ListFavorites403 | ListFavorites404
+
+
+export function useListFavorites<TData = Awaited<ReturnType<typeof listFavorites>>, TError = ListFavorites400 | ListFavorites401 | ListFavorites403 | ListFavorites404>(
+ params: undefined |  ListFavoritesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFavorites>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listFavorites>>,
+          TError,
+          Awaited<ReturnType<typeof listFavorites>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListFavorites<TData = Awaited<ReturnType<typeof listFavorites>>, TError = ListFavorites400 | ListFavorites401 | ListFavorites403 | ListFavorites404>(
+ params?: ListFavoritesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFavorites>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listFavorites>>,
+          TError,
+          Awaited<ReturnType<typeof listFavorites>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListFavorites<TData = Awaited<ReturnType<typeof listFavorites>>, TError = ListFavorites400 | ListFavorites401 | ListFavorites403 | ListFavorites404>(
+ params?: ListFavoritesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFavorites>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListFavorites<TData = Awaited<ReturnType<typeof listFavorites>>, TError = ListFavorites400 | ListFavorites401 | ListFavorites403 | ListFavorites404>(
+ params?: ListFavoritesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listFavorites>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListFavoritesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type getFavoriteResponse200 = {
+  data: GetFavorite200
+  status: 200
+}
+
+export type getFavoriteResponse400 = {
+  data: GetFavorite400
+  status: 400
+}
+
+export type getFavoriteResponse401 = {
+  data: GetFavorite401
+  status: 401
+}
+
+export type getFavoriteResponse403 = {
+  data: GetFavorite403
+  status: 403
+}
+
+export type getFavoriteResponse404 = {
+  data: GetFavorite404
+  status: 404
+}
+
+export type getFavoriteResponseSuccess = (getFavoriteResponse200) & {
+  headers: Headers;
+};
+export type getFavoriteResponseError = (getFavoriteResponse400 | getFavoriteResponse401 | getFavoriteResponse403 | getFavoriteResponse404) & {
+  headers: Headers;
+};
+
+export type getFavoriteResponse = (getFavoriteResponseSuccess | getFavoriteResponseError)
+
+export const getGetFavoriteUrl = (propertyId: string,) => {
+
+
+
+
+  return `/v1/me/favorites/${propertyId}`
+}
+
+export const getFavorite = async (propertyId: string, options?: Parameters<typeof request>[1]): Promise<getFavoriteResponse> => {
+
+  return request<getFavoriteResponse>(getGetFavoriteUrl(propertyId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetFavoriteQueryKey = (propertyId: string,) => {
+    return [
+    `/v1/me/favorites/${propertyId}`
+    ] as const;
+    }
+
+
+export const getGetFavoriteQueryOptions = <TData = Awaited<ReturnType<typeof getFavorite>>, TError = GetFavorite400 | GetFavorite401 | GetFavorite403 | GetFavorite404>(propertyId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFavorite>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetFavoriteQueryKey(propertyId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getFavorite>>> = ({ signal }) => getFavorite(propertyId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: propertyId !== null && propertyId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getFavorite>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetFavoriteQueryResult = NonNullable<Awaited<ReturnType<typeof getFavorite>>>
+export type GetFavoriteQueryError = GetFavorite400 | GetFavorite401 | GetFavorite403 | GetFavorite404
+
+
+export function useGetFavorite<TData = Awaited<ReturnType<typeof getFavorite>>, TError = GetFavorite400 | GetFavorite401 | GetFavorite403 | GetFavorite404>(
+ propertyId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFavorite>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getFavorite>>,
+          TError,
+          Awaited<ReturnType<typeof getFavorite>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetFavorite<TData = Awaited<ReturnType<typeof getFavorite>>, TError = GetFavorite400 | GetFavorite401 | GetFavorite403 | GetFavorite404>(
+ propertyId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFavorite>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getFavorite>>,
+          TError,
+          Awaited<ReturnType<typeof getFavorite>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetFavorite<TData = Awaited<ReturnType<typeof getFavorite>>, TError = GetFavorite400 | GetFavorite401 | GetFavorite403 | GetFavorite404>(
+ propertyId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFavorite>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetFavorite<TData = Awaited<ReturnType<typeof getFavorite>>, TError = GetFavorite400 | GetFavorite401 | GetFavorite403 | GetFavorite404>(
+ propertyId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFavorite>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetFavoriteQueryOptions(propertyId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type putFavoriteResponse200 = {
+  data: PutFavorite200
+  status: 200
+}
+
+export type putFavoriteResponse400 = {
+  data: PutFavorite400
+  status: 400
+}
+
+export type putFavoriteResponse401 = {
+  data: PutFavorite401
+  status: 401
+}
+
+export type putFavoriteResponse403 = {
+  data: PutFavorite403
+  status: 403
+}
+
+export type putFavoriteResponse404 = {
+  data: PutFavorite404
+  status: 404
+}
+
+export type putFavoriteResponseSuccess = (putFavoriteResponse200) & {
+  headers: Headers;
+};
+export type putFavoriteResponseError = (putFavoriteResponse400 | putFavoriteResponse401 | putFavoriteResponse403 | putFavoriteResponse404) & {
+  headers: Headers;
+};
+
+export type putFavoriteResponse = (putFavoriteResponseSuccess | putFavoriteResponseError)
+
+export const getPutFavoriteUrl = (propertyId: string,) => {
+
+
+
+
+  return `/v1/me/favorites/${propertyId}`
+}
+
+export const putFavorite = async (propertyId: string, options?: Parameters<typeof request>[1]): Promise<putFavoriteResponse> => {
+
+  return request<putFavoriteResponse>(getPutFavoriteUrl(propertyId),
+  {
+    ...options,
+    method: 'PUT'
+
+
+  }
+);}
+
+
+
+
+
+export const getPutFavoriteMutationKey = () => ['putFavorite'] as const;
+
+export const getPutFavoriteMutationOptions = <TError = PutFavorite400 | PutFavorite401 | PutFavorite403 | PutFavorite404,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putFavorite>>, TError,PutFavoriteMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof putFavorite>>, TError,PutFavoriteMutationVariables, TContext> => {
+
+const mutationKey = getPutFavoriteMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof putFavorite>>, PutFavoriteMutationVariables> = (props) => {
+          const {propertyId} = props ?? {};
+
+          return  putFavorite(propertyId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PutFavoriteMutationResult = NonNullable<Awaited<ReturnType<typeof putFavorite>>>
+
+    export type PutFavoriteMutationError = PutFavorite400 | PutFavorite401 | PutFavorite403 | PutFavorite404
+    export type PutFavoriteMutationVariables = {propertyId: string}
+
+    export const usePutFavorite = <TError = PutFavorite400 | PutFavorite401 | PutFavorite403 | PutFavorite404,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putFavorite>>, TError,PutFavoriteMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof putFavorite>>,
+        TError,
+        PutFavoriteMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPutFavoriteMutationOptions(options), queryClient);
+    }
+
+export type deleteFavoriteResponse200 = {
+  data: DeleteFavorite200
+  status: 200
+}
+
+export type deleteFavoriteResponse400 = {
+  data: DeleteFavorite400
+  status: 400
+}
+
+export type deleteFavoriteResponse401 = {
+  data: DeleteFavorite401
+  status: 401
+}
+
+export type deleteFavoriteResponse403 = {
+  data: DeleteFavorite403
+  status: 403
+}
+
+export type deleteFavoriteResponse404 = {
+  data: DeleteFavorite404
+  status: 404
+}
+
+export type deleteFavoriteResponseSuccess = (deleteFavoriteResponse200) & {
+  headers: Headers;
+};
+export type deleteFavoriteResponseError = (deleteFavoriteResponse400 | deleteFavoriteResponse401 | deleteFavoriteResponse403 | deleteFavoriteResponse404) & {
+  headers: Headers;
+};
+
+export type deleteFavoriteResponse = (deleteFavoriteResponseSuccess | deleteFavoriteResponseError)
+
+export const getDeleteFavoriteUrl = (propertyId: string,) => {
+
+
+
+
+  return `/v1/me/favorites/${propertyId}`
+}
+
+export const deleteFavorite = async (propertyId: string, options?: Parameters<typeof request>[1]): Promise<deleteFavoriteResponse> => {
+
+  return request<deleteFavoriteResponse>(getDeleteFavoriteUrl(propertyId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteFavoriteMutationKey = () => ['deleteFavorite'] as const;
+
+export const getDeleteFavoriteMutationOptions = <TError = DeleteFavorite400 | DeleteFavorite401 | DeleteFavorite403 | DeleteFavorite404,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteFavorite>>, TError,DeleteFavoriteMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteFavorite>>, TError,DeleteFavoriteMutationVariables, TContext> => {
+
+const mutationKey = getDeleteFavoriteMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteFavorite>>, DeleteFavoriteMutationVariables> = (props) => {
+          const {propertyId} = props ?? {};
+
+          return  deleteFavorite(propertyId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteFavoriteMutationResult = NonNullable<Awaited<ReturnType<typeof deleteFavorite>>>
+
+    export type DeleteFavoriteMutationError = DeleteFavorite400 | DeleteFavorite401 | DeleteFavorite403 | DeleteFavorite404
+    export type DeleteFavoriteMutationVariables = {propertyId: string}
+
+    export const useDeleteFavorite = <TError = DeleteFavorite400 | DeleteFavorite401 | DeleteFavorite403 | DeleteFavorite404,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteFavorite>>, TError,DeleteFavoriteMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteFavorite>>,
+        TError,
+        DeleteFavoriteMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteFavoriteMutationOptions(options), queryClient);
     }

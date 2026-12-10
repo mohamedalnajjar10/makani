@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import {notFound, permanentRedirect} from 'next/navigation';
 import {createTranslator} from 'next-intl';
+import {authenticatedOptions} from '../../../account/session.mjs';
+import {FavoriteButton} from '../../../favorites/button.jsx';
 import {
   getCities,
   getCompounds,
   getDistricts,
   getGovernorates,
+  getFavorite,
   getPublicProperty,
   getSearchPropertyDetail,
   searchProperties,
@@ -76,6 +79,7 @@ async function loadUnifiedProperty(ref, locale) {
 
     return {
       kind: /** @type {const} */ ('phase2'),
+      propertyId: listing.propertyId,
       canonicalPath: listing.canonicalPath,
       status: /** @type {const} */ ('PUBLISHED'),
       property: {
@@ -205,6 +209,9 @@ export default async function PropertyDetailPage({params}) {
   }
 
   const {property, status, similar} = loaded;
+  const favorite = loaded.kind === 'phase2'
+    ? await getFavorite(loaded.propertyId, await authenticatedOptions()).catch(() => null)
+    : null;
   const title = locale === 'ar' ? property.titleAr : (property.titleEn || property.titleAr);
   const description = locale === 'ar'
     ? (property.descriptionAr || property.titleAr)
@@ -395,6 +402,9 @@ export default async function PropertyDetailPage({params}) {
               >
                 {t('property.contactCta')}
               </Link>
+              {loaded.kind === 'phase2' && (favorite?.status === 200
+                ? <FavoriteButton id={loaded.propertyId} locale={locale} saved={favorite.data.saved} />
+                : <Link href={`/${locale}/account`} className="underline">{t('favorites.add')}</Link>)}
             </Card>
           </aside>
         </div>

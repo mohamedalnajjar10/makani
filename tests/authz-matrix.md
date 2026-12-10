@@ -49,3 +49,12 @@
 | `GET /v1/search/properties/:refCode` | Anonymous | Live property detail & similar published listings | CASL `read Search`; reads live source (404 for draft/pending/suspended, 410 for archived/expired) | `apps/api/search.test.mjs` |
 | `GET /v1/search/sitemap` | Anonymous | Published property slugs and indexable location paths (≥3 listings) | CASL `read Search` | `apps/api/search.test.mjs` |
 | `POST /v1/admin/search/reindex` | Admin | Zero-downtime Meilisearch index rebuild | CASL `manage Search` (401 guest, 403 non-admin, 200 admin) | `apps/api/search.test.mjs`, `apps/api/authz-matrix.test.mjs` |
+
+### Favorites
+
+| Endpoint | Guest | Active SEEKER / LISTER / MODERATOR / ADMIN | Inactive |
+| --- | --- | --- | --- |
+| `GET /v1/me/favorites` | 401 | 200, own rows | 401 |
+| `GET /v1/me/favorites/:propertyId` | 401 | 200, own state | 401 |
+| `PUT /v1/me/favorites/:propertyId` | 401 | 200 for a visible property, otherwise 404 | 401 |
+| `DELETE /v1/me/favorites/:propertyId` | 401 | 200, only removes own favorite | 401 |

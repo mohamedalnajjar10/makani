@@ -1,5 +1,6 @@
 {
   "ar": {
+    "favorites": {"title":"المفضلة","add":"أضف إلى المفضلة","remove":"إزالة من المفضلة","empty":"لم تحفظ أي إعلانات بعد.","next":"الصفحة التالية","error":"تعذّر إتمام العملية. حاول مرة أخرى."},
     "web": "مكاني",
     "admin": "إدارة مكاني",
     "governorates": "المحافظات",
@@ -302,6 +303,7 @@
     }
   },
   "en": {
+    "favorites": {"title":"Favorites","add":"Save to favorites","remove":"Remove from favorites","empty":"You have no saved listings yet.","next":"Next page","error":"Something went wrong. Try again."},
     "web": "Makani",
     "admin": "Makani administration",
     "governorates": "Governorates",

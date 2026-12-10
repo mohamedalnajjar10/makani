@@ -9,6 +9,7 @@ import {z} from 'zod';
 import {healthResponse} from '@makani/validation';
 import {ReferenceModule} from './modules/reference/index.mjs';
 import {defineAbilityFor, IdentityModule, IdentityProblems} from './modules/identity/index.mjs';
+import {EngagementModule} from './modules/engagement/index.mjs';
 import {SearchModule} from './modules/search/index.mjs';
 
 import {PropertiesModule} from './modules/properties/index.mjs';
@@ -77,7 +78,7 @@ ApiOkResponse({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (sc
 
 class AppModule {}
 Module({
-  imports: [ReferenceModule, IdentityModule, PropertiesModule, SearchModule],
+  imports: [ReferenceModule, IdentityModule, PropertiesModule, SearchModule, EngagementModule],
   controllers: [HealthController],
   providers: [{provide: APP_FILTER, useClass: IdentityProblems}],
 })(AppModule);
