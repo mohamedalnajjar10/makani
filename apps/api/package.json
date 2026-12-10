@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "node --watch src/main.mjs",
     "start": "node src/main.mjs",
+    "commerce:expire": "node src/commerce-expiry.mjs",
     "engagement:worker": "node src/engagement-worker.mjs",
     "property:worker": "node src/property-worker.mjs",
     "otp:worker": "node src/otp-worker.mjs",

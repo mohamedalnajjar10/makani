@@ -299,8 +299,8 @@ export class PropertySearchSource {
       ...area,
       locationPrecision: String(pubLoc.precision || 'AREA_ONLY'),
       locationPublic: point,
-      isFeatured: false,
-      featuredRank: 0,
+      isFeatured: Boolean(row.isFeatured),
+      featuredRank: row.isFeatured ? 1 : 0,
       publishedAt: Number(row.publishedAt ?? Math.floor(Date.now() / 1000)),
       coverUrl,
       galleryUrls,
@@ -362,7 +362,15 @@ export class PropertySearchSource {
         a.images,
         EXTRACT(EPOCH FROM p.created_at)::bigint AS "publishedAt",
         u.lister_type AS "listerType",
-        COALESCE(u.is_verified_badge, false) AS "isVerifiedLister"
+        (u.is_verified_badge OR EXISTS (
+          SELECT 1 FROM user_plan_assignments active_plan WHERE active_plan.user_id=u.id
+            AND active_plan.status='ACTIVE' AND active_plan.ends_at>statement_timestamp()
+            AND (active_plan.plan_snapshot->>'includesVerifiedBadge')::boolean
+        )) AS "isVerifiedLister",
+        EXISTS (
+          SELECT 1 FROM feature_placements feature WHERE feature.property_id=p.id AND feature.status='ACTIVE'
+            AND feature.starts_at<=statement_timestamp() AND feature.ends_at>statement_timestamp()
+        ) AS "isFeatured"
       FROM properties p
       JOIN users u ON u.id = p.owner_id
       JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
@@ -393,7 +401,15 @@ export class PropertySearchSource {
         COALESCE(a.images, '[]'::jsonb) AS images,
         EXTRACT(EPOCH FROM p.created_at)::bigint AS "publishedAt",
         u.lister_type AS "listerType",
-        COALESCE(u.is_verified_badge, false) AS "isVerifiedLister"
+        (u.is_verified_badge OR EXISTS (
+          SELECT 1 FROM user_plan_assignments active_plan WHERE active_plan.user_id=u.id
+            AND active_plan.status='ACTIVE' AND active_plan.ends_at>statement_timestamp()
+            AND (active_plan.plan_snapshot->>'includesVerifiedBadge')::boolean
+        )) AS "isVerifiedLister",
+        EXISTS (
+          SELECT 1 FROM feature_placements feature WHERE feature.property_id=p.id AND feature.status='ACTIVE'
+            AND feature.starts_at<=statement_timestamp() AND feature.ends_at>statement_timestamp()
+        ) AS "isFeatured"
       FROM properties p
       JOIN users u ON u.id = p.owner_id
       LEFT JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
@@ -425,7 +441,7 @@ export class PropertySearchSource {
                COALESCE((payload->>'version')::int, 0) AS "stateVersion",
                EXTRACT(EPOCH FROM created_at)::bigint AS "createdAt"
         FROM outbox_events
-        WHERE event IN ('property.published', 'property.updated', 'property.hidden')
+        WHERE event IN ('property.published', 'property.updated', 'property.hidden', 'feature_placement.changed')
           AND ($1::uuid[] IS NULL OR NOT (id = ANY($1::uuid[])))
         ORDER BY CASE WHEN event = 'property.hidden' THEN 0 ELSE 1 END, created_at ASC
         LIMIT $2
