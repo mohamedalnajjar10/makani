@@ -1,5 +1,7 @@
 {
   "ar": {
+    "declinePlan":"رفض الطلب", "newPlan":"إضافة باقة", "planIdentifier":"رمز الباقة", "retirePlan":"إيقاف الباقة",
+    "applyFeature":"استخدم رصيد التمييز", "featured":"تم تمييز الإعلان.",
     "packages": "الباقات",
     "myPlan": "باقتي وحصتي",
     "ask": "اطلب التفعيل",
@@ -26,6 +28,7 @@
     "purpose": "الغرض",
     "sale": "شراء",
     "rent": "إيجار",
+    "externalRevenue": "المبلغ المحصّل خارج مكاني (اختياري)",
     "revenueRef": "مرجع الاتفاق الخارجي",
     "assignee": "المستشار أو الشريك",
     "save": "احفظ",
@@ -90,6 +93,8 @@
     }
   },
   "en": {
+    "declinePlan":"Decline request", "newPlan":"Add a package", "planIdentifier":"Plan code", "retirePlan":"Retire package",
+    "applyFeature":"Use featuring credit", "featured":"The listing is featured.",
     "packages": "Packages",
     "myPlan": "My plan and quota",
     "ask": "Request activation",
@@ -116,6 +121,7 @@
     "purpose": "Purpose",
     "sale": "Buy",
     "rent": "Rent",
+    "externalRevenue": "Revenue received outside Makani (optional)",
     "revenueRef": "External agreement reference",
     "assignee": "Consultant or partner",
     "save": "Save",

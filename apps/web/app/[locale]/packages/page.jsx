@@ -2,6 +2,7 @@ import {randomUUID} from 'node:crypto';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {listPlans,listProperties} from '@makani/api-client';
+import {freeListingSlots} from '@makani/validation';
 import copy from '@makani/i18n/commerce.json';
 import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
@@ -33,7 +34,7 @@ export default async function PackagesPage({params,searchParams}) {
             <p>{plan.displayPriceEgp==='0'?labels.free:plan.displayPriceEgp?
               new Intl.NumberFormat(locale,{style:'currency',currency:'EGP'}).format(BigInt(plan.displayPriceEgp)):labels.priceOnRequest}</p>
             <ul className="grid gap-1">
-              <li>{labels.slots} · {plan.code==='FREE'?2:plan.listingSlots}</li>
+              <li>{labels.slots} · {plan.code==='FREE'?freeListingSlots:plan.listingSlots}</li>
               <li>{labels.features} · {plan.featureDays}</li>
               <li>{labels.refresh} · {plan.refreshCredits}</li>
             </ul>

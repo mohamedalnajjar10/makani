@@ -32,6 +32,8 @@ export default async function CommerceHome({params,searchParams}) {
     {permitted && <Link href={`/${locale}/reports`} className="w-fit underline">{reporting[locale].queue}</Link>}
     {profile?.status===200 && profile.data.role==='ADMIN' && permitted && <Card className="grid gap-3 p-5">
       {/** @type {const} */ (['metrics','audit','tools']).map(screen=><Link className="underline" key={screen} href={`/${locale}/operations/${screen}`}>{operations[locale][screen]}</Link>)}
+      {/** @type {const} */ (['taxonomy','synonyms']).map(screen=><Link className="underline" key={screen} href={`/${locale}/settings/${screen}`}>{operations[locale][screen]}</Link>)}
+      <Link className="underline" href={`/${locale}/locations`}>{messages[locale].locationAdmin.title}</Link>
       <Link className="underline" href={`/${locale}/users`}>{operations[locale].users}</Link>
       <Link className="underline" href={`/${locale}/commerce/catalog`}>{labels.catalog}</Link>
       <Link className="underline" href={`/${locale}/commerce/plans`}>{labels.planQueue}</Link>

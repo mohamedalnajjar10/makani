@@ -1,7 +1,7 @@
 'use server';
 
-import {activatePlanAssignment,disableAdminSponsor,enrollAdminSecondFactor,getMe,login,logout,patchCompoundLead,resolvePropertyReport,saveAdminSponsor,verifyAdminSecondFactor} from '@makani/api-client';
-import {adminChallenge,assignmentInput,compoundLeadChange,idempotencyKey,reportDecision,sponsorInput,viewingId} from '@makani/validation';
+import {activatePlanAssignment,declineStaffPlanRequest,disableAdminSponsor,enrollAdminSecondFactor,getMe,login,logout,patchCompoundLead,resolvePropertyReport,saveAdminSponsor,verifyAdminSecondFactor} from '@makani/api-client';
+import {adminChallenge,assignmentInput,compoundLeadChange,idempotencyKey,planRequestDecline,reportDecision,sponsorInput,viewingId} from '@makani/validation';
 import {cookies} from 'next/headers';
 import {redirect} from 'next/navigation';
 import {apiOptions,staffCookie,staffRefresh,staffOptions,staffOrigin} from './session.mjs';
@@ -41,13 +41,22 @@ export async function signOutStaff(locale) {
 export async function activateRequest(locale,userId,requestId,key,form) {
   if (locale!=='ar' && locale!=='en') redirect('/ar/commerce?error=1');
   const path=`/${locale}/commerce/plans`;
-  const input=assignmentInput.safeParse({requestId,externalRef:form.get('externalRef')||undefined});
+  const input=assignmentInput.safeParse({requestId,externalRef:form.get('externalRef')||undefined,recordedRevenueEgp:form.get('revenue')||undefined});
   if (!input.success || !viewingId.safeParse(userId).success || !idempotencyKey.safeParse(key).success || !(await staffOrigin())) redirect(path+'?error=1');
   const options=await staffOptions();
   options.headers.set('idempotency-key',key);
   const result=await activatePlanAssignment(userId,input.data,options).catch(()=>null);
   if (result?.status===401) redirect(`/${locale}/commerce`);
   redirect(path+(result?.status===201?'?done=1':'?error=1'));
+}
+
+/** @param {'ar'|'en'} locale @param {string} id @param {FormData} form */
+export async function declineRequest(locale,id,form) {
+  const path=locale==='en'?'/en/commerce/plans':'/ar/commerce/plans';
+  const input=planRequestDecline.safeParse({reason:form.get('reason')});
+  if(!input.success||!viewingId.safeParse(id).success||!(await staffOrigin())) redirect(path+'?error=1');
+  const result=await declineStaffPlanRequest(id,input.data,await staffOptions()).catch(()=>null);
+  redirect(path+(result?.status===200?'?declined=1':'?error=1'));
 }
 
 /** @param {'ar'|'en'} locale @param {string} id @param {FormData} form */
@@ -63,8 +72,8 @@ export async function updateConsultation(locale,id,form) {
 
 /** @typedef {{secret?:string,error?:boolean}} FactorState */
 
-/** @param {FactorState} _state @returns {Promise<FactorState>} */
-export async function enrollStaffFactor(_state) {
+/** @returns {Promise<FactorState>} */
+export async function enrollStaffFactor() {
   if (!(await staffOrigin())) return {error:true};
   const result=await enrollAdminSecondFactor(await staffOptions()).catch(()=>null);
   return result?.status===201?{secret:result.data.secret}:{error:true};
@@ -72,6 +81,7 @@ export async function enrollStaffFactor(_state) {
 
 /** @param {'ar'|'en'} locale @param {FactorState} _state @param {FormData} form @returns {Promise<FactorState>} */
 export async function verifyStaffFactor(locale,_state,form) {
+  void _state;
   if ((locale!=='ar' && locale!=='en') || !(await staffOrigin())) return {error:true};
   const input=adminChallenge.safeParse({code:form.get('code')});
   if (!input.success) return {error:true};

@@ -7,11 +7,34 @@ import copy from '@makani/i18n/commerce.json';
 import {Card} from '@makani/ui/components/card';
 import {buttonClasses} from '@makani/ui/components/button';
 import {staffOptions} from '../session.mjs';
-import {manageAssignment,saveCatalog} from './actions.mjs';
+import {manageAssignment,retireCatalog,saveCatalog} from './actions.mjs';
 
 const field='rounded border p-2';
 const numeric=/** @type {const} */ (['displayPriceEgp','durationDays','listingSlots','featureDays','refreshCredits']);
 const creditTypes=/** @type {const} */ (['LISTING_SLOT','FEATURE_DAYS','REFRESH']);
+
+/** @param {{locale:'ar'|'en',plan?:import('@makani/api-client').ListStaffPlans200Item}} props */
+function CatalogForm({locale,plan}) {
+  const labels=copy[locale];
+  return <Card className="grid gap-2 p-4">
+      <h2 className="font-semibold">{plan?(locale==='ar'?plan.nameAr:plan.nameEn):labels.newPlan}</h2>
+      <form action={saveCatalog.bind(null,locale,plan?.code??null)} className="grid gap-3 sm:grid-cols-2">
+        {!plan&&<label className="grid gap-1">{labels.planIdentifier}<input name="code" className={field} pattern="[A-Z][A-Z0-9_]{1,38}[A-Z0-9]" maxLength={40} required /></label>}
+        {/** @type {const} */ (['nameAr','nameEn']).map(name=><label key={name} className="grid gap-1">{labels[name]}
+          <input name={name} className={field} defaultValue={plan?.[name]} maxLength={120} required />
+        </label>)}
+        {numeric.map(name=><label key={name} className="grid gap-1">{labels[name]}
+          <input type="number" min={name==='durationDays'?1:0} name={name} className={field} defaultValue={plan?.[name]??''} required={name!=='displayPriceEgp'} />
+        </label>)}
+        <label className="flex gap-2"><input type="checkbox" name="verified" defaultChecked={plan?.includesVerifiedBadge} />{labels.verified}</label>
+        <label className="flex gap-2"><input type="checkbox" name="active" defaultChecked={plan?.active??true} />{labels.active}</label>
+        <button type="submit" className={buttonClasses({className:'w-fit'})}>{labels.save}</button>
+      </form>
+      {plan?.active&&plan.code!=='FREE'&&<form action={retireCatalog.bind(null,locale,plan.code)}>
+        <button type="submit" className={buttonClasses({variant:'outline'})}>{labels.retirePlan}</button>
+      </form>}
+    </Card>;
+}
 
 /** @param {{params:Promise<{locale:string}>,searchParams:Promise<{user?:string,cursor?:string,error?:string,done?:string}>}} props */
 export default async function CatalogAdmin({params,searchParams}) {
@@ -27,20 +50,10 @@ export default async function CatalogAdmin({params,searchParams}) {
     <h1 className="text-2xl font-bold">{labels.catalog}</h1>
     {(query.error||catalog?.status!==200)&&<p role="alert">{labels.error}</p>}
     {query.done&&<p role="status">{labels.saved}</p>}
-    {catalog?.status===200&&catalog.data.map(plan=><Card key={plan.id} className="grid gap-2 p-4">
-      <h2 className="font-semibold">{locale==='ar'?plan.nameAr:plan.nameEn}</h2>
-      <form action={saveCatalog.bind(null,locale,plan.code)} className="grid gap-3 sm:grid-cols-2">
-        {/** @type {const} */ (['nameAr','nameEn']).map(name=><label key={name} className="grid gap-1">{labels[name]}
-          <input name={name} className={field} defaultValue={plan[name]} maxLength={120} required />
-        </label>)}
-        {numeric.map(name=><label key={name} className="grid gap-1">{labels[name]}
-          <input type="number" min={name==='durationDays'?1:0} name={name} className={field} defaultValue={plan[name]??''} required={name!=='displayPriceEgp'} />
-        </label>)}
-        <label className="flex gap-2"><input type="checkbox" name="verified" defaultChecked={plan.includesVerifiedBadge} />{labels.verified}</label>
-        <label className="flex gap-2"><input type="checkbox" name="active" defaultChecked={plan.active} />{labels.active}</label>
-        <button type="submit" className={buttonClasses({className:'w-fit'})}>{labels.save}</button>
-      </form>
-    </Card>)}
+    {catalog?.status===200&&<>
+      <CatalogForm locale={locale} />
+      {catalog.data.map(plan=><CatalogForm key={plan.id} locale={locale} plan={plan} />)}
+    </>}
     <h2 className="text-lg font-semibold">{labels.ledger}</h2>
     <form method="get" className="flex items-end gap-2">
       <label className="grid gap-1">{labels.ownerId}<input name="user" className={field} defaultValue={query.user} required /></label>

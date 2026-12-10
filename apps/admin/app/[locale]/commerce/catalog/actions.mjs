@@ -1,11 +1,11 @@
 'use server';
 import {randomUUID} from 'node:crypto';
-import {saveStaffPlan,updateStaffPlanAssignment} from '@makani/api-client';
+import {retireStaffPlan,saveStaffPlan,updateStaffPlanAssignment} from '@makani/api-client';
 import {assignmentChange,planCode,planEditor,viewingId} from '@makani/validation';
 import {redirect} from 'next/navigation';
 import {staffOptions,staffOrigin} from '../session.mjs';
 
-/** @param {'ar'|'en'} locale @param {string} code @param {FormData} form */
+/** @param {'ar'|'en'} locale @param {string|null} code @param {FormData} form */
 export async function saveCatalog(locale,code,form) {
   if(locale!=='ar'&&locale!=='en') redirect('/ar/commerce');
   const path=`/${locale}/commerce/catalog`;
@@ -13,8 +13,17 @@ export async function saveCatalog(locale,code,form) {
     displayPriceEgp:form.get('displayPriceEgp')||null,durationDays:Number(form.get('durationDays')),listingSlots:Number(form.get('listingSlots')),
     featureDays:Number(form.get('featureDays')),refreshCredits:Number(form.get('refreshCredits')),
     includesVerifiedBadge:form.has('verified'),active:form.has('active')});
-  if(!data.success||!planCode.safeParse(code).success||!(await staffOrigin())) redirect(path+'?error=1');
-  const result=await saveStaffPlan(code,data.data,await staffOptions()).catch(()=>null);
+  const identifier=planCode.safeParse(code??form.get('code'));
+  if(!data.success||!identifier.success||!(await staffOrigin())) redirect(path+'?error=1');
+  const result=await saveStaffPlan(identifier.data,data.data,await staffOptions()).catch(()=>null);
+  redirect(path+(result?.status===200?'?done=1':'?error=1'));
+}
+
+/** @param {'ar'|'en'} locale @param {string} code */
+export async function retireCatalog(locale,code) {
+  const path=locale==='en'?'/en/commerce/catalog':'/ar/commerce/catalog';
+  if(!planCode.safeParse(code).success||!(await staffOrigin())) redirect(path+'?error=1');
+  const result=await retireStaffPlan(code,await staffOptions()).catch(()=>null);
   redirect(path+(result?.status===200?'?done=1':'?error=1'));
 }
 
