@@ -18,6 +18,7 @@ function slotsInCairo(form) {
     if (!Number.isFinite(utc)) return '';
     for (const day of [-1,1]) {
       const part = offset.formatToParts(new Date(utc + day*86400000)).find(item=>item.type==='timeZoneName');
+      /** @type {Date} */
       const candidate = new Date(raw + ':00' + (part?.value.slice(3) || 'Z'));
       if (clock.format(candidate).replace(' ','T')===raw) return candidate.toISOString();
     }
