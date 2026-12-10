@@ -6404,6 +6404,1569 @@ export type DeleteFavorite404 = {
   code: string;
 };
 
+export type ListSavedSearchesParams = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  cursor?: string;
+};
+
+export type ListSavedSearches200ItemsItemFiltersPurpose = typeof ListSavedSearches200ItemsItemFiltersPurpose[keyof typeof ListSavedSearches200ItemsItemFiltersPurpose];
+
+
+export const ListSavedSearches200ItemsItemFiltersPurpose = {
+  RENT: 'RENT',
+  SALE: 'SALE',
+} as const;
+
+export type ListSavedSearches200ItemsItemFiltersFinishing = typeof ListSavedSearches200ItemsItemFiltersFinishing[keyof typeof ListSavedSearches200ItemsItemFiltersFinishing];
+
+
+export const ListSavedSearches200ItemsItemFiltersFinishing = {
+  CORE_SHELL: 'CORE_SHELL',
+  SEMI_FINISHED: 'SEMI_FINISHED',
+  FULLY_FINISHED: 'FULLY_FINISHED',
+  SUPER_LUX: 'SUPER_LUX',
+  ULTRA_LUX: 'ULTRA_LUX',
+} as const;
+
+export type ListSavedSearches200ItemsItemFiltersFurnishing = typeof ListSavedSearches200ItemsItemFiltersFurnishing[keyof typeof ListSavedSearches200ItemsItemFiltersFurnishing];
+
+
+export const ListSavedSearches200ItemsItemFiltersFurnishing = {
+  UNFURNISHED: 'UNFURNISHED',
+  SEMI_FURNISHED: 'SEMI_FURNISHED',
+  FURNISHED: 'FURNISHED',
+} as const;
+
+export type ListSavedSearches200ItemsItemFiltersRentPeriod = typeof ListSavedSearches200ItemsItemFiltersRentPeriod[keyof typeof ListSavedSearches200ItemsItemFiltersRentPeriod];
+
+
+export const ListSavedSearches200ItemsItemFiltersRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type ListSavedSearches200ItemsItemFiltersRentContract = typeof ListSavedSearches200ItemsItemFiltersRentContract[keyof typeof ListSavedSearches200ItemsItemFiltersRentContract];
+
+
+export const ListSavedSearches200ItemsItemFiltersRentContract = {
+  NEW_LAW: 'NEW_LAW',
+  OLD_LAW: 'OLD_LAW',
+} as const;
+
+export type ListSavedSearches200ItemsItemFiltersSalePayment = typeof ListSavedSearches200ItemsItemFiltersSalePayment[keyof typeof ListSavedSearches200ItemsItemFiltersSalePayment];
+
+
+export const ListSavedSearches200ItemsItemFiltersSalePayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+  MORTGAGE: 'MORTGAGE',
+} as const;
+
+export type ListSavedSearches200ItemsItemFiltersListerType = typeof ListSavedSearches200ItemsItemFiltersListerType[keyof typeof ListSavedSearches200ItemsItemFiltersListerType];
+
+
+export const ListSavedSearches200ItemsItemFiltersListerType = {
+  OWNER: 'OWNER',
+  BROKER: 'BROKER',
+  DEVELOPER: 'DEVELOPER',
+} as const;
+
+export type ListSavedSearches200ItemsItemFilters = {
+  /** @maxLength 120 */
+  q?: string;
+  purpose?: ListSavedSearches200ItemsItemFiltersPurpose;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  category?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  categoryId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  gov?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  governorateId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  city?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  cityId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  district?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  districtId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  compound?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  compoundId?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceMin?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceMax?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  areaMin?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  areaMax?: number;
+  /**
+     * @minimum 0
+     * @maximum 20
+     */
+  beds?: number;
+  /**
+     * @minimum 0
+     * @maximum 20
+     */
+  baths?: number;
+  finishing?: ListSavedSearches200ItemsItemFiltersFinishing;
+  furnishing?: ListSavedSearches200ItemsItemFiltersFurnishing;
+  rentPeriod?: ListSavedSearches200ItemsItemFiltersRentPeriod;
+  rentContract?: ListSavedSearches200ItemsItemFiltersRentContract;
+  isSeasonal?: boolean;
+  salePayment?: ListSavedSearches200ItemsItemFiltersSalePayment;
+  /**
+     * @maxItems 20
+     * @items.maximum 9007199254740991
+     * @items.exclusiveMinimum 0
+     */
+  amenities?: number[];
+  listerType?: ListSavedSearches200ItemsItemFiltersListerType;
+  /** @pattern ^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$ */
+  bbox?: string;
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  lat?: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  lng?: number;
+  /**
+     * @minimum 0.5
+     * @maximum 100
+     */
+  radiusKm?: number;
+};
+
+export type ListSavedSearches200ItemsItemLocale = typeof ListSavedSearches200ItemsItemLocale[keyof typeof ListSavedSearches200ItemsItemLocale];
+
+
+export const ListSavedSearches200ItemsItemLocale = {
+  ar: 'ar',
+  en: 'en',
+} as const;
+
+export type ListSavedSearches200ItemsItemFrequency = typeof ListSavedSearches200ItemsItemFrequency[keyof typeof ListSavedSearches200ItemsItemFrequency];
+
+
+export const ListSavedSearches200ItemsItemFrequency = {
+  INSTANT: 'INSTANT',
+  DAILY: 'DAILY',
+} as const;
+
+export type ListSavedSearches200ItemsItem = {
+  /**
+     * @minLength 1
+     * @maxLength 80
+     */
+  name: string;
+  filters: ListSavedSearches200ItemsItemFilters;
+  locale: ListSavedSearches200ItemsItemLocale;
+  frequency: ListSavedSearches200ItemsItemFrequency;
+  notifyPriceDrops: boolean;
+  active: boolean;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+};
+
+export type ListSavedSearches200 = {
+  items: ListSavedSearches200ItemsItem[];
+  /**
+     * @nullable
+     * @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+     */
+  next: string | null;
+};
+
+export type ListSavedSearches400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListSavedSearches401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListSavedSearches403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListSavedSearches404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListSavedSearches409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateSavedSearchBodyFiltersPurpose = typeof CreateSavedSearchBodyFiltersPurpose[keyof typeof CreateSavedSearchBodyFiltersPurpose];
+
+
+export const CreateSavedSearchBodyFiltersPurpose = {
+  RENT: 'RENT',
+  SALE: 'SALE',
+} as const;
+
+export type CreateSavedSearchBodyFiltersFinishing = typeof CreateSavedSearchBodyFiltersFinishing[keyof typeof CreateSavedSearchBodyFiltersFinishing];
+
+
+export const CreateSavedSearchBodyFiltersFinishing = {
+  CORE_SHELL: 'CORE_SHELL',
+  SEMI_FINISHED: 'SEMI_FINISHED',
+  FULLY_FINISHED: 'FULLY_FINISHED',
+  SUPER_LUX: 'SUPER_LUX',
+  ULTRA_LUX: 'ULTRA_LUX',
+} as const;
+
+export type CreateSavedSearchBodyFiltersFurnishing = typeof CreateSavedSearchBodyFiltersFurnishing[keyof typeof CreateSavedSearchBodyFiltersFurnishing];
+
+
+export const CreateSavedSearchBodyFiltersFurnishing = {
+  UNFURNISHED: 'UNFURNISHED',
+  SEMI_FURNISHED: 'SEMI_FURNISHED',
+  FURNISHED: 'FURNISHED',
+} as const;
+
+export type CreateSavedSearchBodyFiltersRentPeriod = typeof CreateSavedSearchBodyFiltersRentPeriod[keyof typeof CreateSavedSearchBodyFiltersRentPeriod];
+
+
+export const CreateSavedSearchBodyFiltersRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type CreateSavedSearchBodyFiltersRentContract = typeof CreateSavedSearchBodyFiltersRentContract[keyof typeof CreateSavedSearchBodyFiltersRentContract];
+
+
+export const CreateSavedSearchBodyFiltersRentContract = {
+  NEW_LAW: 'NEW_LAW',
+  OLD_LAW: 'OLD_LAW',
+} as const;
+
+export type CreateSavedSearchBodyFiltersSalePayment = typeof CreateSavedSearchBodyFiltersSalePayment[keyof typeof CreateSavedSearchBodyFiltersSalePayment];
+
+
+export const CreateSavedSearchBodyFiltersSalePayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+  MORTGAGE: 'MORTGAGE',
+} as const;
+
+export type CreateSavedSearchBodyFiltersListerType = typeof CreateSavedSearchBodyFiltersListerType[keyof typeof CreateSavedSearchBodyFiltersListerType];
+
+
+export const CreateSavedSearchBodyFiltersListerType = {
+  OWNER: 'OWNER',
+  BROKER: 'BROKER',
+  DEVELOPER: 'DEVELOPER',
+} as const;
+
+export type CreateSavedSearchBodyFilters = {
+  /** @maxLength 120 */
+  q?: string;
+  purpose?: CreateSavedSearchBodyFiltersPurpose;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  category?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  categoryId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  gov?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  governorateId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  city?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  cityId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  district?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  districtId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  compound?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  compoundId?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceMin?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceMax?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  areaMin?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  areaMax?: number;
+  /**
+     * @minimum 0
+     * @maximum 20
+     */
+  beds?: number;
+  /**
+     * @minimum 0
+     * @maximum 20
+     */
+  baths?: number;
+  finishing?: CreateSavedSearchBodyFiltersFinishing;
+  furnishing?: CreateSavedSearchBodyFiltersFurnishing;
+  rentPeriod?: CreateSavedSearchBodyFiltersRentPeriod;
+  rentContract?: CreateSavedSearchBodyFiltersRentContract;
+  isSeasonal?: boolean;
+  salePayment?: CreateSavedSearchBodyFiltersSalePayment;
+  /**
+     * @maxItems 20
+     * @items.maximum 9007199254740991
+     * @items.exclusiveMinimum 0
+     */
+  amenities?: number[];
+  listerType?: CreateSavedSearchBodyFiltersListerType;
+  /** @pattern ^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$ */
+  bbox?: string;
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  lat?: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  lng?: number;
+  /**
+     * @minimum 0.5
+     * @maximum 100
+     */
+  radiusKm?: number;
+};
+
+export type CreateSavedSearchBodyLocale = typeof CreateSavedSearchBodyLocale[keyof typeof CreateSavedSearchBodyLocale];
+
+
+export const CreateSavedSearchBodyLocale = {
+  ar: 'ar',
+  en: 'en',
+} as const;
+
+export type CreateSavedSearchBodyFrequency = typeof CreateSavedSearchBodyFrequency[keyof typeof CreateSavedSearchBodyFrequency];
+
+
+export const CreateSavedSearchBodyFrequency = {
+  INSTANT: 'INSTANT',
+  DAILY: 'DAILY',
+} as const;
+
+export type CreateSavedSearchBody = {
+  /**
+     * @minLength 1
+     * @maxLength 80
+     */
+  name: string;
+  filters: CreateSavedSearchBodyFilters;
+  locale: CreateSavedSearchBodyLocale;
+  frequency: CreateSavedSearchBodyFrequency;
+  notifyPriceDrops: boolean;
+  active: boolean;
+};
+
+export type CreateSavedSearch201FiltersPurpose = typeof CreateSavedSearch201FiltersPurpose[keyof typeof CreateSavedSearch201FiltersPurpose];
+
+
+export const CreateSavedSearch201FiltersPurpose = {
+  RENT: 'RENT',
+  SALE: 'SALE',
+} as const;
+
+export type CreateSavedSearch201FiltersFinishing = typeof CreateSavedSearch201FiltersFinishing[keyof typeof CreateSavedSearch201FiltersFinishing];
+
+
+export const CreateSavedSearch201FiltersFinishing = {
+  CORE_SHELL: 'CORE_SHELL',
+  SEMI_FINISHED: 'SEMI_FINISHED',
+  FULLY_FINISHED: 'FULLY_FINISHED',
+  SUPER_LUX: 'SUPER_LUX',
+  ULTRA_LUX: 'ULTRA_LUX',
+} as const;
+
+export type CreateSavedSearch201FiltersFurnishing = typeof CreateSavedSearch201FiltersFurnishing[keyof typeof CreateSavedSearch201FiltersFurnishing];
+
+
+export const CreateSavedSearch201FiltersFurnishing = {
+  UNFURNISHED: 'UNFURNISHED',
+  SEMI_FURNISHED: 'SEMI_FURNISHED',
+  FURNISHED: 'FURNISHED',
+} as const;
+
+export type CreateSavedSearch201FiltersRentPeriod = typeof CreateSavedSearch201FiltersRentPeriod[keyof typeof CreateSavedSearch201FiltersRentPeriod];
+
+
+export const CreateSavedSearch201FiltersRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type CreateSavedSearch201FiltersRentContract = typeof CreateSavedSearch201FiltersRentContract[keyof typeof CreateSavedSearch201FiltersRentContract];
+
+
+export const CreateSavedSearch201FiltersRentContract = {
+  NEW_LAW: 'NEW_LAW',
+  OLD_LAW: 'OLD_LAW',
+} as const;
+
+export type CreateSavedSearch201FiltersSalePayment = typeof CreateSavedSearch201FiltersSalePayment[keyof typeof CreateSavedSearch201FiltersSalePayment];
+
+
+export const CreateSavedSearch201FiltersSalePayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+  MORTGAGE: 'MORTGAGE',
+} as const;
+
+export type CreateSavedSearch201FiltersListerType = typeof CreateSavedSearch201FiltersListerType[keyof typeof CreateSavedSearch201FiltersListerType];
+
+
+export const CreateSavedSearch201FiltersListerType = {
+  OWNER: 'OWNER',
+  BROKER: 'BROKER',
+  DEVELOPER: 'DEVELOPER',
+} as const;
+
+export type CreateSavedSearch201Filters = {
+  /** @maxLength 120 */
+  q?: string;
+  purpose?: CreateSavedSearch201FiltersPurpose;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  category?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  categoryId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  gov?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  governorateId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  city?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  cityId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  district?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  districtId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  compound?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  compoundId?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceMin?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceMax?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  areaMin?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  areaMax?: number;
+  /**
+     * @minimum 0
+     * @maximum 20
+     */
+  beds?: number;
+  /**
+     * @minimum 0
+     * @maximum 20
+     */
+  baths?: number;
+  finishing?: CreateSavedSearch201FiltersFinishing;
+  furnishing?: CreateSavedSearch201FiltersFurnishing;
+  rentPeriod?: CreateSavedSearch201FiltersRentPeriod;
+  rentContract?: CreateSavedSearch201FiltersRentContract;
+  isSeasonal?: boolean;
+  salePayment?: CreateSavedSearch201FiltersSalePayment;
+  /**
+     * @maxItems 20
+     * @items.maximum 9007199254740991
+     * @items.exclusiveMinimum 0
+     */
+  amenities?: number[];
+  listerType?: CreateSavedSearch201FiltersListerType;
+  /** @pattern ^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$ */
+  bbox?: string;
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  lat?: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  lng?: number;
+  /**
+     * @minimum 0.5
+     * @maximum 100
+     */
+  radiusKm?: number;
+};
+
+export type CreateSavedSearch201Locale = typeof CreateSavedSearch201Locale[keyof typeof CreateSavedSearch201Locale];
+
+
+export const CreateSavedSearch201Locale = {
+  ar: 'ar',
+  en: 'en',
+} as const;
+
+export type CreateSavedSearch201Frequency = typeof CreateSavedSearch201Frequency[keyof typeof CreateSavedSearch201Frequency];
+
+
+export const CreateSavedSearch201Frequency = {
+  INSTANT: 'INSTANT',
+  DAILY: 'DAILY',
+} as const;
+
+export type CreateSavedSearch201 = {
+  /**
+     * @minLength 1
+     * @maxLength 80
+     */
+  name: string;
+  filters: CreateSavedSearch201Filters;
+  locale: CreateSavedSearch201Locale;
+  frequency: CreateSavedSearch201Frequency;
+  notifyPriceDrops: boolean;
+  active: boolean;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+};
+
+export type CreateSavedSearch400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateSavedSearch401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateSavedSearch403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateSavedSearch404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type CreateSavedSearch409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSavedSearch200FiltersPurpose = typeof GetSavedSearch200FiltersPurpose[keyof typeof GetSavedSearch200FiltersPurpose];
+
+
+export const GetSavedSearch200FiltersPurpose = {
+  RENT: 'RENT',
+  SALE: 'SALE',
+} as const;
+
+export type GetSavedSearch200FiltersFinishing = typeof GetSavedSearch200FiltersFinishing[keyof typeof GetSavedSearch200FiltersFinishing];
+
+
+export const GetSavedSearch200FiltersFinishing = {
+  CORE_SHELL: 'CORE_SHELL',
+  SEMI_FINISHED: 'SEMI_FINISHED',
+  FULLY_FINISHED: 'FULLY_FINISHED',
+  SUPER_LUX: 'SUPER_LUX',
+  ULTRA_LUX: 'ULTRA_LUX',
+} as const;
+
+export type GetSavedSearch200FiltersFurnishing = typeof GetSavedSearch200FiltersFurnishing[keyof typeof GetSavedSearch200FiltersFurnishing];
+
+
+export const GetSavedSearch200FiltersFurnishing = {
+  UNFURNISHED: 'UNFURNISHED',
+  SEMI_FURNISHED: 'SEMI_FURNISHED',
+  FURNISHED: 'FURNISHED',
+} as const;
+
+export type GetSavedSearch200FiltersRentPeriod = typeof GetSavedSearch200FiltersRentPeriod[keyof typeof GetSavedSearch200FiltersRentPeriod];
+
+
+export const GetSavedSearch200FiltersRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type GetSavedSearch200FiltersRentContract = typeof GetSavedSearch200FiltersRentContract[keyof typeof GetSavedSearch200FiltersRentContract];
+
+
+export const GetSavedSearch200FiltersRentContract = {
+  NEW_LAW: 'NEW_LAW',
+  OLD_LAW: 'OLD_LAW',
+} as const;
+
+export type GetSavedSearch200FiltersSalePayment = typeof GetSavedSearch200FiltersSalePayment[keyof typeof GetSavedSearch200FiltersSalePayment];
+
+
+export const GetSavedSearch200FiltersSalePayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+  MORTGAGE: 'MORTGAGE',
+} as const;
+
+export type GetSavedSearch200FiltersListerType = typeof GetSavedSearch200FiltersListerType[keyof typeof GetSavedSearch200FiltersListerType];
+
+
+export const GetSavedSearch200FiltersListerType = {
+  OWNER: 'OWNER',
+  BROKER: 'BROKER',
+  DEVELOPER: 'DEVELOPER',
+} as const;
+
+export type GetSavedSearch200Filters = {
+  /** @maxLength 120 */
+  q?: string;
+  purpose?: GetSavedSearch200FiltersPurpose;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  category?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  categoryId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  gov?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  governorateId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  city?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  cityId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  district?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  districtId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  compound?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  compoundId?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceMin?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceMax?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  areaMin?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  areaMax?: number;
+  /**
+     * @minimum 0
+     * @maximum 20
+     */
+  beds?: number;
+  /**
+     * @minimum 0
+     * @maximum 20
+     */
+  baths?: number;
+  finishing?: GetSavedSearch200FiltersFinishing;
+  furnishing?: GetSavedSearch200FiltersFurnishing;
+  rentPeriod?: GetSavedSearch200FiltersRentPeriod;
+  rentContract?: GetSavedSearch200FiltersRentContract;
+  isSeasonal?: boolean;
+  salePayment?: GetSavedSearch200FiltersSalePayment;
+  /**
+     * @maxItems 20
+     * @items.maximum 9007199254740991
+     * @items.exclusiveMinimum 0
+     */
+  amenities?: number[];
+  listerType?: GetSavedSearch200FiltersListerType;
+  /** @pattern ^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$ */
+  bbox?: string;
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  lat?: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  lng?: number;
+  /**
+     * @minimum 0.5
+     * @maximum 100
+     */
+  radiusKm?: number;
+};
+
+export type GetSavedSearch200Locale = typeof GetSavedSearch200Locale[keyof typeof GetSavedSearch200Locale];
+
+
+export const GetSavedSearch200Locale = {
+  ar: 'ar',
+  en: 'en',
+} as const;
+
+export type GetSavedSearch200Frequency = typeof GetSavedSearch200Frequency[keyof typeof GetSavedSearch200Frequency];
+
+
+export const GetSavedSearch200Frequency = {
+  INSTANT: 'INSTANT',
+  DAILY: 'DAILY',
+} as const;
+
+export type GetSavedSearch200 = {
+  /**
+     * @minLength 1
+     * @maxLength 80
+     */
+  name: string;
+  filters: GetSavedSearch200Filters;
+  locale: GetSavedSearch200Locale;
+  frequency: GetSavedSearch200Frequency;
+  notifyPriceDrops: boolean;
+  active: boolean;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+};
+
+export type GetSavedSearch400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSavedSearch401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSavedSearch403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSavedSearch404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type GetSavedSearch409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PatchSavedSearchBodyFiltersPurpose = typeof PatchSavedSearchBodyFiltersPurpose[keyof typeof PatchSavedSearchBodyFiltersPurpose];
+
+
+export const PatchSavedSearchBodyFiltersPurpose = {
+  RENT: 'RENT',
+  SALE: 'SALE',
+} as const;
+
+export type PatchSavedSearchBodyFiltersFinishing = typeof PatchSavedSearchBodyFiltersFinishing[keyof typeof PatchSavedSearchBodyFiltersFinishing];
+
+
+export const PatchSavedSearchBodyFiltersFinishing = {
+  CORE_SHELL: 'CORE_SHELL',
+  SEMI_FINISHED: 'SEMI_FINISHED',
+  FULLY_FINISHED: 'FULLY_FINISHED',
+  SUPER_LUX: 'SUPER_LUX',
+  ULTRA_LUX: 'ULTRA_LUX',
+} as const;
+
+export type PatchSavedSearchBodyFiltersFurnishing = typeof PatchSavedSearchBodyFiltersFurnishing[keyof typeof PatchSavedSearchBodyFiltersFurnishing];
+
+
+export const PatchSavedSearchBodyFiltersFurnishing = {
+  UNFURNISHED: 'UNFURNISHED',
+  SEMI_FURNISHED: 'SEMI_FURNISHED',
+  FURNISHED: 'FURNISHED',
+} as const;
+
+export type PatchSavedSearchBodyFiltersRentPeriod = typeof PatchSavedSearchBodyFiltersRentPeriod[keyof typeof PatchSavedSearchBodyFiltersRentPeriod];
+
+
+export const PatchSavedSearchBodyFiltersRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type PatchSavedSearchBodyFiltersRentContract = typeof PatchSavedSearchBodyFiltersRentContract[keyof typeof PatchSavedSearchBodyFiltersRentContract];
+
+
+export const PatchSavedSearchBodyFiltersRentContract = {
+  NEW_LAW: 'NEW_LAW',
+  OLD_LAW: 'OLD_LAW',
+} as const;
+
+export type PatchSavedSearchBodyFiltersSalePayment = typeof PatchSavedSearchBodyFiltersSalePayment[keyof typeof PatchSavedSearchBodyFiltersSalePayment];
+
+
+export const PatchSavedSearchBodyFiltersSalePayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+  MORTGAGE: 'MORTGAGE',
+} as const;
+
+export type PatchSavedSearchBodyFiltersListerType = typeof PatchSavedSearchBodyFiltersListerType[keyof typeof PatchSavedSearchBodyFiltersListerType];
+
+
+export const PatchSavedSearchBodyFiltersListerType = {
+  OWNER: 'OWNER',
+  BROKER: 'BROKER',
+  DEVELOPER: 'DEVELOPER',
+} as const;
+
+export type PatchSavedSearchBodyFilters = {
+  /** @maxLength 120 */
+  q?: string;
+  purpose?: PatchSavedSearchBodyFiltersPurpose;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  category?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  categoryId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  gov?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  governorateId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  city?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  cityId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  district?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  districtId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  compound?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  compoundId?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceMin?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceMax?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  areaMin?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  areaMax?: number;
+  /**
+     * @minimum 0
+     * @maximum 20
+     */
+  beds?: number;
+  /**
+     * @minimum 0
+     * @maximum 20
+     */
+  baths?: number;
+  finishing?: PatchSavedSearchBodyFiltersFinishing;
+  furnishing?: PatchSavedSearchBodyFiltersFurnishing;
+  rentPeriod?: PatchSavedSearchBodyFiltersRentPeriod;
+  rentContract?: PatchSavedSearchBodyFiltersRentContract;
+  isSeasonal?: boolean;
+  salePayment?: PatchSavedSearchBodyFiltersSalePayment;
+  /**
+     * @maxItems 20
+     * @items.maximum 9007199254740991
+     * @items.exclusiveMinimum 0
+     */
+  amenities?: number[];
+  listerType?: PatchSavedSearchBodyFiltersListerType;
+  /** @pattern ^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$ */
+  bbox?: string;
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  lat?: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  lng?: number;
+  /**
+     * @minimum 0.5
+     * @maximum 100
+     */
+  radiusKm?: number;
+};
+
+export type PatchSavedSearchBodyLocale = typeof PatchSavedSearchBodyLocale[keyof typeof PatchSavedSearchBodyLocale];
+
+
+export const PatchSavedSearchBodyLocale = {
+  ar: 'ar',
+  en: 'en',
+} as const;
+
+export type PatchSavedSearchBodyFrequency = typeof PatchSavedSearchBodyFrequency[keyof typeof PatchSavedSearchBodyFrequency];
+
+
+export const PatchSavedSearchBodyFrequency = {
+  INSTANT: 'INSTANT',
+  DAILY: 'DAILY',
+} as const;
+
+export type PatchSavedSearchBody = {
+  /**
+     * @minLength 1
+     * @maxLength 80
+     */
+  name?: string;
+  filters?: PatchSavedSearchBodyFilters;
+  locale?: PatchSavedSearchBodyLocale;
+  frequency?: PatchSavedSearchBodyFrequency;
+  notifyPriceDrops?: boolean;
+  active?: boolean;
+};
+
+export type PatchSavedSearch200FiltersPurpose = typeof PatchSavedSearch200FiltersPurpose[keyof typeof PatchSavedSearch200FiltersPurpose];
+
+
+export const PatchSavedSearch200FiltersPurpose = {
+  RENT: 'RENT',
+  SALE: 'SALE',
+} as const;
+
+export type PatchSavedSearch200FiltersFinishing = typeof PatchSavedSearch200FiltersFinishing[keyof typeof PatchSavedSearch200FiltersFinishing];
+
+
+export const PatchSavedSearch200FiltersFinishing = {
+  CORE_SHELL: 'CORE_SHELL',
+  SEMI_FINISHED: 'SEMI_FINISHED',
+  FULLY_FINISHED: 'FULLY_FINISHED',
+  SUPER_LUX: 'SUPER_LUX',
+  ULTRA_LUX: 'ULTRA_LUX',
+} as const;
+
+export type PatchSavedSearch200FiltersFurnishing = typeof PatchSavedSearch200FiltersFurnishing[keyof typeof PatchSavedSearch200FiltersFurnishing];
+
+
+export const PatchSavedSearch200FiltersFurnishing = {
+  UNFURNISHED: 'UNFURNISHED',
+  SEMI_FURNISHED: 'SEMI_FURNISHED',
+  FURNISHED: 'FURNISHED',
+} as const;
+
+export type PatchSavedSearch200FiltersRentPeriod = typeof PatchSavedSearch200FiltersRentPeriod[keyof typeof PatchSavedSearch200FiltersRentPeriod];
+
+
+export const PatchSavedSearch200FiltersRentPeriod = {
+  DAILY: 'DAILY',
+  WEEKLY: 'WEEKLY',
+  MONTHLY: 'MONTHLY',
+  YEARLY: 'YEARLY',
+} as const;
+
+export type PatchSavedSearch200FiltersRentContract = typeof PatchSavedSearch200FiltersRentContract[keyof typeof PatchSavedSearch200FiltersRentContract];
+
+
+export const PatchSavedSearch200FiltersRentContract = {
+  NEW_LAW: 'NEW_LAW',
+  OLD_LAW: 'OLD_LAW',
+} as const;
+
+export type PatchSavedSearch200FiltersSalePayment = typeof PatchSavedSearch200FiltersSalePayment[keyof typeof PatchSavedSearch200FiltersSalePayment];
+
+
+export const PatchSavedSearch200FiltersSalePayment = {
+  CASH: 'CASH',
+  INSTALLMENTS: 'INSTALLMENTS',
+  MORTGAGE: 'MORTGAGE',
+} as const;
+
+export type PatchSavedSearch200FiltersListerType = typeof PatchSavedSearch200FiltersListerType[keyof typeof PatchSavedSearch200FiltersListerType];
+
+
+export const PatchSavedSearch200FiltersListerType = {
+  OWNER: 'OWNER',
+  BROKER: 'BROKER',
+  DEVELOPER: 'DEVELOPER',
+} as const;
+
+export type PatchSavedSearch200Filters = {
+  /** @maxLength 120 */
+  q?: string;
+  purpose?: PatchSavedSearch200FiltersPurpose;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  category?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  categoryId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  gov?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  governorateId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  city?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  cityId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  district?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  districtId?: number;
+  /**
+     * @maxLength 100
+     * @pattern ^[a-z0-9]+(?:-[a-z0-9]+)*$
+     */
+  compound?: string;
+  /**
+     * @maximum 2147483647
+     * @exclusiveMinimum 0
+     */
+  compoundId?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceMin?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  priceMax?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  areaMin?: number;
+  /**
+     * @minimum 0
+     * @maximum 9007199254740991
+     */
+  areaMax?: number;
+  /**
+     * @minimum 0
+     * @maximum 20
+     */
+  beds?: number;
+  /**
+     * @minimum 0
+     * @maximum 20
+     */
+  baths?: number;
+  finishing?: PatchSavedSearch200FiltersFinishing;
+  furnishing?: PatchSavedSearch200FiltersFurnishing;
+  rentPeriod?: PatchSavedSearch200FiltersRentPeriod;
+  rentContract?: PatchSavedSearch200FiltersRentContract;
+  isSeasonal?: boolean;
+  salePayment?: PatchSavedSearch200FiltersSalePayment;
+  /**
+     * @maxItems 20
+     * @items.maximum 9007199254740991
+     * @items.exclusiveMinimum 0
+     */
+  amenities?: number[];
+  listerType?: PatchSavedSearch200FiltersListerType;
+  /** @pattern ^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$ */
+  bbox?: string;
+  /**
+     * @minimum 22
+     * @maximum 31.7
+     */
+  lat?: number;
+  /**
+     * @minimum 24.7
+     * @maximum 37
+     */
+  lng?: number;
+  /**
+     * @minimum 0.5
+     * @maximum 100
+     */
+  radiusKm?: number;
+};
+
+export type PatchSavedSearch200Locale = typeof PatchSavedSearch200Locale[keyof typeof PatchSavedSearch200Locale];
+
+
+export const PatchSavedSearch200Locale = {
+  ar: 'ar',
+  en: 'en',
+} as const;
+
+export type PatchSavedSearch200Frequency = typeof PatchSavedSearch200Frequency[keyof typeof PatchSavedSearch200Frequency];
+
+
+export const PatchSavedSearch200Frequency = {
+  INSTANT: 'INSTANT',
+  DAILY: 'DAILY',
+} as const;
+
+export type PatchSavedSearch200 = {
+  /**
+     * @minLength 1
+     * @maxLength 80
+     */
+  name: string;
+  filters: PatchSavedSearch200Filters;
+  locale: PatchSavedSearch200Locale;
+  frequency: PatchSavedSearch200Frequency;
+  notifyPriceDrops: boolean;
+  active: boolean;
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  createdAt: string;
+};
+
+export type PatchSavedSearch400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PatchSavedSearch401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PatchSavedSearch403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PatchSavedSearch404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type PatchSavedSearch409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeleteSavedSearch200 = {
+  deleted: true;
+};
+
+export type DeleteSavedSearch400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeleteSavedSearch401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeleteSavedSearch403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeleteSavedSearch404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type DeleteSavedSearch409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
@@ -12243,4 +13806,599 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getDeleteFavoriteMutationOptions(options), queryClient);
+    }
+
+export type listSavedSearchesResponse200 = {
+  data: ListSavedSearches200
+  status: 200
+}
+
+export type listSavedSearchesResponse400 = {
+  data: ListSavedSearches400
+  status: 400
+}
+
+export type listSavedSearchesResponse401 = {
+  data: ListSavedSearches401
+  status: 401
+}
+
+export type listSavedSearchesResponse403 = {
+  data: ListSavedSearches403
+  status: 403
+}
+
+export type listSavedSearchesResponse404 = {
+  data: ListSavedSearches404
+  status: 404
+}
+
+export type listSavedSearchesResponse409 = {
+  data: ListSavedSearches409
+  status: 409
+}
+
+export type listSavedSearchesResponseSuccess = (listSavedSearchesResponse200) & {
+  headers: Headers;
+};
+export type listSavedSearchesResponseError = (listSavedSearchesResponse400 | listSavedSearchesResponse401 | listSavedSearchesResponse403 | listSavedSearchesResponse404 | listSavedSearchesResponse409) & {
+  headers: Headers;
+};
+
+export type listSavedSearchesResponse = (listSavedSearchesResponseSuccess | listSavedSearchesResponseError)
+
+export const getListSavedSearchesUrl = (params?: ListSavedSearchesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/v1/me/saved-searches?${stringifiedParams}` : `/v1/me/saved-searches`
+}
+
+export const listSavedSearches = async (params?: ListSavedSearchesParams, options?: Parameters<typeof request>[1]): Promise<listSavedSearchesResponse> => {
+
+  return request<listSavedSearchesResponse>(getListSavedSearchesUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListSavedSearchesQueryKey = (params?: ListSavedSearchesParams,) => {
+    return [
+    `/v1/me/saved-searches`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getListSavedSearchesQueryOptions = <TData = Awaited<ReturnType<typeof listSavedSearches>>, TError = ListSavedSearches400 | ListSavedSearches401 | ListSavedSearches403 | ListSavedSearches404 | ListSavedSearches409>(params?: ListSavedSearchesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSavedSearches>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListSavedSearchesQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listSavedSearches>>> = ({ signal }) => listSavedSearches(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listSavedSearches>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListSavedSearchesQueryResult = NonNullable<Awaited<ReturnType<typeof listSavedSearches>>>
+export type ListSavedSearchesQueryError = ListSavedSearches400 | ListSavedSearches401 | ListSavedSearches403 | ListSavedSearches404 | ListSavedSearches409
+
+
+export function useListSavedSearches<TData = Awaited<ReturnType<typeof listSavedSearches>>, TError = ListSavedSearches400 | ListSavedSearches401 | ListSavedSearches403 | ListSavedSearches404 | ListSavedSearches409>(
+ params: undefined |  ListSavedSearchesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSavedSearches>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listSavedSearches>>,
+          TError,
+          Awaited<ReturnType<typeof listSavedSearches>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListSavedSearches<TData = Awaited<ReturnType<typeof listSavedSearches>>, TError = ListSavedSearches400 | ListSavedSearches401 | ListSavedSearches403 | ListSavedSearches404 | ListSavedSearches409>(
+ params?: ListSavedSearchesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSavedSearches>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listSavedSearches>>,
+          TError,
+          Awaited<ReturnType<typeof listSavedSearches>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListSavedSearches<TData = Awaited<ReturnType<typeof listSavedSearches>>, TError = ListSavedSearches400 | ListSavedSearches401 | ListSavedSearches403 | ListSavedSearches404 | ListSavedSearches409>(
+ params?: ListSavedSearchesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSavedSearches>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListSavedSearches<TData = Awaited<ReturnType<typeof listSavedSearches>>, TError = ListSavedSearches400 | ListSavedSearches401 | ListSavedSearches403 | ListSavedSearches404 | ListSavedSearches409>(
+ params?: ListSavedSearchesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listSavedSearches>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListSavedSearchesQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type createSavedSearchResponse201 = {
+  data: CreateSavedSearch201
+  status: 201
+}
+
+export type createSavedSearchResponse400 = {
+  data: CreateSavedSearch400
+  status: 400
+}
+
+export type createSavedSearchResponse401 = {
+  data: CreateSavedSearch401
+  status: 401
+}
+
+export type createSavedSearchResponse403 = {
+  data: CreateSavedSearch403
+  status: 403
+}
+
+export type createSavedSearchResponse404 = {
+  data: CreateSavedSearch404
+  status: 404
+}
+
+export type createSavedSearchResponse409 = {
+  data: CreateSavedSearch409
+  status: 409
+}
+
+export type createSavedSearchResponseSuccess = (createSavedSearchResponse201) & {
+  headers: Headers;
+};
+export type createSavedSearchResponseError = (createSavedSearchResponse400 | createSavedSearchResponse401 | createSavedSearchResponse403 | createSavedSearchResponse404 | createSavedSearchResponse409) & {
+  headers: Headers;
+};
+
+export type createSavedSearchResponse = (createSavedSearchResponseSuccess | createSavedSearchResponseError)
+
+export const getCreateSavedSearchUrl = () => {
+
+
+
+
+  return `/v1/me/saved-searches`
+}
+
+export const createSavedSearch = async (createSavedSearchBody: CreateSavedSearchBody, options?: Parameters<typeof request>[1]): Promise<createSavedSearchResponse> => {
+
+  return request<createSavedSearchResponse>(getCreateSavedSearchUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createSavedSearchBody)
+  }
+);}
+
+
+
+
+
+export const getCreateSavedSearchMutationKey = () => ['createSavedSearch'] as const;
+
+export const getCreateSavedSearchMutationOptions = <TError = CreateSavedSearch400 | CreateSavedSearch401 | CreateSavedSearch403 | CreateSavedSearch404 | CreateSavedSearch409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSavedSearch>>, TError,CreateSavedSearchMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof createSavedSearch>>, TError,CreateSavedSearchMutationVariables, TContext> => {
+
+const mutationKey = getCreateSavedSearchMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createSavedSearch>>, CreateSavedSearchMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createSavedSearch(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateSavedSearchMutationResult = NonNullable<Awaited<ReturnType<typeof createSavedSearch>>>
+    export type CreateSavedSearchMutationBody = CreateSavedSearchBody
+    export type CreateSavedSearchMutationError = CreateSavedSearch400 | CreateSavedSearch401 | CreateSavedSearch403 | CreateSavedSearch404 | CreateSavedSearch409
+    export type CreateSavedSearchMutationVariables = {data: CreateSavedSearchBody}
+
+    export const useCreateSavedSearch = <TError = CreateSavedSearch400 | CreateSavedSearch401 | CreateSavedSearch403 | CreateSavedSearch404 | CreateSavedSearch409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSavedSearch>>, TError,CreateSavedSearchMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createSavedSearch>>,
+        TError,
+        CreateSavedSearchMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateSavedSearchMutationOptions(options), queryClient);
+    }
+
+export type getSavedSearchResponse200 = {
+  data: GetSavedSearch200
+  status: 200
+}
+
+export type getSavedSearchResponse400 = {
+  data: GetSavedSearch400
+  status: 400
+}
+
+export type getSavedSearchResponse401 = {
+  data: GetSavedSearch401
+  status: 401
+}
+
+export type getSavedSearchResponse403 = {
+  data: GetSavedSearch403
+  status: 403
+}
+
+export type getSavedSearchResponse404 = {
+  data: GetSavedSearch404
+  status: 404
+}
+
+export type getSavedSearchResponse409 = {
+  data: GetSavedSearch409
+  status: 409
+}
+
+export type getSavedSearchResponseSuccess = (getSavedSearchResponse200) & {
+  headers: Headers;
+};
+export type getSavedSearchResponseError = (getSavedSearchResponse400 | getSavedSearchResponse401 | getSavedSearchResponse403 | getSavedSearchResponse404 | getSavedSearchResponse409) & {
+  headers: Headers;
+};
+
+export type getSavedSearchResponse = (getSavedSearchResponseSuccess | getSavedSearchResponseError)
+
+export const getGetSavedSearchUrl = (id: string,) => {
+
+
+
+
+  return `/v1/me/saved-searches/${id}`
+}
+
+export const getSavedSearch = async (id: string, options?: Parameters<typeof request>[1]): Promise<getSavedSearchResponse> => {
+
+  return request<getSavedSearchResponse>(getGetSavedSearchUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetSavedSearchQueryKey = (id: string,) => {
+    return [
+    `/v1/me/saved-searches/${id}`
+    ] as const;
+    }
+
+
+export const getGetSavedSearchQueryOptions = <TData = Awaited<ReturnType<typeof getSavedSearch>>, TError = GetSavedSearch400 | GetSavedSearch401 | GetSavedSearch403 | GetSavedSearch404 | GetSavedSearch409>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSavedSearch>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSavedSearchQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSavedSearch>>> = ({ signal }) => getSavedSearch(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSavedSearch>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetSavedSearchQueryResult = NonNullable<Awaited<ReturnType<typeof getSavedSearch>>>
+export type GetSavedSearchQueryError = GetSavedSearch400 | GetSavedSearch401 | GetSavedSearch403 | GetSavedSearch404 | GetSavedSearch409
+
+
+export function useGetSavedSearch<TData = Awaited<ReturnType<typeof getSavedSearch>>, TError = GetSavedSearch400 | GetSavedSearch401 | GetSavedSearch403 | GetSavedSearch404 | GetSavedSearch409>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSavedSearch>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSavedSearch>>,
+          TError,
+          Awaited<ReturnType<typeof getSavedSearch>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSavedSearch<TData = Awaited<ReturnType<typeof getSavedSearch>>, TError = GetSavedSearch400 | GetSavedSearch401 | GetSavedSearch403 | GetSavedSearch404 | GetSavedSearch409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSavedSearch>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSavedSearch>>,
+          TError,
+          Awaited<ReturnType<typeof getSavedSearch>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSavedSearch<TData = Awaited<ReturnType<typeof getSavedSearch>>, TError = GetSavedSearch400 | GetSavedSearch401 | GetSavedSearch403 | GetSavedSearch404 | GetSavedSearch409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSavedSearch>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetSavedSearch<TData = Awaited<ReturnType<typeof getSavedSearch>>, TError = GetSavedSearch400 | GetSavedSearch401 | GetSavedSearch403 | GetSavedSearch404 | GetSavedSearch409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSavedSearch>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetSavedSearchQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type patchSavedSearchResponse200 = {
+  data: PatchSavedSearch200
+  status: 200
+}
+
+export type patchSavedSearchResponse400 = {
+  data: PatchSavedSearch400
+  status: 400
+}
+
+export type patchSavedSearchResponse401 = {
+  data: PatchSavedSearch401
+  status: 401
+}
+
+export type patchSavedSearchResponse403 = {
+  data: PatchSavedSearch403
+  status: 403
+}
+
+export type patchSavedSearchResponse404 = {
+  data: PatchSavedSearch404
+  status: 404
+}
+
+export type patchSavedSearchResponse409 = {
+  data: PatchSavedSearch409
+  status: 409
+}
+
+export type patchSavedSearchResponseSuccess = (patchSavedSearchResponse200) & {
+  headers: Headers;
+};
+export type patchSavedSearchResponseError = (patchSavedSearchResponse400 | patchSavedSearchResponse401 | patchSavedSearchResponse403 | patchSavedSearchResponse404 | patchSavedSearchResponse409) & {
+  headers: Headers;
+};
+
+export type patchSavedSearchResponse = (patchSavedSearchResponseSuccess | patchSavedSearchResponseError)
+
+export const getPatchSavedSearchUrl = (id: string,) => {
+
+
+
+
+  return `/v1/me/saved-searches/${id}`
+}
+
+export const patchSavedSearch = async (id: string,
+    patchSavedSearchBody: PatchSavedSearchBody, options?: Parameters<typeof request>[1]): Promise<patchSavedSearchResponse> => {
+
+  return request<patchSavedSearchResponse>(getPatchSavedSearchUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(patchSavedSearchBody)
+  }
+);}
+
+
+
+
+
+export const getPatchSavedSearchMutationKey = () => ['patchSavedSearch'] as const;
+
+export const getPatchSavedSearchMutationOptions = <TError = PatchSavedSearch400 | PatchSavedSearch401 | PatchSavedSearch403 | PatchSavedSearch404 | PatchSavedSearch409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchSavedSearch>>, TError,PatchSavedSearchMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof patchSavedSearch>>, TError,PatchSavedSearchMutationVariables, TContext> => {
+
+const mutationKey = getPatchSavedSearchMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof patchSavedSearch>>, PatchSavedSearchMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  patchSavedSearch(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PatchSavedSearchMutationResult = NonNullable<Awaited<ReturnType<typeof patchSavedSearch>>>
+    export type PatchSavedSearchMutationBody = PatchSavedSearchBody
+    export type PatchSavedSearchMutationError = PatchSavedSearch400 | PatchSavedSearch401 | PatchSavedSearch403 | PatchSavedSearch404 | PatchSavedSearch409
+    export type PatchSavedSearchMutationVariables = {id: string;data: PatchSavedSearchBody}
+
+    export const usePatchSavedSearch = <TError = PatchSavedSearch400 | PatchSavedSearch401 | PatchSavedSearch403 | PatchSavedSearch404 | PatchSavedSearch409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchSavedSearch>>, TError,PatchSavedSearchMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof patchSavedSearch>>,
+        TError,
+        PatchSavedSearchMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPatchSavedSearchMutationOptions(options), queryClient);
+    }
+
+export type deleteSavedSearchResponse200 = {
+  data: DeleteSavedSearch200
+  status: 200
+}
+
+export type deleteSavedSearchResponse400 = {
+  data: DeleteSavedSearch400
+  status: 400
+}
+
+export type deleteSavedSearchResponse401 = {
+  data: DeleteSavedSearch401
+  status: 401
+}
+
+export type deleteSavedSearchResponse403 = {
+  data: DeleteSavedSearch403
+  status: 403
+}
+
+export type deleteSavedSearchResponse404 = {
+  data: DeleteSavedSearch404
+  status: 404
+}
+
+export type deleteSavedSearchResponse409 = {
+  data: DeleteSavedSearch409
+  status: 409
+}
+
+export type deleteSavedSearchResponseSuccess = (deleteSavedSearchResponse200) & {
+  headers: Headers;
+};
+export type deleteSavedSearchResponseError = (deleteSavedSearchResponse400 | deleteSavedSearchResponse401 | deleteSavedSearchResponse403 | deleteSavedSearchResponse404 | deleteSavedSearchResponse409) & {
+  headers: Headers;
+};
+
+export type deleteSavedSearchResponse = (deleteSavedSearchResponseSuccess | deleteSavedSearchResponseError)
+
+export const getDeleteSavedSearchUrl = (id: string,) => {
+
+
+
+
+  return `/v1/me/saved-searches/${id}`
+}
+
+export const deleteSavedSearch = async (id: string, options?: Parameters<typeof request>[1]): Promise<deleteSavedSearchResponse> => {
+
+  return request<deleteSavedSearchResponse>(getDeleteSavedSearchUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteSavedSearchMutationKey = () => ['deleteSavedSearch'] as const;
+
+export const getDeleteSavedSearchMutationOptions = <TError = DeleteSavedSearch400 | DeleteSavedSearch401 | DeleteSavedSearch403 | DeleteSavedSearch404 | DeleteSavedSearch409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteSavedSearch>>, TError,DeleteSavedSearchMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteSavedSearch>>, TError,DeleteSavedSearchMutationVariables, TContext> => {
+
+const mutationKey = getDeleteSavedSearchMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteSavedSearch>>, DeleteSavedSearchMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  deleteSavedSearch(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteSavedSearchMutationResult = NonNullable<Awaited<ReturnType<typeof deleteSavedSearch>>>
+
+    export type DeleteSavedSearchMutationError = DeleteSavedSearch400 | DeleteSavedSearch401 | DeleteSavedSearch403 | DeleteSavedSearch404 | DeleteSavedSearch409
+    export type DeleteSavedSearchMutationVariables = {id: string}
+
+    export const useDeleteSavedSearch = <TError = DeleteSavedSearch400 | DeleteSavedSearch401 | DeleteSavedSearch403 | DeleteSavedSearch404 | DeleteSavedSearch409,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteSavedSearch>>, TError,DeleteSavedSearchMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteSavedSearch>>,
+        TError,
+        DeleteSavedSearchMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteSavedSearchMutationOptions(options), queryClient);
     }

@@ -14,7 +14,7 @@ import {readPublic, requirePublicPhoto} from './publication.mjs';
 import {detail, listProperties, propertyPool, propertyRow, transaction} from './repository.mjs';
 import {readVariant} from './storage.mjs';
 export {createDevBuckets} from './storage.mjs';
-export {propertyPool} from './repository.mjs';
+export {propertyPool, transaction} from './repository.mjs';
 export {publicPropertyEligibility} from './publication.mjs';
 export const maintainProperties = async () => (await import('./worker.mjs')).maintainProperties();
 export const relayPropertyEvent = async () => (await import('./worker.mjs')).relayPropertyEvent();

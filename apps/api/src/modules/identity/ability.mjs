@@ -20,6 +20,7 @@ export function defineAbilityFor(user) {
   cannot('update', 'User', ['role', 'status', 'isVerifiedBadge', 'trustedPublisher']);
   can(['read', 'delete'], 'Session', {userId: user.id});
   can(['read', 'update', 'delete'], 'Favorite', {userId: user.id});
+  can(['create', 'read', 'update', 'delete'], 'SavedSearch', {userId: user.id});
 
   if (user.role === 'LISTER' && user.phone_verified_at) {
     can('create', 'Property');

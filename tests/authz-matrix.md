@@ -58,3 +58,13 @@
 | `GET /v1/me/favorites/:propertyId` | 401 | 200, own state | 401 |
 | `PUT /v1/me/favorites/:propertyId` | 401 | 200 for a visible property, otherwise 404 | 401 |
 | `DELETE /v1/me/favorites/:propertyId` | 401 | 200, only removes own favorite | 401 |
+
+### Saved searches
+
+| Endpoint | Guest or inactive | Active account |
+| --- | --- | --- |
+| `GET /v1/me/saved-searches` | 401 | 200, own searches |
+| `POST /v1/me/saved-searches` | 401 | 201, own search, scoped idempotency key |
+| `GET /v1/me/saved-searches/:id` | 401 | 200 own, 404 foreign |
+| `PATCH /v1/me/saved-searches/:id` | 401 | 200 own, 404 foreign |
+| `DELETE /v1/me/saved-searches/:id` | 401 | 200 own, 404 foreign |

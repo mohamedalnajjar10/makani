@@ -5,7 +5,7 @@ The criteria are in [005](005-seeker-engagement/spec.md) and [006](006-admin-com
 | ID | Master-plan work | Test command or check | Implementation / result |
 |---|---|---|---|
 | E01 | §24 Favorites | `pnpm --filter @makani/api exec node --test --test-name-pattern=Favorites engagement.test.mjs` | Favorites API and localized web controls. API integration passed against isolated PostGIS. Browser and screenshots pending. |
-| E02 | §24 Saved search | `pnpm --filter @makani/api exec node --test --test-name-pattern="Saved search" engagement.test.mjs` | Pending |
+| E02 | §24 Saved search | `pnpm --filter @makani/api exec node --test --test-name-pattern="Saved search" saved-searches.test.mjs` | Saved search API. PostGIS integration passed for filtering, ownership and replay. Browser and delivery pending. |
 | E03 | §§15.5, 24 Instant/daily, unique delivery | `pnpm --filter @makani/api exec node --test --test-name-pattern="New match|Daily digest" phase4-alerts.test.mjs` | Pending |
 | E04 | §15.5 Price drop, crash after acceptance | `pnpm --filter @makani/api exec node --test --test-name-pattern="Price drop|Provider crash" phase4-alerts.test.mjs` | Pending |
 | E05 | §24 Phone, quota, audit, WhatsApp | `pnpm --filter @makani/api exec node --test --test-name-pattern=Contact engagement.test.mjs` | Pending |
