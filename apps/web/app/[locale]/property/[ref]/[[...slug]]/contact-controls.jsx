@@ -5,6 +5,7 @@ import Script from 'next/script';
 import messages from '@makani/i18n/messages.json';
 import {buttonClasses} from '@makani/ui/components/button';
 import {revealContactAction} from './contact-action.mjs';
+import {trackLead} from './reporting-actions.mjs';
 
 /** @param {{locale: 'ar' | 'en', propertyId: string, operationKey: string, refCode: string, publicUrl: string, siteKey?: string}} props */
 export function ContactControls({locale, propertyId, operationKey, refCode, publicUrl, siteKey}) {
@@ -17,8 +18,8 @@ export function ContactControls({locale, propertyId, operationKey, refCode, publ
     const draft = copy.whatsAppMessage.replace('{ref}', refCode).replace('{url}', publicUrl);
     return (
       <div className="flex flex-wrap gap-2" aria-live="polite">
-        <a dir="ltr" href={`tel:${state.phone}`} className={buttonClasses({variant: 'primary'})}>{state.phone}</a>
-        <a href={`https://wa.me/${state.phone.slice(1)}?text=${encodeURIComponent(draft)}`} target="_blank" rel="noopener noreferrer"
+        <a dir="ltr" href={`tel:${state.phone}`} onClick={()=>void trackLead(propertyId,'CALL_CLICK',crypto.randomUUID())} className={buttonClasses({variant: 'primary'})}>{state.phone}</a>
+        <a href={`https://wa.me/${state.phone.slice(1)}?text=${encodeURIComponent(draft)}`} target="_blank" rel="noopener noreferrer" onClick={()=>void trackLead(propertyId,'WHATSAPP_CLICK',crypto.randomUUID())}
           className={buttonClasses({variant: 'whatsapp'})}>{copy.whatsApp}</a>
       </div>
     );

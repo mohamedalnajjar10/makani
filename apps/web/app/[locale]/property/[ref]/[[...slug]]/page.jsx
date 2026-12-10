@@ -1,6 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import Link from 'next/link';
 import {ContactControls} from './contact-controls.jsx';
+import {ReportingControls} from './reporting-controls.jsx';
 import {RequestViewing} from '../../../viewings/controls.jsx';
 import {notFound, permanentRedirect} from 'next/navigation';
 import {createTranslator} from 'next-intl';
@@ -408,7 +409,10 @@ export default async function PropertyDetailPage({params}) {
                 </Link>
               )}
               {loaded.kind === 'phase2' && favorite?.status === 200 && (
-                <RequestViewing locale={locale} propertyId={loaded.propertyId} />
+                <>
+                  <RequestViewing locale={locale} propertyId={loaded.propertyId} />
+                  <ReportingControls locale={locale} propertyId={loaded.propertyId} publicUrl={canonicalUrl} />
+                </>
               )}
               {loaded.kind === 'phase2' && (favorite?.status === 200
                 ? <FavoriteButton id={loaded.propertyId} locale={locale} saved={favorite.data.saved} />
