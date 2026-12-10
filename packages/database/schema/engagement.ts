@@ -1,5 +1,5 @@
 import {sql} from 'drizzle-orm';
-import {boolean, check, index, jsonb, pgEnum, pgTable, primaryKey, text, timestamp, uuid} from 'drizzle-orm/pg-core';
+import {boolean, check, index, jsonb, pgEnum, pgTable, primaryKey, text, timestamp, unique, uuid} from 'drizzle-orm/pg-core';
 import {users} from './identity';
 import {properties} from './properties';
 
@@ -29,4 +29,18 @@ export const savedSearches = pgTable('saved_searches', {
   index().on(table.userId, table.id),
   check('saved_searches_locale', sql`${table.locale} IN ('ar', 'en')`),
   check('saved_searches_name_length', sql`char_length(${table.name}) BETWEEN 1 AND 80`),
+]);
+
+export const contactReveals = pgTable('contact_reveals', {
+  id: uuid().primaryKey().default(sql`uuidv7()`),
+  propertyId: uuid('property_id').notNull().references(() => properties.id, {onDelete: 'cascade'}),
+  viewerId: uuid('viewer_id').notNull().references(() => users.id, {onDelete: 'cascade'}),
+  ipHash: text('ip_hash').notNull(),
+  keyHash: text('key_hash').notNull(),
+  channel: text().notNull(),
+  createdAt: timestamp('created_at', {withTimezone: true}).notNull().defaultNow(),
+}, table => [
+  index().on(table.viewerId, table.createdAt),
+  unique().on(table.viewerId, table.keyHash),
+  check('contact_reveals_channel', sql`${table.channel} IN ('PHONE', 'WHATSAPP')`),
 ]);

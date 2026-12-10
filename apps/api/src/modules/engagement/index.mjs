@@ -5,6 +5,7 @@ import {z} from 'zod';
 import {authenticate, problemSchema} from '../identity/index.mjs';
 import {propertyPool} from '../properties/index.mjs';
 import {deleteFavorite, getFavorite, listFavorites, putFavorite} from './favorites.mjs';
+import {ContactController} from './contact-controller.mjs';
 import {SavedSearchController} from './saved-search-controller.mjs';
 
 /** @template T @param {z.ZodType<T>} schema @param {unknown} input */
@@ -68,7 +69,7 @@ register('put', Put, 'putFavorite');
 register('remove', Delete, 'deleteFavorite');
 
 export class EngagementModule {}
-Module({controllers: [FavoritesController, SavedSearchController]})(EngagementModule);
+Module({controllers: [FavoritesController, SavedSearchController, ContactController]})(EngagementModule);
 
 export {consumePublication} from './alert-matching.mjs';
 export {deliverSavedSearchMail} from './alert-mail.mjs';

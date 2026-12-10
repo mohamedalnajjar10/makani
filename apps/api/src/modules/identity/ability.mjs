@@ -21,6 +21,7 @@ export function defineAbilityFor(user) {
   can(['read', 'delete'], 'Session', {userId: user.id});
   can(['read', 'update', 'delete'], 'Favorite', {userId: user.id});
   can(['create', 'read', 'update', 'delete'], 'SavedSearch', {userId: user.id});
+  can('reveal', 'Contact');
 
   if (user.role === 'LISTER' && user.phone_verified_at) {
     can('create', 'Property');

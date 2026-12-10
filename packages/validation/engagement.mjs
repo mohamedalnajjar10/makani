@@ -1,4 +1,6 @@
 import {z} from 'zod';
+import {phoneChallengeInput} from './identity.mjs';
+import {listingRef} from './property.mjs';
 import {searchPropertiesQuery} from './search.mjs';
 
 export const favoritePropertyId = z.uuid();
@@ -33,3 +35,9 @@ export const savedSearchPage = z.object({
   items: z.array(savedSearchResponse),
   next: savedSearchId.nullable(),
 });
+
+export const contactInput = z.strictObject({
+  channel: z.enum(['PHONE', 'WHATSAPP']),
+  turnstile: phoneChallengeInput.shape.turnstile,
+});
+export const contactResponse = z.object({phone: phoneChallengeInput.shape.phone, ref: listingRef});

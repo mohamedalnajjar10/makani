@@ -68,3 +68,9 @@
 | `GET /v1/me/saved-searches/:id` | 401 | 200 own, 404 foreign |
 | `PATCH /v1/me/saved-searches/:id` | 401 | 200 own, 404 foreign |
 | `DELETE /v1/me/saved-searches/:id` | 401 | 200 own, 404 foreign |
+
+### Contact reveal
+
+| Endpoint | Guest / inactive | Active account |
+| --- | --- | --- |
+| `POST /v1/properties/:id/contact-reveal` | 401 | 200 for public listings with an eligible contact, 404 otherwise, 429 over daily quota |
