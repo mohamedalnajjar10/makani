@@ -1,7 +1,7 @@
 'use server';
 
-import {activatePlanAssignment,enrollAdminSecondFactor,getMe,login,logout,patchCompoundLead,resolvePropertyReport,verifyAdminSecondFactor} from '@makani/api-client';
-import {adminChallenge,assignmentInput,compoundLeadChange,idempotencyKey,reportDecision,viewingId} from '@makani/validation';
+import {activatePlanAssignment,disableAdminSponsor,enrollAdminSecondFactor,getMe,login,logout,patchCompoundLead,resolvePropertyReport,saveAdminSponsor,verifyAdminSecondFactor} from '@makani/api-client';
+import {adminChallenge,assignmentInput,compoundLeadChange,idempotencyKey,reportDecision,sponsorInput,viewingId} from '@makani/validation';
 import {cookies} from 'next/headers';
 import {redirect} from 'next/navigation';
 import {apiOptions,staffCookie,staffRefresh,staffOptions,staffOrigin} from './session.mjs';
@@ -89,4 +89,24 @@ export async function handleReport(locale,reportId,form) {
   const response=await resolvePropertyReport(reportId,decision.data,await staffOptions()).catch(()=>null);
   if (response?.status===401) redirect(`/${locale}/commerce`);
   redirect(path+(response?.status===200?'?done=1':'?error=1'));
+}
+
+/** @param {'ar'|'en'} locale @param {string} id @param {FormData} form */
+export async function editSponsor(locale,id,form) {
+  if(locale!=='ar'&&locale!=='en') redirect('/ar/commerce');
+  const path=`/${locale}/sponsored-slots`;
+  if(!viewingId.safeParse(id).success||!(await staffOrigin())) redirect(path+'?error=1');
+  const options=await staffOptions();
+  if(form.get('action')==='disable') {
+    const result=await disableAdminSponsor(id,options).catch(()=>null);
+    redirect(path+(result?.status===200?'?done=1':'?error=1'));
+  }
+  const payload=sponsorInput.safeParse({type:form.get('type'),nameAr:form.get('nameAr'),nameEn:form.get('nameEn'),
+    gov:form.get('gov')||null,city:form.get('city')||null,district:form.get('district')||null,category:form.get('category')||null,
+    imageUrl:form.get('image'),targetUrl:form.get('target'),priority:Number(form.get('priority')),active:form.has('active'),
+    startsAt:String(form.get('startsAt'))+':00Z',endsAt:String(form.get('endsAt'))+':00Z',
+  });
+  if(!payload.success) redirect(path+'?error=1');
+  const result=await saveAdminSponsor(id,payload.data,options).catch(()=>null);
+  redirect(path+(result?.status===200?'?done=1':'?error=1'));
 }

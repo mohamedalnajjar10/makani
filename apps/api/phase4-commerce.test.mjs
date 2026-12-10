@@ -129,6 +129,16 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
 
     }
 
+    await expect(await request('/admin/users',{token:moderator.token}),403);
+    const roles=await expect(await request('/admin/users?q='+broker.id,{token:admin.token}),200);
+    assert.equal(roles.items[0].id,broker.id);
+    assert.equal(roles.items[0].role,'LISTER');
+    const sessions=await expect(await request('/admin/users/'+broker.id+'/sessions',{token:admin.token}),200);
+    assert.equal(sessions.items.length,1);
+    const stats=await expect(await request('/admin/analytics/overview',{token:admin.token}),200);
+    assert(stats.newUsers>=3);
+    await expect(await request('/admin/analytics/overview',{token:moderator.token}),403);
+    await expect(await request('/admin/audit-logs?actorId='+admin.id,{token:admin.token}),200);
     const catalog=await expect(await request('/plans'),200);
     assert.equal(catalog.length,5);
     const chosen=catalog.find((/** @type {{code:string}} */ option)=>option.code==='BROKER_BASIC');
@@ -148,6 +158,21 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     assert.equal(assignment.planSnapshot.listingSlots,chosen.listingSlots);
     const after=await expect(await request('/me/entitlements',{token:broker.token}),200);
     assert.equal(after.balances.LISTING_SLOT,chosen.listingSlots);
+    const plans=await expect(await request('/admin/plans',{token:admin.token}),200);
+    const editedPlan=plans.find((/** @type {{code:string}} */ plan)=>plan.code==='BROKER_BASIC');
+    const patch={nameAr:editedPlan.nameAr,nameEn:editedPlan.nameEn,displayPriceEgp:editedPlan.displayPriceEgp,
+      durationDays:editedPlan.durationDays,listingSlots:editedPlan.listingSlots,
+      featureDays:editedPlan.featureDays,refreshCredits:editedPlan.refreshCredits,
+      includesVerifiedBadge:editedPlan.includesVerifiedBadge,active:editedPlan.active};
+    await expect(await request('/admin/plans/BROKER_BASIC',{method:'PUT',token:admin.token,
+      body:{...patch,listingSlots:patch.listingSlots+1}}),200);
+    try {
+      const historical=await expect(await request(url,{token:admin.token}),200);
+      assert.equal(historical.items[0].planSnapshot.listingSlots,patch.listingSlots);
+      assert.equal(historical.items[0].ledger.length,3);
+    } finally {
+      await expect(await request('/admin/plans/BROKER_BASIC',{method:'PUT',token:admin.token,body:patch}),200);
+    }
     const ledger=await propertyPool.query('SELECT delta FROM entitlement_ledger WHERE assignment_id=$1',[assignment.id]);
     assert.equal(ledger.rowCount,3);
     await propertyPool.query("UPDATE user_plan_assignments SET ends_at=now()-interval '1 hour' WHERE id=$1",[assignment.id]);

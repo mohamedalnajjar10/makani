@@ -50,7 +50,44 @@
     "setupFactor": "إعداد تطبيق المصادقة",
     "factorInstructions": "أضف مفتاح الإعداد إلى تطبيق المصادقة ثم أدخل الرمز الحالي.",
     "otp": "رمز المصادقة",
-    "verifyFactor": "تحقّق من الرمز"
+    "verifyFactor": "تحقّق من الرمز",
+    "catalog": "إدارة الباقات",
+    "nameAr": "الاسم بالعربية",
+    "nameEn": "الاسم بالإنجليزية",
+    "displayPriceEgp": "السعر الاسترشادي بالجنيه",
+    "durationDays": "المدة بالأيام",
+    "listingSlots": "حصة الإعلانات",
+    "featureDays": "رصيد التمييز",
+    "refreshCredits": "رصيد التجديد",
+    "verified": "شارة التوثيق",
+    "active": "متاحة",
+    "ledger": "دفتر الأرصدة",
+    "ownerId": "معرّف المعلن",
+    "reason": "السبب",
+    "amount": "المدة أو التغيير في الرصيد",
+    "credit": "نوع الرصيد",
+    "assignmentStates": {
+      "ACTIVE": "سارية",
+      "EXPIRED": "منتهية",
+      "REVOKED": "مسحوبة"
+    },
+    "assignmentActions": {
+      "EXTEND": "مدّد",
+      "ADJUST": "عدّل الرصيد",
+      "REVOKE": "اسحب الباقة"
+    },
+    "entries": {
+      "GRANT": "منح",
+      "CONSUME": "استهلاك",
+      "EXPIRE": "انتهاء",
+      "ADJUST": "تعديل",
+      "REVOKE": "سحب"
+    },
+    "credits": {
+      "LISTING_SLOT": "الإعلانات",
+      "FEATURE_DAYS": "أيام التمييز",
+      "REFRESH": "التجديد"
+    }
   },
   "en": {
     "packages": "Packages",
@@ -103,6 +140,43 @@
     "setupFactor": "Set up authenticator",
     "factorInstructions": "Add the setup key to your authenticator and enter the current code.",
     "otp": "Authenticator code",
-    "verifyFactor": "Verify code"
+    "verifyFactor": "Verify code",
+    "catalog": "Manage plans",
+    "nameAr": "Arabic name",
+    "nameEn": "English name",
+    "displayPriceEgp": "Indicative price in EGP",
+    "durationDays": "Duration in days",
+    "listingSlots": "Listing quota",
+    "featureDays": "Spotlight credit",
+    "refreshCredits": "Refresh credit",
+    "verified": "Verified badge",
+    "active": "Available",
+    "ledger": "Entitlement ledger",
+    "ownerId": "Lister ID",
+    "reason": "Reason",
+    "amount": "Duration or balance change",
+    "credit": "Credit type",
+    "assignmentStates": {
+      "ACTIVE": "Active",
+      "EXPIRED": "Expired",
+      "REVOKED": "Revoked"
+    },
+    "assignmentActions": {
+      "EXTEND": "Extend",
+      "ADJUST": "Adjust credit",
+      "REVOKE": "Revoke plan"
+    },
+    "entries": {
+      "GRANT": "Grant",
+      "CONSUME": "Consume",
+      "EXPIRE": "Expiry",
+      "ADJUST": "Adjustment",
+      "REVOKE": "Revocation"
+    },
+    "credits": {
+      "LISTING_SLOT": "Listing slots",
+      "FEATURE_DAYS": "Spotlight days",
+      "REFRESH": "Refresh credits"
+    }
   }
 }
