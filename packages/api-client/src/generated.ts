@@ -7967,6 +7967,107 @@ export type DeleteSavedSearch409 = {
   code: string;
 };
 
+export type RevealContactBodyChannel = typeof RevealContactBodyChannel[keyof typeof RevealContactBodyChannel];
+
+
+export const RevealContactBodyChannel = {
+  PHONE: 'PHONE',
+  WHATSAPP: 'WHATSAPP',
+} as const;
+
+export type RevealContactBody = {
+  channel: RevealContactBodyChannel;
+  /**
+     * @minLength 1
+     * @maxLength 2048
+     */
+  turnstile?: string;
+};
+
+export type RevealContact200 = {
+  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
+  phone: string;
+  /** @pattern ^EG-\d{1,18}$ */
+  ref: string;
+};
+
+export type RevealContact400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevealContact401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevealContact403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevealContact404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevealContact409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevealContact429 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type RevealContact503 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
@@ -14401,4 +14502,122 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getDeleteSavedSearchMutationOptions(options), queryClient);
+    }
+
+export type revealContactResponse200 = {
+  data: RevealContact200
+  status: 200
+}
+
+export type revealContactResponse400 = {
+  data: RevealContact400
+  status: 400
+}
+
+export type revealContactResponse401 = {
+  data: RevealContact401
+  status: 401
+}
+
+export type revealContactResponse403 = {
+  data: RevealContact403
+  status: 403
+}
+
+export type revealContactResponse404 = {
+  data: RevealContact404
+  status: 404
+}
+
+export type revealContactResponse409 = {
+  data: RevealContact409
+  status: 409
+}
+
+export type revealContactResponse429 = {
+  data: RevealContact429
+  status: 429
+}
+
+export type revealContactResponse503 = {
+  data: RevealContact503
+  status: 503
+}
+
+export type revealContactResponseSuccess = (revealContactResponse200) & {
+  headers: Headers;
+};
+export type revealContactResponseError = (revealContactResponse400 | revealContactResponse401 | revealContactResponse403 | revealContactResponse404 | revealContactResponse409 | revealContactResponse429 | revealContactResponse503) & {
+  headers: Headers;
+};
+
+export type revealContactResponse = (revealContactResponseSuccess | revealContactResponseError)
+
+export const getRevealContactUrl = (id: string,) => {
+
+
+
+
+  return `/v1/properties/${id}/contact-reveal`
+}
+
+export const revealContact = async (id: string,
+    revealContactBody: RevealContactBody, options?: Parameters<typeof request>[1]): Promise<revealContactResponse> => {
+
+  return request<revealContactResponse>(getRevealContactUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(revealContactBody)
+  }
+);}
+
+
+
+
+
+export const getRevealContactMutationKey = () => ['revealContact'] as const;
+
+export const getRevealContactMutationOptions = <TError = RevealContact400 | RevealContact401 | RevealContact403 | RevealContact404 | RevealContact409 | RevealContact429 | RevealContact503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof revealContact>>, TError,RevealContactMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof revealContact>>, TError,RevealContactMutationVariables, TContext> => {
+
+const mutationKey = getRevealContactMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof revealContact>>, RevealContactMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  revealContact(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RevealContactMutationResult = NonNullable<Awaited<ReturnType<typeof revealContact>>>
+    export type RevealContactMutationBody = RevealContactBody
+    export type RevealContactMutationError = RevealContact400 | RevealContact401 | RevealContact403 | RevealContact404 | RevealContact409 | RevealContact429 | RevealContact503
+    export type RevealContactMutationVariables = {id: string;data: RevealContactBody}
+
+    export const useRevealContact = <TError = RevealContact400 | RevealContact401 | RevealContact403 | RevealContact404 | RevealContact409 | RevealContact429 | RevealContact503,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof revealContact>>, TError,RevealContactMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof revealContact>>,
+        TError,
+        RevealContactMutationVariables,
+        TContext
+      > => {
+      return useMutation(getRevealContactMutationOptions(options), queryClient);
     }
