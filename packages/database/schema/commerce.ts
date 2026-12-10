@@ -30,7 +30,7 @@ export const userPlanAssignments = pgTable('user_plan_assignments', {
   requestId:uuid('request_id').notNull().unique().references(()=>planRequests.id), planSnapshot:jsonb('plan_snapshot').notNull(),
   startsAt:date('starts_at').notNull().defaultNow(), endsAt:date('ends_at').notNull(),
   status:text().notNull().default('ACTIVE'), createdBy:uuid('created_by').notNull().references(()=>users.id),
-  externalRef:text('external_ref'), activationKey:text('activation_key').notNull(),
+  externalRef:text('external_ref'), recordedRevenueEgp:bigint('recorded_revenue_egp',{mode:'bigint'}), activationKey:text('activation_key').notNull(),
 }, row=>[index().on(row.userId,row.id),index().on(row.status,row.endsAt),
   check('assignments_status',sql`${row.status} IN ('ACTIVE','EXPIRED','REVOKED')`)]);
 
