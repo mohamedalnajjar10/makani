@@ -138,6 +138,7 @@
 | Endpoint | Permissions |
 | --- | --- |
 | `GET /v1/admin/moderation/queue` | MODERATOR or ADMIN with step-up |
+| `GET /v1/admin/properties/:id/publisher-history` | MODERATOR or ADMIN with step-up; selected property has a submitted revision |
 | `GET /v1/admin/analytics/overview` | ADMIN with step-up |
 | `GET /v1/admin/audit-logs` | ADMIN with step-up |
 

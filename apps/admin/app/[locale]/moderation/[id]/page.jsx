@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {notFound,redirect} from 'next/navigation';
-import {getPropertyPhotoPreview,getPropertyReview} from '@makani/api-client';
+import {getPropertyPhotoPreview,getPropertyReview,listPropertyPublisherHistory} from '@makani/api-client';
 import {viewingId} from '@makani/validation';
 import copy from '@makani/i18n/staff-ops.json';
 import common from '@makani/i18n/commerce.json';
@@ -22,7 +22,10 @@ export default async function ReviewPage({params,searchParams}) {
   if(result?.status!==200||!result.data.editor) notFound();
   const row=result.data, editor=result.data.editor, labels=copy[locale], {error,leased}=await searchParams;
   const action=updateReview.bind(null,locale,id,editor.id,row.version);
-  const urls=await Promise.all(editor.photos.map(async mediaId=>({mediaId,response:await getPropertyPhotoPreview(mediaId,options).catch(()=>null)})));
+  const [urls,publisher]=await Promise.all([
+    Promise.all(editor.photos.map(async mediaId=>({mediaId,response:await getPropertyPhotoPreview(mediaId,options).catch(()=>null)}))),
+    listPropertyPublisherHistory(id,options).catch(()=>null),
+  ]);
   const location=editor.content?.location;
   return <main className="mx-auto grid max-w-6xl gap-5 p-6">
     <Link className="w-fit underline" href={`/${locale}/moderation`}>{labels.moderation}</Link>
@@ -36,7 +39,7 @@ export default async function ReviewPage({params,searchParams}) {
         {location&&<p>{labels.location} · {[location.governorateId,location.cityId,location.districtId,location.compoundId].filter(Boolean).join(' / ')}</p>}
         {location?.pin&&<StaffLocationMap label={labels.location} lat={location.pin.lat} lng={location.pin.lng} />}
         <h2 className="font-semibold">{curation[locale].publisher}</h2>
-        {row.publisherHistory?.length?<ul className="grid gap-2">{row.publisherHistory.map(item=><li key={item.ref+':'+item.occurredAt}>
+        {publisher?.status===200&&publisher.data.length?<ul className="grid gap-2">{publisher.data.map(item=><li key={item.ref+':'+item.occurredAt}>
           {item.ref} · {new Intl.DateTimeFormat(locale,{dateStyle:'short',timeZone:'Africa/Cairo'}).format(new Date(item.occurredAt))} ·
           {item.decision==='APPROVE'?labels.publish:item.decision==='REJECT'?labels.reject:labels.changes}
         </li>)}</ul>:<p>{common[locale].none}</p>}

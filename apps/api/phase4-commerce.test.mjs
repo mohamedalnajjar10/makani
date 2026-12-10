@@ -90,6 +90,8 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
       const submitted=await expect(await request('/me/properties/'+draft.id+'/actions',{method:'POST',token:broker.token,
         body:{version:edited.version,action:'SUBMIT'}}),201);
       const review='/admin/properties/'+draft.id;
+      assert.deepEqual(await expect(await request(review+'/publisher-history',{token:moderator.token}),200),[]);
+      await expect(await request(review+'/publisher-history',{token:seeker.token}),403);
       await expect(await request(review+'/revisions/'+draft.editor.id+'/lock',{method:'POST',token:admin.token,body:{version:submitted.version}}),201);
       await expect(await request(review+'/review',{method:'POST',token:admin.token,
         body:{version:submitted.version,revisionId:draft.editor.id,decision:'APPROVE'}}),201);

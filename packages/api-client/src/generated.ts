@@ -4218,23 +4218,6 @@ export type GetPropertyReview200HistoryItem = {
   occurredAt: string;
 };
 
-export type GetPropertyReview200PublisherHistoryItemDecision = typeof GetPropertyReview200PublisherHistoryItemDecision[keyof typeof GetPropertyReview200PublisherHistoryItemDecision];
-
-
-export const GetPropertyReview200PublisherHistoryItemDecision = {
-  APPROVE: 'APPROVE',
-  REQUEST_CHANGES: 'REQUEST_CHANGES',
-  REJECT: 'REJECT',
-} as const;
-
-export type GetPropertyReview200PublisherHistoryItem = {
-  /** @pattern ^EG-\d{1,18}$ */
-  ref: string;
-  decision: GetPropertyReview200PublisherHistoryItemDecision;
-  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
-  occurredAt: string;
-};
-
 export type GetPropertyReview200 = {
   purpose: GetPropertyReview200Purpose;
   /**
@@ -4266,7 +4249,6 @@ export type GetPropertyReview200 = {
   editor: GetPropertyReview200Editor;
   media: GetPropertyReview200MediaItem[];
   history: GetPropertyReview200HistoryItem[];
-  publisherHistory: GetPropertyReview200PublisherHistoryItem[];
 };
 
 export type GetPropertyReview400 = {
@@ -4314,6 +4296,78 @@ export type GetPropertyReview404 = {
 };
 
 export type GetPropertyReview409 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPropertyPublisherHistory200ItemDecision = typeof ListPropertyPublisherHistory200ItemDecision[keyof typeof ListPropertyPublisherHistory200ItemDecision];
+
+
+export const ListPropertyPublisherHistory200ItemDecision = {
+  APPROVE: 'APPROVE',
+  REQUEST_CHANGES: 'REQUEST_CHANGES',
+  REJECT: 'REJECT',
+} as const;
+
+export type ListPropertyPublisherHistory200Item = {
+  /** @pattern ^EG-\d{1,18}$ */
+  ref: string;
+  decision: ListPropertyPublisherHistory200ItemDecision;
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$ */
+  occurredAt: string;
+};
+
+export type ListPropertyPublisherHistory400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPropertyPublisherHistory401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPropertyPublisherHistory403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPropertyPublisherHistory404 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type ListPropertyPublisherHistory409 = {
   type: string;
   title: string;
   /**
@@ -19542,6 +19596,139 @@ export function useGetPropertyReview<TData = Awaited<ReturnType<typeof getProper
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetPropertyReviewQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type listPropertyPublisherHistoryResponse200 = {
+  data: ListPropertyPublisherHistory200Item[]
+  status: 200
+}
+
+export type listPropertyPublisherHistoryResponse400 = {
+  data: ListPropertyPublisherHistory400
+  status: 400
+}
+
+export type listPropertyPublisherHistoryResponse401 = {
+  data: ListPropertyPublisherHistory401
+  status: 401
+}
+
+export type listPropertyPublisherHistoryResponse403 = {
+  data: ListPropertyPublisherHistory403
+  status: 403
+}
+
+export type listPropertyPublisherHistoryResponse404 = {
+  data: ListPropertyPublisherHistory404
+  status: 404
+}
+
+export type listPropertyPublisherHistoryResponse409 = {
+  data: ListPropertyPublisherHistory409
+  status: 409
+}
+
+export type listPropertyPublisherHistoryResponseSuccess = (listPropertyPublisherHistoryResponse200) & {
+  headers: Headers;
+};
+export type listPropertyPublisherHistoryResponseError = (listPropertyPublisherHistoryResponse400 | listPropertyPublisherHistoryResponse401 | listPropertyPublisherHistoryResponse403 | listPropertyPublisherHistoryResponse404 | listPropertyPublisherHistoryResponse409) & {
+  headers: Headers;
+};
+
+export type listPropertyPublisherHistoryResponse = (listPropertyPublisherHistoryResponseSuccess | listPropertyPublisherHistoryResponseError)
+
+export const getListPropertyPublisherHistoryUrl = (id: string,) => {
+
+
+
+
+  return `/v1/admin/properties/${id}/publisher-history`
+}
+
+export const listPropertyPublisherHistory = async (id: string, options?: Parameters<typeof request>[1]): Promise<listPropertyPublisherHistoryResponse> => {
+
+  return request<listPropertyPublisherHistoryResponse>(getListPropertyPublisherHistoryUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListPropertyPublisherHistoryQueryKey = (id: string,) => {
+    return [
+    `/v1/admin/properties/${id}/publisher-history`
+    ] as const;
+    }
+
+
+export const getListPropertyPublisherHistoryQueryOptions = <TData = Awaited<ReturnType<typeof listPropertyPublisherHistory>>, TError = ListPropertyPublisherHistory400 | ListPropertyPublisherHistory401 | ListPropertyPublisherHistory403 | ListPropertyPublisherHistory404 | ListPropertyPublisherHistory409>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPropertyPublisherHistory>>, TError, TData>>, request?: SecondParameter<typeof request>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListPropertyPublisherHistoryQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listPropertyPublisherHistory>>> = ({ signal }) => listPropertyPublisherHistory(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listPropertyPublisherHistory>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListPropertyPublisherHistoryQueryResult = NonNullable<Awaited<ReturnType<typeof listPropertyPublisherHistory>>>
+export type ListPropertyPublisherHistoryQueryError = ListPropertyPublisherHistory400 | ListPropertyPublisherHistory401 | ListPropertyPublisherHistory403 | ListPropertyPublisherHistory404 | ListPropertyPublisherHistory409
+
+
+export function useListPropertyPublisherHistory<TData = Awaited<ReturnType<typeof listPropertyPublisherHistory>>, TError = ListPropertyPublisherHistory400 | ListPropertyPublisherHistory401 | ListPropertyPublisherHistory403 | ListPropertyPublisherHistory404 | ListPropertyPublisherHistory409>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPropertyPublisherHistory>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listPropertyPublisherHistory>>,
+          TError,
+          Awaited<ReturnType<typeof listPropertyPublisherHistory>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListPropertyPublisherHistory<TData = Awaited<ReturnType<typeof listPropertyPublisherHistory>>, TError = ListPropertyPublisherHistory400 | ListPropertyPublisherHistory401 | ListPropertyPublisherHistory403 | ListPropertyPublisherHistory404 | ListPropertyPublisherHistory409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPropertyPublisherHistory>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof listPropertyPublisherHistory>>,
+          TError,
+          Awaited<ReturnType<typeof listPropertyPublisherHistory>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListPropertyPublisherHistory<TData = Awaited<ReturnType<typeof listPropertyPublisherHistory>>, TError = ListPropertyPublisherHistory400 | ListPropertyPublisherHistory401 | ListPropertyPublisherHistory403 | ListPropertyPublisherHistory404 | ListPropertyPublisherHistory409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPropertyPublisherHistory>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useListPropertyPublisherHistory<TData = Awaited<ReturnType<typeof listPropertyPublisherHistory>>, TError = ListPropertyPublisherHistory400 | ListPropertyPublisherHistory401 | ListPropertyPublisherHistory403 | ListPropertyPublisherHistory404 | ListPropertyPublisherHistory409>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listPropertyPublisherHistory>>, TError, TData>>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getListPropertyPublisherHistoryQueryOptions(id,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

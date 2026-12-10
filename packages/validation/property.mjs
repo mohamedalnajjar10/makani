@@ -68,9 +68,9 @@ export const listingDetail = listingSummary.extend({
     action: z.string(), reason: z.string().nullable(), occurredAt: z.iso.datetime(),
   })),
 });
-export const propertyReviewDetail=listingDetail.extend({publisherHistory:z.array(z.object({
+export const propertyPublisherHistory=z.array(z.object({
   ref:listingRef,decision:z.enum(['APPROVE','REQUEST_CHANGES','REJECT']),occurredAt:z.iso.datetime(),
-}))});
+}));
 export const listingPage = z.object({
   items: z.array(listingSummary), next: z.uuid().nullable(), stats: z.record(z.string(), z.number().int()),
 });

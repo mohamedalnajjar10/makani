@@ -307,9 +307,19 @@ export function readReview(actor,id) {
     const p = await propertyRow(db,id,actor,'review','share');
     const r = await revision(db,p.editor_id);
     if (r?.state !== 'SUBMITTED') throw new NotFoundException();
+    return detail(db,p);
+  });
+}
+
+/** @param {Actor} actor @param {string} id */
+export function publisherHistory(actor,id) {
+  return transaction(async db => {
+    const p = await propertyRow(db,id,actor,'review','share');
+    const r = await revision(db,p.editor_id);
+    if (r?.state !== 'SUBMITTED') throw new NotFoundException();
     const {rows}=await db.query(`SELECT listed.ref,d.decision,d.created_at FROM moderation_decisions d
       JOIN properties listed ON listed.id=d.property_id WHERE listed.owner_id=$1
       ORDER BY d.created_at DESC,d.id DESC LIMIT 12`,[p.owner_id]);
-    return {...await detail(db,p),publisherHistory:rows.map(row=>({ref:row.ref,decision:row.decision,occurredAt:row.created_at.toISOString()}))};
+    return rows.map(row=>({ref:row.ref,decision:row.decision,occurredAt:row.created_at.toISOString()}));
   });
 }
