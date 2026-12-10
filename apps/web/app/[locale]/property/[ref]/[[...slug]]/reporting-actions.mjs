@@ -4,7 +4,7 @@ import {recordLeadAction,reportProperty} from '@makani/api-client';
 import {leadInput,reportInput,viewingId} from '@makani/validation';
 import {authenticatedOptions,protectOrigin} from '../../../account/session.mjs';
 
-/** @param {string} propertyId @param {{status?:boolean}} _previous @param {FormData} body */
+/** @param {string} propertyId @param {{status?:boolean}} _previous @param {FormData} body @returns {Promise<{status?:boolean}>} */
 export async function reportListing(propertyId,_previous,body) {
   const input=reportInput.safeParse({reason:body.get('reason'),details:body.get('details')||undefined});
   if (!input.success || !viewingId.safeParse(propertyId).success || !(await protectOrigin())) return {status:false};

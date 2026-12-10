@@ -1,8 +1,9 @@
 import {notFound} from 'next/navigation';
 import {createTranslator} from 'next-intl';
-import {getCategories, getSearchFacets, resolveLocation, searchProperties} from '@makani/api-client';
+import {getCategories, getSearchFacets, listPublicSponsors, resolveLocation, searchProperties} from '@makani/api-client';
 import messages from '@makani/i18n/messages.json';
 import {BrowseView} from '#components/browse-view';
+import {SponsorCards} from '../../../sponsors/cards.jsx';
 import {apiBaseUrl, buildAlternates, buildRobots, getSiteUrl} from '#lib/seo';
 
 export const revalidate = 300;
@@ -77,6 +78,12 @@ export default async function HierarchicalLocationPage({params, searchParams}) {
   const categories = categoriesRes?.status === 200 && Array.isArray(categoriesRes.data) ? categoriesRes.data : [];
   const activeCat = categories.find(c => c.slug === category);
   const resolvedChain = resolvedRes?.status === 200 && Array.isArray(resolvedRes.data) ? resolvedRes.data : [];
+  const idOf=(/** @type {string} */ level)=>resolvedChain.find(item=>item.type===level)?.id;
+  const city=idOf('CITY');
+  const sponsors=city?await listPublicSponsors({
+    gov:String(idOf('GOVERNORATE')??'')||undefined,city:String(city),district:String(idOf('DISTRICT')??'')||undefined,
+    category:activeCat?String(activeCat.id):undefined,
+  },{baseUrl:apiBaseUrl,cache:'no-store'}).catch(()=>null):null;
   const searchResult = searchRes?.status === 200 ? searchRes.data : {items: [], total: 0, page: 1, totalPages: 1};
   const facetsResult = facetsRes?.status === 200 ? facetsRes.data : null;
 
@@ -116,6 +123,7 @@ export default async function HierarchicalLocationPage({params, searchParams}) {
       switchLocaleHref={`/${otherLocale}/${purpose}/${category}/${locPath}`}
       breadcrumbs={breadcrumbs}
       initialFilters={query}
+      sponsors={sponsors?.status===200&&<SponsorCards locale={locale} slots={sponsors.data} />}
       categories={categories}
       searchResult={searchResult}
       facetsResult={facetsResult}
