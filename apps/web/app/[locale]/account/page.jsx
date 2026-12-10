@@ -199,6 +199,7 @@ export default async function AccountPage({params}) {
                   <div className="flex flex-wrap items-center gap-2">
                     <h1 className="text-[22px] font-bold text-white">{copy.account}</h1>
                     <Link href={`/${locale}/favorites`} className="w-fit text-white underline">{dict.favorites.title}</Link>
+                    <Link href={`/${locale}/saved-searches`} className="w-fit text-white underline">{dict.savedSearches.title}</Link>
                     <StatusBadge status="published">{authUi.signedInBadge}</StatusBadge>
                     <StatusBadge status={user.phoneVerified ? 'published' : 'pending'}>
                       {user.phoneVerified ? authUi.phoneVerifiedBadge : authUi.phonePendingBadge}
