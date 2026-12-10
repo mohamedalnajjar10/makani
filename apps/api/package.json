@@ -20,6 +20,8 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1187.0",
     "@aws-sdk/s3-request-presigner": "^3.1187.0",
+    "@bull-board/api": "^9.14.0",
+    "@bull-board/fastify": "^9.14.0",
     "@casl/ability": "^6",
     "@makani/i18n": "workspace:*",
     "@makani/validation": "workspace:*",
@@ -32,6 +34,7 @@
     "@opentelemetry/sdk-node": "^0.302.0",
     "@sentry/node": "^10",
     "blurhash": "^2.0.5",
+    "bullmq": "^6.7.13",
     "heic-decode": "^2.1.0",
     "ioredis": "^5.11.1",
     "jose": "^6.3.0",

@@ -8,6 +8,6 @@ if (process.env.NODE_ENV !== 'test') {
 
 await import('./observability.mjs');
 const {createApp} = await import('./app.mjs');
-const app = await createApp();
+const app = await createApp({bullBoard:true});
 app.enableShutdownHooks();
 await app.listen(Number(process.env.PORT || 3002), '127.0.0.1');

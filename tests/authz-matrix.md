@@ -156,6 +156,25 @@
 | --- | --- |
 | `GET /v1/admin/plans` | ADMIN with step-up |
 | `PUT /v1/admin/plans/:code` | ADMIN with step-up |
+| `DELETE /v1/admin/plans/:code` | ADMIN with step-up; retire catalog item and preserve history |
+| `PATCH /v1/admin/plan-requests/:id` | ADMIN with step-up; decline a queued request |
 | `GET /v1/admin/users/:userId/plan-assignments` | ADMIN with step-up, selected lister |
 | `PATCH /v1/admin/users/:userId/plan-assignments/:id` | ADMIN with step-up, assignment belongs to selected lister |
 | `POST /v1/my/properties/:id/feature` | LISTER, own published listing and eligible balance |
+
+### Taxonomy, synonyms and operations
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/admin/taxonomy` | ADMIN with step-up |
+| `PUT /v1/admin/taxonomy/:kind/:id` | ADMIN with step-up |
+| `GET /v1/admin/synonyms` | ADMIN with step-up |
+| `PUT /v1/admin/synonyms/:term` | ADMIN with step-up |
+| `DELETE /v1/admin/synonyms/:term` | ADMIN with step-up |
+| `POST /v1/admin/synonyms/apply` | ADMIN with step-up; queues the search update |
+| `POST /v1/admin/tools/search-cache` | ADMIN with step-up; queues cache invalidation |
+| `GET /v1/admin/tools/queues` | ADMIN with step-up |
+| `GET /v1/admin/tools/bull-board` and its assets and API | ADMIN with step-up; read-only |
+
+| `POST /v1/admin/locations/aliases` | ADMIN with step-up |
+| `POST /v1/admin/locations/merge` | ADMIN with step-up; same-parent leaf locations without dependent records |

@@ -61,15 +61,21 @@ route('status','getAdminFactorStatus',Get,statusShape);
 route('enroll','enrollAdminSecondFactor',Post,adminEnrollment);
 route('challenge','verifyAdminSecondFactor',Post,statusShape);
 
+/** @param {string|undefined} header */
+export async function requireStaffStepUp(header) {
+  const actor=await staff(header);
+  const status=await adminFactorStatus(pool,actor);
+  if (status.required&&!status.verifiedUntil) throw new UnauthorizedException({code:'ADMIN_TOTP_REQUIRED'});
+  return actor;
+}
+
 export class AdminStepUpGuard {
   /** @param {import('@nestjs/common').ExecutionContext} context */
   async canActivate(context) {
     const request=/** @type {import('fastify').FastifyRequest} */ (context.switchToHttp().getRequest());
     const route=request.routeOptions.url || request.url;
     if (!staffStepUpRequired() || !route.startsWith('/v1/admin/') || route.startsWith('/v1/admin/2fa/')) return true;
-    const actor=await staff(request.headers.authorization);
-    const status=await adminFactorStatus(pool,actor);
-    if (!status.verifiedUntil) throw new UnauthorizedException({code:'ADMIN_TOTP_REQUIRED'});
+    await requireStaffStepUp(request.headers.authorization);
     return true;
   }
 }

@@ -9,7 +9,7 @@ import {z} from 'zod';
 import {healthResponse} from '@makani/validation';
 import {ReferenceModule} from './modules/reference/index.mjs';
 import {AdminFactorController, AdminStepUpGuard, defineAbilityFor, IdentityModule, IdentityProblems, IdentityThrottle, StaffUsersController} from './modules/identity/index.mjs';
-import {CommerceModule} from './modules/commerce/index.mjs';
+import {attachMaintenanceBoard,CommerceModule} from './modules/commerce/index.mjs';
 import {EngagementModule} from './modules/engagement/index.mjs';
 import {SearchModule} from './modules/search/index.mjs';
 
@@ -84,9 +84,9 @@ Module({
   providers: [IdentityThrottle, {provide: APP_FILTER, useClass: IdentityProblems}, {provide: APP_GUARD, useClass: AdminStepUpGuard}],
 })(AppModule);
 
-/** @param {{loggerStream?: import('node:stream').Writable}} [options] */
-export const createApp = (options = {}) => NestFactory.create(
-  AppModule,
-  new FastifyAdapter({logger: createLoggerConfig(options.loggerStream), disableRequestLogging: true}),
-  {rawBody: true},
-);
+/** @param {{loggerStream?: import('node:stream').Writable,bullBoard?:boolean}} [options] */
+export const createApp = (options = {}) => {
+  const adapter=new FastifyAdapter({logger:createLoggerConfig(options.loggerStream),disableRequestLogging:true});
+  if(options.bullBoard) attachMaintenanceBoard(adapter.getInstance());
+  return NestFactory.create(AppModule,adapter,{rawBody:true});
+};
