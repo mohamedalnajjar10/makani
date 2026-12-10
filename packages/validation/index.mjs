@@ -13,3 +13,5 @@ export * from './admin-security.mjs';
 export * from './reporting.mjs';
 export * from './sponsorships.mjs';
 export * from './admin-ops.mjs';
+export * from './staff-settings.mjs';
+export * from './location-curation.mjs';

@@ -199,3 +199,4 @@ export {MeilisearchClient, PROPERTIES_INDEX_SETTINGS, buildMeilisearchDocument} 
 export {discoveryMatcher, PropertySearchSource} from './source.mjs';
 export {SearchCache} from './cache.mjs';
 export {SearchIndexer} from './indexer.mjs';
+export {applyNextSearchSetting,restoreAppliedSynonyms} from './settings-worker.mjs';

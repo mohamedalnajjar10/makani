@@ -28,13 +28,13 @@ export class ReferenceService {
     return categoriesResponse.parse(await this.repository.rows(`
       SELECT ${names}, group_id AS "groupId", icon, attributes_schema_version AS version,
         allowed_purposes::text[] AS "allowedPurposes", allowed_rent_periods::text[] AS "allowedRentPeriods"
-      FROM categories WHERE is_active ORDER BY id
+      FROM categories WHERE is_active ORDER BY sort_order,id
     `));
   }
 
   async amenities() {
     return amenitiesResponse.parse(await this.repository.rows(`
-      SELECT ${names}, applicable_category_ids AS "categoryIds" FROM amenities ORDER BY id
+      SELECT ${names}, applicable_category_ids AS "categoryIds" FROM amenities WHERE is_active ORDER BY sort_order,id
     `));
   }
 
