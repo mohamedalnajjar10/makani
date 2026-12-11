@@ -41,7 +41,7 @@ export default async function CommerceHome({params,searchParams}) {
       <Link className="underline" href={`/${locale}/commerce/compound-leads`}>{labels.leadQueue}</Link>
     </Card>}
     {profile?.status!==200 && <Card className="p-5">
-      <form action={signInStaff.bind(null,locale)} className="grid gap-3">
+      <form method="post" action={signInStaff.bind(null,locale)} className="grid gap-3">
         <label className="grid gap-1">{common.email}<input name="email" type="email" className="rounded-md border p-2" required autoComplete="email" /></label>
         <label className="grid gap-1">{common.password}<input name="password" type="password" className="rounded-md border p-2" required autoComplete="current-password" /></label>
         <button type="submit" className={buttonClasses({className:'w-fit'})}>{common.login}</button>

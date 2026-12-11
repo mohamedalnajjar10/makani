@@ -1,6 +1,9 @@
 import 'reflect-metadata';
 import assert from 'node:assert/strict';
-import {Controller, Get, Module} from '@nestjs/common';
+import {Controller, Get, Module, ServiceUnavailableException} from '@nestjs/common';
+import helmet from '@fastify/helmet';
+import cors from '@fastify/cors';
+import Redis from 'ioredis';
 import {APP_FILTER, APP_GUARD, NestFactory} from '@nestjs/core';
 import {FastifyAdapter} from '@nestjs/platform-fastify';
 import {ApiOkResponse, ApiOperation} from '@nestjs/swagger';
@@ -13,7 +16,7 @@ import {attachMaintenanceBoard,CommerceModule} from './modules/commerce/index.mj
 import {EngagementModule} from './modules/engagement/index.mjs';
 import {SearchModule} from './modules/search/index.mjs';
 
-import {PropertiesModule} from './modules/properties/index.mjs';
+import {PropertiesModule,propertyPool} from './modules/properties/index.mjs';
 
 const healthAbility = defineAbilityFor(null);
 
@@ -67,6 +70,29 @@ class HealthController {
     ForbiddenError.from(healthAbility).throwUnlessCan('read', 'Health');
     return healthResponse.parse({status: 'ok'});
   }
+  async ready() {
+    ForbiddenError.from(healthAbility).throwUnlessCan('read','Health');
+    const redis=new Redis(process.env.VALKEY_URL||'redis://127.0.0.1:16379',{
+      lazyConnect:true,connectTimeout:1500,commandTimeout:1500,maxRetriesPerRequest:0,retryStrategy:()=>null,
+    });
+    redis.on('error',()=>{});
+    try {
+      await Promise.all([
+        propertyPool.query('SELECT 1'),
+        redis.ping(),
+        fetch(new URL('/health',process.env.MEILISEARCH_URL||'http://127.0.0.1:17700'),{
+          signal:AbortSignal.timeout(1500),redirect:'error',
+        }).then(async response=>{
+          if(!response.ok||(await response.json()).status!=='available') throw new Error('Search unavailable');
+        }),
+      ]);
+      return healthResponse.parse({status:'ok'});
+    } catch {
+      throw new ServiceUnavailableException();
+    } finally {
+      redis.disconnect();
+    }
+  }
 }
 Controller()(HealthController);
 const descriptor = Object.getOwnPropertyDescriptor(HealthController.prototype, 'health');
@@ -76,6 +102,11 @@ ApiOperation({operationId: 'getHealth'})(HealthController.prototype, 'health', d
 const {$schema, ...schema} = z.toJSONSchema(healthResponse, {target: 'openapi-3.0'});
 // Zod emits the OpenAPI 3.0 schema at runtime.
 ApiOkResponse({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (schema)})(HealthController.prototype, 'health', descriptor);
+const readiness=Object.getOwnPropertyDescriptor(HealthController.prototype,'ready');
+assert(readiness);
+Get('health/ready')(HealthController.prototype,'ready',readiness);
+ApiOperation({operationId:'getReadiness'})(HealthController.prototype,'ready',readiness);
+ApiOkResponse({schema:/** @type {import('@nestjs/swagger').SchemaObject} */(schema)})(HealthController.prototype,'ready',readiness);
 
 class AppModule {}
 Module({
@@ -86,7 +117,12 @@ Module({
 
 /** @param {{loggerStream?: import('node:stream').Writable,bullBoard?:boolean}} [options] */
 export const createApp = (options = {}) => {
-  const adapter=new FastifyAdapter({logger:createLoggerConfig(options.loggerStream),disableRequestLogging:true});
+  const adapter=new FastifyAdapter({logger:createLoggerConfig(options.loggerStream),disableRequestLogging:true,bodyLimit:1024*1024});
+  const allowedOrigins=[process.env.MAKANI_WEB_ORIGIN,process.env.MAKANI_ADMIN_ORIGIN]
+    .filter(value=>typeof value==='string');
+  const server=/** @type {import('fastify').FastifyInstance} */ (adapter.getInstance());
+  server.register(cors,{origin:allowedOrigins,methods:['GET','HEAD','POST','PUT','PATCH','DELETE','OPTIONS']});
+  server.register(helmet,{frameguard:{action:'deny'},crossOriginResourcePolicy:{policy:'same-site'}});
   if(options.bullBoard) attachMaintenanceBoard(adapter.getInstance());
   return NestFactory.create(AppModule,adapter,{rawBody:true});
 };

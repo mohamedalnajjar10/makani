@@ -26,7 +26,10 @@ const ROUTES = [
 
 export default function () {
   const path = ROUTES[Math.floor(Math.random() * ROUTES.length)];
-  const res = http.get(`${WEB_URL}${path}`);
+  const simulatedIp = `10.58.${(__VU % 250) + 1}.${(__ITER % 250) + 1}`;
+  const res = http.get(`${WEB_URL}${path}`, {
+    headers: {'CF-Connecting-IP': simulatedIp},
+  });
   check(res, {
     'status is 200': r => r.status === 200,
   });

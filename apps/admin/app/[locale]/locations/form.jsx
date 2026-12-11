@@ -17,6 +17,7 @@ export function LocationForm({locale, authorized, staffVerified}) {
 
   return (
     <form
+      method="post"
       onSubmit={event => {
         event.preventDefault();
         const {submitter} = /** @type {SubmitEvent} */ (event.nativeEvent);

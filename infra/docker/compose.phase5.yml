@@ -1,0 +1,73 @@
+name: makani-p5
+services:
+  postgis:
+    image: postgis/postgis:18-3.6
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - pg_stat_statements.track=all
+      - -c
+      - pg_stat_statements.max=5000
+      - -c
+      - idle_in_transaction_session_timeout=60000
+      - -c
+      - statement_timeout=5000
+      - -c
+      - log_min_duration_statement=500
+    environment:
+      POSTGRES_USER: makani_p5
+      POSTGRES_PASSWORD: makani_p5_dev
+      POSTGRES_DB: makani_p5_dev
+    ports: ["127.0.0.1:25432:5432"]
+    volumes: ["pgdata_p5:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U makani_p5 -d makani_p5_dev"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    environment:
+      DATABASE_URL: postgres://makani_p5:makani_p5_dev@postgis:5432/makani_p5_dev
+      POOL_MODE: transaction
+      AUTH_TYPE: scram-sha-256
+      IGNORE_STARTUP_PARAMETERS: extra_float_digits,statement_timeout
+      MAX_CLIENT_CONN: "200"
+      DEFAULT_POOL_SIZE: "15"
+      RESERVE_POOL_SIZE: "5"
+    depends_on:
+      postgis:
+        condition: service_healthy
+    ports: ["127.0.0.1:26432:5432"]
+  valkey:
+    image: valkey/valkey:8
+    ports: ["127.0.0.1:26379:6379"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  meilisearch:
+    image: getmeili/meilisearch:v1.60
+    environment:
+      MEILI_MASTER_KEY: makani_p5_local_only
+    ports: ["127.0.0.1:27700:7700"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:7700/health || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  minio:
+    image: makani-dev-minio:latest
+    build: ./minio
+    command: server /data --console-address ":9001"
+    ports: ["127.0.0.1:29000:9000", "127.0.0.1:29001:9001"]
+    volumes: ["objects_p5:/data"]
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:21025:1025", "127.0.0.1:28025:8025"]
+volumes:
+  pgdata_p5:
+  objects_p5:

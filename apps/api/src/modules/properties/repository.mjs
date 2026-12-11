@@ -8,6 +8,7 @@ import {defineAbilityFor} from '../identity/index.mjs';
 /** @typedef {import('pg').QueryResultRow} Row */
 export const propertyPool = new pg.Pool({
   allowExitOnIdle: true,
+  statement_timeout: 5000,
   connectionString: process.env.DATABASE_URL || 'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev',
 });
 

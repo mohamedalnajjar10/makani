@@ -3,6 +3,7 @@
 | Route | Caller | Resource | Policy | Verification |
 |---|---|---|---|---|
 | `GET /health` | Anonymous | Public service status | CASL permits `read` on `Health`. The route reads zero stored rows. | `apps/api/health.test.mjs` |
+| `GET /health/ready` | Anonymous | Readiness status | CASL permits `read` on `Health`; returns only aggregate status. | `apps/api/authz-matrix.test.mjs` |
 | `GET /v1/categories` | Anonymous | Active categories | CASL `read Category` | `apps/api/reference.test.mjs` |
 | `GET /v1/categories/:slug/attributes-schema` | Anonymous | Active category schema | CASL `read Category` | `apps/api/reference.test.mjs` |
 | `GET /v1/amenities` | Anonymous | Public amenities | CASL `read Category` | `apps/api/reference.test.mjs` |
@@ -179,3 +180,4 @@
 
 | `POST /v1/admin/locations/aliases` | ADMIN with step-up |
 | `POST /v1/admin/locations/merge` | ADMIN with step-up; same-parent leaf locations without dependent records |
+| `DELETE /v1/me` | Authenticated active account, self only |

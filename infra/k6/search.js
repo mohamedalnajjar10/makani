@@ -27,7 +27,10 @@ const QUERIES = [
 
 export default function () {
   const path = QUERIES[Math.floor(Math.random() * QUERIES.length)];
-  const res = http.get(`${API_URL}${path}`);
+  const simulatedIp = `10.55.${(__VU % 250) + 1}.${(__ITER % 250) + 1}`;
+  const res = http.get(`${API_URL}${path}`, {
+    headers: {'CF-Connecting-IP': simulatedIp},
+  });
   check(res, {
     'status is 200': r => r.status === 200,
     'latency < 150ms': r => r.timings.duration < 150,
