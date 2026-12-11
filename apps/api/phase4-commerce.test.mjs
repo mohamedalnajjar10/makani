@@ -46,7 +46,7 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
       users.push(id);
       await propertyPool.query('UPDATE users SET role=$2 WHERE id=$1',[id,role]);
       const auth=await expect(await request('/auth/login',{method:'POST',body:{email,password}}),200);
-      return {id,token:auth.accessToken};
+      return {id,token:auth.accessToken,refreshToken:auth.refreshToken};
     }
     const admin=await identity('ADMIN'), broker=await identity('LISTER'), moderator=await identity('MODERATOR');
     await expect(await request('/admin/plan-requests',{token:admin.token}),401);
@@ -310,6 +310,10 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
     await expect(await request('/admin/locations/merge',{...merge,body:{...merge.body,source:duplicateCompound,target:compound}}),201);
     const aliasAfterMerge=await expect(await request('/locations/autocomplete?q='+slug+'-duplicate'),200);
     assert.equal(aliasAfterMerge[0].id,compound);
+    const departing=await identity('SEEKER');
+    assert.equal((await request('/me',{method:'DELETE',token:departing.token})).status,204);
+    await expect(await request('/me',{token:departing.token}),401);
+    await expect(await request('/auth/refresh',{method:'POST',body:{refreshToken:departing.refreshToken}}),401);
   } finally {
     await searchSettings?.cache.close();
     if (savedSearchId) {

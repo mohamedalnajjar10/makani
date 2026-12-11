@@ -179,3 +179,4 @@
 
 | `POST /v1/admin/locations/aliases` | ADMIN with step-up |
 | `POST /v1/admin/locations/merge` | ADMIN with step-up; same-parent leaf locations without dependent records |
+| `DELETE /v1/me` | Authenticated active account, self only |

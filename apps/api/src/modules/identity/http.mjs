@@ -6,6 +6,7 @@ import {createHash, timingSafeEqual} from 'node:crypto';
 import {ApiBody, ApiHeader, ApiOperation, ApiParam, ApiQuery, ApiResponse} from '@nestjs/swagger';
 import {ForbiddenError, subject} from '@casl/ability';
 import pg from 'pg';
+import {deleteAccount} from './deletion.mjs';
 import {z} from 'zod';
 import {accountResponse, idempotencyKey, listerUpgradeInput, loginInput, oauthChallengeInput, oauthChallengeResponse, oauthInput,
   phoneChallengeInput, phoneChallengeResponse, phoneVerificationInput, refreshInput, registrationInput, sessionList, sessionResponse,
@@ -27,7 +28,7 @@ import {IdentityThrottle, resolveClientIp} from './throttle.mjs';
 const anonymous = defineAbilityFor(null);
 
 class IdentityDatabase {
-  pool = new pg.Pool({connectionString: process.env.DATABASE_URL ||
+  pool = new pg.Pool({statement_timeout:5000,connectionString: process.env.DATABASE_URL ||
     'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev'});
 
   async onModuleDestroy() { await this.pool.end(); }
@@ -100,6 +101,13 @@ class IdentityController {
     const account = await authenticate(request.headers.authorization, this.database.pool);
     ForbiddenError.from(defineAbilityFor(account)).throwUnlessCan('read', subject('User', {id: account.id}));
     return publicAccount(account);
+  }
+
+  /** @param {Request} request */
+  async deleteMe(request) {
+    const account=await authenticate(request.headers.authorization,this.database.pool);
+    ForbiddenError.from(defineAbilityFor(account)).throwUnlessCan('delete',subject('User',{id:account.id}));
+    await deleteAccount(this.database.pool,account.id);
   }
 
   /** @param {Request} request */
@@ -259,6 +267,7 @@ route('login', 200, loginInput, sessionResponse, undefined, 'POST', [400, 401, 4
 route('refresh', 200, refreshInput, sessionResponse, undefined, 'POST', [400, 401, 429]);
 route('logout', 204, refreshInput, undefined, undefined, 'POST', [400, 429]);
 route('me', 200, undefined, accountResponse, undefined, 'GET', [401]);
+route('deleteMe', 204, undefined, undefined, 'me', 'DELETE', [401,403]);
 route('requestPhone', 202, phoneChallengeInput, phoneChallengeResponse, 'auth/otp/request', 'POST', [400, 401, 429, 503]);
 route('verifyPhone', 200, phoneVerificationInput, accountResponse, 'auth/otp/verify', 'POST', [400, 401, 404, 409, 429]);
 route('upgrade', 200, listerUpgradeInput, accountResponse, 'me/upgrade-to-lister', 'POST', [400, 401, 409]);
