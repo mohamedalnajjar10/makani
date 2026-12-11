@@ -1,7 +1,13 @@
 import pg from 'pg';
+import {LRUCache} from 'lru-cache';
 
 export class ReferenceRepository {
-  pool = new pg.Pool({connectionString: process.env.DATABASE_URL ||
+  cache = new LRUCache({max:32,ttl:60000,fetchMethod:async (/** @type {string} */ sql)=>this.rows(sql)});
+  /** @param {string} sql */
+  async cachedRows(sql) {
+    return (await this.cache.fetch(sql)) ?? [];
+  }
+  pool = new pg.Pool({statement_timeout:5000,connectionString: process.env.DATABASE_URL ||
     'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev'});
 
   /** @param {string} sql @param {(string | number | null)[]} parameters */

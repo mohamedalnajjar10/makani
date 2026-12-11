@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {BadRequestException, ConflictException, NotFoundException} from '@nestjs/common';
+import {BadRequestException, ConflictException, HttpException, NotFoundException} from '@nestjs/common';
 import {authorize, checkVersion, detail, propertyRow, revision, transaction} from './repository.mjs';
 import {freeListingSlots} from '@makani/validation';
 import {emitPublication} from './publication.mjs';
@@ -75,6 +75,10 @@ export function createProperty(actor, input, key) {
       }
       if (saved) await db.query('DELETE FROM idempotency_records WHERE id=$1', [saved.id]);
     }
+    await db.query("SELECT pg_advisory_xact_lock(hashtextextended('property-create:'||$1,0))",[actor.id]);
+    const {rows:[quota]}=await db.query(`SELECT count(*)::int AS used FROM properties
+      WHERE owner_id=$1 AND created_at>=date_trunc('day',statement_timestamp(),'Africa/Cairo')`,[actor.id]);
+    if(quota.used>=10) throw new HttpException({code:'PROPERTY_CREATE_LIMIT'},429);
     const {rows: [p]} = await db.query(`
       INSERT INTO properties (owner_id,category_id,purpose)
       SELECT $1,id,$3::listing_purpose FROM categories WHERE id=$2 AND is_active AND $3::listing_purpose=ANY(allowed_purposes) RETURNING *

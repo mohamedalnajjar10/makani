@@ -17,7 +17,7 @@ export function defineAbilityFor(user) {
   if (!user || (user.status && user.status !== 'ACTIVE')) return build();
 
   // Authenticated active account (SEEKER and above)
-  can(['read', 'update'], 'User', {id: user.id});
+  can(['read', 'update', 'delete'], 'User', {id: user.id});
   cannot('update', 'User', ['role', 'status', 'isVerifiedBadge', 'trustedPublisher']);
   can(['read', 'delete'], 'Session', {userId: user.id});
   can(['read', 'update', 'delete'], 'Favorite', {userId: user.id});
