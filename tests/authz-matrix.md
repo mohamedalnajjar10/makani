@@ -49,3 +49,133 @@
 | `GET /v1/search/properties/:refCode` | Anonymous | Live property detail & similar published listings | CASL `read Search`; reads live source (404 for draft/pending/suspended, 410 for archived/expired) | `apps/api/search.test.mjs` |
 | `GET /v1/search/sitemap` | Anonymous | Published property slugs and indexable location paths (≥3 listings) | CASL `read Search` | `apps/api/search.test.mjs` |
 | `POST /v1/admin/search/reindex` | Admin | Zero-downtime Meilisearch index rebuild | CASL `manage Search` (401 guest, 403 non-admin, 200 admin) | `apps/api/search.test.mjs`, `apps/api/authz-matrix.test.mjs` |
+
+### Favorites
+
+| Endpoint | Guest | Active SEEKER / LISTER / MODERATOR / ADMIN | Inactive |
+| --- | --- | --- | --- |
+| `GET /v1/me/favorites` | 401 | 200, own rows | 401 |
+| `GET /v1/me/favorites/:propertyId` | 401 | 200, own state | 401 |
+| `PUT /v1/me/favorites/:propertyId` | 401 | 200 for a visible property, otherwise 404 | 401 |
+| `DELETE /v1/me/favorites/:propertyId` | 401 | 200, only removes own favorite | 401 |
+
+### Saved searches
+
+| Endpoint | Guest or inactive | Active account |
+| --- | --- | --- |
+| `GET /v1/me/saved-searches` | 401 | 200, own searches |
+| `POST /v1/me/saved-searches` | 401 | 201, own search, scoped idempotency key |
+| `GET /v1/me/saved-searches/:id` | 401 | 200 own, 404 foreign |
+| `PATCH /v1/me/saved-searches/:id` | 401 | 200 own, 404 foreign |
+| `DELETE /v1/me/saved-searches/:id` | 401 | 200 own, 404 foreign |
+
+### Contact reveal
+
+| Endpoint | Guest / inactive | Active account |
+| --- | --- | --- |
+| `POST /v1/properties/:id/contact-reveal` | 401 | 200 for public listings with an eligible contact, 404 otherwise, 429 over daily quota |
+
+### Viewing appointments
+
+| Endpoint | Guest / inactive | Authenticated active |
+| --- | --- | --- |
+| `POST /v1/properties/:id/viewing-requests` | 401 | 201 for a public listing owned by another account |
+| `GET /v1/me/viewing-requests` | 401 | 200, own seeker-side requests |
+| `GET /v1/my/viewing-requests` | 401 | 200 for a lister, own incoming requests; 403 for other roles |
+| `GET /v1/viewing-requests/:id` | 401 | Participant only, 404 foreign |
+| `POST /v1/viewing-requests/:id/propose-slots` | 401 | Participant on eligible round; 404 foreign |
+| `POST /v1/viewing-requests/:id/confirm` | 401 | Recipient of current proposal; 404 foreign |
+| `POST /v1/viewing-requests/:id/cancel` | 401 | Participant only; 404 foreign |
+| `POST /v1/viewing-requests/:id/decline` | 401 | Recipient of current proposal; 404 foreign |
+
+### Commerce and consultation
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/plans` | Public catalog |
+| `POST /v1/plan-requests` | LISTER, private and owner scoped when a property is attached |
+| `GET /v1/me/plan-requests` | LISTER, own requests |
+| `GET /v1/me/entitlements` | LISTER, own balances |
+| `GET /v1/admin/plan-requests` | ADMIN queue |
+| `POST /v1/admin/users/:userId/plan-assignments` | ADMIN, selected request must match the selected lister |
+| `GET /v1/compounds/:slug` | Public for active reference entries |
+| `POST /v1/compounds/:id/leads` | Public, bounded and idempotent |
+| `GET /v1/admin/compound-leads` | ADMIN |
+| `PATCH /v1/admin/compound-leads/:id` | ADMIN |
+
+### Staff TOTP
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/admin/2fa/status` | ADMIN or MODERATOR, own session |
+| `POST /v1/admin/2fa/enroll` | ADMIN or MODERATOR, own account, unverified enrollment only |
+| `POST /v1/admin/2fa/challenge` | ADMIN or MODERATOR, own session; single use per time step |
+
+### Reports and lead events
+
+| Endpoint | Permissions |
+| --- | --- |
+| `POST /v1/properties/:id/reports` | Active account, eligible listing or its public photo |
+| `GET /v1/admin/reports` | MODERATOR and ADMIN |
+| `PATCH /v1/admin/reports/:id` | MODERATOR and ADMIN for moderation; ADMIN only for account ban |
+| `POST /v1/properties/:id/lead-events` | Active account; previous reveal required for call and WhatsApp |
+| `GET /v1/my/lead-events` | Own listing aggregate |
+| `GET /v1/my/properties/:id/stats` | Owner scoped, 404 foreign |
+
+### Sponsored slots
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/sponsored-slots` | Public, active slots matching target filters |
+| `POST /v1/sponsored-slots/:id/impression` | Public, active slot, throttled and replay-safe |
+| `POST /v1/sponsored-slots/:id/click` | Public, active slot, throttled and replay-safe |
+| `GET /v1/admin/sponsored-slots` | ADMIN |
+| `PUT /v1/admin/sponsored-slots/:id` | ADMIN |
+| `DELETE /v1/admin/sponsored-slots/:id` | ADMIN soft disable |
+
+### Staff overview
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/admin/moderation/queue` | MODERATOR or ADMIN with step-up |
+| `GET /v1/admin/properties/:id/publisher-history` | MODERATOR or ADMIN with step-up; selected property has a submitted revision |
+| `GET /v1/admin/analytics/overview` | ADMIN with step-up |
+| `GET /v1/admin/audit-logs` | ADMIN with step-up |
+
+### Staff users
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/admin/users` | ADMIN with step-up |
+| `PATCH /v1/admin/users/:id` | ADMIN with step-up, manages other accounts below ADMIN |
+| `GET /v1/admin/users/:id/sessions` | ADMIN with step-up |
+| `DELETE /v1/admin/users/:id/sessions/:sessionId` | ADMIN with step-up, target belongs to the selected non-admin account |
+
+### Plan management
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/admin/plans` | ADMIN with step-up |
+| `PUT /v1/admin/plans/:code` | ADMIN with step-up |
+| `DELETE /v1/admin/plans/:code` | ADMIN with step-up; retire catalog item and preserve history |
+| `PATCH /v1/admin/plan-requests/:id` | ADMIN with step-up; decline a queued request |
+| `GET /v1/admin/users/:userId/plan-assignments` | ADMIN with step-up, selected lister |
+| `PATCH /v1/admin/users/:userId/plan-assignments/:id` | ADMIN with step-up, assignment belongs to selected lister |
+| `POST /v1/my/properties/:id/feature` | LISTER, own published listing and eligible balance |
+
+### Taxonomy, synonyms and operations
+
+| Endpoint | Permissions |
+| --- | --- |
+| `GET /v1/admin/taxonomy` | ADMIN with step-up |
+| `PUT /v1/admin/taxonomy/:kind/:id` | ADMIN with step-up |
+| `GET /v1/admin/synonyms` | ADMIN with step-up |
+| `PUT /v1/admin/synonyms/:term` | ADMIN with step-up |
+| `DELETE /v1/admin/synonyms/:term` | ADMIN with step-up |
+| `POST /v1/admin/synonyms/apply` | ADMIN with step-up; queues the search update |
+| `POST /v1/admin/tools/search-cache` | ADMIN with step-up; queues cache invalidation |
+| `GET /v1/admin/tools/queues` | ADMIN with step-up |
+| `GET /v1/admin/tools/bull-board` and its assets and API | ADMIN with step-up; read-only |
+
+| `POST /v1/admin/locations/aliases` | ADMIN with step-up |
+| `POST /v1/admin/locations/merge` | ADMIN with step-up; same-parent leaf locations without dependent records |

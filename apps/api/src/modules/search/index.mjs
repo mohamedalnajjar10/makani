@@ -196,6 +196,7 @@ Module({
 
 export {SearchService} from './service.mjs';
 export {MeilisearchClient, PROPERTIES_INDEX_SETTINGS, buildMeilisearchDocument} from './meilisearch.mjs';
-export {PropertySearchSource} from './source.mjs';
+export {discoveryMatcher, PropertySearchSource} from './source.mjs';
 export {SearchCache} from './cache.mjs';
 export {SearchIndexer} from './indexer.mjs';
+export {applyNextSearchSetting,restoreAppliedSynonyms} from './settings-worker.mjs';

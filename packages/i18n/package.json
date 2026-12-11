@@ -1,1 +1,1 @@
-{"name":"@makani/i18n","private":true,"exports":{"./messages.json":"./messages.json","./property.json":"./property.json"}}
+{"name":"@makani/i18n","private":true,"exports":{"./messages.json":"./messages.json","./property.json":"./property.json","./alerts.json":"./alerts.json","./viewings.json":"./viewings.json","./commerce.json":"./commerce.json","./reporting.json":"./reporting.json","./sponsors.json":"./sponsors.json","./staff-ops.json":"./staff-ops.json","./location-curation.json":"./location-curation.json"}}

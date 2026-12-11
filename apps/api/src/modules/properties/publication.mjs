@@ -5,7 +5,7 @@ import {authorize, propertyPool} from './repository.mjs';
 
 /** @typedef {import('pg').PoolClient} Client */
 /** @typedef {import('pg').QueryResultRow} Row */
-const eligible = `p.status = 'PUBLISHED' AND p.expires_at > statement_timestamp()
+export const publicPropertyEligibility = `p.status = 'PUBLISHED' AND p.expires_at > statement_timestamp()
   AND r.state = 'APPROVED' AND u.status = 'ACTIVE' AND u.deleted_at IS NULL`;
 
 /** @param {Client | typeof propertyPool} db @param {string} key @param {boolean} byRef */
@@ -20,7 +20,7 @@ async function project(db, key, byRef) {
       FROM revision_media rm JOIN media_assets m ON m.id = rm.media_id
       WHERE rm.revision_id = r.id AND m.property_id = p.id AND m.status = 'READY' AND m.revoked_at IS NULL
     ) a
-    WHERE ${byRef ? 'p.ref' : 'p.id'} = $1 AND ${eligible}
+    WHERE ${byRef ? 'p.ref' : 'p.id'} = $1 AND ${publicPropertyEligibility}
   `, [key]);
   if (!row) return null;
   return publicPropertyV1.parse({
@@ -66,7 +66,7 @@ export async function requirePublicPhoto(id) {
     JOIN property_revisions r ON r.id = rm.revision_id
     JOIN properties p ON p.id = m.property_id AND p.live_revision_id = r.id AND r.property_id = p.id
     JOIN users u ON u.id = p.owner_id
-    WHERE m.id = $1 AND m.status = 'READY' AND m.revoked_at IS NULL AND ${eligible}
+    WHERE m.id = $1 AND m.status = 'READY' AND m.revoked_at IS NULL AND ${publicPropertyEligibility}
   `, [id]);
   if (!rowCount) throw new NotFoundException();
 }

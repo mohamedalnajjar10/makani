@@ -104,6 +104,7 @@ export const listerUpgradeRequests = pgTable('lister_upgrade_requests', {
 export const auditLogs = pgTable('audit_logs', {
   id: id(), actorId: uuid('actor_id').references(() => users.id, {onDelete: 'set null'}),
   event: text().notNull(), resourceId: uuid('resource_id'), requestId: text('request_id'),
+  changes: jsonb(),
   createdAt: timestamptz('created_at').notNull().defaultNow(),
 }, table => [index().on(table.actorId, table.createdAt)]);
 
