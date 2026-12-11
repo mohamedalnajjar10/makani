@@ -6,6 +6,7 @@ import {amenitiesResponse, attributesResponse, categoriesResponse, locationList,
 import {defineAbilityFor, problemSchema} from '../identity/index.mjs';
 import {ReferenceRepository} from './repository.mjs';
 import {ReferenceService} from './service.mjs';
+import {CurationController} from './curation.mjs';
 import {AdminLocationController} from './admin.mjs';
 
 const publicAbility = defineAbilityFor(null);
@@ -80,7 +81,7 @@ publicRead('autocomplete', 'locations/autocomplete', 'autocompleteLocations', 'L
 
 export class ReferenceModule {}
 Module({
-  controllers: [ReferenceController, AdminLocationController],
+  controllers: [ReferenceController, AdminLocationController, CurationController],
   providers: [ReferenceRepository, {provide: ReferenceService, inject: [ReferenceRepository],
     useFactory: (/** @type {ReferenceRepository} */ repository) => new ReferenceService(repository)}],
 })(ReferenceModule);

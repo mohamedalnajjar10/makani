@@ -1,4 +1,11 @@
+import {randomUUID} from 'node:crypto';
 import {notFound} from 'next/navigation';
+import Link from 'next/link';
+import {buttonClasses} from '@makani/ui/components/button';
+import {savedSearchFilters} from '@makani/validation';
+import {account} from '../account/session.mjs';
+import {saveSearch} from '../saved-searches/actions.mjs';
+import {SavedSearchPreferences} from '../saved-searches/preferences.jsx';
 import {createTranslator} from 'next-intl';
 import {getCategories, getSearchFacets, searchProperties} from '@makani/api-client';
 import messages from '@makani/i18n/messages.json';
@@ -44,6 +51,11 @@ export default async function SearchPage({params, searchParams}) {
   const otherLocale = locale === 'ar' ? 'en' : 'ar';
   const site = getSiteUrl();
   const qs = new URLSearchParams(cleanParams).toString();
+  const filters = savedSearchFilters.safeParse(Object.fromEntries(
+    Object.entries(cleanParams).filter(([key]) => Object.hasOwn(savedSearchFilters.shape, key)),
+  ));
+  const viewer = searchRes?.status === 200 && filters.success ? await account() : null;
+  const copy = messages[locale].savedSearches;
 
   return (
     <BrowseView
@@ -58,6 +70,15 @@ export default async function SearchPage({params, searchParams}) {
       ]}
       initialFilters={cleanParams}
       categories={categories}
+      savedSearchControls={searchRes?.status === 200 && filters.success && (viewer ? (
+        <details className="rounded-md border p-4">
+          <summary className="cursor-pointer font-semibold">{copy.add}</summary>
+          <form action={saveSearch.bind(null, locale, filters.data, randomUUID())} className="mt-4 grid gap-4">
+            <SavedSearchPreferences locale={locale} />
+            <button type="submit" className={buttonClasses({className: 'w-fit'})}>{copy.add}</button>
+          </form>
+        </details>
+      ) : <Link href={`/${locale}/account`} className="w-fit underline">{copy.add}</Link>)}
       searchResult={searchResult}
       facetsResult={facetsResult}
     />

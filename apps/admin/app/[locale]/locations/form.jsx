@@ -4,11 +4,14 @@ import {startTransition, useActionState, useState} from 'react';
 import messages from '@makani/i18n/messages.json';
 import {Button} from '@makani/ui/components/button';
 import {InputField, SelectField} from '@makani/ui/components/form-fields';
+import curation from '@makani/i18n/location-curation.json';
+import {StaffLocationMap} from '../../../components/staff-location-map.jsx';
 import {locationAction} from './actions.mjs';
 
-/** @param {{locale: 'ar' | 'en', authorized: boolean}} props */
-export function LocationForm({locale, authorized}) {
+/** @param {{locale: 'ar' | 'en', authorized: boolean, staffVerified?:boolean}} props */
+export function LocationForm({locale, authorized, staffVerified}) {
   const [result, submit, pending] = useActionState(locationAction, {status: 'initial'});
+  const [coordinates,setCoordinates]=useState({latitude:'',longitude:''});
   const [kind, setKind] = useState('governorate');
   const {locationAdmin: copy, identity, adminUi} = messages[locale];
 
@@ -76,9 +79,11 @@ export function LocationForm({locale, authorized}) {
           )}
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <InputField label={copy.latitude} name="latitude" type="number" step="any" min={22} max={31.7} dir="ltr" />
-            <InputField label={copy.longitude} name="longitude" type="number" step="any" min={24.7} max={37} dir="ltr" />
+            <InputField label={copy.latitude} name="latitude" value={coordinates.latitude} onChange={event=>setCoordinates(value=>({...value,latitude:event.target.value}))} type="number" step="any" min={22} max={31.7} dir="ltr" />
+            <InputField label={copy.longitude} name="longitude" value={coordinates.longitude} onChange={event=>setCoordinates(value=>({...value,longitude:event.target.value}))} type="number" step="any" min={24.7} max={37} dir="ltr" />
           </div>
+          {(kind==='district'||kind==='compound')&&<StaffLocationMap label={curation[locale].map}
+            onPick={(lat,lng)=>setCoordinates({latitude:lat.toFixed(6),longitude:lng.toFixed(6)})} />}
         </div>
       ) : (
         <div className="grid gap-4">
@@ -105,7 +110,7 @@ export function LocationForm({locale, authorized}) {
         <Button type="submit" disabled={pending} name="action" value={authorized ? 'save' : 'login'} variant="primary" size="lg">
           {authorized ? copy.save : identity.login}
         </Button>
-        {authorized && (
+        {authorized && !staffVerified && (
           <Button type="submit" disabled={pending} formNoValidate name="action" value="logout" variant="outline" size="lg">
             {identity.logout}
           </Button>

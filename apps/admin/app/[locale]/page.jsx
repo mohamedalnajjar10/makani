@@ -3,6 +3,7 @@ import {notFound} from 'next/navigation';
 import {createTranslator} from 'next-intl';
 import {getCategories, getGovernorates, getHealth} from '@makani/api-client';
 import messages from '@makani/i18n/messages.json';
+import commerceCopy from '@makani/i18n/commerce.json';
 import {AdminShell} from '@makani/ui/components/admin-shell';
 import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
@@ -44,6 +45,7 @@ export default async function Page({params}) {
       securityBadge={t('adminUi.securityBadge')}
       statusBadge={t('adminUi.statusLive')}
       navItems={[
+        {label: commerceCopy[locale].packages, href: '/'+locale+'/commerce'},
         {label: t('adminUi.navOverview'), href: `/${locale}`, active: true},
         {label: t('locationAdmin.title'), href: `/${locale}/locations`, badge: String(governorates.length || 27)},
       ]}

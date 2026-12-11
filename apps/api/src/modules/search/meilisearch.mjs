@@ -293,13 +293,22 @@ export class MeilisearchClient {
         timeoutMs: 10000,
       });
       await this.waitForTask(created.taskUid, 30000);
+      await this.setSynonyms(GENERAL_SEARCH_SYNONYMS,indexName);
     }
+    const {synonyms: unused,...settings}=PROPERTIES_INDEX_SETTINGS;
+    void unused;
     const task = await this.request(`/indexes/${encodeURIComponent(indexName)}/settings`, {
       method: 'PATCH',
-      body: PROPERTIES_INDEX_SETTINGS,
+      body: settings,
       timeoutMs: 10000,
     });
     await this.waitForTask(task.taskUid, 30000);
+  }
+
+  /** @param {Record<string,string[]>} synonyms @param {string} [indexName] */
+  async setSynonyms(synonyms,indexName=this.indexName) {
+    const task=await this.request(`/indexes/${encodeURIComponent(indexName)}/settings/synonyms`,{method:'PUT',body:synonyms});
+    await this.waitForTask(task.taskUid);
   }
 
   /** @param {string} [indexName] */

@@ -19,7 +19,7 @@ export async function seedCategories(client) {
         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $3)
         ON CONFLICT (id) DO UPDATE SET group_id = EXCLUDED.group_id, slug = EXCLUDED.slug,
           name_ar = EXCLUDED.name_ar, name_en = EXCLUDED.name_en,
-          allowed_purposes = EXCLUDED.allowed_purposes, allowed_rent_periods = EXCLUDED.allowed_rent_periods,
+          allowed_rent_periods = EXCLUDED.allowed_rent_periods,
           attributes_schema_version = EXCLUDED.attributes_schema_version
       `, [metadata.id, metadata.groupId, metadata.slug, metadata.nameAr, metadata.nameEn,
         metadata.allowedPurposes, metadata.allowedRentPeriods, metadata.version]);

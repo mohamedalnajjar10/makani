@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {createTranslator} from 'next-intl';
-import {getCategories, getGovernorates, searchProperties} from '@makani/api-client';
+import {getCategories, getGovernorates, listPublicSponsors, searchProperties} from '@makani/api-client';
 import messages from '@makani/i18n/messages.json';
 import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
@@ -10,6 +10,7 @@ import {StatusBadge} from '@makani/ui/components/status-badge';
 import {WebHeader} from '@makani/ui/components/web-header';
 import {PropertyCard} from '#components/property-card';
 import {QuickSearchBar} from '#components/quick-search-bar';
+import {SponsorCards} from './sponsors/cards.jsx';
 import {apiBaseUrl, buildAlternates, buildRobots} from '#lib/seo';
 
 export const revalidate = 300;
@@ -35,10 +36,11 @@ export default async function Page({params}) {
   const t = createTranslator({locale, messages: messages[locale]});
   const otherLocale = locale === 'ar' ? 'en' : 'ar';
 
-  const [governoratesRes, categoriesRes, featuredRes] = await Promise.all([
+  const [governoratesRes, categoriesRes, featuredRes, sponsorRes] = await Promise.all([
     getGovernorates({baseUrl: apiBaseUrl}).catch(() => null),
     getCategories({baseUrl: apiBaseUrl}).catch(() => null),
     searchProperties({sort: 'featured', limit: '6'}, {baseUrl: apiBaseUrl}).catch(() => null),
+    listPublicSponsors(undefined,{baseUrl:apiBaseUrl,cache:'no-store'}).catch(()=>null),
   ]);
 
   const governorates = governoratesRes?.status === 200 && Array.isArray(governoratesRes.data)
@@ -185,6 +187,7 @@ export default async function Page({params}) {
         )}
 
         {/* Live Property Categories */}
+        {sponsorRes?.status===200&&<SponsorCards locale={locale} slots={sponsorRes.data} />}
         <section id="categories" className="grid gap-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>

@@ -22,6 +22,7 @@ export const categories = pgTable('categories', {
   version: integer('attributes_schema_version').notNull(),
   icon: text().notNull(),
   isActive: boolean('is_active').notNull().default(true),
+  sortOrder: integer('sort_order').notNull().default(0),
 });
 
 export const amenities = pgTable('amenities', {
@@ -30,4 +31,6 @@ export const amenities = pgTable('amenities', {
   nameAr: text('name_ar').notNull(),
   nameEn: text('name_en').notNull(),
   categoryIds: smallint('applicable_category_ids').array().notNull(),
+  isActive: boolean('is_active').notNull().default(true),
+  sortOrder: integer('sort_order').notNull().default(0),
 });

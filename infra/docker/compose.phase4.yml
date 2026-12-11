@@ -1,0 +1,22 @@
+name: makani-phase4
+services:
+  postgis:
+    ports: !override ["127.0.0.1:35432:5432"]
+  pgbouncer:
+    ports: !override ["127.0.0.1:36432:5432"]
+  valkey:
+    ports: !override ["127.0.0.1:36379:6379"]
+  meilisearch:
+    ports: !override ["127.0.0.1:37700:7700"]
+  minio:
+    ports: !override ["127.0.0.1:39000:9000", "127.0.0.1:39001:9001"]
+  mailpit:
+    ports: !override ["127.0.0.1:31025:1025", "127.0.0.1:38025:8025"]
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_IGNORE_DUPLICATE_IDS: "true"
+      MP_MAX_MESSAGES: 0
+    volumes:
+      - mailpit-data:/data
+volumes:
+  mailpit-data:

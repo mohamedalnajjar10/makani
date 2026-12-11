@@ -23,6 +23,8 @@ import {buildBreadcrumbJsonLd} from '#lib/seo';
  *   searchResult: Record<string, any>,
  *   facetsResult: Record<string, any> | null,
  *   isThinPage?: boolean,
+ *   savedSearchControls?: import('react').ReactNode,
+ *   sponsors?: import('react').ReactNode,
  * }} props
  */
 export function BrowseView({
@@ -37,6 +39,8 @@ export function BrowseView({
   searchResult,
   facetsResult,
   isThinPage = false,
+  savedSearchControls,
+  sponsors,
 }) {
   const t = createTranslator({locale, messages: messages[locale]});
   const items = searchResult?.items || [];
@@ -125,6 +129,8 @@ export function BrowseView({
           ))}
         </nav>
 
+        {savedSearchControls}
+        {sponsors}
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-[28px] font-bold text-[var(--foreground)]">{heading}</h1>

@@ -73,7 +73,8 @@ export class SearchIndexer {
     /** @type {string[]} */
     const processedIds = [];
     for (const event of events) {
-      await this.syncPropertyFromTruth(String(event.propertyId), Number(event.stateVersion ?? 0));
+      const versioned=['property.published','property.updated','property.hidden'].includes(event.eventType);
+      await this.syncPropertyFromTruth(String(event.propertyId), versioned ? Number(event.stateVersion ?? 0) : undefined);
       processedIds.push(String(event.id));
     }
     await this.source.markOutboxProcessed(processedIds);
@@ -131,6 +132,8 @@ export class SearchIndexer {
     await this.meili.ensureIndex(this.meili.indexName);
     const stagingIndex = `${this.meili.indexName}_v_${Date.now()}_${randomUUID().slice(0, 8)}`;
     await this.meili.ensureIndex(stagingIndex);
+    const current=await this.meili.getSettings();
+    if(current?.synonyms) await this.meili.setSynonyms(current.synonyms,stagingIndex);
 
     const published = await this.source.listPublishedForIndexing();
     const docs = published.map(record => buildMeilisearchDocument(record));

@@ -4,17 +4,18 @@ import {Readable} from 'node:stream';
 import {z} from 'zod';
 import {
   editListing, listingCursor, listingDetail, listingMediaSize, listingPage, listingRef, listingStart,
-  mediaPreview, ownerTransition, photoIntent, photoRevocation, photoState, photoUpload, propertyVersion, publicPropertyV1,
+  mediaPreview, ownerTransition, photoIntent, photoRevocation, photoState, photoUpload, propertyVersion, propertyPublisherHistory, publicPropertyV1,
   reviewDecision, reviewLock, reviewVisibility,
 } from '@makani/validation';
 import {authenticate, problemSchema} from '../identity/index.mjs';
-import {createProperty, decideReview, lockReview, moderateVisibility, ownerAction, readReview, revokePhoto, updateDraft} from './lifecycle.mjs';
+import {createProperty, decideReview, lockReview, moderateVisibility, ownerAction, publisherHistory, readReview, revokePhoto, updateDraft} from './lifecycle.mjs';
 import {completeUpload, createIntent, preview} from './media.mjs';
 import {readPublic, requirePublicPhoto} from './publication.mjs';
 import {detail, listProperties, propertyPool, propertyRow, transaction} from './repository.mjs';
 import {readVariant} from './storage.mjs';
 export {createDevBuckets} from './storage.mjs';
-export {propertyPool} from './repository.mjs';
+export {propertyPool, transaction} from './repository.mjs';
+export {publicPropertyEligibility} from './publication.mjs';
 export const maintainProperties = async () => (await import('./worker.mjs')).maintainProperties();
 export const relayPropertyEvent = async () => (await import('./worker.mjs')).relayPropertyEvent();
 
@@ -54,6 +55,8 @@ class PropertiesController {
   async preview(header,mediaId) { return preview(await auth(header),parse(uuid,mediaId)); }
   /** @param {string} header @param {unknown} id */
   async getReview(header,id) { return readReview(await auth(header),parse(uuid,id)); }
+  /** @param {string} header @param {unknown} id */
+  async history(header,id) { return propertyPublisherHistory.parse(await publisherHistory(await auth(header),parse(uuid,id))); }
   /** @param {string} header @param {unknown} id @param {unknown} revisionId @param {unknown} body */
   async lock(header,id,revisionId,body) {
     return lockReview(await auth(header),parse(uuid,id),parse(uuid,revisionId),parse(propertyVersion,body).version);
@@ -142,6 +145,7 @@ route('intent','me/properties/:id/photos','createPropertyPhoto',Post,['auth','id
 route('complete','me/properties/:id/photos/:mediaId/complete','completePropertyPhoto',Post,['auth','id','mediaId'],completeResponse);
 route('preview','media/:mediaId/private-url','getPropertyPhotoPreview',Get,['auth','mediaId'],mediaPreview);
 route('getReview','admin/properties/:id','getPropertyReview',Get,['auth','id'],listingDetail);
+route('history','admin/properties/:id/publisher-history','listPropertyPublisherHistory',Get,['auth','id'],propertyPublisherHistory);
 route('lock','admin/properties/:id/revisions/:revisionId/lock','lockPropertyReview',Post,['auth','id','revisionId','body'],reviewLock,propertyVersion);
 route('decide','admin/properties/:id/review','decidePropertyReview',Post,['auth','id','body'],listingDetail,reviewDecision);
 route('visibility','admin/properties/:id/visibility','moderatePropertyVisibility',Post,['auth','id','body'],listingDetail,reviewVisibility);
@@ -151,3 +155,5 @@ route('publicPhoto','public/property-media/:id/:size','getPublicPropertyPhoto',G
 
 export class PropertiesModule {}
 Module({controllers:[PropertiesController]})(PropertiesModule);
+
+export {moderateVisibilityInTransaction} from './lifecycle.mjs';
