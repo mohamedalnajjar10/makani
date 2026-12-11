@@ -53,6 +53,7 @@ class AdminLocationService {
         VALUES ($1, 'reference.location_curated', md5($2)::uuid)
       `, [actor.id, `location:${input.kind}:${id}`]);
       await client.query('COMMIT');
+      this.repository.invalidateCache();
       return adminLocationResult.parse({id, ...input});
     } catch (error) {
       await client.query('ROLLBACK');

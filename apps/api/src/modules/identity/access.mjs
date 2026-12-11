@@ -11,6 +11,12 @@ export function identityKey() {
   return Buffer.from(secret, 'hex');
 }
 
+export function previousIdentityKey() {
+  const secret = process.env.AUTH_SIGNING_KEY_PREVIOUS;
+  if (!secret || !/^[a-fA-F0-9]{64}$/.test(secret)) return null;
+  return Buffer.from(secret, 'hex');
+}
+
 /** @param {import('pg').QueryResultRow} account @param {string} familyId */
 export function issueAccess(account, familyId) {
   const claims = accessClaims.parse({
@@ -24,10 +30,15 @@ export function issueAccess(account, familyId) {
 export async function authenticate(authorization, pool) {
   const token = authorization?.match(/^Bearer (\S+)$/i)?.[1];
   if (!token) throw new UnauthorizedException();
-  const key = identityKey();
-  const verified = await jwtVerify(token, key, {
+  const verifyOptions = {
     algorithms: ['HS256'], issuer, audience, requiredClaims: ['sub', 'exp', 'iat'], maxTokenAge: '15m',
-  }).catch(() => null);
+  };
+  const primary = identityKey();
+  let verified = await jwtVerify(token, primary, verifyOptions).catch(() => null);
+  if (!verified) {
+    const previous = previousIdentityKey();
+    if (previous) verified = await jwtVerify(token, previous, verifyOptions).catch(() => null);
+  }
   const claims = accessClaims.safeParse(verified?.payload);
   if (!claims.success) throw new UnauthorizedException();
 

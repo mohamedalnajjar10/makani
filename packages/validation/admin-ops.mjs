@@ -9,9 +9,9 @@ export const adminMetrics=z.object({newListings:z.number().int(),approved:z.numb
   newUsers:z.number().int(),medianReviewSeconds:z.number().nullable(),leads:z.number().int(),recordedRevenueEgp:z.string().nullable(),
   distributions:z.array(z.object({governorate:z.number().int(),category:z.number().int(),count:z.number().int()})),
 });
-export const auditEntry=z.object({id:z.uuid(),actorId:z.uuid().nullable(),event:z.string(),resourceId:z.uuid().nullable(),createdAt:z.iso.datetime(),changes:z.record(z.string(),z.unknown()).nullable()});
+export const auditEntry=z.object({id:z.uuid(),actorId:z.uuid().nullable(),event:z.string(),resourceId:z.guid().nullable(),createdAt:z.iso.datetime(),changes:z.record(z.string(),z.unknown()).nullable()});
 export const auditPage=z.object({items:z.array(auditEntry),next:z.uuid().nullable()});
-export const auditFilters=z.object({cursor:z.uuid().optional(),actorId:z.uuid().optional(),resourceId:z.uuid().optional(),
+export const auditFilters=z.object({cursor:z.uuid().optional(),actorId:z.uuid().optional(),resourceId:z.guid().optional(),
   from:z.iso.date().optional(),to:z.iso.date().optional()});
 
 export const staffUserQuery=z.object({q:z.string().trim().max(254).optional(),cursor:z.uuid().optional()});

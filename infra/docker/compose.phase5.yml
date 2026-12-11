@@ -13,6 +13,8 @@ services:
       - -c
       - idle_in_transaction_session_timeout=60000
       - -c
+      - statement_timeout=5000
+      - -c
       - log_min_duration_statement=500
     environment:
       POSTGRES_USER: makani_p5
@@ -31,6 +33,7 @@ services:
       DATABASE_URL: postgres://makani_p5:makani_p5_dev@postgis:5432/makani_p5_dev
       POOL_MODE: transaction
       AUTH_TYPE: scram-sha-256
+      IGNORE_STARTUP_PARAMETERS: extra_float_digits,statement_timeout
       MAX_CLIENT_CONN: "200"
       DEFAULT_POOL_SIZE: "15"
       RESERVE_POOL_SIZE: "5"

@@ -1,4 +1,4 @@
-import {Controller, Get, Inject, Module, Param, Query} from '@nestjs/common';
+import {Controller, Get, Header, Inject, Module, Param, Query} from '@nestjs/common';
 import {ApiOkResponse, ApiOperation, ApiParam, ApiQuery, ApiResponse} from '@nestjs/swagger';
 import {ForbiddenError} from '@casl/ability';
 import {z} from 'zod';
@@ -55,6 +55,7 @@ function publicRead(method, path, operationId, subject, response, input) {
   Object.defineProperty(prototype, method, descriptor);
 
   Get(path)(prototype, method, descriptor);
+  Header('Cache-Control', 'public, max-age=60, s-maxage=3600, stale-while-revalidate=60')(prototype, method, descriptor);
   ApiOperation({operationId})(prototype, method, descriptor);
   const {$schema, ...schema} = z.toJSONSchema(response, {target: 'openapi-3.0'});
   ApiOkResponse({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (schema)})(prototype, method, descriptor);

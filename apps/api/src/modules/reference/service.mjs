@@ -59,9 +59,9 @@ export class ReferenceService {
   /** @param {string} rawSlug */
   async cities(rawSlug) {
     const slug = parseInput(referenceSlug, rawSlug);
-    const [parent] = await this.repository.rows('SELECT id FROM governorates WHERE is_active AND slug = $1', [slug]);
+    const [parent] = await this.repository.cachedRows('SELECT id FROM governorates WHERE is_active AND slug = $1', [slug]);
     if (!parent) throw new NotFoundException();
-    return locationList.parse(await this.repository.rows(`
+    return locationList.parse(await this.repository.cachedRows(`
       SELECT ${locationFields} FROM cities WHERE is_active AND governorate_id = $1 ORDER BY id
     `, [parent.id]));
   }
@@ -69,12 +69,12 @@ export class ReferenceService {
   /** @param {'districts' | 'compounds'} table @param {string} rawId */
   async cityChildren(table, rawId) {
     const id = parseInput(referenceId, rawId);
-    const [parent] = await this.repository.rows(`
+    const [parent] = await this.repository.cachedRows(`
       SELECT c.id FROM cities c JOIN governorates g ON g.id = c.governorate_id
       WHERE c.id = $1 AND c.is_active AND g.is_active
     `, [id]);
     if (!parent) throw new NotFoundException();
-    return locationList.parse(await this.repository.rows(`
+    return locationList.parse(await this.repository.cachedRows(`
       SELECT ${locationFields} FROM ${table} WHERE is_active AND city_id = $1 ORDER BY id
     `, [id]));
   }

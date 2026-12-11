@@ -1,10 +1,11 @@
-import {BadRequestException,Body,ConflictException,Controller,Header,Headers,NotFoundException,Post} from '@nestjs/common';
+import {BadRequestException,Body,ConflictException,Controller,Header,Headers,Inject,NotFoundException,Post} from '@nestjs/common';
 import {ApiBody,ApiOperation,ApiResponse} from '@nestjs/swagger';
 import {ForbiddenError} from '@casl/ability';
 import {locationAliasInput,locationMergeInput,normalizeLocation,toolsResult} from '@makani/validation';
 import {z} from 'zod';
 import {authenticate,defineAbilityFor,problemSchema} from '../identity/index.mjs';
 import {propertyPool,transaction} from '../properties/index.mjs';
+import {ReferenceRepository} from './repository.mjs';
 
 const tables={governorate:'governorates',city:'cities',district:'districts',compound:'compounds'};
 /** @template T @param {z.ZodType<T>} schema @param {unknown} input */
@@ -22,6 +23,11 @@ async function staff(header) {
 }
 
 export class CurationController {
+  /** @param {ReferenceRepository} repository */
+  constructor(repository) {
+    this.repository = repository;
+  }
+
   /** @param {string} header @param {unknown} body */
   async addAlias(header,body) {
     const actor=await staff(header),input=parse(locationAliasInput,body);
@@ -65,10 +71,14 @@ export class CurationController {
       await db.query("INSERT INTO audit_logs(actor_id,event,resource_id,changes) VALUES ($1,'reference.location_merged',md5($2)::uuid,$3)",
         [actor.id,input.kind+':'+source.id,{before:{source:source.id},after:{target:target.id}}]);
       return toolsResult.parse({accepted:true});
+    }).then(result => {
+      this.repository.invalidateCache();
+      return result;
     });
   }
 }
 Controller('v1/admin/locations')(CurationController);
+Inject(ReferenceRepository)(CurationController, undefined, 0);
 /** @param {'addAlias'|'merge'} name @param {string} path @param {string} operation @param {z.ZodType} input */
 function route(name,path,operation,input) {
   const proto=CurationController.prototype, descriptor=Object.getOwnPropertyDescriptor(proto,name);
