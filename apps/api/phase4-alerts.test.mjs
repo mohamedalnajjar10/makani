@@ -12,6 +12,7 @@ test('New matches, Daily digest, Price drop, and Provider crash recovery against
   if (!mailpit) return;
   const transport = mailpitTransport(mailpit);
   const stamp = randomUUID();
+  const marker = 'fixture'+stamp.replaceAll('-','');
   const properties = /** @type {string[]} */ ([]);
   const searches = /** @type {string[]} */ ([]);
   const users = /** @type {string[]} */ ([]);
@@ -36,6 +37,7 @@ test('New matches, Daily digest, Price drop, and Provider crash recovery against
 
   /** @param {string} price @param {{id: string, ref: string} | undefined} [property] @param {string} [title] */
   async function approve(price, property, title = 'Synthetic Cairo apartment') {
+    title += ' '+marker;
     return transaction(async db => {
       const current = property ?? (await db.query(
         "INSERT INTO properties (owner_id,category_id,purpose) VALUES ($1,1,'SALE') RETURNING id,ref", [lister.id])).rows[0];
@@ -84,8 +86,8 @@ test('New matches, Daily digest, Price drop, and Provider crash recovery against
   }
 
   try {
-    const instant = await subscribe('INSTANT', {purpose: 'SALE', q: 'Cairo'});
-    const daily = await subscribe('DAILY', {purpose: 'SALE', q: 'Cairo'});
+    const instant = await subscribe('INSTANT', {purpose: 'SALE', q: marker});
+    const daily = await subscribe('DAILY', {purpose: 'SALE', q: marker});
     const unrelated = await subscribe('INSTANT', {purpose: 'RENT'});
     const paused = await subscribe('INSTANT', {purpose: 'SALE'});
     const first = await approve('1000000');
