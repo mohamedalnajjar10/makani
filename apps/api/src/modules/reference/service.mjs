@@ -25,7 +25,7 @@ export class ReferenceService {
   }
 
   async categories() {
-    return categoriesResponse.parse(await this.repository.rows(`
+    return categoriesResponse.parse(await this.repository.cachedRows(`
       SELECT ${names}, group_id AS "groupId", icon, attributes_schema_version AS version,
         allowed_purposes::text[] AS "allowedPurposes", allowed_rent_periods::text[] AS "allowedRentPeriods"
       FROM categories WHERE is_active ORDER BY sort_order,id
@@ -33,7 +33,7 @@ export class ReferenceService {
   }
 
   async amenities() {
-    return amenitiesResponse.parse(await this.repository.rows(`
+    return amenitiesResponse.parse(await this.repository.cachedRows(`
       SELECT ${names}, applicable_category_ids AS "categoryIds" FROM amenities WHERE is_active ORDER BY sort_order,id
     `));
   }
@@ -51,7 +51,7 @@ export class ReferenceService {
   }
 
   async governorates() {
-    return locationList.parse(await this.repository.rows(`
+    return locationList.parse(await this.repository.cachedRows(`
       SELECT ${locationFields} FROM governorates WHERE is_active ORDER BY sort_order, id
     `));
   }
