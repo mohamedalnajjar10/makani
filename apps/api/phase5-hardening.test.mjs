@@ -759,7 +759,7 @@ test('Phase 4 + Phase 5 unified hardening: readiness, security headers, key rota
     })).statusCode, 404);
 
     // Package plan request + report + moderator cannot BAN (403)
-    createdPlanCode = `FEATURE_P5_${randomBytes(3).toString('hex').toUpperCase()}`;
+    createdPlanCode = `P5_${randomBytes(3).toString('hex').toUpperCase()}`;
     const planPut = await api.inject({
       method: 'PUT',
       url: `/v1/admin/plans/${createdPlanCode}`,
@@ -779,11 +779,25 @@ test('Phase 4 + Phase 5 unified hardening: readiness, security headers, key rota
     assert.equal(planPut.statusCode, 200);
     const planId = planPut.json().id;
 
+    const subscription = await api.inject({
+      method: 'POST',
+      url: '/v1/plan-requests',
+      headers: {authorization: `Bearer ${listerDel.accessToken}`, 'idempotency-key': randomUUID()},
+      payload: {planId, phone: listerDel.phone},
+    });
+    assert.equal(subscription.statusCode, 201);
+    const assignment = await api.inject({
+      method: 'POST',
+      url: `/v1/admin/users/${listerDel.id}/plan-assignments`,
+      headers: {authorization: `Bearer ${admin.accessToken}`, 'idempotency-key': randomUUID()},
+      payload: {requestId: subscription.json().id},
+    });
+    assert.equal(assignment.statusCode, 201);
     const planReqRes = await api.inject({
       method: 'POST',
       url: '/v1/plan-requests',
       headers: {authorization: `Bearer ${listerDel.accessToken}`, 'idempotency-key': randomUUID()},
-      payload: {planId, propertyId: listing.id, phone: listerDel.phone, agency: 'Test Agency', note: 'Phase 5 test'},
+      payload: {planId, phone: listerDel.phone, agency: 'Test Agency', note: 'Phase 5 test'},
     });
     assert.equal(planReqRes.statusCode, 201);
     const planQueue = () => api.inject({
@@ -820,6 +834,12 @@ test('Phase 4 + Phase 5 unified hardening: readiness, security headers, key rota
     const afterDeletion = await planQueue();
     assert.equal(afterDeletion.statusCode, 200);
     assert(!afterDeletion.json().items.some((/** @type {{id: string}} */ item) => item.id === planReqRes.json().id));
+    const {rows:[balance]} = await pool.query(`
+      SELECT a.status, sum(l.delta)::int AS remaining
+      FROM user_plan_assignments a JOIN entitlement_ledger l ON l.assignment_id=a.id
+      WHERE a.id=$1 GROUP BY a.id
+    `, [assignment.json().id]);
+    assert.deepEqual(balance, {status:'REVOKED', remaining:0});
 
     // §19.3 Flow (1): Old Access & Refresh tokens immediately return 401 + PII anonymized
     assert.equal((await api.inject({method: 'GET', url: '/v1/me', headers: {authorization: `Bearer ${listerDel.accessToken}`}})).statusCode, 401);
@@ -930,6 +950,10 @@ test('Phase 4 + Phase 5 unified hardening: readiness, security headers, key rota
       await pool.query('DELETE FROM properties WHERE id = ANY($1::uuid[])', [createdPropertyIds]).catch(() => {});
     }
     if (createdPlanCode) {
+      await pool.query('DELETE FROM user_entitlements WHERE user_id=ANY($1::uuid[])', [createdUserIds]).catch(() => {});
+      await pool.query('DELETE FROM entitlement_ledger WHERE user_id=ANY($1::uuid[])', [createdUserIds]).catch(() => {});
+      await pool.query('DELETE FROM user_plan_assignments WHERE user_id=ANY($1::uuid[])', [createdUserIds]).catch(() => {});
+      await pool.query('DELETE FROM plan_requests WHERE user_id=ANY($1::uuid[])', [createdUserIds]).catch(() => {});
       await pool.query('DELETE FROM plans WHERE code = $1', [createdPlanCode]).catch(() => {});
     }
     if (createdUserIds.length) {

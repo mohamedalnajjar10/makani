@@ -74,6 +74,13 @@ test('Contact reveal is private, replay-safe and limited under concurrent Cairo-
     assert.equal((await request(randomUUID(),'WHATSAPP')).statusCode,200);
     await propertyPool.query("UPDATE properties SET expires_at=now() WHERE id=$1", [property.id]);
     assert.equal((await request(key)).statusCode,404);
+    assert.equal((await server.inject({method:'DELETE',url:'/v1/me',headers:{authorization}})).statusCode,204);
+    const {rows:[retained]} = await propertyPool.query(`
+      SELECT count(*)::int AS total, count(viewer_id)::int AS identified,
+             count(ip_hash)::int AS ip_hashes, count(key_hash)::int AS key_hashes
+      FROM contact_reveals WHERE property_id=$1
+    `, [property.id]);
+    assert.deepEqual(retained, {total:36, identified:0, ip_hashes:0, key_hashes:0});
   } finally {
     if (property) {
       await propertyPool.query('DELETE FROM outbox_events WHERE aggregate_id=$1',[property.id]);

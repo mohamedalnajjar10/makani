@@ -34,9 +34,10 @@ export async function revealContact(actor, propertyId, input, key, ip) {
       SELECT u.phone_e164 AS phone, p.owner_id, p.ref, p.live_revision_id
       FROM properties p JOIN users u ON u.id=p.owner_id
       JOIN property_revisions r ON r.id=p.live_revision_id AND r.property_id=p.id
+      JOIN users viewer ON viewer.id=$2 AND viewer.status='ACTIVE' AND viewer.deleted_at IS NULL
       WHERE p.id=$1 AND ${publicPropertyEligibility} AND u.phone_verified_at IS NOT NULL AND u.phone_e164 IS NOT NULL
-      FOR SHARE OF p, u
-    `, [propertyId]);
+      FOR SHARE OF p, u, viewer
+    `, [propertyId, actor.id]);
     if (!target) throw new NotFoundException();
     const publicContact = contactResponse.parse({phone: target.phone, ref: target.ref});
     const {rows: [prior]} = await db.query('SELECT property_id,channel FROM contact_reveals WHERE viewer_id=$1 AND key_hash=$2',
