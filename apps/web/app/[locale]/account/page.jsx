@@ -249,7 +249,7 @@ export default async function AccountPage({params}) {
                     </AccountForm>
 
                     {jar.has('makani_phone_challenge') && (() => {
-                      const expiresAt = jar.get('makani_phone_expires')?.value || new Date(Date.now() + 60_000).toISOString();
+                      const expiresAt = jar.get('makani_phone_expires')?.value || new Date(0).toISOString();
                       const sendCount = Math.max(1, Number.parseInt(jar.get('makani_phone_attempts')?.value ?? '1', 10) || 1);
                       return (
                         <OtpVerifySection
@@ -257,6 +257,7 @@ export default async function AccountPage({params}) {
                           locale={locale}
                           expiresAt={expiresAt}
                           sendCount={sendCount}
+                          siteKey={siteKey}
                         />
                       );
                     })()}
@@ -335,6 +336,13 @@ export default async function AccountPage({params}) {
                 <p className="text-[12px] leading-[1.55] text-[var(--muted-foreground)]">
                   {authUi.privacyLawNote}
                 </p>
+                <AccountForm locale={locale} action="deleteAccount" label={authUi.deleteAccount}
+                  subtitle={authUi.deleteAccountDescription} variant="destructive" size="sm" bare>
+                  <label className="flex items-center gap-2 text-sm">
+                    <input type="checkbox" name="confirmDeletion" required />
+                    {authUi.deleteAccountConfirm}
+                  </label>
+                </AccountForm>
               </Card>
 
               <Card className="grid content-start gap-4">

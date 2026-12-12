@@ -77,7 +77,7 @@ export async function listPlanRequests(actor,cursor,admin) {
   authorize(actor,admin?'manage':'read','PlanRequest',admin?undefined:actor.id);
   const {rows}=await propertyPool.query(`SELECT ${requestColumns}${admin?',r.phone,r.agency,r.note':''}
     FROM plan_requests r JOIN plans p ON p.id=r.plan_id
-    WHERE (${admin?"r.status='NEW'":"r.user_id=$1"}) AND ($2::uuid IS NULL OR r.id<$2)
+    WHERE (${admin?"r.status='NEW' AND r.phone<>''":"r.user_id=$1"}) AND ($2::uuid IS NULL OR r.id<$2)
       AND $1::uuid IS NOT NULL ORDER BY r.id DESC LIMIT 21`,[actor.id,cursor??null]);
   const items=rows.slice(0,20).map(presentRequest);
   return (admin?adminPlanRequests:planRequestPage).parse({items,next:rows.length>20?rows[19]?.id:null});

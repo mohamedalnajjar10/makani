@@ -48,10 +48,13 @@ export async function revealContact(actor, propertyId, input, key, ip) {
       return publicContact;
     }
     const {rows: [quota]} = await db.query(`
-      SELECT count(*)::int AS used FROM contact_reveals
-      WHERE viewer_id=$1 AND created_at >= date_trunc('day', statement_timestamp(), 'Africa/Cairo')
+      SELECT count(*) FILTER (WHERE created_at >= date_trunc('day', statement_timestamp(), 'Africa/Cairo'))::int AS today,
+             count(*) FILTER (WHERE created_at >= statement_timestamp() - interval '1 minute')::int AS recent
+      FROM contact_reveals WHERE viewer_id=$1 AND created_at >= LEAST(
+        date_trunc('day', statement_timestamp(), 'Africa/Cairo'), statement_timestamp() - interval '1 minute'
+      )
     `, [actor.id]);
-    if (quota.used >= 30) throw new HttpException({code: 'CONTACT_REVEAL_LIMIT'}, 429);
+    if (quota.today >= 30 || quota.recent >= 5) throw new HttpException({code: 'CONTACT_REVEAL_LIMIT'}, 429);
     const {rows: [audit]} = await db.query(`
       INSERT INTO contact_reveals (property_id,viewer_id,ip_hash,key_hash,channel,created_at)
       VALUES ($1,$2,$3,$4,$5,statement_timestamp()) RETURNING id

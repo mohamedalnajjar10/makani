@@ -786,6 +786,14 @@ test('Phase 4 + Phase 5 unified hardening: readiness, security headers, key rota
       payload: {planId, propertyId: listing.id, phone: listerDel.phone, agency: 'Test Agency', note: 'Phase 5 test'},
     });
     assert.equal(planReqRes.statusCode, 201);
+    const planQueue = () => api.inject({
+      method: 'GET',
+      url: '/v1/admin/plan-requests',
+      headers: {authorization: `Bearer ${admin.accessToken}`},
+    });
+    const beforeDeletion = await planQueue();
+    assert.equal(beforeDeletion.statusCode, 200);
+    assert(beforeDeletion.json().items.some((/** @type {{id: string}} */ item) => item.id === planReqRes.json().id));
 
     const reportRes = await api.inject({
       method: 'POST',
@@ -809,6 +817,9 @@ test('Phase 4 + Phase 5 unified hardening: readiness, security headers, key rota
       headers: {authorization: `Bearer ${listerDel.accessToken}`},
     });
     assert.equal(deleteRes.statusCode, 204);
+    const afterDeletion = await planQueue();
+    assert.equal(afterDeletion.statusCode, 200);
+    assert(!afterDeletion.json().items.some((/** @type {{id: string}} */ item) => item.id === planReqRes.json().id));
 
     // §19.3 Flow (1): Old Access & Refresh tokens immediately return 401 + PII anonymized
     assert.equal((await api.inject({method: 'GET', url: '/v1/me', headers: {authorization: `Bearer ${listerDel.accessToken}`}})).statusCode, 401);

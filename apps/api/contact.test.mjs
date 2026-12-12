@@ -49,20 +49,27 @@ test('Contact reveal is private, replay-safe and limited under concurrent Cairo-
     assert.equal(listing.statusCode,200);
     assert(!listing.payload.includes(phone));
     const results = await Promise.all([request(key), request(key), ...Array.from({length:30}, () => request(randomUUID()))]);
-    assert.equal(results.filter(result => result.statusCode === 200).length,31);
-    assert.equal(results.filter(result => result.statusCode === 429).length,1);
+    assert.equal(results.filter(result => result.statusCode === 200).length,6);
+    assert.equal(results.filter(result => result.statusCode === 429).length,26);
     assert.equal(results[0].headers['cache-control'],'private, no-store');
     assert.equal(results[0].json().phone,phone);
     assert.equal((await request(key,'WHATSAPP')).statusCode,409);
     const audit = await propertyPool.query('SELECT ip_hash,channel FROM contact_reveals WHERE viewer_id=$1', [actor]);
-    assert.equal(audit.rowCount,30);
+    assert.equal(audit.rowCount,5);
     for (const row of audit.rows) {
       assert.match(row.ip_hash,/^[a-f0-9]{64}$/);
       assert.equal(row.channel,'PHONE');
     }
     const outbox = await propertyPool.query("SELECT payload FROM outbox_events WHERE aggregate_id=$1 AND event='contact.revealed'", [property.id]);
-    assert.equal(outbox.rowCount,30);
+    assert.equal(outbox.rowCount,5);
     assert(!JSON.stringify(outbox.rows).includes(phone));
+    await propertyPool.query("UPDATE contact_reveals SET created_at=now()-interval '30 hours' WHERE viewer_id=$1", [actor]);
+    await propertyPool.query(`
+      INSERT INTO contact_reveals (property_id,viewer_id,ip_hash,key_hash,channel,created_at)
+      SELECT $1,$2,$3,replace(uuidv7()::text,'-','') || repeat('0',32),'PHONE',
+        date_trunc('day',now(),'Africa/Cairo') FROM generate_series(1,30)
+    `, [property.id,actor,audit.rows[0].ip_hash]);
+    assert.equal((await request(randomUUID())).statusCode,429);
     await propertyPool.query("UPDATE contact_reveals SET created_at=now()-interval '30 hours' WHERE viewer_id=$1", [actor]);
     assert.equal((await request(randomUUID(),'WHATSAPP')).statusCode,200);
     await propertyPool.query("UPDATE properties SET expires_at=now() WHERE id=$1", [property.id]);

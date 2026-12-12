@@ -25,6 +25,11 @@ export class SponsorMetrics {
     lazyConnect:true,maxRetriesPerRequest:0,connectTimeout:2000,commandTimeout:5000,
   });
 
+  constructor() {
+    // Let callers handle command failures without logging connection details.
+    this.redis.on('error', () => {});
+  }
+
   /** @param {string} slotId @param {string} actionId @param {'impressions'|'clicks'} kind */
   async record(slotId,actionId,kind) {
     await this.redis.eval(add,3,`${prefix}seen:${slotId}:${kind}:${actionId}`,`${prefix}live:${slotId}:${cairo.format(new Date())}`,active,kind);

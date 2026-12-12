@@ -42,4 +42,12 @@ test('Arabic web account registers, verifies its phone, and upgrades with HttpOn
   await expect(page.getByText('· مُعلن')).toBeVisible();
   await page.getByRole('button', {name: 'تسجيل الخروج'}).click();
   await expect(page.getByRole('button', {name: 'تسجيل الدخول'})).toBeVisible();
+
+  await login.getByLabel('البريد الإلكتروني').fill(email);
+  await login.getByLabel('كلمة المرور').fill(password);
+  await login.getByRole('button', {name: 'تسجيل الدخول'}).click();
+  await page.getByLabel('أؤكد أنني أريد حذف حسابي').check();
+  await page.getByRole('button', {name: 'حذف حسابي'}).click();
+  await expect(page.getByRole('button', {name: 'تسجيل الدخول'})).toBeVisible();
+  expect((await page.context().cookies()).filter(cookie => ['makani_access', 'makani_refresh'].includes(cookie.name))).toEqual([]);
 });
