@@ -357,8 +357,12 @@ export class PropertySearchSource {
 
   /**
    * Phase 2 PostgreSQL live query aligned 100% with Phase 2's frozen publication contract.
+   *
+   * @param {Record<string, any>} [filters]
+   * @param {{after: string | null, limit: number}} [batch]
+   * @param {Map<string, ReturnType<PropertySearchSource['resolveAreaHierarchy']>>} [areas]
    */
-  async queryPostgresPublished() {
+  async queryPostgresPublished(filters = {}, batch, areas = new Map()) {
     const {rows} = await this.pool.query(`
       SELECT
         p.id, p.ref AS "refCode", p.live_revision_id AS "revisionId",
@@ -391,9 +395,14 @@ export class PropertySearchSource {
       ) a
       WHERE p.status = 'PUBLISHED' AND p.expires_at > statement_timestamp()
         AND r.state = 'APPROVED' AND u.status = 'ACTIVE' AND u.deleted_at IS NULL
-    `);
-    /** @type {Map<string, ReturnType<PropertySearchSource['resolveAreaHierarchy']>>} */
-    const areas = new Map();
+        AND ($1::uuid IS NULL OR p.id > $1)
+        AND ($2::listing_purpose IS NULL OR p.purpose = $2)
+        AND ($3::text IS NULL OR c.slug = $3)
+        AND ($4::int IS NULL OR p.category_id = $4)
+        AND ($5::text IS NULL OR COALESCE(r.rent_period::text, r.content->>'rentPeriod') = $5)
+      ORDER BY p.id LIMIT $6
+    `, [batch?.after ?? null, filters.purpose ?? null, filters.category ?? null,
+      filters.categoryId ?? null, filters.rentPeriod ?? null, batch?.limit ?? null]);
     return Promise.all(rows.map(row => this.mapPostgresRow(row, areas)));
   }
 
@@ -553,11 +562,43 @@ export class PropertySearchSource {
    * @param {Record<string, any>} query
    */
   async filterPublishedDocs(query) {
-    const published = await this.listPublishedForIndexing();
-    const docs = published.map(record => buildMeilisearchDocument(record));
     const priceField = resolvePriceField(query);
-
-    const filtered = docs.filter(discoveryMatcher(query));
+    const matches = discoveryMatcher(query);
+    /** @type {ReturnType<typeof buildMeilisearchDocument>[]} */
+    const filtered = [];
+    const includeFixtures = this.shouldIncludeFixtures();
+    const hasPostgres = await this.hasPostgresSchema();
+    if (hasPostgres) {
+      /** @type {Map<string, ReturnType<PropertySearchSource['resolveAreaHierarchy']>>} */
+      const areas = new Map();
+      let after = null;
+      const limit = 250;
+      for (;;) {
+        const rows = await this.queryPostgresPublished(query, {after, limit}, areas);
+        for (const row of rows) {
+          const doc = buildMeilisearchDocument(row);
+          if (matches(doc)) filtered.push(doc);
+        }
+        if (rows.length < limit) break;
+        after = String(rows.at(-1)?.id);
+      }
+    }
+    if (includeFixtures) {
+      const candidates = [...this.fixtures.values()].filter(row => row.status === 'PUBLISHED')
+        .map(buildMeilisearchDocument).filter(matches);
+      const {rows} = hasPostgres && candidates.length ? await this.pool.query(`
+        SELECT upper(p.ref) AS ref FROM properties p
+        JOIN users u ON u.id = p.owner_id
+        JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
+        WHERE upper(p.ref) = ANY($1::text[]) AND p.status = 'PUBLISHED'
+          AND p.expires_at > statement_timestamp() AND r.state = 'APPROVED'
+          AND u.status = 'ACTIVE' AND u.deleted_at IS NULL
+      `, [candidates.map(doc => doc.refCode.toUpperCase())]) : {rows: []};
+      const refs = new Set(rows.map(row => row.ref));
+      for (const doc of candidates) {
+        if (!refs.has(doc.refCode.toUpperCase())) filtered.push(doc);
+      }
+    }
 
     filtered.sort((a, b) => {
       const priceA = priceField === 'monthlyEquivalentEgp' ? (a.monthlyEquivalentEgp ?? a.priceEgp) : a.priceEgp;
