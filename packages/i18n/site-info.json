@@ -1,0 +1,62 @@
+{
+  "ar": {
+    "draft": "مسودة للمراجعة المحلية",
+    "home": "الرئيسية",
+    "account": "إعدادات الحساب",
+    "privacy": {
+      "title": "الخصوصية",
+      "body": ["يستخدم مكاني بيانات الحساب لتسجيل الدخول وإدارة الجلسات. ويستخدم بيانات الإعلانات والمعاينات والبحث المحفوظ لتشغيل الخدمات التي تطلبها.", "من إعدادات الحساب يمكنك إنهاء الجلسات أو حذف حسابك. يؤدي الحذف إلى إخفاء إعلاناتك وإيقاف تنبيهاتك وإلغاء مواعيد المعاينة المفتوحة."]
+    },
+    "terms": {
+      "title": "شروط الاستخدام",
+      "body": ["يعرض مكاني إعلانات عقارية ويسهّل التواصل بين الباحث والمعلن. يتحمل المعلن مسؤولية دقة بيانات الإعلان وتحديثها.", "تُقدّم طلبات الباقات والتمييز عبر الموقع. يجري أي اتفاق مالي خارج الموقع."]
+    },
+    "about": {
+      "title": "عن مكاني",
+      "body": ["مكاني منصة للبحث عن العقارات المعروضة للبيع والإيجار في مصر ونشر الإعلانات العقارية."]
+    },
+    "howItWorks": {
+      "title": "كيف يعمل مكاني",
+      "body": ["ابحث عن عقار واحفظ بحثك لتلقي التنبيهات. من صفحة الإعلان يمكنك التواصل مع المعلن أو طلب معاينة.", "لتنشر إعلانًا، أنشئ حسابًا ووثّق رقم هاتفك ثم انتقل إلى حساب معلن. تظهر الإعلانات بعد اعتمادها."]
+    },
+    "contact": {
+      "title": "تواصل مع مكاني",
+      "body": ["للإبلاغ عن إعلان، افتح الإعلان واستخدم خيار الإبلاغ. للاستفسار عن مشروع، افتح صفحة الكمبوند وقدّم طلب استشارة."],
+      "pending": "قناة الدعم العامة غير مفعّلة في هذه البيئة."
+    },
+    "missing": {
+      "title": "الصفحة غير موجودة",
+      "body": ["راجع عنوان الصفحة أو ارجع إلى الرئيسية."]
+    }
+  },
+  "en": {
+    "draft": "Draft for local review",
+    "home": "Home",
+    "account": "Account settings",
+    "privacy": {
+      "title": "Privacy",
+      "body": ["Makani uses account data to sign you in and manage your sessions. It uses listing, viewing and saved search data to provide the services you request.", "In account settings you can end your sessions or delete your account. Deletion hides your listings, stops your alerts and cancels open viewings."]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "body": ["Makani displays property listings and helps seekers contact advertisers. Advertisers are responsible for keeping their listings accurate and up to date.", "You can request packages and featured listings on the site. Any payment agreement takes place outside the site."]
+    },
+    "about": {
+      "title": "About Makani",
+      "body": ["Makani is a place to search and advertise properties for sale or rent in Egypt."]
+    },
+    "howItWorks": {
+      "title": "How Makani works",
+      "body": ["Search for a property and save your search to receive alerts. On a listing you can contact the advertiser or request a viewing.", "To post a listing, create an account, verify your phone number and upgrade to an advertiser account. Listings appear after approval."]
+    },
+    "contact": {
+      "title": "Contact Makani",
+      "body": ["To report a listing, use the report option on its page. For questions about a development, request a consultation on its compound page."],
+      "pending": "The public support channel is inactive in this environment."
+    },
+    "missing": {
+      "title": "Page not found",
+      "body": ["Check the address or return home."]
+    }
+  }
+}

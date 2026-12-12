@@ -1,5 +1,7 @@
 import {Cairo, IBM_Plex_Mono, IBM_Plex_Sans} from 'next/font/google';
 import {notFound} from 'next/navigation';
+import Link from 'next/link';
+import siteInfo from '@makani/i18n/site-info.json';
 import '@makani/ui/styles.css';
 import {buildRobots} from '#lib/seo';
 
@@ -40,6 +42,7 @@ export async function generateMetadata({params}) {
 export default async function Layout({children, params}) {
   const {locale} = await params;
   if (locale !== 'ar' && locale !== 'en') notFound();
+  const info = siteInfo[locale];
 
   return (
     <html
@@ -49,6 +52,15 @@ export default async function Layout({children, params}) {
     >
       <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
         {children}
+        <footer className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 px-4 py-6 text-sm">
+          <Link href={`/${locale}/about`}>{info.about.title}</Link>
+          <Link href={`/${locale}/how-it-works`}>{info.howItWorks.title}</Link>
+          <Link href={`/${locale}/contact`}>{info.contact.title}</Link>
+          {process.env.MAKANI_ENV !== 'production' && <>
+            <Link href={`/${locale}/privacy`}>{info.privacy.title}</Link>
+            <Link href={`/${locale}/terms`}>{info.terms.title}</Link>
+          </>}
+        </footer>
       </body>
     </html>
   );
