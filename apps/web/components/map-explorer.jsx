@@ -78,6 +78,7 @@ export function MapExplorer({locale, apiUrl, initialClusters, initialProperties,
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
+    maplibregl.setWorkerUrl(`${window.location.origin}/maplibre-gl-worker.mjs`);
     const style = process.env.NEXT_PUBLIC_MAP_STYLE_URL || DEFAULT_STYLE;
     const map = new maplibregl.Map({
       container: containerRef.current,
