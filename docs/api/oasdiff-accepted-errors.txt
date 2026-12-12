@@ -1,0 +1,7 @@
+# A deleted seeker's contact phone is redacted. Clients must handle null.
+POST /v1/properties/{id}/viewing-requests the response property `contactPhone` became nullable for the status `201`
+GET /v1/viewing-requests/{id} the response property `contactPhone` became nullable for the status `200`
+POST /v1/viewing-requests/{id}/cancel the response property `contactPhone` became nullable for the status `200`
+POST /v1/viewing-requests/{id}/confirm the response property `contactPhone` became nullable for the status `200`
+POST /v1/viewing-requests/{id}/decline the response property `contactPhone` became nullable for the status `200`
+POST /v1/viewing-requests/{id}/propose-slots the response property `contactPhone` became nullable for the status `200`

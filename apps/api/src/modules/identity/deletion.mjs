@@ -75,7 +75,7 @@ export async function deleteAccount(pool, id) {
         FROM events
       `, [id]);
 
-      await db.query("UPDATE viewing_requests SET contact_phone = '+201000000000', message = NULL WHERE seeker_id = $1", [id]);
+      await db.query('UPDATE viewing_requests SET contact_phone = NULL, message = NULL WHERE seeker_id = $1', [id]);
       await db.query('UPDATE lead_events SET actor_id = NULL WHERE actor_id = $1', [id]);
       await db.query('UPDATE contact_reveals SET viewer_id = NULL, ip_hash = NULL, key_hash = NULL WHERE viewer_id = $1', [id]);
       await db.query(`

@@ -34,6 +34,17 @@ export class Accounts {
     this.sessions = sessions;
   }
 
+  /** @param {{id: string, token_version: number}} owner @param {string} fullName */
+  async updateProfile(owner, fullName) {
+    const {rows: [updated]} = await this.pool.query(`
+      UPDATE users SET full_name = $3, updated_at = now()
+      WHERE id = $1 AND token_version = $2 AND ${active}
+      RETURNING ${fields}
+    `, [owner.id, owner.token_version, fullName]);
+    if (!updated) throw new UnauthorizedException();
+    return updated;
+  }
+
   /**
    * @param {import('zod').output<typeof import('@makani/validation').registrationInput>} input
    * @param {string} key

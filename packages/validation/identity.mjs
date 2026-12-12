@@ -6,6 +6,7 @@ const platform = z.enum(['WEB', 'IOS', 'ANDROID']).default('WEB');
 const role = z.enum(['SEEKER', 'LISTER', 'MODERATOR', 'ADMIN']);
 
 export const registrationInput = z.strictObject({email, password, fullName: z.string().trim().min(2).max(120)});
+export const accountProfileInput = registrationInput.pick({fullName: true});
 export const loginInput = z.strictObject({email, password: z.string().min(1).max(128), platform});
 export const refreshInput = z.strictObject({refreshToken: z.string().regex(/^[A-Za-z0-9_-]{43}$/)});
 export const idempotencyKey = z.string().regex(/^[A-Za-z0-9_-]{16,128}$/);

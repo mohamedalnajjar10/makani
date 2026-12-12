@@ -141,6 +141,13 @@
       "when": 1797102080480,
       "tag": "0019_anonymize_contact_reveals",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797102734341,
+      "tag": "0020_redact_viewing_phone",
+      "breakpoints": true
     }
   ]
 }

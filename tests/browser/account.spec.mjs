@@ -21,6 +21,11 @@ test('Arabic web account registers, verifies its phone, and upgrades with HttpOn
   await login.getByLabel('كلمة المرور').fill(password);
   await login.getByRole('button', {name: 'تسجيل الدخول'}).click();
   await expect(page.getByText('حساب اختبار')).toBeVisible();
+  const profile = page.locator('form').filter({has: page.getByRole('button', {name: 'حفظ الاسم'})});
+  await profile.getByLabel('الاسم الكامل').fill('حساب اختبار محدث');
+  await profile.getByRole('button', {name: 'حفظ الاسم'}).click();
+  await expect(profile.getByRole('status')).toHaveText('تم حفظ التغيير');
+  await expect(page.getByText('حساب اختبار محدث', {exact: true})).toBeVisible();
   const session = (await page.context().cookies()).filter(cookie => ['makani_access', 'makani_refresh'].includes(cookie.name));
   expect(session).toHaveLength(2);
   expect(session.every(cookie => cookie.httpOnly && cookie.sameSite === 'Lax')).toBe(true);

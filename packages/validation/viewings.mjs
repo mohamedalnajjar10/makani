@@ -24,7 +24,7 @@ export const viewingSummary = z.object({
   confirmedStartsAt: z.iso.datetime().nullable(),
 });
 export const viewingDetail = viewingSummary.extend({
-  contactPhone: phoneChallengeInput.shape.phone,
+  contactPhone: phoneChallengeInput.shape.phone.nullable(),
   message: z.string().nullable(),
   proposerId: viewingId,
   canRespond: z.boolean(),

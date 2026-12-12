@@ -324,6 +324,9 @@ export default async function AccountPage({params}) {
                   <LockIcon size={18} />
                   <h2 className="text-[18px] font-semibold text-[var(--foreground)]">{authUi.settingsTitle}</h2>
                 </div>
+                <AccountForm locale={locale} action="updateProfile" label={authUi.saveProfile} variant="outline" size="sm" bare>
+                  <InputField label={copy.fullName} name="fullName" defaultValue={user.fullName} required minLength={2} maxLength={120} />
+                </AccountForm>
                 <div className="rounded-[var(--radius-lg)] border border-[var(--primary)]/30 bg-[var(--accent)] p-4">
                   <div className="text-[14px] font-semibold text-[var(--primary)]">{authUi.numeralsTitle}</div>
                   <div className="mt-1.5 font-mono text-[14px] font-semibold text-[var(--foreground)]">

@@ -26,7 +26,7 @@ export function issueAccess(account, familyId) {
     .setIssuer(issuer).setAudience(audience).setIssuedAt().setExpirationTime('15m').sign(identityKey());
 }
 
-/** @param {string | undefined} authorization @param {import('pg').Pool} pool @returns {Promise<import('pg').QueryResultRow & {id:string, role:string, sessionId:string}>} */
+/** @param {string | undefined} authorization @param {import('pg').Pool} pool @returns {Promise<import('pg').QueryResultRow & {id:string, role:string, sessionId:string, token_version:number}>} */
 export async function authenticate(authorization, pool) {
   const token = authorization?.match(/^Bearer (\S+)$/i)?.[1];
   if (!token) throw new UnauthorizedException();
@@ -49,5 +49,5 @@ export async function authenticate(authorization, pool) {
         AND revoked_at IS NULL AND expires_at > now())
   `, [claims.data.sub, claims.data.tv, claims.data.sid]);
   if (!account) throw new UnauthorizedException();
-  return {...account, id: account.id, role: account.role, sessionId: claims.data.sid};
+  return {...account, id: account.id, role: account.role, sessionId: claims.data.sid, token_version: claims.data.tv};
 }

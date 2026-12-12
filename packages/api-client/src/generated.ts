@@ -1669,6 +1669,65 @@ export type GetMe401 = {
   code: string;
 };
 
+export type UpdateMeBody = {
+  /**
+     * @minLength 2
+     * @maxLength 120
+     */
+  fullName: string;
+};
+
+export type UpdateMe200Role = typeof UpdateMe200Role[keyof typeof UpdateMe200Role];
+
+
+export const UpdateMe200Role = {
+  SEEKER: 'SEEKER',
+  LISTER: 'LISTER',
+  MODERATOR: 'MODERATOR',
+  ADMIN: 'ADMIN',
+} as const;
+
+export type UpdateMe200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  fullName: string;
+  role: UpdateMe200Role;
+  phoneVerified: boolean;
+};
+
+export type UpdateMe400 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateMe401 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
+export type UpdateMe403 = {
+  type: string;
+  title: string;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  status: number;
+  code: string;
+};
+
 export type DeleteMe401 = {
   type: string;
   title: string;
@@ -9089,8 +9148,11 @@ export type CreateViewingRequest201 = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   confirmedStartsAt: string | null;
-  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
-  contactPhone: string;
+  /**
+     * @nullable
+     * @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$
+     */
+  contactPhone: string | null;
   /** @nullable */
   message: string | null;
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
@@ -9602,8 +9664,11 @@ export type GetViewingRequest200 = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   confirmedStartsAt: string | null;
-  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
-  contactPhone: string;
+  /**
+     * @nullable
+     * @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$
+     */
+  contactPhone: string | null;
   /** @nullable */
   message: string | null;
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
@@ -9817,8 +9882,11 @@ export type ProposeViewingSlots200 = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   confirmedStartsAt: string | null;
-  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
-  contactPhone: string;
+  /**
+     * @nullable
+     * @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$
+     */
+  contactPhone: string | null;
   /** @nullable */
   message: string | null;
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
@@ -10028,8 +10096,11 @@ export type ConfirmViewingRequest200 = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   confirmedStartsAt: string | null;
-  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
-  contactPhone: string;
+  /**
+     * @nullable
+     * @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$
+     */
+  contactPhone: string | null;
   /** @nullable */
   message: string | null;
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
@@ -10242,8 +10313,11 @@ export type CancelViewingRequest200 = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   confirmedStartsAt: string | null;
-  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
-  contactPhone: string;
+  /**
+     * @nullable
+     * @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$
+     */
+  contactPhone: string | null;
   /** @nullable */
   message: string | null;
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
@@ -10451,8 +10525,11 @@ export type DeclineViewingRequest200 = {
      * @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
      */
   confirmedStartsAt: string | null;
-  /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
-  contactPhone: string;
+  /**
+     * @nullable
+     * @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$
+     */
+  contactPhone: string | null;
   /** @nullable */
   message: string | null;
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
@@ -17637,6 +17714,103 @@ export function useGetMe<TData = Awaited<ReturnType<typeof getMe>>, TError = Get
 
 
 
+
+export type updateMeResponse200 = {
+  data: UpdateMe200
+  status: 200
+}
+
+export type updateMeResponse400 = {
+  data: UpdateMe400
+  status: 400
+}
+
+export type updateMeResponse401 = {
+  data: UpdateMe401
+  status: 401
+}
+
+export type updateMeResponse403 = {
+  data: UpdateMe403
+  status: 403
+}
+
+export type updateMeResponseSuccess = (updateMeResponse200) & {
+  headers: Headers;
+};
+export type updateMeResponseError = (updateMeResponse400 | updateMeResponse401 | updateMeResponse403) & {
+  headers: Headers;
+};
+
+export type updateMeResponse = (updateMeResponseSuccess | updateMeResponseError)
+
+export const getUpdateMeUrl = () => {
+
+
+
+
+  return `/v1/me`
+}
+
+export const updateMe = async (updateMeBody: UpdateMeBody, options?: Parameters<typeof request>[1]): Promise<updateMeResponse> => {
+
+  return request<updateMeResponse>(getUpdateMeUrl(),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateMeBody)
+  }
+);}
+
+
+
+
+
+export const getUpdateMeMutationKey = () => ['updateMe'] as const;
+
+export const getUpdateMeMutationOptions = <TError = UpdateMe400 | UpdateMe401 | UpdateMe403,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateMe>>, TError,UpdateMeMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateMe>>, TError,UpdateMeMutationVariables, TContext> => {
+
+const mutationKey = getUpdateMeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateMe>>, UpdateMeMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  updateMe(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateMeMutationResult = NonNullable<Awaited<ReturnType<typeof updateMe>>>
+    export type UpdateMeMutationBody = UpdateMeBody
+    export type UpdateMeMutationError = UpdateMe400 | UpdateMe401 | UpdateMe403
+    export type UpdateMeMutationVariables = {data: UpdateMeBody}
+
+    export const useUpdateMe = <TError = UpdateMe400 | UpdateMe401 | UpdateMe403,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateMe>>, TError,UpdateMeMutationVariables, TContext>, request?: SecondParameter<typeof request>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateMe>>,
+        TError,
+        UpdateMeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateMeMutationOptions(options), queryClient);
+    }
 
 export type deleteMeResponse204 = {
   data: void

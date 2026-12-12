@@ -13,7 +13,7 @@ export const viewingRequests = pgTable('viewing_requests', {
   revisionId: uuid('revision_id').notNull().references(() => propertyRevisions.id),
   seekerId: uuid('seeker_id').notNull().references(() => users.id),
   ownerId: uuid('owner_id').notNull().references(() => users.id),
-  contactPhone: text('contact_phone').notNull(),
+  contactPhone: text('contact_phone'),
   message: text(),
   keyHash: text('key_hash').notNull(),
   requestHash: text('request_hash').notNull(),
