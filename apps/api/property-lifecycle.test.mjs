@@ -5,6 +5,7 @@ import {readFile} from 'node:fs/promises';
 import sharp from 'sharp';
 import {createApp} from './src/app.mjs';
 import {createDevBuckets,maintainProperties,propertyPool,relayPropertyEvent} from './src/modules/properties/index.mjs';
+import {headUpload, readVariant} from './src/modules/properties/storage.mjs';
 import {propertyEventV1} from '@makani/validation';
 
 test('listing state, photo privacy, review races, expiry and monotonic relay on localhost',async()=>{
@@ -252,6 +253,21 @@ test('listing state, photo privacy, review races, expiry and monotonic relay on 
       (SELECT count(*)::int FROM property_status_history WHERE property_id=$1 AND action='EXPIRE') AS expirations,
       (SELECT count(*)::int FROM moderation_decisions WHERE revision_id=$2) AS decisions`,[draft.id,revisionId]);
     assert.deepEqual(tally,{expirations:1,decisions:1});
+
+    // Advance past the signed upload lifetime before allowing physical deletion.
+    await propertyPool.query("UPDATE media_assets SET created_at=now()-interval '7 minutes' WHERE id=$1",[second]);
+    await headUpload(second);
+    const variant = await readVariant(second,'md');
+    await variant.Body?.transformToByteArray();
+    assert.equal((await request('/me','DELETE',owner)).status,204);
+    await maintainProperties();
+    await maintainProperties();
+    const notFound = (/** @type {unknown} */ error) =>
+      /** @type {import('@aws-sdk/client-s3').S3ServiceException} */ (error).$metadata?.httpStatusCode === 404;
+    await assert.rejects(headUpload(second),notFound);
+    await assert.rejects(readVariant(second,'thumb'),notFound);
+    await assert.rejects(readVariant(second,'md'),notFound);
+    await assert.rejects(readVariant(second,'lg'),notFound);
   } finally {
     await app.close();
     const found=await propertyPool.query('SELECT id FROM properties WHERE owner_id=ANY($1::uuid[])',[users]);
