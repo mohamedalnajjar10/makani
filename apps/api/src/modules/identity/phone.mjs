@@ -1,17 +1,28 @@
 import {createHmac, randomUUID, timingSafeEqual} from 'node:crypto';
 import {ConflictException, HttpException, NotFoundException, UnauthorizedException} from '@nestjs/common';
-import {identityKey} from './access.mjs';
+import {identityKey, previousIdentityKey} from './access.mjs';
 import {transact} from './accounts.mjs';
 
 /** @param {string} id */
-export function challengeCode(id) {
-  const bytes = createHmac('sha256', identityKey()).update('phone-code:').update(id).digest();
+function challengeCode(id, key = identityKey()) {
+  const bytes = createHmac('sha256', key).update('phone-code:').update(id).digest();
   return String(bytes.readUInt32BE() % 1000000).padStart(6, '0');
 }
 
 /** @param {string} id @param {string} code */
-function codeDigest(id, code) {
-  return createHmac('sha256', identityKey()).update(`phone-hash:${id}:${code}`).digest();
+function codeDigest(id, code, key = identityKey()) {
+  return createHmac('sha256', key).update(`phone-hash:${id}:${code}`).digest();
+}
+
+/** @param {string} id @param {string} storedHash */
+export function deliverableChallengeCode(id, storedHash) {
+  const hash = Buffer.from(storedHash, 'hex');
+  for (const key of [identityKey(), previousIdentityKey()]) {
+    if (!key) continue;
+    const code = challengeCode(id, key);
+    if (hash.length === 32 && timingSafeEqual(hash, codeDigest(id, code, key))) return code;
+  }
+  return null;
 }
 
 /** @param {import('pg').PoolClient} client @param {import('pg').QueryResultRow} account */
@@ -68,7 +79,8 @@ export class PhoneVerification {
         `, [id, account.id]);
         if (!challenge) throw new NotFoundException();
         if (challenge.consumed_at || challenge.expired || challenge.attempts >= 5) return null;
-        if (!timingSafeEqual(Buffer.from(challenge.code_hash, 'hex'), codeDigest(id, code))) {
+        const expected = deliverableChallengeCode(id, challenge.code_hash);
+        if (!expected || !timingSafeEqual(Buffer.from(expected), Buffer.from(code))) {
           await client.query('UPDATE otp_challenges SET attempts = attempts + 1 WHERE id = $1', [id]);
           return null;
         }

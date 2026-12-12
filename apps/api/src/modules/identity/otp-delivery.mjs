@@ -1,5 +1,5 @@
 import {transact} from './accounts.mjs';
-import {challengeCode} from './phone.mjs';
+import {deliverableChallengeCode} from './phone.mjs';
 import {DeliveryInconclusive, DeliveryRejected} from './otp-providers.mjs';
 
 /**
@@ -21,7 +21,7 @@ export function deliverNextOtp(pool, senderOrAdapters, challengeId) {
 
   return transact(pool, async client => {
     const {rows: [event]} = await client.query(`
-      SELECT e.id, e.aggregate_id AS challenge_id, c.phone_e164, c.expires_at > now()
+      SELECT e.id, e.aggregate_id AS challenge_id, c.id AS existing_challenge, c.phone_e164, c.code_hash, c.expires_at > now()
         AND c.consumed_at IS NULL AS deliverable
       FROM outbox_events e LEFT JOIN otp_challenges c ON e.aggregate_id = c.id
       WHERE e.event = 'identity.otp_live_requested' AND e.processed_at IS NULL
@@ -30,19 +30,23 @@ export function deliverNextOtp(pool, senderOrAdapters, challengeId) {
     `, [challengeId ?? null]);
     if (!event) return false;
 
+    if (!event.existing_challenge) {
+      await client.query("UPDATE outbox_events SET processed_at=now(), payload='{\"result\":\"obsolete\"}'::jsonb WHERE id=$1", [event.id]);
+      return true;
+    }
     await client.query(`
       INSERT INTO otp_deliveries (challenge_id) VALUES ($1) ON CONFLICT (challenge_id) DO NOTHING
     `, [event.challenge_id]);
     await client.query('SELECT challenge_id FROM otp_deliveries WHERE challenge_id = $1 FOR UPDATE', [event.challenge_id]);
 
     let result = 'obsolete';
-    if (!event.deliverable) {
+    const code = event.deliverable ? deliverableChallengeCode(event.challenge_id, event.code_hash) : null;
+    if (!code) {
       await client.query(`
         UPDATE otp_deliveries SET whatsapp_status = 'OBSOLETE', fallback_status = 'SKIPPED', updated_at = now()
         WHERE challenge_id = $1
       `, [event.challenge_id]);
     } else {
-      const code = challengeCode(event.challenge_id);
       try {
         const receipt = await primary.send({challengeId: event.challenge_id, phone: event.phone_e164, code});
         const messageId = receipt && typeof receipt === 'object' && typeof receipt.messageId === 'string'
@@ -95,7 +99,7 @@ export function deliverNextOtp(pool, senderOrAdapters, challengeId) {
 export function takeNextLocalOtp(pool, challengeId) {
   return transact(pool, async client => {
     const {rows: [event]} = await client.query(`
-      SELECT e.id, c.id AS challenge_id, c.expires_at,
+      SELECT e.id, c.id AS challenge_id, c.expires_at, c.code_hash,
         c.consumed_at IS NULL AND c.expires_at > now() AS active
       FROM outbox_events e LEFT JOIN otp_challenges c ON c.id = e.aggregate_id
       WHERE e.event = 'identity.otp_local_requested' AND e.processed_at IS NULL
@@ -103,10 +107,11 @@ export function takeNextLocalOtp(pool, challengeId) {
       ORDER BY e.created_at, e.id LIMIT 1 FOR UPDATE OF e SKIP LOCKED
     `, [challengeId ?? null]);
     if (!event) return null;
+    const code = event.active ? deliverableChallengeCode(event.challenge_id, event.code_hash) : null;
     await client.query(`
       UPDATE outbox_events SET processed_at = now(), payload = jsonb_build_object('result', $2::text) WHERE id = $1
-    `, [event.id, event.active ? 'collected' : 'obsolete']);
-    return event.active ? {code: challengeCode(event.challenge_id), expiresAt: event.expires_at.toISOString()} : null;
+    `, [event.id, code ? 'collected' : 'obsolete']);
+    return code ? {code, expiresAt: event.expires_at.toISOString()} : null;
   });
 }
 
@@ -228,7 +233,7 @@ export function escalateTimedOutWhatsappOtps(pool, options = {}) {
 export function deliverNextSmsFallback(pool, smsSender, challengeId) {
   return transact(pool, async client => {
     const {rows: [event]} = await client.query(`
-      SELECT e.id, e.aggregate_id AS challenge_id, c.phone_e164,
+      SELECT e.id, e.aggregate_id AS challenge_id, c.phone_e164, c.code_hash,
              c.expires_at > now() AND c.consumed_at IS NULL AS active
       FROM outbox_events e LEFT JOIN otp_challenges c ON e.aggregate_id = c.id
       WHERE e.event = 'identity.otp_sms_fallback' AND e.processed_at IS NULL
@@ -242,14 +247,14 @@ export function deliverNextSmsFallback(pool, smsSender, challengeId) {
     `, [event.challenge_id]);
 
     let result = 'obsolete';
-    if (!event.active || !delivery || delivery.whatsapp_status === 'DELIVERED' || delivery.fallback_status !== 'QUEUED') {
+    const code = event.active ? deliverableChallengeCode(event.challenge_id, event.code_hash) : null;
+    if (!code || !delivery || delivery.whatsapp_status === 'DELIVERED' || delivery.fallback_status !== 'QUEUED') {
       if (delivery?.fallback_status === 'QUEUED') {
         await client.query(`
           UPDATE otp_deliveries SET fallback_status = 'SKIPPED', updated_at = now() WHERE challenge_id = $1
         `, [event.challenge_id]);
       }
     } else {
-      const code = challengeCode(event.challenge_id);
       try {
         await smsSender.send({challengeId: event.challenge_id, phone: event.phone_e164, code});
         result = 'submitted';
