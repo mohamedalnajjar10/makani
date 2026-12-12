@@ -1,6 +1,5 @@
-import {cookies} from 'next/headers';
 import Link from 'next/link';
-import {notFound} from 'next/navigation';
+import {notFound,redirect} from 'next/navigation';
 import {getAdminFactorStatus,getCities,getCompounds,getDistricts,getGovernorates,getMe} from '@makani/api-client';
 import messages from '@makani/i18n/messages.json';
 import {AdminShell} from '@makani/ui/components/admin-shell';
@@ -17,15 +16,14 @@ export default async function Locations({params,searchParams}) {
 
   const dict = messages[locale];
   const otherLocale = locale === 'ar' ? 'en' : 'ar';
-  const token = (await cookies()).get('makani_admin_access')?.value;
   const baseUrl = process.env.MAKANI_API_URL || 'http://127.0.0.1:3002';
 
   const staff=await staffOptions();
   const factor=staff.headers.has('authorization') ? await getAdminFactorStatus(staff).catch(()=>null) : null;
   const staffVerified=factor?.status===200 && (!factor.data.required || Boolean(factor.data.verifiedUntil));
-  const profileOptions=staffVerified ? staff : token ? {baseUrl,cache:/** @type {const} */('no-store'),headers:{authorization:`Bearer ${token}`}} : null;
+  if (factor?.status === 200 && !staffVerified) redirect(`/${locale}/commerce`);
   const [profile, governoratesRes] = await Promise.all([
-    profileOptions ? getMe(profileOptions).catch(() => null) : null,
+    staffVerified ? getMe(staff).catch(() => null) : null,
     getGovernorates({baseUrl, cache: 'no-store'}).catch(() => null),
   ]);
 
