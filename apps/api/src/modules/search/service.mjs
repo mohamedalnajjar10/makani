@@ -366,7 +366,7 @@ export class SearchService {
   /**
    * Authoritative public property detail lookup (0ms consistency — reads live truth from
    * PropertySearchSource, NEVER Meilisearch).
-   * - DRAFT / PENDING_REVIEW / REJECTED / SUSPENDED → 404 Not Found
+   * - DRAFT / PENDING_REVIEW / CHANGES_REQUESTED / REJECTED / SUSPENDED → 404 Not Found
    * - ARCHIVED / EXPIRED → 410 Gone
    * - SOLD / RENTED / PUBLISHED → returns property + status + similar published listings
    * @param {string} refCode
@@ -374,7 +374,7 @@ export class SearchService {
   async getPublicPropertyDetail(refCode) {
     const live = await this.source.getLivePropertyState(refCode);
     if (!live) throw new NotFoundException();
-    if (live.status === 'DRAFT' || live.status === 'PENDING_REVIEW' || live.status === 'REJECTED' || live.status === 'SUSPENDED') {
+    if (live.status === 'DRAFT' || live.status === 'PENDING_REVIEW' || live.status === 'CHANGES_REQUESTED' || live.status === 'REJECTED' || live.status === 'SUSPENDED') {
       throw new NotFoundException();
     }
     if (live.status === 'ARCHIVED' || live.status === 'EXPIRED') {

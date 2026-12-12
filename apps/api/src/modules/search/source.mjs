@@ -152,8 +152,6 @@ export class PropertySearchSource {
     }
     /** @type {Array<{id: string, propertyId: string, eventType: string, priority: 'HIGH' | 'NORMAL', stateVersion: number, createdAt: number, processedAt: number | null}>} */
     this.memoryOutbox = [];
-    /** @type {Set<string>} */
-    this.processedPgOutboxIds = new Set();
   }
 
   /**
@@ -242,12 +240,20 @@ export class PropertySearchSource {
    * Maps a Phase 2 PostgreSQL row (`properties` + `property_revisions` + `revision_media` + `categories`)
    * into the normalized search record shape aligned with `specs/003-property-lifecycle/contracts/README.md`.
    * @param {Record<string, any>} row
+   * @param {Map<string, ReturnType<PropertySearchSource['resolveAreaHierarchy']>>} [areas]
    */
-  async mapPostgresRow(row) {
+  async mapPostgresRow(row, areas) {
     const content = (row.content && typeof row.content === 'object') ? row.content : {};
     const attrs = (content.attributes && typeof content.attributes === 'object') ? content.attributes : {};
     const pubLoc = (row.publicLocation && typeof row.publicLocation === 'object') ? row.publicLocation : {};
-    const area = await this.resolveAreaHierarchy(pubLoc.areaIds || []);
+    const areaIds = pubLoc.areaIds || [];
+    const areaKey = JSON.stringify(areaIds);
+    let pendingArea = areas?.get(areaKey);
+    if (!pendingArea) {
+      pendingArea = this.resolveAreaHierarchy(areaIds);
+      areas?.set(areaKey, pendingArea);
+    }
+    const area = await pendingArea;
 
     const point = pubLoc.point && typeof pubLoc.point.lat === 'number' && typeof pubLoc.point.lng === 'number'
       ? {lat: pubLoc.point.lat, lng: pubLoc.point.lng}
@@ -263,7 +269,9 @@ export class PropertySearchSource {
     const descriptionEn = content.descriptionEn ? String(content.descriptionEn) : null;
 
     const rawPrice = Number(row.priceEgp ?? content.priceEgp ?? 0);
-    const effectiveStatus = row.isEligible === false && row.status === 'PUBLISHED' ? 'EXPIRED' : String(row.status);
+    const publicStatus = ['PUBLISHED', 'SOLD', 'RENTED'].includes(row.status);
+    const effectiveStatus = publicStatus && row.ownerUnavailable ? 'ARCHIVED'
+      : row.isEligible === false && row.status === 'PUBLISHED' ? 'EXPIRED' : String(row.status);
 
     return {
       id: String(row.id),
@@ -286,7 +294,7 @@ export class PropertySearchSource {
       rentContract: attrs.rentContract ?? content.rentContract ?? null,
       isSeasonal: Boolean(attrs.isSeasonal ?? content.isSeasonal ?? false),
       furnishing: attrs.furnishing ?? content.furnishing ?? null,
-      areaSqm: Math.max(1, Number(attrs.areaSqm ?? content.areaSqm ?? 100)),
+      areaSqm: Number(attrs.areaSqm ?? content.areaSqm ?? 100),
       bedrooms: attrs.bedrooms != null ? Number(attrs.bedrooms) : (content.bedrooms != null ? Number(content.bedrooms) : null),
       bathrooms: attrs.bathrooms != null ? Number(attrs.bathrooms) : (content.bathrooms != null ? Number(content.bathrooms) : null),
       finishingType: attrs.finishingType ?? content.finishingType ?? null,
@@ -384,7 +392,9 @@ export class PropertySearchSource {
       WHERE p.status = 'PUBLISHED' AND p.expires_at > statement_timestamp()
         AND r.state = 'APPROVED' AND u.status = 'ACTIVE' AND u.deleted_at IS NULL
     `);
-    return Promise.all(rows.map(row => this.mapPostgresRow(row)));
+    /** @type {Map<string, ReturnType<PropertySearchSource['resolveAreaHierarchy']>>} */
+    const areas = new Map();
+    return Promise.all(rows.map(row => this.mapPostgresRow(row, areas)));
   }
 
   /** @param {string} idOrRef */
@@ -398,6 +408,7 @@ export class PropertySearchSource {
         r.rent_period AS "rentPeriod",
         (p.status = 'PUBLISHED' AND p.expires_at > statement_timestamp()
           AND r.state = 'APPROVED' AND u.status = 'ACTIVE' AND u.deleted_at IS NULL) AS "isEligible",
+        (u.status <> 'ACTIVE' OR u.deleted_at IS NOT NULL) AS "ownerUnavailable",
         COALESCE(a.images, '[]'::jsonb) AS images,
         EXTRACT(EPOCH FROM p.created_at)::bigint AS "publishedAt",
         u.lister_type AS "listerType",
@@ -430,25 +441,16 @@ export class PropertySearchSource {
    * Claims Phase 3 outbox events independently of Phase 2's `processed_at` column
    * (per `specs/003-property-lifecycle/contracts/README.md`).
    * Prioritizes `property.hidden` (HIGH) before `property.published` / `property.updated` (NORMAL).
-   * @param {number} [limit]
+   * @param {number} limit
+   * @param {(event: Record<string, any>) => Promise<void>} processEvent
    */
-  async claimOutboxEvents(limit = 100) {
+  async processOutboxEvents(limit, processEvent) {
     if (await this.hasPostgresSchema()) {
-      const seen = [...this.processedPgOutboxIds];
-      const {rows} = await this.pool.query(`
-        SELECT id, aggregate_id AS "propertyId", event AS "eventType",
-               CASE WHEN event = 'property.hidden' THEN 'HIGH' ELSE 'NORMAL' END AS priority,
-               COALESCE((payload->>'version')::int, 0) AS "stateVersion",
-               EXTRACT(EPOCH FROM created_at)::bigint AS "createdAt"
-        FROM outbox_events
-        WHERE event IN ('property.published', 'property.updated', 'property.hidden', 'feature_placement.changed', 'property.owner_banned', 'property.owner_changed')
-          AND ($1::uuid[] IS NULL OR NOT (id = ANY($1::uuid[])))
-        ORDER BY CASE WHEN event = 'property.hidden' THEN 0 ELSE 1 END, created_at ASC
-        LIMIT $2
-      `, [seen.length ? seen : null, limit]);
-      return rows;
+      let count = 0;
+      while (count < limit && await this.processPostgresOutboxEvent(processEvent)) count++;
+      return count;
     }
-    return this.memoryOutbox
+    const events = this.memoryOutbox
       .filter(ev => ev.processedAt === null)
       .sort((a, b) => {
         const pa = a.priority === 'HIGH' ? 0 : 1;
@@ -456,19 +458,45 @@ export class PropertySearchSource {
         return pa !== pb ? pa - pb : a.createdAt - b.createdAt;
       })
       .slice(0, limit);
+    for (const event of events) {
+      await processEvent(event);
+      event.processedAt = Date.now();
+    }
+    return events.length;
   }
 
-  /** @param {string[]} ids */
-  async markOutboxProcessed(ids) {
-    if (!ids.length) return;
-    if (await this.hasPostgresSchema()) {
-      for (const id of ids) this.processedPgOutboxIds.add(id);
-      return;
-    }
-    const idSet = new Set(ids);
-    const now = Date.now();
-    for (const ev of this.memoryOutbox) {
-      if (idSet.has(ev.id)) ev.processedAt = now;
+  /** @param {(event: Record<string, any>) => Promise<void>} processEvent */
+  async processPostgresOutboxEvent(processEvent) {
+    const db = await this.pool.connect();
+    try {
+      await db.query('BEGIN');
+      // Serialize index writes across workers so older writes cannot land after newer ones.
+      const {rows: [lock]} = await db.query("SELECT pg_try_advisory_xact_lock(hashtextextended('makani.search.index.outbox',0)) AS locked");
+      if (!lock.locked) {
+        await db.query('ROLLBACK');
+        return false;
+      }
+      const {rows: [event]} = await db.query(`
+        SELECT o.id, o.aggregate_id AS "propertyId", o.event AS "eventType",
+               COALESCE((o.payload->>'version')::int, 0) AS "stateVersion"
+        FROM outbox_events o
+        WHERE o.event IN ('property.published', 'property.updated', 'property.hidden', 'feature_placement.changed', 'property.owner_banned', 'property.owner_changed')
+          AND NOT EXISTS (SELECT 1 FROM search_index_receipts r WHERE r.event_id = o.id)
+        ORDER BY CASE WHEN o.event = 'property.hidden' THEN 0 ELSE 1 END, o.created_at, o.id
+        LIMIT 1
+        FOR UPDATE OF o SKIP LOCKED
+      `);
+      if (event) {
+        await processEvent(event);
+        await db.query('INSERT INTO search_index_receipts(event_id) VALUES ($1)', [event.id]);
+      }
+      await db.query('COMMIT');
+      return Boolean(event);
+    } catch (error) {
+      await db.query('ROLLBACK');
+      throw error;
+    } finally {
+      db.release();
     }
   }
 

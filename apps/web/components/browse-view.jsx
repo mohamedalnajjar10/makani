@@ -7,7 +7,7 @@ import {StatusBadge} from '@makani/ui/components/status-badge';
 import {WebHeader} from '@makani/ui/components/web-header';
 import {PropertyCard} from '#components/property-card';
 import {SearchFilters} from '#components/search-filters';
-import {buildBreadcrumbJsonLd} from '#lib/seo';
+import {buildBreadcrumbJsonLd, serializeJsonLd} from '#lib/seo';
 
 /**
  * Shared discovery/browse results view used by `/[locale]/search` and hierarchical SEO browse routes.
@@ -91,7 +91,7 @@ export function BrowseView({
     <div className="flex min-h-screen flex-col bg-[var(--background)]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{__html: JSON.stringify(breadcrumbJsonLd)}}
+        dangerouslySetInnerHTML={{__html: serializeJsonLd(breadcrumbJsonLd)}}
       />
 
       <WebHeader

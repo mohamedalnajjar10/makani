@@ -67,18 +67,11 @@ export class SearchIndexer {
    */
   async drainOutboxBatch(limit = 100) {
     if (this.paused) return {processed: 0, paused: true};
-    const events = await this.source.claimOutboxEvents(limit);
-    if (!events.length) return {processed: 0, paused: false};
-
-    /** @type {string[]} */
-    const processedIds = [];
-    for (const event of events) {
+    const processed = await this.source.processOutboxEvents(limit, async event => {
       const versioned=['property.published','property.updated','property.hidden'].includes(event.eventType);
       await this.syncPropertyFromTruth(String(event.propertyId), versioned ? Number(event.stateVersion ?? 0) : undefined);
-      processedIds.push(String(event.id));
-    }
-    await this.source.markOutboxProcessed(processedIds);
-    return {processed: processedIds.length, paused: false};
+    });
+    return {processed, paused: false};
   }
 
   /**
