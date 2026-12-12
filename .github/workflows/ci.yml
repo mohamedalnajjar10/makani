@@ -25,7 +25,10 @@ jobs:
       - run: pnpm boundaries
       - run: pnpm test:runtime
       - run: pnpm --filter @makani/api test
+        env:
+          MAILPIT_URL: http://127.0.0.1:18025
       - run: pnpm --filter @makani/validation test
+      - run: node --test apps/web/lib/seo.test.mjs
       - run: pnpm --filter @makani/database test:int
       - run: pnpm --filter @makani/api api:openapi
       - name: Check compatibility with the base API

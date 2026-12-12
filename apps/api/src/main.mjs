@@ -10,4 +10,4 @@ await import('./observability.mjs');
 const {createApp} = await import('./app.mjs');
 const app = await createApp({bullBoard:true});
 app.enableShutdownHooks();
-await app.listen(Number(process.env.PORT || 3002), '127.0.0.1');
+await app.listen(Number(process.env.PORT || 3002), process.env.HOST || '127.0.0.1');

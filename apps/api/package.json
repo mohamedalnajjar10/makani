@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "dev": "node --watch src/main.mjs",
+    "dev:workers": "node src/dev-workers.mjs",
     "start": "node src/main.mjs",
     "commerce:expire": "node src/commerce-expiry.mjs",
     "engagement:worker": "node src/engagement-worker.mjs",
@@ -12,7 +13,7 @@
     "search:worker": "node src/search-worker.mjs",
     "search:reindex": "node src/search-worker.mjs --rebuild",
     "search:reconcile": "node src/search-worker.mjs --reconcile",
-    "test": "node --test --test-concurrency=4",
+    "test": "node --test --test-concurrency=1",
     "api:openapi": "node src/openapi.mjs",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.check.json"
