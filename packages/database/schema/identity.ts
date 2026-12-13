@@ -109,6 +109,10 @@ export const auditLogs = pgTable('audit_logs', {
 }, table => [index().on(table.actorId, table.createdAt)]);
 
 export const outboxEvents = pgTable('outbox_events', {
+  matchCursor: uuid('match_cursor'),
+  mailLease: uuid('mail_lease'),
+  mailAvailableAt: timestamptz('mail_available_at'),
+  mailAttempts: integer('mail_attempts').notNull().default(0),
   id: id(), event: text().notNull(), aggregateId: uuid('aggregate_id').notNull(),
   payload: jsonb().notNull(), createdAt: timestamptz('created_at').notNull().defaultNow(),
   processedAt: timestamptz('processed_at'),

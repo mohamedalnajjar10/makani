@@ -9,7 +9,7 @@ import {defineAbilityFor} from './ability.mjs';
 import {problemSchema} from './problems.mjs';
 import {NotFoundException} from '@nestjs/common';
 
-const pool=new pg.Pool({allowExitOnIdle:true,connectionString:process.env.DATABASE_URL||'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev'});
+const pool=new pg.Pool({connectionTimeoutMillis:3000,max:8,statement_timeout:5000,allowExitOnIdle:true,connectionString:process.env.DATABASE_URL||'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev'});
 const fields=`id,full_name AS name,email::text,right(phone_e164,4) AS "phoneSuffix",role,status,
   is_verified_badge AS verified,trusted_publisher AS trusted`;
 /** @typedef {import('fastify').FastifyRequest<{Params:{id:string,sessionId:string},Querystring:{cursor?:string,q?:string}}> } Request */

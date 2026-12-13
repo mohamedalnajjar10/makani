@@ -215,8 +215,7 @@ export class SearchService {
     this.bootstrapPromise = (async () => {
       try {
         await this.meili.ensureIndex();
-        const versions = await this.meili.listDocumentVersions();
-        if (versions.size === 0) {
+        if (await this.meili.isEmpty()) {
           await this.indexer.reconcileIndex();
         }
       } catch {
@@ -335,6 +334,7 @@ export class SearchService {
           filter,
           limit: 500,
         });
+        if (result.hits?.length >= 500) return this.completeMap(query);
         const hits = (result.hits || []).map(mapMeiliHitToPublic);
         const {level, clusters} = buildClustersFromHits(hits, query.zoom);
         return {
@@ -346,21 +346,25 @@ export class SearchService {
           clusters,
         };
       } catch {
-        const {docs} = await this.source.filterPublishedDocs(query);
-        const hits = docs.slice(0, 500).map(mapMeiliHitToPublic);
-        const {level, clusters} = buildClustersFromHits(hits, query.zoom);
-        return {
-          zoom: query.zoom,
-          level,
-          total: hits.length,
-          engine: /** @type {const} */ ('postgres_fallback'),
-          cached: false,
-          clusters,
-        };
+        return this.completeMap(query);
       }
     });
 
     return mapClustersResponse.parse({...value, cached});
+  }
+
+  /** @param {Record<string,any>} query */
+  async completeMap(query) {
+    /** @type {Record<string,any>[]} */
+    const hits=[];
+    const {count}=await this.source.filterPublishedDocs(query,doc=>{
+      const {geo,refCode,titleAr,titleEn,priceEgp,slug,purpose,rentPeriod,locationPrecision,
+        governorateSlug,citySlug,districtSlug,locationNamesAr,locationNamesEn}=mapMeiliHitToPublic(doc);
+      if(geo) hits.push({geo,refCode,titleAr,titleEn,priceEgp,slug,purpose,rentPeriod,locationPrecision,
+        governorateSlug,citySlug,districtSlug,locationNamesAr,locationNamesEn});
+    });
+    return {zoom:query.zoom,...buildClustersFromHits(hits,query.zoom),total:count,
+      engine:/** @type {const} */('postgres_fallback'),cached:false};
   }
 
   /**
@@ -408,11 +412,41 @@ export class SearchService {
    * @param {number} pageSize
    */
   async getSitemapEntries(page = 1, pageSize = 10000) {
-    const published = await this.source.listPublishedForIndexing();
+
     const safePage = Math.max(1, page);
     const safePageSize = Math.min(10000, Math.max(1, pageSize));
     const offset = (safePage - 1) * safePageSize;
 
+    if (!this.source.shouldIncludeFixtures()) {
+      const {rows:[result]}=await this.source.pool.query(`
+        WITH eligible AS MATERIALIZED (
+          SELECT p.id,p.ref,p.created_at,lower(p.purpose::text) purpose,c.slug category,
+            g.slug gov,ct.slug city,d.slug district
+          FROM properties p JOIN users u ON u.id=p.owner_id
+          JOIN property_revisions r ON r.id=p.live_revision_id AND r.property_id=p.id
+          JOIN categories c ON c.id=p.category_id
+          JOIN governorates g ON g.id=(r.public_location#>>'{areaIds,0}')::int
+          JOIN cities ct ON ct.id=(r.public_location#>>'{areaIds,1}')::int
+          LEFT JOIN compounds co ON co.id=(r.content#>>'{location,compoundId}')::int
+          LEFT JOIN districts d ON d.id=COALESCE((r.content#>>'{location,districtId}')::int,co.district_id,
+            CASE WHEN co.id IS NULL THEN (r.public_location#>>'{areaIds,2}')::int END)
+          WHERE p.status='PUBLISHED' AND p.expires_at>statement_timestamp() AND r.state='APPROVED'
+          AND u.status='ACTIVE' AND u.deleted_at IS NULL
+        ), locations AS (
+          SELECT purpose,category AS "categorySlug",path AS "locationPath",count(*) AS count
+          FROM eligible CROSS JOIN LATERAL unnest(ARRAY[gov,gov||'/'||city,gov||'/'||city||'/'||district]) path
+          WHERE path IS NOT NULL GROUP BY purpose,category,path HAVING count(*)>=3
+        ), entries AS (
+          SELECT ref AS "refCode",lower(ref) slug,created_at AS "updatedAt" FROM eligible ORDER BY id LIMIT $1 OFFSET $2
+        )
+        SELECT count(*)::int AS "totalProperties",
+          COALESCE((SELECT json_agg(entries) FROM entries),'[]') properties,
+          COALESCE((SELECT json_agg(locations ORDER BY count DESC) FROM locations),'[]') locations FROM eligible
+      `,[safePageSize,offset]);
+      return sitemapEntriesResponse.parse({...result,page:safePage,pageSize:safePageSize,
+        properties:result.properties.map((/** @type {{updatedAt:string}} */ item)=>({...item,updatedAt:new Date(item.updatedAt).toISOString()}))});
+    }
+    const published=await this.source.listPublishedForIndexing();
     const properties = published.slice(offset, offset + safePageSize).map(row => ({
       refCode: String(row.refCode),
       slug: String(row.slug),

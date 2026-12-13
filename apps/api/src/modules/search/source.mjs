@@ -136,7 +136,7 @@ export function discoveryMatcher(query) {
 export class PropertySearchSource {
   /** @param {{pool?: pg.Pool, mode?: 'auto' | 'postgres' | 'fixture'}} [options] */
   constructor(options = {}) {
-    this.pool = options.pool || new pg.Pool({
+    this.pool = options.pool || new pg.Pool({connectionTimeoutMillis:3000,max:8,
       connectionString: process.env.DATABASE_URL || 'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev',
       statement_timeout: 5000,
     });
@@ -185,39 +185,12 @@ export class PropertySearchSource {
   /**
    * Resolves Phase 2 `public_location.areaIds` ([govId, cityId, optionalDistrictId, optionalCompoundId])
    * into slugs, Arabic/English names, and same-entity aliases from PostgreSQL reference tables.
-   * @param {number[]} areaIds
+   * @param {Record<string,any>} row
    */
-  async resolveAreaHierarchy(areaIds) {
-    const ids = Array.isArray(areaIds) ? areaIds.map(Number).filter(Number.isFinite) : [];
-    const [govId = 1, cityId = 17, thirdId = null, fourthId = null] = ids;
-
-    const {rows: [gov]} = await this.pool.query('SELECT id, slug, name_ar, name_en FROM governorates WHERE id = $1', [govId]);
-    const {rows: [city]} = await this.pool.query('SELECT id, slug, name_ar, name_en FROM cities WHERE id = $1', [cityId]);
-
-    let district = null;
-    let compound = null;
-    if (thirdId !== null) {
-      const dRes = await this.pool.query('SELECT id, slug, name_ar, name_en FROM districts WHERE id = $1', [thirdId]);
-      if (dRes.rows[0]) {
-        district = dRes.rows[0];
-        if (fourthId !== null) {
-          const cRes = await this.pool.query('SELECT id, slug, name_ar, name_en FROM compounds WHERE id = $1', [fourthId]);
-          compound = cRes.rows[0] ?? null;
-        }
-      } else {
-        const cRes = await this.pool.query('SELECT id, slug, name_ar, name_en FROM compounds WHERE id = $1', [thirdId]);
-        compound = cRes.rows[0] ?? null;
-      }
-    }
-
-    const aliasRes = await this.pool.query(
-      `SELECT DISTINCT alias FROM location_aliases
-       WHERE governorate_id = $1 OR city_id = $2
-          OR ($3::int IS NOT NULL AND district_id = $3)
-          OR ($4::int IS NOT NULL AND compound_id = $4)`,
-      [govId, cityId, district?.id ?? null, compound?.id ?? null],
-    );
-
+  resolveAreaHierarchy(row) {
+    const gov=row.gov?.id ? row.gov : null, city=row.city?.id ? row.city : null;
+    const district=row.district?.id ? row.district : null, compound=row.compound?.id ? row.compound : null;
+    const [govId=1,cityId=17]=row.publicLocation?.areaIds ?? [];
     const chain = [gov, city, district, compound].filter(Boolean);
     return {
       governorateId: gov?.id ?? govId,
@@ -230,7 +203,7 @@ export class PropertySearchSource {
       compoundSlug: compound?.slug ?? null,
       locationNamesAr: chain.map(r => r.name_ar),
       locationNamesEn: chain.map(r => r.name_en),
-      locationAliases: aliasRes.rows.map(r => String(r.alias)),
+      locationAliases: row.aliases ?? [],
     };
   }
 
@@ -238,21 +211,12 @@ export class PropertySearchSource {
    * Maps a Phase 2 PostgreSQL row (`properties` + `property_revisions` + `revision_media` + `categories`)
    * into the normalized search record shape aligned with `specs/003-property-lifecycle/contracts/README.md`.
    * @param {Record<string, any>} row
-   * @param {Map<string, ReturnType<PropertySearchSource['resolveAreaHierarchy']>>} [areas]
    */
-  async mapPostgresRow(row, areas) {
+  mapPostgresRow(row) {
     const content = (row.content && typeof row.content === 'object') ? row.content : {};
     const attrs = (content.attributes && typeof content.attributes === 'object') ? content.attributes : {};
     const pubLoc = (row.publicLocation && typeof row.publicLocation === 'object') ? row.publicLocation : {};
-    const areaIds = pubLoc.areaIds || [];
-    const areaKey = JSON.stringify(areaIds);
-    let pendingArea = areas?.get(areaKey);
-    if (!pendingArea) {
-      pendingArea = this.resolveAreaHierarchy(areaIds);
-      areas?.set(areaKey, pendingArea);
-    }
-    const area = await pendingArea;
-
+    const area = this.resolveAreaHierarchy(row);
     const point = pubLoc.point && typeof pubLoc.point.lat === 'number' && typeof pubLoc.point.lng === 'number'
       ? {lat: pubLoc.point.lat, lng: pubLoc.point.lng}
       : null;
@@ -359,11 +323,13 @@ export class PropertySearchSource {
    *
    * @param {Record<string, any>} [filters]
    * @param {{after: string | null, limit: number}} [batch]
-   * @param {Map<string, ReturnType<PropertySearchSource['resolveAreaHierarchy']>>} [areas]
    */
-  async queryPostgresPublished(filters = {}, batch, areas = new Map()) {
+  async queryPostgresPublished(filters = {}, batch) {
     const {rows} = await this.pool.query(`
       SELECT
+        jsonb_build_object('id',g.id,'slug',g.slug,'name_ar',g.name_ar,'name_en',g.name_en) AS gov, jsonb_build_object('id',ct.id,'slug',ct.slug,'name_ar',ct.name_ar,'name_en',ct.name_en) AS city, jsonb_build_object('id',d.id,'slug',d.slug,'name_ar',d.name_ar,'name_en',d.name_en) AS district, jsonb_build_object('id',co.id,'slug',co.slug,'name_ar',co.name_ar,'name_en',co.name_en) AS compound,
+        ARRAY(SELECT DISTINCT alias FROM location_aliases la WHERE la.governorate_id=g.id OR la.city_id=ct.id
+          OR la.district_id=d.id OR la.compound_id=co.id) AS aliases,
         p.id, p.ref AS "refCode", p.live_revision_id AS "revisionId",
         p.version AS "stateVersion", p.status, p.purpose, p.category_id AS "categoryId",
         c.slug AS "categorySlug", c.name_ar AS "categoryNameAr", c.name_en AS "categoryNameEn",
@@ -386,6 +352,11 @@ export class PropertySearchSource {
       JOIN users u ON u.id = p.owner_id
       JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
       JOIN categories c ON c.id = p.category_id
+      LEFT JOIN governorates g ON g.id=(r.public_location#>>'{areaIds,0}')::int
+      LEFT JOIN cities ct ON ct.id=(r.public_location#>>'{areaIds,1}')::int
+      LEFT JOIN compounds co ON co.id=(r.content#>>'{location,compoundId}')::int AND co.city_id=ct.id
+      LEFT JOIN districts d ON d.id=COALESCE((r.content#>>'{location,districtId}')::int,co.district_id,
+        CASE WHEN co.id IS NULL THEN (r.public_location#>>'{areaIds,2}')::int END) AND d.city_id=ct.id
       CROSS JOIN LATERAL (
         SELECT COALESCE(jsonb_agg(jsonb_build_object('id', m.id, 'blurhash', m.blurhash)
           ORDER BY rm.sort_order), '[]'::jsonb) AS images
@@ -395,20 +366,29 @@ export class PropertySearchSource {
       WHERE p.status = 'PUBLISHED' AND p.expires_at > statement_timestamp()
         AND r.state = 'APPROVED' AND u.status = 'ACTIVE' AND u.deleted_at IS NULL
         AND ($1::uuid IS NULL OR p.id > $1)
+        AND ($7::int IS NULL OR g.id=$7) AND ($8::int IS NULL OR ct.id=$8)
+        AND ($9::int IS NULL OR d.id=$9) AND ($10::int IS NULL OR co.id=$10)
+        AND ($11::text IS NULL OR g.slug=$11) AND ($12::text IS NULL OR ct.slug=$12)
+        AND ($13::text IS NULL OR d.slug=$13) AND ($14::text IS NULL OR co.slug=$14)
         AND ($2::listing_purpose IS NULL OR p.purpose = $2)
         AND ($3::text IS NULL OR c.slug = $3)
         AND ($4::int IS NULL OR p.category_id = $4)
         AND ($5::text IS NULL OR COALESCE(r.rent_period::text, r.content->>'rentPeriod') = $5)
       ORDER BY p.id LIMIT $6
     `, [batch?.after ?? null, filters.purpose ?? null, filters.category ?? null,
-      filters.categoryId ?? null, filters.rentPeriod ?? null, batch?.limit ?? null]);
-    return Promise.all(rows.map(row => this.mapPostgresRow(row, areas)));
+      filters.categoryId ?? null, filters.rentPeriod ?? null, batch?.limit ?? null,
+      filters.governorateId,filters.cityId,filters.districtId,filters.compoundId,
+      filters.gov,filters.city,filters.district,filters.compound]);
+    return Promise.all(rows.map(row => this.mapPostgresRow(row)));
   }
 
   /** @param {string} idOrRef */
   async queryPostgresByIdOrRef(idOrRef) {
     const {rows} = await this.pool.query(`
       SELECT
+        jsonb_build_object('id',g.id,'slug',g.slug,'name_ar',g.name_ar,'name_en',g.name_en) AS gov, jsonb_build_object('id',ct.id,'slug',ct.slug,'name_ar',ct.name_ar,'name_en',ct.name_en) AS city, jsonb_build_object('id',d.id,'slug',d.slug,'name_ar',d.name_ar,'name_en',d.name_en) AS district, jsonb_build_object('id',co.id,'slug',co.slug,'name_ar',co.name_ar,'name_en',co.name_en) AS compound,
+        ARRAY(SELECT DISTINCT alias FROM location_aliases la WHERE la.governorate_id=g.id OR la.city_id=ct.id
+          OR la.district_id=d.id OR la.compound_id=co.id) AS aliases,
         p.id, p.ref AS "refCode", p.live_revision_id AS "revisionId",
         p.version AS "stateVersion", p.status, p.purpose, p.category_id AS "categoryId",
         c.slug AS "categorySlug", c.name_ar AS "categoryNameAr", c.name_en AS "categoryNameEn",
@@ -433,13 +413,18 @@ export class PropertySearchSource {
       JOIN users u ON u.id = p.owner_id
       LEFT JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
       JOIN categories c ON c.id = p.category_id
+      LEFT JOIN governorates g ON g.id=(r.public_location#>>'{areaIds,0}')::int
+      LEFT JOIN cities ct ON ct.id=(r.public_location#>>'{areaIds,1}')::int
+      LEFT JOIN compounds co ON co.id=(r.content#>>'{location,compoundId}')::int AND co.city_id=ct.id
+      LEFT JOIN districts d ON d.id=COALESCE((r.content#>>'{location,districtId}')::int,co.district_id,
+        CASE WHEN co.id IS NULL THEN (r.public_location#>>'{areaIds,2}')::int END) AND d.city_id=ct.id
       LEFT JOIN LATERAL (
         SELECT COALESCE(jsonb_agg(jsonb_build_object('id', m.id, 'blurhash', m.blurhash)
           ORDER BY rm.sort_order), '[]'::jsonb) AS images
         FROM revision_media rm JOIN media_assets m ON m.id = rm.media_id
         WHERE rm.revision_id = r.id AND m.property_id = p.id AND m.status = 'READY' AND m.revoked_at IS NULL
       ) a ON true
-      WHERE p.id::text = $1 OR upper(p.ref) = upper($1)
+      WHERE ${/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(idOrRef) ? 'p.id = $1::uuid' : 'p.ref = upper($1)'}
       LIMIT 1
     `, [idOrRef]);
     return Promise.all(rows.map(row => this.mapPostgresRow(row)));
@@ -560,46 +545,14 @@ export class PropertySearchSource {
    * Powers PostgreSQL fallback when Meilisearch is unavailable, as well as cluster & facet fallback.
    * @param {Record<string, any>} query
    */
-  async filterPublishedDocs(query) {
+  async filterPublishedDocs(query, visit = /** @type {((doc: ReturnType<typeof buildMeilisearchDocument>)=>void)|undefined} */ (undefined)) {
+    let count=0;
     const priceField = resolvePriceField(query);
     const matches = discoveryMatcher(query);
     /** @type {ReturnType<typeof buildMeilisearchDocument>[]} */
     const filtered = [];
-    const includeFixtures = this.shouldIncludeFixtures();
-    const hasPostgres = await this.hasPostgresSchema();
-    if (hasPostgres) {
-      /** @type {Map<string, ReturnType<PropertySearchSource['resolveAreaHierarchy']>>} */
-      const areas = new Map();
-      let after = null;
-      const limit = 250;
-      for (;;) {
-        const rows = await this.queryPostgresPublished(query, {after, limit}, areas);
-        for (const row of rows) {
-          const doc = buildMeilisearchDocument(row);
-          if (matches(doc)) filtered.push(doc);
-        }
-        if (rows.length < limit) break;
-        after = String(rows.at(-1)?.id);
-      }
-    }
-    if (includeFixtures) {
-      const candidates = [...this.fixtures.values()].filter(row => row.status === 'PUBLISHED')
-        .map(buildMeilisearchDocument).filter(matches);
-      const {rows} = hasPostgres && candidates.length ? await this.pool.query(`
-        SELECT upper(p.ref) AS ref FROM properties p
-        JOIN users u ON u.id = p.owner_id
-        JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
-        WHERE upper(p.ref) = ANY($1::text[]) AND p.status = 'PUBLISHED'
-          AND p.expires_at > statement_timestamp() AND r.state = 'APPROVED'
-          AND u.status = 'ACTIVE' AND u.deleted_at IS NULL
-      `, [candidates.map(doc => doc.refCode.toUpperCase())]) : {rows: []};
-      const refs = new Set(rows.map(row => row.ref));
-      for (const doc of candidates) {
-        if (!refs.has(doc.refCode.toUpperCase())) filtered.push(doc);
-      }
-    }
-
-    filtered.sort((a, b) => {
+    /** @param {ReturnType<typeof buildMeilisearchDocument>} a @param {ReturnType<typeof buildMeilisearchDocument>} b */
+    const compare=(a,b)=> {
       const priceA = priceField === 'monthlyEquivalentEgp' ? (a.monthlyEquivalentEgp ?? a.priceEgp) : a.priceEgp;
       const priceB = priceField === 'monthlyEquivalentEgp' ? (b.monthlyEquivalentEgp ?? b.priceEgp) : b.priceEgp;
       switch (query.sort) {
@@ -626,9 +579,50 @@ export class PropertySearchSource {
             ? b.featuredRank - a.featuredRank
             : b.publishedAt - a.publishedAt;
       }
-    });
+    };
 
-    return {docs: filtered, priceField};
+
+    /** @param {ReturnType<typeof buildMeilisearchDocument>} doc */
+    function accept(doc) {
+      count++;
+      if (visit) { visit(doc); return; }
+      filtered.push(doc);
+      if (filtered.length>=1250) { filtered.sort(compare); filtered.length=1000; }
+    }
+    const includeFixtures = this.shouldIncludeFixtures();
+    const hasPostgres = await this.hasPostgresSchema();
+    if (hasPostgres) {
+      let after = null;
+      const limit = 250;
+      for (;;) {
+        const rows = await this.queryPostgresPublished(query, {after, limit});
+        for (const row of rows) {
+          const doc = buildMeilisearchDocument(row);
+          if (matches(doc)) accept(doc);
+        }
+        if (rows.length < limit) break;
+        after = String(rows.at(-1)?.id);
+      }
+    }
+    if (includeFixtures) {
+      const candidates = [...this.fixtures.values()].filter(row => row.status === 'PUBLISHED')
+        .map(buildMeilisearchDocument).filter(matches);
+      const {rows} = hasPostgres && candidates.length ? await this.pool.query(`
+        SELECT upper(p.ref) AS ref FROM properties p
+        JOIN users u ON u.id = p.owner_id
+        JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
+        WHERE upper(p.ref) = ANY($1::text[]) AND p.status = 'PUBLISHED'
+          AND p.expires_at > statement_timestamp() AND r.state = 'APPROVED'
+          AND u.status = 'ACTIVE' AND u.deleted_at IS NULL
+      `, [candidates.map(doc => doc.refCode.toUpperCase())]) : {rows: []};
+      const refs = new Set(rows.map(row => row.ref));
+      for (const doc of candidates) {
+        if (!refs.has(doc.refCode.toUpperCase())) accept(doc);
+      }
+    }
+
+    filtered.sort(compare);
+    return {docs: filtered.slice(0,1000), priceField,count};
   }
 
   /** @param {Record<string, any>} query */
@@ -653,36 +647,31 @@ export class PropertySearchSource {
 
   /** @param {Record<string, any>} query */
   async fallbackFacets(query) {
-    const {docs} = await this.filterPublishedDocs(query);
-    /** @param {(d: Record<string, any>) => string | number | null | undefined} getter */
-    const countBy = getter => {
-      /** @type {Map<string, number>} */
-      const map = new Map();
-      for (const d of docs) {
-        const val = getter(d);
-        if (val === null || val === undefined || val === '') continue;
-        const key = String(val);
-        map.set(key, (map.get(key) ?? 0) + 1);
-      }
-      return [...map.entries()]
-        .map(([value, count]) => ({value, count}))
-        .sort((a, b) => b.count - a.count);
-    };
-
+    const fields=['purpose','categorySlug','governorateSlug','citySlug','districtSlug','furnishing','rentPeriod','finishingType','bedrooms'];
+    const maps=fields.map(()=>new Map());
+    const {count}=await this.filterPublishedDocs(query,doc=>{
+      fields.forEach((field,i)=>{
+        const value=/** @type {Record<string,unknown>} */(doc)[field];
+        if(value==null || value==='') return;
+        const key=String(value);
+        maps[i].set(key,(maps[i].get(key)??0)+1);
+      });
+    });
+    const buckets=maps.map(map=>[...map].map(([value,count])=>({value,count})).sort((a,b)=>b.count-a.count));
     return {
-      total: docs.length,
+      total: count,
       engine: /** @type {const} */ ('postgres_fallback'),
       cached: false,
       facets: {
-        purpose: countBy(d => d.purpose),
-        categorySlug: countBy(d => d.categorySlug),
-        governorateSlug: countBy(d => d.governorateSlug),
-        citySlug: countBy(d => d.citySlug),
-        districtSlug: countBy(d => d.districtSlug),
-        furnishing: countBy(d => d.furnishing),
-        rentPeriod: countBy(d => d.rentPeriod),
-        finishingType: countBy(d => d.finishingType),
-        bedrooms: countBy(d => d.bedrooms),
+        purpose: buckets[0],
+        categorySlug: buckets[1],
+        governorateSlug: buckets[2],
+        citySlug: buckets[3],
+        districtSlug: buckets[4],
+        furnishing: buckets[5],
+        rentPeriod: buckets[6],
+        finishingType: buckets[7],
+        bedrooms: buckets[8],
       },
     };
   }

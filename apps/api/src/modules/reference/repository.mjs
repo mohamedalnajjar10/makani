@@ -20,7 +20,7 @@ export class ReferenceRepository {
     this.cache.clear();
   }
 
-  pool = new pg.Pool({
+  pool = new pg.Pool({connectionTimeoutMillis:3000,max:8,
     statement_timeout: 5000,
     connectionString: process.env.DATABASE_URL || 'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev',
   });

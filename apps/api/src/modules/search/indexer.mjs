@@ -171,19 +171,22 @@ export class SearchIndexer {
    * Optional on-demand ISR revalidation webhook to Next.js when configured.
    * @param {string | undefined} refCode
    */
-  async triggerWebRevalidate(refCode) {
+  async triggerWebRevalidate(refCode,attempt=0) {
     const revalidateUrl = process.env.WEB_REVALIDATE_URL;
     const secret = process.env.WEB_REVALIDATE_SECRET;
     if (!revalidateUrl || !secret || !refCode) return;
     try {
-      await fetch(revalidateUrl, {
+      const response=await fetch(revalidateUrl, {
         method: 'POST',
         headers: {'Content-Type': 'application/json', 'x-revalidate-secret': secret},
         body: JSON.stringify({tags: [`property:${refCode}`, 'listings:public']}),
         signal: AbortSignal.timeout(1500),
       });
+      if(!response.ok) throw new Error('ISR unavailable');
     } catch {
-      // Best-effort ISR revalidation; never block indexing.
+      process.stderr.write('search.revalidation.failed\n');
+      if(attempt<3) setTimeout(()=>void this.triggerWebRevalidate(refCode,attempt+1),1000*2**attempt).unref();
+
     }
   }
 }

@@ -6,7 +6,7 @@ import {defineAbilityFor} from '../identity/index.mjs';
 /** @typedef {import('pg').PoolClient} Client */
 /** @typedef {{id: string, role: string, phone_verified_at?: unknown}} Actor */
 /** @typedef {import('pg').QueryResultRow} Row */
-export const propertyPool = new pg.Pool({
+export const propertyPool = new pg.Pool({connectionTimeoutMillis:3000,max:8,
   allowExitOnIdle: true,
   statement_timeout: 5000,
   connectionString: process.env.DATABASE_URL || 'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev',

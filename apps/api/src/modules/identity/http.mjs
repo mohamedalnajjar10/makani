@@ -28,7 +28,7 @@ import {IdentityThrottle, resolveClientIp} from './throttle.mjs';
 const anonymous = defineAbilityFor(null);
 
 class IdentityDatabase {
-  pool = new pg.Pool({statement_timeout:5000,connectionString: process.env.DATABASE_URL ||
+  pool = new pg.Pool({connectionTimeoutMillis:3000,max:8,statement_timeout:5000,connectionString: process.env.DATABASE_URL ||
     'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev'});
 
   async onModuleDestroy() { await this.pool.end(); }

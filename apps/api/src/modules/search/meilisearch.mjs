@@ -359,6 +359,11 @@ export class MeilisearchClient {
    * Lists `(id, stateVersion)` pairs from Meilisearch for reconciliation.
    * @param {string} [indexName]
    */
+  async isEmpty(indexName = this.indexName) {
+    const page=await this.request(`/indexes/${encodeURIComponent(indexName)}/documents?fields=id&limit=1`);
+    return page.results.length===0;
+  }
+
   async listDocumentVersions(indexName = this.indexName) {
     /** @type {Map<string, number>} */
     const versions = new Map();
