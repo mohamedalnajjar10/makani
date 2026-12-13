@@ -6,7 +6,7 @@ import {
   compoundLeadPage,compoundLeadReceipt,compoundSlug,egpPrice,idempotencyKey,listingEntitlements,planCatalog,planRequest,planRequestDecline,planRequestInput,planRequestPage,toolsResult,
 } from '@makani/validation';
 import {authenticate,IdentityThrottle,problemSchema,resolveClientIp} from '../identity/index.mjs';
-import {propertyPool} from '../properties/index.mjs';
+import {sharedPool as propertyPool} from '../../database.mjs';
 import {changeCompoundLead,getCompoundPage,listCompoundLeads,submitCompoundLead} from './compounds.mjs';
 import {SponsorMetrics} from './sponsor-metrics.mjs';
 import {SponsorsController} from './sponsors-controller.mjs';

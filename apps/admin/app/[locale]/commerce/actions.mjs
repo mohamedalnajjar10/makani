@@ -1,10 +1,12 @@
 'use server';
 
+import {cairoDateTimeToIso} from '@makani/ui/lib/cairo-time';
+
 import {activatePlanAssignment,declineStaffPlanRequest,disableAdminSponsor,enrollAdminSecondFactor,getMe,login,logout,patchCompoundLead,resolvePropertyReport,saveAdminSponsor,verifyAdminSecondFactor} from '@makani/api-client';
 import {adminChallenge,assignmentInput,compoundLeadChange,idempotencyKey,planRequestDecline,reportDecision,sponsorInput,viewingId} from '@makani/validation';
 import {cookies} from 'next/headers';
 import {redirect} from 'next/navigation';
-import {apiOptions,staffCookie,staffRefresh,staffOptions,staffOrigin} from './session.mjs';
+import {apiOptions,staffCookie,staffRefresh,staffOptions,staffOrigin,writeStaffTokens} from './session.mjs';
 
 /** @param {string} locale @param {FormData} form */
 export async function signInStaff(locale,form) {
@@ -18,10 +20,7 @@ export async function signInStaff(locale,form) {
     await logout({refreshToken:result.data.refreshToken},apiOptions).catch(()=>null);
     redirect(`/${locale}/commerce?error=1`);
   }
-  const jar=await cookies();
-  const scope={httpOnly:true,secure:origin.startsWith('https://'),sameSite:/** @type {const} */ ('lax'),path:'/',maxAge:900};
-  jar.set(staffCookie,result.data.accessToken,scope);
-  jar.set(staffRefresh,result.data.refreshToken,scope);
+  await writeStaffTokens(result.data, origin);
   redirect(`/${locale}/commerce`);
 }
 
@@ -114,7 +113,7 @@ export async function editSponsor(locale,id,form) {
   const payload=sponsorInput.safeParse({type:form.get('type'),nameAr:form.get('nameAr'),nameEn:form.get('nameEn'),
     gov:form.get('gov')||null,city:form.get('city')||null,district:form.get('district')||null,category:form.get('category')||null,
     imageUrl:form.get('image'),targetUrl:form.get('target'),priority:Number(form.get('priority')),active:form.has('active'),
-    startsAt:String(form.get('startsAt'))+':00Z',endsAt:String(form.get('endsAt'))+':00Z',
+    startsAt:cairoDateTimeToIso(form.get('startsAt')),endsAt:cairoDateTimeToIso(form.get('endsAt')),
   });
   if(!payload.success) redirect(path+'?error=1');
   const result=await saveAdminSponsor(id,payload.data,options).catch(()=>null);

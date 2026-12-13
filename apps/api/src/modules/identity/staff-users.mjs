@@ -3,13 +3,13 @@ import {ApiBody,ApiOperation,ApiParam,ApiQuery,ApiResponse} from '@nestjs/swagge
 import {ForbiddenError} from '@casl/ability';
 import {staffSessionRevoked,staffSessions,staffUser,staffUserPage,staffUserQuery,staffUserUpdate,viewingId} from '@makani/validation';
 import {z} from 'zod';
-import pg from 'pg';
+import {sharedPool} from '../../database.mjs';
 import {authenticate} from './access.mjs';
 import {defineAbilityFor} from './ability.mjs';
 import {problemSchema} from './problems.mjs';
 import {NotFoundException} from '@nestjs/common';
 
-const pool=new pg.Pool({allowExitOnIdle:true,connectionString:process.env.DATABASE_URL||'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev'});
+const pool=sharedPool;
 const fields=`id,full_name AS name,email::text,right(phone_e164,4) AS "phoneSuffix",role,status,
   is_verified_badge AS verified,trusted_publisher AS trusted`;
 /** @typedef {import('fastify').FastifyRequest<{Params:{id:string,sessionId:string},Querystring:{cursor?:string,q?:string}}> } Request */

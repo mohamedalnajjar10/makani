@@ -1,4 +1,5 @@
-import pg from 'pg';
+import {listingProjection,publicPropertyEligibility} from '../../listing-sql.mjs';
+import {createPool,transact} from '../../database.mjs';
 import {
   GENERAL_SEARCH_SYNONYMS,
   normalizeArabicText,
@@ -134,14 +135,11 @@ export function discoveryMatcher(query) {
  * source-of-truth contract for SearchIndexer, fallback search, and live detail status checks.
  */
 export class PropertySearchSource {
-  /** @param {{pool?: pg.Pool, mode?: 'auto' | 'postgres' | 'fixture'}} [options] */
+  /** @param {{pool?: import('pg').Pool, mode?: 'auto' | 'postgres' | 'fixture'}} [options] */
   constructor(options = {}) {
-    this.pool = options.pool || new pg.Pool({
-      connectionString: process.env.DATABASE_URL || 'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev',
-      statement_timeout: 5000,
-    });
+    this.pool = options.pool || createPool();
     this.ownsPool = !options.pool;
-    this.mode = options.mode || /** @type {'auto' | 'postgres' | 'fixture'} */ (process.env.SEARCH_SOURCE_MODE || 'auto');
+    this.mode = process.env.NODE_ENV === 'production' ? 'postgres' : options.mode || /** @type {'auto' | 'postgres' | 'fixture'} */ (process.env.SEARCH_SOURCE_MODE || 'auto');
     /** @type {boolean | null} */
     this.hasPhase2Tables = null;
 
@@ -152,8 +150,6 @@ export class PropertySearchSource {
     }
     /** @type {Array<{id: string, propertyId: string, eventType: string, priority: 'HIGH' | 'NORMAL', stateVersion: number, createdAt: number, processedAt: number | null}>} */
     this.memoryOutbox = [];
-    /** @type {Set<string>} */
-    this.processedPgOutboxIds = new Set();
   }
 
   /**
@@ -162,15 +158,13 @@ export class PropertySearchSource {
   async hasPostgresSchema() {
     if (this.mode === 'fixture') return false;
     if (this.mode === 'postgres') return true;
-    try {
+    {
       const {rows} = await this.pool.query(
         `SELECT COUNT(*)::int AS cnt FROM information_schema.tables
          WHERE table_schema = 'public'
            AND table_name IN ('properties', 'property_revisions', 'outbox_events')`,
       );
       return Number(rows[0]?.cnt ?? 0) === 3;
-    } catch {
-      return false;
     }
   }
 
@@ -189,39 +183,12 @@ export class PropertySearchSource {
   /**
    * Resolves Phase 2 `public_location.areaIds` ([govId, cityId, optionalDistrictId, optionalCompoundId])
    * into slugs, Arabic/English names, and same-entity aliases from PostgreSQL reference tables.
-   * @param {number[]} areaIds
+   * @param {Record<string,any>} row
    */
-  async resolveAreaHierarchy(areaIds) {
-    const ids = Array.isArray(areaIds) ? areaIds.map(Number).filter(Number.isFinite) : [];
-    const [govId = 1, cityId = 17, thirdId = null, fourthId = null] = ids;
-
-    const {rows: [gov]} = await this.pool.query('SELECT id, slug, name_ar, name_en FROM governorates WHERE id = $1', [govId]);
-    const {rows: [city]} = await this.pool.query('SELECT id, slug, name_ar, name_en FROM cities WHERE id = $1', [cityId]);
-
-    let district = null;
-    let compound = null;
-    if (thirdId !== null) {
-      const dRes = await this.pool.query('SELECT id, slug, name_ar, name_en FROM districts WHERE id = $1', [thirdId]);
-      if (dRes.rows[0]) {
-        district = dRes.rows[0];
-        if (fourthId !== null) {
-          const cRes = await this.pool.query('SELECT id, slug, name_ar, name_en FROM compounds WHERE id = $1', [fourthId]);
-          compound = cRes.rows[0] ?? null;
-        }
-      } else {
-        const cRes = await this.pool.query('SELECT id, slug, name_ar, name_en FROM compounds WHERE id = $1', [thirdId]);
-        compound = cRes.rows[0] ?? null;
-      }
-    }
-
-    const aliasRes = await this.pool.query(
-      `SELECT DISTINCT alias FROM location_aliases
-       WHERE governorate_id = $1 OR city_id = $2
-          OR ($3::int IS NOT NULL AND district_id = $3)
-          OR ($4::int IS NOT NULL AND compound_id = $4)`,
-      [govId, cityId, district?.id ?? null, compound?.id ?? null],
-    );
-
+  resolveAreaHierarchy(row) {
+    const gov=row.gov?.id ? row.gov : null, city=row.city?.id ? row.city : null;
+    const district=row.district?.id ? row.district : null, compound=row.compound?.id ? row.compound : null;
+    const [govId=1,cityId=17]=row.publicLocation?.areaIds ?? [];
     const chain = [gov, city, district, compound].filter(Boolean);
     return {
       governorateId: gov?.id ?? govId,
@@ -234,7 +201,7 @@ export class PropertySearchSource {
       compoundSlug: compound?.slug ?? null,
       locationNamesAr: chain.map(r => r.name_ar),
       locationNamesEn: chain.map(r => r.name_en),
-      locationAliases: aliasRes.rows.map(r => String(r.alias)),
+      locationAliases: row.aliases ?? [],
     };
   }
 
@@ -243,12 +210,11 @@ export class PropertySearchSource {
    * into the normalized search record shape aligned with `specs/003-property-lifecycle/contracts/README.md`.
    * @param {Record<string, any>} row
    */
-  async mapPostgresRow(row) {
+  mapPostgresRow(row) {
     const content = (row.content && typeof row.content === 'object') ? row.content : {};
     const attrs = (content.attributes && typeof content.attributes === 'object') ? content.attributes : {};
     const pubLoc = (row.publicLocation && typeof row.publicLocation === 'object') ? row.publicLocation : {};
-    const area = await this.resolveAreaHierarchy(pubLoc.areaIds || []);
-
+    const area = this.resolveAreaHierarchy(row);
     const point = pubLoc.point && typeof pubLoc.point.lat === 'number' && typeof pubLoc.point.lng === 'number'
       ? {lat: pubLoc.point.lat, lng: pubLoc.point.lng}
       : null;
@@ -263,7 +229,9 @@ export class PropertySearchSource {
     const descriptionEn = content.descriptionEn ? String(content.descriptionEn) : null;
 
     const rawPrice = Number(row.priceEgp ?? content.priceEgp ?? 0);
-    const effectiveStatus = row.isEligible === false && row.status === 'PUBLISHED' ? 'EXPIRED' : String(row.status);
+    const publicStatus = ['PUBLISHED', 'SOLD', 'RENTED'].includes(row.status);
+    const effectiveStatus = publicStatus && row.ownerUnavailable ? 'ARCHIVED'
+      : row.isEligible === false && row.status === 'PUBLISHED' ? 'EXPIRED' : String(row.status);
 
     return {
       id: String(row.id),
@@ -286,7 +254,7 @@ export class PropertySearchSource {
       rentContract: attrs.rentContract ?? content.rentContract ?? null,
       isSeasonal: Boolean(attrs.isSeasonal ?? content.isSeasonal ?? false),
       furnishing: attrs.furnishing ?? content.furnishing ?? null,
-      areaSqm: Math.max(1, Number(attrs.areaSqm ?? content.areaSqm ?? 100)),
+      areaSqm: Number(attrs.areaSqm ?? content.areaSqm ?? 100),
       bedrooms: attrs.bedrooms != null ? Number(attrs.bedrooms) : (content.bedrooms != null ? Number(content.bedrooms) : null),
       bathrooms: attrs.bathrooms != null ? Number(attrs.bathrooms) : (content.bathrooms != null ? Number(content.bathrooms) : null),
       finishingType: attrs.finishingType ?? content.finishingType ?? null,
@@ -315,8 +283,10 @@ export class PropertySearchSource {
    * Enforces: status='PUBLISHED', expires_at > now, revision='APPROVED', owner ACTIVE.
    */
   async listPublishedForIndexing() {
+    const available=await this.hasPostgresSchema();
+    if (this.mode !== 'fixture' && !available) throw new Error('Search source unavailable');
     /** @type {Record<string, any>[]} */
-    const pgRows = (await this.hasPostgresSchema()) ? await this.queryPostgresPublished() : [];
+    const pgRows = available ? await this.queryPostgresPublished() : [];
     if (!this.shouldIncludeFixtures()) return pgRows;
 
     const seenRefs = new Set(pgRows.map(r => String(r.refCode).toUpperCase()));
@@ -349,106 +319,55 @@ export class PropertySearchSource {
 
   /**
    * Phase 2 PostgreSQL live query aligned 100% with Phase 2's frozen publication contract.
+   *
+   * @param {Record<string, any>} [filters]
+   * @param {{after: string | null, limit: number}} [batch]
    */
-  async queryPostgresPublished() {
+  async queryPostgresPublished(filters = {}, batch) {
     const {rows} = await this.pool.query(`
-      SELECT
-        p.id, p.ref AS "refCode", p.live_revision_id AS "revisionId",
-        p.version AS "stateVersion", p.status, p.purpose, p.category_id AS "categoryId",
-        c.slug AS "categorySlug", c.name_ar AS "categoryNameAr", c.name_en AS "categoryNameEn",
-        r.content, r.public_location AS "publicLocation", r.price_egp AS "priceEgp",
-        r.rent_period AS "rentPeriod",
-        true AS "isEligible",
-        a.images,
-        EXTRACT(EPOCH FROM p.created_at)::bigint AS "publishedAt",
-        u.lister_type AS "listerType",
-        (u.is_verified_badge OR EXISTS (
-          SELECT 1 FROM user_plan_assignments active_plan WHERE active_plan.user_id=u.id
-            AND active_plan.status='ACTIVE' AND active_plan.ends_at>statement_timestamp()
-            AND (active_plan.plan_snapshot->>'includesVerifiedBadge')::boolean
-        )) AS "isVerifiedLister",
-        EXISTS (
-          SELECT 1 FROM feature_placements feature WHERE feature.property_id=p.id AND feature.status='ACTIVE'
-            AND feature.starts_at<=statement_timestamp() AND feature.ends_at>statement_timestamp()
-        ) AS "isFeatured"
-      FROM properties p
-      JOIN users u ON u.id = p.owner_id
-      JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
-      JOIN categories c ON c.id = p.category_id
-      CROSS JOIN LATERAL (
-        SELECT COALESCE(jsonb_agg(jsonb_build_object('id', m.id, 'blurhash', m.blurhash)
-          ORDER BY rm.sort_order), '[]'::jsonb) AS images
-        FROM revision_media rm JOIN media_assets m ON m.id = rm.media_id
-        WHERE rm.revision_id = r.id AND m.property_id = p.id AND m.status = 'READY' AND m.revoked_at IS NULL
-      ) a
-      WHERE p.status = 'PUBLISHED' AND p.expires_at > statement_timestamp()
-        AND r.state = 'APPROVED' AND u.status = 'ACTIVE' AND u.deleted_at IS NULL
-    `);
-    return Promise.all(rows.map(row => this.mapPostgresRow(row)));
+      ${listingProjection}
+      WHERE ${publicPropertyEligibility}
+        AND ($1::uuid IS NULL OR p.id > $1)
+        AND ($7::int IS NULL OR g.id=$7) AND ($8::int IS NULL OR ct.id=$8)
+        AND ($9::int IS NULL OR d.id=$9) AND ($10::int IS NULL OR co.id=$10)
+        AND ($11::text IS NULL OR g.slug=$11) AND ($12::text IS NULL OR ct.slug=$12)
+        AND ($13::text IS NULL OR d.slug=$13) AND ($14::text IS NULL OR co.slug=$14)
+        AND ($2::listing_purpose IS NULL OR p.purpose = $2)
+        AND ($3::text IS NULL OR c.slug = $3)
+        AND ($4::int IS NULL OR p.category_id = $4)
+        AND ($5::text IS NULL OR COALESCE(r.rent_period::text, r.content->>'rentPeriod') = $5)
+      ORDER BY p.id LIMIT $6
+    `, [batch?.after ?? null, filters.purpose ?? null, filters.category ?? null,
+      filters.categoryId ?? null, filters.rentPeriod ?? null, batch?.limit ?? null,
+      filters.governorateId,filters.cityId,filters.districtId,filters.compoundId,
+      filters.gov,filters.city,filters.district,filters.compound]);
+    return rows.map(row => this.mapPostgresRow(row));
   }
 
   /** @param {string} idOrRef */
   async queryPostgresByIdOrRef(idOrRef) {
     const {rows} = await this.pool.query(`
-      SELECT
-        p.id, p.ref AS "refCode", p.live_revision_id AS "revisionId",
-        p.version AS "stateVersion", p.status, p.purpose, p.category_id AS "categoryId",
-        c.slug AS "categorySlug", c.name_ar AS "categoryNameAr", c.name_en AS "categoryNameEn",
-        r.content, r.public_location AS "publicLocation", r.price_egp AS "priceEgp",
-        r.rent_period AS "rentPeriod",
-        (p.status = 'PUBLISHED' AND p.expires_at > statement_timestamp()
-          AND r.state = 'APPROVED' AND u.status = 'ACTIVE' AND u.deleted_at IS NULL) AS "isEligible",
-        COALESCE(a.images, '[]'::jsonb) AS images,
-        EXTRACT(EPOCH FROM p.created_at)::bigint AS "publishedAt",
-        u.lister_type AS "listerType",
-        (u.is_verified_badge OR EXISTS (
-          SELECT 1 FROM user_plan_assignments active_plan WHERE active_plan.user_id=u.id
-            AND active_plan.status='ACTIVE' AND active_plan.ends_at>statement_timestamp()
-            AND (active_plan.plan_snapshot->>'includesVerifiedBadge')::boolean
-        )) AS "isVerifiedLister",
-        EXISTS (
-          SELECT 1 FROM feature_placements feature WHERE feature.property_id=p.id AND feature.status='ACTIVE'
-            AND feature.starts_at<=statement_timestamp() AND feature.ends_at>statement_timestamp()
-        ) AS "isFeatured"
-      FROM properties p
-      JOIN users u ON u.id = p.owner_id
-      LEFT JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
-      JOIN categories c ON c.id = p.category_id
-      LEFT JOIN LATERAL (
-        SELECT COALESCE(jsonb_agg(jsonb_build_object('id', m.id, 'blurhash', m.blurhash)
-          ORDER BY rm.sort_order), '[]'::jsonb) AS images
-        FROM revision_media rm JOIN media_assets m ON m.id = rm.media_id
-        WHERE rm.revision_id = r.id AND m.property_id = p.id AND m.status = 'READY' AND m.revoked_at IS NULL
-      ) a ON true
-      WHERE p.id::text = $1 OR upper(p.ref) = upper($1)
+      ${listingProjection}
+      WHERE ${/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(idOrRef) ? 'p.id = $1::uuid' : 'p.ref = upper($1)'}
       LIMIT 1
     `, [idOrRef]);
-    return Promise.all(rows.map(row => this.mapPostgresRow(row)));
+    return rows.map(row => this.mapPostgresRow(row));
   }
 
   /**
    * Claims Phase 3 outbox events independently of Phase 2's `processed_at` column
    * (per `specs/003-property-lifecycle/contracts/README.md`).
    * Prioritizes `property.hidden` (HIGH) before `property.published` / `property.updated` (NORMAL).
-   * @param {number} [limit]
+   * @param {number} limit
+   * @param {(event: Record<string, any>) => Promise<void>} processEvent
    */
-  async claimOutboxEvents(limit = 100) {
+  async processOutboxEvents(limit, processEvent) {
     if (await this.hasPostgresSchema()) {
-      const seen = [...this.processedPgOutboxIds];
-      const {rows} = await this.pool.query(`
-        SELECT id, aggregate_id AS "propertyId", event AS "eventType",
-               CASE WHEN event = 'property.hidden' THEN 'HIGH' ELSE 'NORMAL' END AS priority,
-               COALESCE((payload->>'version')::int, 0) AS "stateVersion",
-               EXTRACT(EPOCH FROM created_at)::bigint AS "createdAt"
-        FROM outbox_events
-        WHERE event IN ('property.published', 'property.updated', 'property.hidden', 'feature_placement.changed', 'property.owner_banned', 'property.owner_changed')
-          AND ($1::uuid[] IS NULL OR NOT (id = ANY($1::uuid[])))
-        ORDER BY CASE WHEN event = 'property.hidden' THEN 0 ELSE 1 END, created_at ASC
-        LIMIT $2
-      `, [seen.length ? seen : null, limit]);
-      return rows;
+      let count = 0;
+      while (count < limit && await this.processPostgresOutboxEvent(processEvent)) count++;
+      return count;
     }
-    return this.memoryOutbox
+    const events = this.memoryOutbox
       .filter(ev => ev.processedAt === null)
       .sort((a, b) => {
         const pa = a.priority === 'HIGH' ? 0 : 1;
@@ -456,19 +375,45 @@ export class PropertySearchSource {
         return pa !== pb ? pa - pb : a.createdAt - b.createdAt;
       })
       .slice(0, limit);
+    for (const event of events) {
+      await processEvent(event);
+      event.processedAt = Date.now();
+    }
+    return events.length;
   }
 
-  /** @param {string[]} ids */
-  async markOutboxProcessed(ids) {
-    if (!ids.length) return;
-    if (await this.hasPostgresSchema()) {
-      for (const id of ids) this.processedPgOutboxIds.add(id);
-      return;
-    }
-    const idSet = new Set(ids);
-    const now = Date.now();
-    for (const ev of this.memoryOutbox) {
-      if (idSet.has(ev.id)) ev.processedAt = now;
+  /** @param {(event: Record<string, any>) => Promise<void>} processEvent */
+  async processPostgresOutboxEvent(processEvent) {
+    const db = await this.pool.connect();
+    try {
+      await db.query('BEGIN');
+      // Serialize index writes across workers so older writes cannot land after newer ones.
+      const {rows: [lock]} = await db.query("SELECT pg_try_advisory_xact_lock(hashtextextended('makani.search.index.outbox',0)) AS locked");
+      if (!lock.locked) {
+        await db.query('ROLLBACK');
+        return false;
+      }
+      const {rows: [event]} = await db.query(`
+        SELECT o.id, o.aggregate_id AS "propertyId", o.event AS "eventType",
+               COALESCE((o.payload->>'version')::int, 0) AS "stateVersion"
+        FROM outbox_events o
+        WHERE o.event IN ('property.published', 'property.updated', 'property.hidden', 'feature_placement.changed', 'property.owner_banned', 'property.owner_changed')
+          AND NOT EXISTS (SELECT 1 FROM search_index_receipts r WHERE r.event_id = o.id)
+        ORDER BY CASE WHEN o.event = 'property.hidden' THEN 0 ELSE 1 END, o.created_at, o.id
+        LIMIT 1
+        FOR UPDATE OF o SKIP LOCKED
+      `);
+      if (event) {
+        await processEvent(event);
+        await db.query('INSERT INTO search_index_receipts(event_id) VALUES ($1)', [event.id]);
+      }
+      await db.query('COMMIT');
+      return Boolean(event);
+    } catch (error) {
+      await db.query('ROLLBACK');
+      throw error;
+    } finally {
+      db.release();
     }
   }
 
@@ -524,14 +469,14 @@ export class PropertySearchSource {
    * Powers PostgreSQL fallback when Meilisearch is unavailable, as well as cluster & facet fallback.
    * @param {Record<string, any>} query
    */
-  async filterPublishedDocs(query) {
-    const published = await this.listPublishedForIndexing();
-    const docs = published.map(record => buildMeilisearchDocument(record));
+  async filterPublishedDocs(query, visit = /** @type {((doc: ReturnType<typeof buildMeilisearchDocument>)=>void)|undefined} */ (undefined)) {
+    let count=0;
     const priceField = resolvePriceField(query);
-
-    const filtered = docs.filter(discoveryMatcher(query));
-
-    filtered.sort((a, b) => {
+    const matches = discoveryMatcher(query);
+    /** @type {ReturnType<typeof buildMeilisearchDocument>[]} */
+    const filtered = [];
+    /** @param {ReturnType<typeof buildMeilisearchDocument>} a @param {ReturnType<typeof buildMeilisearchDocument>} b */
+    const compare=(a,b)=> {
       const priceA = priceField === 'monthlyEquivalentEgp' ? (a.monthlyEquivalentEgp ?? a.priceEgp) : a.priceEgp;
       const priceB = priceField === 'monthlyEquivalentEgp' ? (b.monthlyEquivalentEgp ?? b.priceEgp) : b.priceEgp;
       switch (query.sort) {
@@ -558,9 +503,50 @@ export class PropertySearchSource {
             ? b.featuredRank - a.featuredRank
             : b.publishedAt - a.publishedAt;
       }
-    });
+    };
 
-    return {docs: filtered, priceField};
+
+    /** @param {ReturnType<typeof buildMeilisearchDocument>} doc */
+    function accept(doc) {
+      count++;
+      if (visit) { visit(doc); return; }
+      filtered.push(doc);
+      if (filtered.length>=1250) { filtered.sort(compare); filtered.length=1000; }
+    }
+    const includeFixtures = this.shouldIncludeFixtures();
+    const hasPostgres = await this.hasPostgresSchema();
+    if (hasPostgres) {
+      let after = null;
+      const limit = 250;
+      for (;;) {
+        const rows = await this.queryPostgresPublished(query, {after, limit});
+        for (const row of rows) {
+          const doc = buildMeilisearchDocument(row);
+          if (matches(doc)) accept(doc);
+        }
+        if (rows.length < limit) break;
+        after = String(rows.at(-1)?.id);
+      }
+    }
+    if (includeFixtures) {
+      const candidates = [...this.fixtures.values()].filter(row => row.status === 'PUBLISHED')
+        .map(buildMeilisearchDocument).filter(matches);
+      const {rows} = hasPostgres && candidates.length ? await this.pool.query(`
+        SELECT upper(p.ref) AS ref FROM properties p
+        JOIN users u ON u.id = p.owner_id
+        JOIN property_revisions r ON r.id = p.live_revision_id AND r.property_id = p.id
+        WHERE upper(p.ref) = ANY($1::text[]) AND p.status = 'PUBLISHED'
+          AND p.expires_at > statement_timestamp() AND r.state = 'APPROVED'
+          AND u.status = 'ACTIVE' AND u.deleted_at IS NULL
+      `, [candidates.map(doc => doc.refCode.toUpperCase())]) : {rows: []};
+      const refs = new Set(rows.map(row => row.ref));
+      for (const doc of candidates) {
+        if (!refs.has(doc.refCode.toUpperCase())) accept(doc);
+      }
+    }
+
+    filtered.sort(compare);
+    return {docs: filtered.slice(0,1000), priceField,count};
   }
 
   /** @param {Record<string, any>} query */
@@ -585,38 +571,42 @@ export class PropertySearchSource {
 
   /** @param {Record<string, any>} query */
   async fallbackFacets(query) {
-    const {docs} = await this.filterPublishedDocs(query);
-    /** @param {(d: Record<string, any>) => string | number | null | undefined} getter */
-    const countBy = getter => {
-      /** @type {Map<string, number>} */
-      const map = new Map();
-      for (const d of docs) {
-        const val = getter(d);
-        if (val === null || val === undefined || val === '') continue;
-        const key = String(val);
-        map.set(key, (map.get(key) ?? 0) + 1);
-      }
-      return [...map.entries()]
-        .map(([value, count]) => ({value, count}))
-        .sort((a, b) => b.count - a.count);
-    };
-
+    const fields=['purpose','categorySlug','governorateSlug','citySlug','districtSlug','furnishing','rentPeriod','finishingType','bedrooms'];
+    const maps=fields.map(()=>new Map());
+    const {count}=await this.filterPublishedDocs(query,doc=>{
+      fields.forEach((field,i)=>{
+        const value=/** @type {Record<string,unknown>} */(doc)[field];
+        if(value==null || value==='') return;
+        const key=String(value);
+        maps[i].set(key,(maps[i].get(key)??0)+1);
+      });
+    });
+    const buckets=maps.map(map=>[...map].map(([value,count])=>({value,count})).sort((a,b)=>b.count-a.count));
     return {
-      total: docs.length,
+      total: count,
       engine: /** @type {const} */ ('postgres_fallback'),
       cached: false,
       facets: {
-        purpose: countBy(d => d.purpose),
-        categorySlug: countBy(d => d.categorySlug),
-        governorateSlug: countBy(d => d.governorateSlug),
-        citySlug: countBy(d => d.citySlug),
-        districtSlug: countBy(d => d.districtSlug),
-        furnishing: countBy(d => d.furnishing),
-        rentPeriod: countBy(d => d.rentPeriod),
-        finishingType: countBy(d => d.finishingType),
-        bedrooms: countBy(d => d.bedrooms),
+        purpose: buckets[0],
+        categorySlug: buckets[1],
+        governorateSlug: buckets[2],
+        citySlug: buckets[3],
+        districtSlug: buckets[4],
+        furnishing: buckets[5],
+        rentPeriod: buckets[6],
+        finishingType: buckets[7],
+        bedrooms: buckets[8],
       },
     };
+  }
+
+  /** @template T @param {()=>Promise<T>} work */
+  async writeIndex(work) {
+    if (this.mode === 'fixture') return work();
+    return transact(this.pool,async db=>{
+      await db.query("SELECT pg_advisory_xact_lock(hashtextextended('makani.search.index.outbox',0))");
+      return work();
+    });
   }
 
   async close() {

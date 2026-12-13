@@ -6,6 +6,7 @@ import {
   buildRealEstateListingJsonLd,
   buildRobots,
   isStagingEnvironment,
+  serializeJsonLd,
 } from './seo.mjs';
 
 test('SEO alternates include canonical and ar-EG / en / x-default hreflang without query params', () => {
@@ -59,4 +60,11 @@ test('JSON-LD builders emit valid RealEstateListing and BreadcrumbList schemas',
   ]);
   assert.equal(crumbs['@type'], 'BreadcrumbList');
   assert.equal(crumbs.itemListElement.length, 2);
+});
+
+test('JSON-LD escapes markup characters without changing the decoded data', () => {
+  const listing = {name: 'شقة <وسط البلد>', description: 'A < B & C'};
+  const serialized = serializeJsonLd(listing);
+  assert.equal(serialized.includes('<'), false);
+  assert.deepEqual(JSON.parse(serialized), listing);
 });

@@ -1,9 +1,10 @@
+import {lockActiveUser} from '../identity/index.mjs';
 import {createHash,createHmac} from 'node:crypto';
 import {ForbiddenError,subject} from '@casl/ability';
 import {ConflictException,ForbiddenException,NotFoundException,ServiceUnavailableException} from '@nestjs/common';
 import {adminPlanRequests,assignmentResponse,freeListingSlots,listingEntitlements,plan,planCatalog,planRequest,planRequestPage} from '@makani/validation';
 import {defineAbilityFor} from '../identity/index.mjs';
-import {propertyPool,transaction} from '../properties/index.mjs';
+import {sharedPool as propertyPool, transaction} from '../../database.mjs';
 
 /** @typedef {import('pg').QueryResultRow} Row */
 /** @typedef {import('pg').PoolClient} Client */
@@ -47,6 +48,7 @@ export function submitPlanRequest(actor,input,key) {
   if (actor.role!=='LISTER') throw new ForbiddenException();
   authorize(actor,'create','PlanRequest',actor.id);
   return transaction(async db=>{
+    await lockActiveUser(db,actor.id);
     const hash=keyHash(key), fingerprint=privateInputHash(input);
     await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['plan-request:'+actor.id+':'+hash]);
     const {rows:[prior]}=await db.query(`SELECT ${requestColumns},r.request_hash FROM plan_requests r
@@ -77,7 +79,7 @@ export async function listPlanRequests(actor,cursor,admin) {
   authorize(actor,admin?'manage':'read','PlanRequest',admin?undefined:actor.id);
   const {rows}=await propertyPool.query(`SELECT ${requestColumns}${admin?',r.phone,r.agency,r.note':''}
     FROM plan_requests r JOIN plans p ON p.id=r.plan_id
-    WHERE (${admin?"r.status='NEW'":"r.user_id=$1"}) AND ($2::uuid IS NULL OR r.id<$2)
+    WHERE (${admin?"r.status='NEW' AND r.phone<>''":"r.user_id=$1"}) AND ($2::uuid IS NULL OR r.id<$2)
       AND $1::uuid IS NOT NULL ORDER BY r.id DESC LIMIT 21`,[actor.id,cursor??null]);
   const items=rows.slice(0,20).map(presentRequest);
   return (admin?adminPlanRequests:planRequestPage).parse({items,next:rows.length>20?rows[19]?.id:null});

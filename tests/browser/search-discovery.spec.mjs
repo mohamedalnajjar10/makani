@@ -32,12 +32,22 @@ test.describe('Phase 3 Search, Browse, Map, Details & SEO', () => {
     expect(parsed.some(doc => doc['@type'] === 'BreadcrumbList')).toBeTruthy();
   });
 
-  test('Map search page loads MapLibre canvas and respects mobile 390px viewport', async ({page}) => {
+  test('Map search page loads MapLibre canvas and respects mobile 390px viewport', async ({page, request}) => {
+    const workerRes = await request.get(`${WEB}/maplibre-gl-worker.mjs`);
+    expect(workerRes.status()).toBe(200);
+    expect(workerRes.headers()['content-type']).toContain('javascript');
+
+    const consoleErrors = /** @type {string[]} */ ([]);
+    page.on('console', msg => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
+
     await page.setViewportSize({width: 390, height: 844});
     await page.goto(`${WEB}/en/map`);
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await expect(page.getByTestId('maplibre-canvas')).toBeVisible();
     await expect(page.getByRole('button', {name: /Search this area/i})).toBeVisible();
+    expect(consoleErrors.filter(e => /Worker failed to load|FORMATTING_ERROR/i.test(e))).toEqual([]);
   });
 
   test('robots.txt and XML sitemaps are valid', async ({request}) => {

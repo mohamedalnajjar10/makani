@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import Redis from 'ioredis';
-import {transaction} from '../properties/index.mjs';
+import {transaction} from '../../database.mjs';
 
 const pending='makani:sponsors:pending';
 const active='makani:sponsors:collect';
@@ -24,6 +24,11 @@ export class SponsorMetrics {
   redis=new Redis(process.env.VALKEY_URL||'redis://127.0.0.1:16379',{
     lazyConnect:true,maxRetriesPerRequest:0,connectTimeout:2000,commandTimeout:5000,
   });
+
+  constructor() {
+    // Let callers handle command failures without logging connection details.
+    this.redis.on('error', () => {});
+  }
 
   /** @param {string} slotId @param {string} actionId @param {'impressions'|'clicks'} kind */
   async record(slotId,actionId,kind) {

@@ -14,6 +14,11 @@ export const savedSearchPublicationReceipts = pgTable('saved_search_publication_
   processedAt: date('processed_at').notNull().defaultNow(),
 });
 
+export const searchIndexReceipts = pgTable('search_index_receipts', {
+  eventId: uuid('event_id').primaryKey().references(() => outboxEvents.id, {onDelete: 'cascade'}),
+  processedAt: date('processed_at').notNull().defaultNow(),
+});
+
 export const savedSearchMail = pgTable('saved_search_mail', {
   id: id(),
   savedSearchId: uuid('saved_search_id').notNull().references(() => savedSearches.id, {onDelete: 'cascade'}),

@@ -11,3 +11,14 @@ dist/
 .lighthouseci/
 test-results/
 playwright-report/
+
+# Keep local and environment-specific secrets out of release commits.
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.pfx
+*.key
+*.sqlite
+*.sqlite3
+*.db

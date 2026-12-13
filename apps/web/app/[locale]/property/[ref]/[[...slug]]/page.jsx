@@ -15,7 +15,6 @@ import {
   getFavorite,
   getPublicProperty,
   getSearchPropertyDetail,
-  searchProperties,
 } from '@makani/api-client';
 import {calculateMonthlyEquivalentEgp, listingRef} from '@makani/validation';
 import messages from '@makani/i18n/messages.json';
@@ -34,6 +33,7 @@ import {
   buildRobots,
   formatEgp,
   getSiteUrl,
+  serializeJsonLd,
 } from '#lib/seo';
 
 export const revalidate = 300;
@@ -73,13 +73,10 @@ async function loadUnifiedProperty(ref, locale) {
     const listing = p2Res.data;
     const locationNames = await resolveAreaNames(listing.location.areaIds, locale);
     const priceNum = Number(listing.priceEgp);
-    const similarRes = await searchProperties(
-      {purpose: listing.purpose, limit: '4'},
-      {baseUrl: apiBaseUrl, cache: 'no-store'},
-    ).catch(() => null);
-    const similar = similarRes?.status === 200
-      ? (similarRes.data.items || []).filter(item => item.refCode !== listing.ref).slice(0, 3)
-      : [];
+    const searchDetail = await getSearchPropertyDetail(ref, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null);
+    const exactArea = Number(searchDetail?.headers.get('Makani-Area-Sqm'));
+    const publicDetails = searchDetail?.status === 200 ? searchDetail.data.property : null;
+    const similar = searchDetail?.status === 200 ? searchDetail.data.similar.slice(0, 3) : [];
 
     return {
       kind: /** @type {const} */ ('phase2'),
@@ -100,17 +97,17 @@ async function loadUnifiedProperty(ref, locale) {
         monthlyEquivalentEgp: listing.purpose === 'RENT'
           ? calculateMonthlyEquivalentEgp(priceNum, listing.rentPeriod)
           : null,
-        areaSqm: null,
-        bedrooms: null,
-        bathrooms: null,
-        pricePerSqm: null,
+        areaSqm: Number.isFinite(exactArea) && exactArea > 0 ? exactArea : publicDetails?.areaSqm ?? null,
+        bedrooms: publicDetails?.bedrooms ?? null,
+        bathrooms: publicDetails?.bathrooms ?? null,
+        pricePerSqm: publicDetails?.pricePerSqm ?? null,
         locationNamesAr: locationNames,
         locationNamesEn: locationNames,
         geo: listing.location.point,
         coverUrl: listing.images[0] ? `/listing-media/${listing.images[0].id}/lg` : null,
         galleryUrls: listing.images.map((img, i) => `/listing-media/${img.id}/${i === 0 ? 'lg' : 'md'}`),
-        isVerifiedLister: true,
-        publishedAt: Math.floor(Date.now() / 1000),
+        isVerifiedLister: publicDetails?.isVerifiedLister ?? false,
+        publishedAt: publicDetails?.publishedAt ?? null,
       },
       similar,
     };
@@ -248,8 +245,8 @@ export default async function PropertyDetailPage({params}) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--background)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(listingJsonLd)}} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(breadcrumbJsonLd)}} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeJsonLd(listingJsonLd)}} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeJsonLd(breadcrumbJsonLd)}} />
 
       <WebHeader
         LinkComponent={Link}

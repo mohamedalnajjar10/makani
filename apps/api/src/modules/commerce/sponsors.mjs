@@ -2,7 +2,7 @@ import {ForbiddenError} from '@casl/ability';
 import {NotFoundException} from '@nestjs/common';
 import {sponsorAdminPage,sponsorSlot} from '@makani/validation';
 import {defineAbilityFor} from '../identity/index.mjs';
-import {propertyPool,transaction} from '../properties/index.mjs';
+import {sharedPool as propertyPool, transaction} from '../../database.mjs';
 
 /** @typedef {{gov?:number,city?:number,district?:number,category?:number}} Target */
 /** @typedef {{id:string,role:string}} Actor */

@@ -35,12 +35,12 @@ function resolveError(result, dict, maxSends) {
 }
 
 /**
- * OTP Verification & 60-second Countdown / Resend Panel.
- * Enforces 60s expiry per code and logical attempt caps (5 sends/hour, 5 verification tries/code).
+ * Shows the server-provided OTP expiry and the resend and verification limits.
  * @param {{
  *   locale: 'ar' | 'en',
  *   expiresAt: string,
  *   sendCount: number,
+ *   siteKey?: string,
  *   maxSends?: number,
  *   maxVerifyTries?: number,
  * }} props
@@ -49,6 +49,7 @@ export function OtpVerifySection({
   locale,
   expiresAt,
   sendCount,
+  siteKey,
   maxSends = 5,
   maxVerifyTries = 5,
 }) {
@@ -156,6 +157,7 @@ export function OtpVerifySection({
 
       {/* Resend Code Form (enabled after 60s countdown until hourly cap) */}
       <form action={resendSubmit} className="grid gap-2 border-t border-[var(--border)]/70 pt-3">
+        {siteKey && <div className="cf-turnstile" data-sitekey={siteKey} data-action="verify-phone" />}
         <input type="hidden" name="action" value="resendPhone" />
         <input type="hidden" name="locale" value={locale} />
         <div className="flex flex-wrap items-center justify-between gap-3">

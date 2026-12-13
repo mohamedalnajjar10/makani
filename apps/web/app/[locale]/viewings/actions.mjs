@@ -5,25 +5,12 @@ import {
 } from '@makani/api-client';
 import {idempotencyKey, viewingCancel, viewingConfirm, viewingCreate, viewingDecline, viewingId, viewingPropose} from '@makani/validation';
 import {redirect} from 'next/navigation';
+import {cairoDateTimeToIso} from '@makani/ui/lib/cairo-time';
 import {authenticatedOptions, protectOrigin} from '../account/session.mjs';
-
-const clock = new Intl.DateTimeFormat('sv-SE', {timeZone:'Africa/Cairo',dateStyle:'short',timeStyle:'short'});
-const offset = new Intl.DateTimeFormat('en', {timeZone:'Africa/Cairo',timeZoneName:'longOffset'});
 
 /** @param {FormData} form */
 function slotsInCairo(form) {
-  return form.getAll('startsAt').filter(Boolean).map(raw => {
-    if (typeof raw !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw)) return '';
-    const utc = Date.parse(raw + ':00Z');
-    if (!Number.isFinite(utc)) return '';
-    for (const day of [-1,1]) {
-      const part = offset.formatToParts(new Date(utc + day*86400000)).find(item=>item.type==='timeZoneName');
-      /** @type {Date} */
-      const candidate = new Date(raw + ':00' + (part?.value.slice(3) || 'Z'));
-      if (clock.format(candidate).replace(' ','T')===raw) return candidate.toISOString();
-    }
-    return '';
-  });
+  return form.getAll('startsAt').filter(Boolean).map(cairoDateTimeToIso);
 }
 
 /** @param {'ar'|'en'} locale @param {string} propertyId @param {string} key @param {FormData} form */

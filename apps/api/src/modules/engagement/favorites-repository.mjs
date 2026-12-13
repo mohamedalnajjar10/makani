@@ -1,4 +1,5 @@
-import {propertyPool, publicPropertyEligibility} from '../properties/index.mjs';
+import {sharedPool as propertyPool} from '../../database.mjs';
+import {publicPropertyEligibility} from '../properties/index.mjs';
 
 const listing = `
   FROM properties p
@@ -27,7 +28,8 @@ export function getFavorite(userId, propertyId) {
 /** @param {string} userId @param {string} propertyId */
 export function putFavorite(userId, propertyId) {
   return propertyPool.query(`
-    WITH visible AS MATERIALIZED (SELECT p.id ${listing} WHERE p.id = $2 AND ${publicPropertyEligibility}),
+    WITH actor AS MATERIALIZED (SELECT id FROM users WHERE id=$1 AND status='ACTIVE' AND deleted_at IS NULL FOR SHARE),
+    visible AS MATERIALIZED (SELECT p.id ${listing} WHERE EXISTS (SELECT 1 FROM actor) AND p.id = $2 AND ${publicPropertyEligibility}),
     inserted AS (
       INSERT INTO favorites (user_id, property_id) SELECT $1, id FROM visible
       ON CONFLICT (user_id, property_id) DO NOTHING

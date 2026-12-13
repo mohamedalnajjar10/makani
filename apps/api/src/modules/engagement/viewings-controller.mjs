@@ -6,7 +6,7 @@ import {
   viewingDetail, viewingId, viewingPage, viewingPropose,
 } from '@makani/validation';
 import {authenticate, problemSchema} from '../identity/index.mjs';
-import {propertyPool} from '../properties/index.mjs';
+import {sharedPool as propertyPool} from '../../database.mjs';
 import {changeViewing, createViewing, getViewing, listViewings} from './viewings.mjs';
 
 const actor = (/** @type {string|undefined} */ auth) => authenticate(auth,propertyPool);

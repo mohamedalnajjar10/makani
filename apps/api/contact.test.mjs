@@ -48,25 +48,45 @@ test('Contact reveal is private, replay-safe and limited under concurrent Cairo-
     const listing = await server.inject({method:'GET',url:'/v1/public/properties/' + property.ref});
     assert.equal(listing.statusCode,200);
     assert(!listing.payload.includes(phone));
-    const results = await Promise.all([request(key), request(key), ...Array.from({length:30}, () => request(randomUUID()))]);
-    assert.equal(results.filter(result => result.statusCode === 200).length,31);
-    assert.equal(results.filter(result => result.statusCode === 429).length,1);
-    assert.equal(results[0].headers['cache-control'],'private, no-store');
-    assert.equal(results[0].json().phone,phone);
+    // Promise order does not determine which requests acquire the quota lock first.
+    const duplicates = await Promise.all([request(key), request(key)]);
+    for (const result of duplicates) {
+      assert.equal(result.statusCode,200);
+      assert.equal(result.headers['cache-control'],'private, no-store');
+      assert.equal(result.json().phone,phone);
+    }
+    const results = await Promise.all(Array.from({length:30}, () => request(randomUUID())));
+    assert.equal(results.filter(result => result.statusCode === 200).length,4);
+    assert.equal(results.filter(result => result.statusCode === 429).length,26);
+    assert.equal((await request(key)).statusCode,200);
     assert.equal((await request(key,'WHATSAPP')).statusCode,409);
     const audit = await propertyPool.query('SELECT ip_hash,channel FROM contact_reveals WHERE viewer_id=$1', [actor]);
-    assert.equal(audit.rowCount,30);
+    assert.equal(audit.rowCount,5);
     for (const row of audit.rows) {
       assert.match(row.ip_hash,/^[a-f0-9]{64}$/);
       assert.equal(row.channel,'PHONE');
     }
     const outbox = await propertyPool.query("SELECT payload FROM outbox_events WHERE aggregate_id=$1 AND event='contact.revealed'", [property.id]);
-    assert.equal(outbox.rowCount,30);
+    assert.equal(outbox.rowCount,5);
     assert(!JSON.stringify(outbox.rows).includes(phone));
+    await propertyPool.query("UPDATE contact_reveals SET created_at=now()-interval '30 hours' WHERE viewer_id=$1", [actor]);
+    await propertyPool.query(`
+      INSERT INTO contact_reveals (property_id,viewer_id,ip_hash,key_hash,channel,created_at)
+      SELECT $1,$2,$3,replace(uuidv7()::text,'-','') || repeat('0',32),'PHONE',
+        date_trunc('day',now(),'Africa/Cairo') FROM generate_series(1,30)
+    `, [property.id,actor,audit.rows[0].ip_hash]);
+    assert.equal((await request(randomUUID())).statusCode,429);
     await propertyPool.query("UPDATE contact_reveals SET created_at=now()-interval '30 hours' WHERE viewer_id=$1", [actor]);
     assert.equal((await request(randomUUID(),'WHATSAPP')).statusCode,200);
     await propertyPool.query("UPDATE properties SET expires_at=now() WHERE id=$1", [property.id]);
     assert.equal((await request(key)).statusCode,404);
+    assert.equal((await server.inject({method:'DELETE',url:'/v1/me',headers:{authorization}})).statusCode,204);
+    const {rows:[retained]} = await propertyPool.query(`
+      SELECT count(*)::int AS total, count(viewer_id)::int AS identified,
+             count(ip_hash)::int AS ip_hashes, count(key_hash)::int AS key_hashes
+      FROM contact_reveals WHERE property_id=$1
+    `, [property.id]);
+    assert.deepEqual(retained, {total:36, identified:0, ip_hashes:0, key_hashes:0});
   } finally {
     if (property) {
       await propertyPool.query('DELETE FROM outbox_events WHERE aggregate_id=$1',[property.id]);

@@ -2,7 +2,7 @@
   "name": "makani",
   "private": true,
   "scripts": {
-    "dev": "turbo run dev",
+    "dev": "turbo run dev dev:workers --env-mode=loose",
     "setup:dev": "docker compose -f infra/docker/compose.dev.yml up -d --wait && pnpm --filter @makani/database db:migrate",
     "build": "turbo run build",
     "prepare": "husky",

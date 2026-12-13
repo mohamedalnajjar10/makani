@@ -7,31 +7,25 @@ const active = "status = 'ACTIVE' AND deleted_at IS NULL";
 const argonOptions = {memoryCost: 19456, timeCost: 2, parallelism: 1};
 const dummyPassword = randomBytes(32);
 
-/**
- * @template Result
- * @param {import('pg').Pool} pool
- * @param {(client: import('pg').PoolClient) => Promise<Result>} work
- */
-export async function transact(pool, work) {
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-    const result = await work(client);
-    await client.query('COMMIT');
-    return result;
-  } catch (error) {
-    await client.query('ROLLBACK');
-    throw error;
-  } finally {
-    client.release();
-  }
-}
+import {transact} from '../../database.mjs';
+export {transact};
 
 export class Accounts {
   /** @param {import('pg').Pool} pool @param {import('./sessions.mjs').Sessions} sessions */
   constructor(pool, sessions) {
     this.pool = pool;
     this.sessions = sessions;
+  }
+
+  /** @param {{id: string, token_version: number}} owner @param {string} fullName */
+  async updateProfile(owner, fullName) {
+    const {rows: [updated]} = await this.pool.query(`
+      UPDATE users SET full_name = $3, updated_at = now()
+      WHERE id = $1 AND token_version = $2 AND ${active}
+      RETURNING ${fields}
+    `, [owner.id, owner.token_version, fullName]);
+    if (!updated) throw new UnauthorizedException();
+    return updated;
   }
 
   /**

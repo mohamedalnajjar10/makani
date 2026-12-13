@@ -3,7 +3,7 @@ import {ApiOperation,ApiQuery,ApiResponse} from '@nestjs/swagger';
 import {z} from 'zod';
 import {adminMetrics,auditFilters,auditPage,moderationQueue} from '@makani/validation';
 import {authenticate,problemSchema} from '../identity/index.mjs';
-import {propertyPool} from '../properties/index.mjs';
+import {sharedPool as propertyPool} from '../../database.mjs';
 import {listAudit,overviewMetrics,pendingModeration} from './staff-overview.mjs';
 
 const actor=(/** @type {string|undefined} */ h)=>authenticate(h,propertyPool);

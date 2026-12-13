@@ -1,14 +1,14 @@
 import {
-  BadRequestException, Controller, Delete, Header, HttpCode, Inject, Module, Param, Post, Get, Query, Req,
+  BadRequestException, Controller, Delete, Header, HttpCode, Inject, Module, Param, Patch, Post, Get, Query, Req,
   ServiceUnavailableException, UnauthorizedException,
 } from '@nestjs/common';
 import {createHash, timingSafeEqual} from 'node:crypto';
 import {ApiBody, ApiHeader, ApiOperation, ApiParam, ApiQuery, ApiResponse} from '@nestjs/swagger';
 import {ForbiddenError, subject} from '@casl/ability';
-import pg from 'pg';
+import {createPool} from '../../database.mjs';
 import {deleteAccount} from './deletion.mjs';
 import {z} from 'zod';
-import {accountResponse, idempotencyKey, listerUpgradeInput, loginInput, oauthChallengeInput, oauthChallengeResponse, oauthInput,
+import {accountProfileInput, accountResponse, idempotencyKey, listerUpgradeInput, loginInput, oauthChallengeInput, oauthChallengeResponse, oauthInput,
   phoneChallengeInput, phoneChallengeResponse, phoneVerificationInput, refreshInput, registrationInput, sessionList, sessionResponse,
   whatsappWebhookQuery} from '@makani/validation';
 import {authenticate, identityKey, issueAccess} from './access.mjs';
@@ -28,8 +28,7 @@ import {IdentityThrottle, resolveClientIp} from './throttle.mjs';
 const anonymous = defineAbilityFor(null);
 
 class IdentityDatabase {
-  pool = new pg.Pool({statement_timeout:5000,connectionString: process.env.DATABASE_URL ||
-    'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev'});
+  pool = createPool();
 
   async onModuleDestroy() { await this.pool.end(); }
 }
@@ -101,6 +100,14 @@ class IdentityController {
     const account = await authenticate(request.headers.authorization, this.database.pool);
     ForbiddenError.from(defineAbilityFor(account)).throwUnlessCan('read', subject('User', {id: account.id}));
     return publicAccount(account);
+  }
+
+  /** @param {Request} request */
+  async updateMe(request) {
+    const account = await authenticate(request.headers.authorization, this.database.pool);
+    ForbiddenError.from(defineAbilityFor(account)).throwUnlessCan('update', subject('User', {id: account.id}), 'fullName');
+    const {fullName} = parse(accountProfileInput, request.body);
+    return publicAccount(await this.accounts.updateProfile(account, fullName));
   }
 
   /** @param {Request} request */
@@ -224,14 +231,14 @@ function schema(value, io) {
  * @param {z.ZodType} [body]
  * @param {z.ZodType} [output]
  * @param {string} [path]
- * @param {'GET' | 'POST' | 'DELETE'} [verb]
+ * @param {'GET' | 'POST' | 'PATCH' | 'DELETE'} [verb]
  * @param {number[]} [problemStatuses]
  */
 function route(method, status, body, output, path = body ? `auth/${method}` : method, verb = body ? 'POST' : 'GET', problemStatuses = [400, 401, 429]) {
   const prototype = IdentityController.prototype;
   const descriptor = Object.getOwnPropertyDescriptor(prototype, method);
   if (!descriptor) throw new Error('Missing identity handler');
-  const mapping = {GET: Get, POST: Post, DELETE: Delete}[verb](path);
+  const mapping = {GET: Get, POST: Post, PATCH: Patch, DELETE: Delete}[verb](path);
   mapping(prototype, method, descriptor);
   Req()(prototype, method, 0);
   HttpCode(status)(prototype, method, descriptor);
@@ -267,6 +274,7 @@ route('login', 200, loginInput, sessionResponse, undefined, 'POST', [400, 401, 4
 route('refresh', 200, refreshInput, sessionResponse, undefined, 'POST', [400, 401, 429]);
 route('logout', 204, refreshInput, undefined, undefined, 'POST', [400, 429]);
 route('me', 200, undefined, accountResponse, undefined, 'GET', [401]);
+route('updateMe', 200, accountProfileInput, accountResponse, 'me', 'PATCH', [400, 401, 403]);
 route('deleteMe', 204, undefined, undefined, 'me', 'DELETE', [401,403]);
 route('requestPhone', 202, phoneChallengeInput, phoneChallengeResponse, 'auth/otp/request', 'POST', [400, 401, 429, 503]);
 route('verifyPhone', 200, phoneVerificationInput, accountResponse, 'auth/otp/verify', 'POST', [400, 401, 404, 409, 429]);

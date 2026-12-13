@@ -9,6 +9,7 @@ import {
   Post,
   Query,
   Req,
+  Res,
 } from '@nestjs/common';
 import {ApiOkResponse, ApiOperation, ApiParam, ApiQuery, ApiResponse} from '@nestjs/swagger';
 import {ForbiddenError} from '@casl/ability';
@@ -76,12 +77,14 @@ export class SearchController {
     return this.service.getMapClusters(parsed.data);
   }
 
-  /** @param {string} refCode */
-  async detail(refCode) {
+  /** @param {string} refCode @param {import('fastify').FastifyReply} reply */
+  async detail(refCode, reply) {
     ForbiddenError.from(publicAbility).throwUnlessCan('read', 'Search');
     const parsed = refCodeParam.safeParse(refCode);
     if (!parsed.success) throw new BadRequestException();
-    return this.service.getPublicPropertyDetail(parsed.data);
+    const {body, exactArea} = await this.service.getPublicPropertyDetail(parsed.data);
+    reply.header('Makani-Area-Sqm', String(exactArea));
+    return body;
   }
 
   /** @param {Record<string, unknown>} rawQuery */
@@ -111,7 +114,11 @@ function registerSearchRoute(method, path, operationId, response, opts = {}) {
   Get(path)(proto, method, descriptor);
   ApiOperation({operationId})(proto, method, descriptor);
   const {$schema, ...schema} = z.toJSONSchema(response, {target: 'openapi-3.0'});
-  ApiOkResponse({schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (schema)})(proto, method, descriptor);
+  const headers = method === 'detail' ? {
+    'Makani-Area-Sqm': {description: 'Unrounded property area in square metres', schema: {type: 'number' }},
+  } : undefined;
+  if (method === 'detail') Res({passthrough: true})(proto, method, 1);
+  ApiOkResponse({headers, schema: /** @type {import('@nestjs/swagger').SchemaObject} */ (schema)})(proto, method, descriptor);
   for (const status of [400, 404, 410, 429]) {
     ApiResponse({status, content: {'application/problem+json': {schema: problemSchema}}})(proto, method, descriptor);
   }

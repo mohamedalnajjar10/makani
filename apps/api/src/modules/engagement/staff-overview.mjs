@@ -2,7 +2,7 @@ import {ForbiddenError} from '@casl/ability';
 import {BadRequestException} from '@nestjs/common';
 import {adminMetrics,auditPage,moderationCursor,moderationQueue} from '@makani/validation';
 import {defineAbilityFor} from '../identity/index.mjs';
-import {propertyPool} from '../properties/index.mjs';
+import {sharedPool as propertyPool} from '../../database.mjs';
 
 /** @typedef {{id:string,role:string}} Actor */
 /** @typedef {import('zod').infer<typeof import('@makani/validation').auditFilters>} Filters */

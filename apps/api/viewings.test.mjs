@@ -85,6 +85,12 @@ test('Viewing participants agree on Cairo time and one concurrent confirmation w
       assert.equal(await deliverViewingNotice(provider,'http://127.0.0.1:4300',created.id),false);
       for (const event of outbox.rows) assert(await provider.find(event.id));
     }
+    assert.equal((await server.inject({method:'DELETE',url:'/v1/me',headers:seeker})).statusCode,204);
+    const retained=await server.inject({method:'GET',url:base,headers:owner});
+    assert.equal(retained.statusCode,200);
+    assert.equal(retained.json().contactPhone,null);
+    assert.equal(retained.json().message,null);
+    assert.equal(retained.json().status,'CANCELLED');
   } finally {
     if (listingId) {
       await propertyPool.query('DELETE FROM outbox_events WHERE aggregate_id IN (SELECT id FROM viewing_requests WHERE property_id=$1)',[listingId]);

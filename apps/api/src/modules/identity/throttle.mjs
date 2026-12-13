@@ -45,6 +45,11 @@ export class IdentityThrottle {
     lazyConnect: true, maxRetriesPerRequest: 0, enableOfflineQueue: true, connectTimeout: 2000, commandTimeout: 2000,
   });
 
+  constructor() {
+    // Commands already translate connection failures to a 503 without exposing connection details.
+    this.redis.on('error', () => {});
+  }
+
   /** @param {string} scope @param {string} subject @param {number} limit @param {number} [windowSeconds] */
   async check(scope, subject, limit, windowSeconds = 60) {
     const key = createHash('sha256').update(subject).digest('hex');

@@ -19,6 +19,7 @@ services:
       DATABASE_URL: postgres://makani:makani_dev@postgis:5432/makani_dev
       POOL_MODE: transaction
       AUTH_TYPE: scram-sha-256
+      IGNORE_STARTUP_PARAMETERS: extra_float_digits,statement_timeout
     depends_on:
       postgis:
         condition: service_healthy
@@ -26,11 +27,21 @@ services:
   valkey:
     image: valkey/valkey:8
     ports: ["127.0.0.1:16379:6379"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
   meilisearch:
     image: getmeili/meilisearch:v1.60
     environment:
       MEILI_MASTER_KEY: makani_local_dev_only
     ports: ["127.0.0.1:17700:7700"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://127.0.0.1:7700/health || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
   minio:
     build: ./minio
     command: server /data --console-address ":9001"
@@ -39,6 +50,12 @@ services:
   mailpit:
     image: axllent/mailpit:latest
     ports: ["127.0.0.1:11025:1025","127.0.0.1:18025:8025"]
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_IGNORE_DUPLICATE_IDS: "true"
+    volumes:
+      - mailpit-data:/data
 volumes:
   pgdata:
   objects:
+  mailpit-data:

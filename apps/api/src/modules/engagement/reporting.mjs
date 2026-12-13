@@ -2,7 +2,8 @@ import {ForbiddenError,subject} from '@casl/ability';
 import {ConflictException,NotFoundException} from '@nestjs/common';
 import {leadStats,reportGroups,reportReceipt} from '@makani/validation';
 import {defineAbilityFor} from '../identity/index.mjs';
-import {moderateVisibilityInTransaction,propertyPool,publicPropertyEligibility,transaction} from '../properties/index.mjs';
+import {sharedPool as propertyPool, transaction} from '../../database.mjs';
+import {moderateVisibilityInTransaction, publicPropertyEligibility} from '../properties/index.mjs';
 
 /** @typedef {{id:string, role:string}} Actor */
 /** @typedef {import('zod').infer<typeof import('@makani/validation').reportInput>} ReportInput */

@@ -2,6 +2,7 @@ import {
   calculateMonthlyEquivalentEgp,
   GENERAL_SEARCH_SYNONYMS,
   normalizeArabicText,
+  publicGeoPoint,
 } from '@makani/validation';
 
 export const DEFAULT_PROPERTIES_INDEX = process.env.MEILISEARCH_INDEX || 'properties';
@@ -185,7 +186,7 @@ export function mapMeiliHitToPublic(doc) {
     rentContract: doc.rentContract ?? null,
     isSeasonal: Boolean(doc.isSeasonal),
     furnishing: doc.furnishing ?? null,
-    areaSqm: doc.areaSqm,
+    areaSqm: Math.max(1, Math.round(doc.areaSqm)),
     pricePerSqm: doc.pricePerSqm,
     bedrooms: doc.bedrooms ?? null,
     bathrooms: doc.bathrooms ?? null,
@@ -203,9 +204,7 @@ export function mapMeiliHitToPublic(doc) {
     locationNamesAr: doc.locationNamesAr ?? [],
     locationNamesEn: doc.locationNamesEn ?? [],
     locationPrecision: doc.locationPrecision || 'APPROXIMATE',
-    geo: doc._geo && typeof doc._geo.lat === 'number' && typeof doc._geo.lng === 'number'
-      ? {lat: doc._geo.lat, lng: doc._geo.lng}
-      : null,
+    geo: publicGeoPoint.safeParse(doc._geo).data ?? null,
     isFeatured: Boolean(doc.isFeatured),
     featuredRank: doc.featuredRank ?? 0,
     publishedAt: doc.publishedAt,
@@ -359,6 +358,11 @@ export class MeilisearchClient {
    * Lists `(id, stateVersion)` pairs from Meilisearch for reconciliation.
    * @param {string} [indexName]
    */
+  async isEmpty(indexName = this.indexName) {
+    const page=await this.request(`/indexes/${encodeURIComponent(indexName)}/documents?fields=id&limit=1`);
+    return page.results.length===0;
+  }
+
   async listDocumentVersions(indexName = this.indexName) {
     /** @type {Map<string, number>} */
     const versions = new Map();

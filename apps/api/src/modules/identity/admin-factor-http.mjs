@@ -1,6 +1,6 @@
 import {BadRequestException,Body,Controller,Get,Header,Headers,Inject,Post,UnauthorizedException} from '@nestjs/common';
 import {ApiBody,ApiOperation,ApiResponse} from '@nestjs/swagger';
-import pg from 'pg';
+import {sharedPool} from '../../database.mjs';
 import {z} from 'zod';
 import {adminChallenge,adminEnrollment,adminFactorStatus as statusShape} from '@makani/validation';
 import {authenticate} from './access.mjs';
@@ -8,7 +8,7 @@ import {adminFactorStatus,confirmAdminFactor,enrollAdminFactor,staffStepUpRequir
 import {IdentityThrottle} from './throttle.mjs';
 import {problemSchema} from './problems.mjs';
 
-const pool=new pg.Pool({allowExitOnIdle:true,connectionString:process.env.DATABASE_URL||'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev'});
+const pool=sharedPool;
 /** @param {string|undefined} header */
 async function staff(header) {
   const actor=await authenticate(header,pool);

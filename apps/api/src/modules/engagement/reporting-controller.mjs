@@ -3,7 +3,7 @@ import {ApiBody,ApiOperation,ApiParam,ApiQuery,ApiResponse} from '@nestjs/swagge
 import {z} from 'zod';
 import {leadInput,leadReceipt,leadStats,reportDecision,reportGroups,reportInput,reportReceipt,viewingId} from '@makani/validation';
 import {authenticate,problemSchema} from '../identity/index.mjs';
-import {propertyPool} from '../properties/index.mjs';
+import {sharedPool as propertyPool} from '../../database.mjs';
 import {addLeadAction,createReport,listLeadStats,pendingReports,resolveReport} from './reporting.mjs';
 
 /** @template T @param {z.ZodType<T>} definition @param {unknown} raw */

@@ -3,7 +3,8 @@ import {ForbiddenError} from '@casl/ability';
 import {ConflictException,NotFoundException} from '@nestjs/common';
 import {compoundDetail,compoundLeadPage,compoundLeadReceipt} from '@makani/validation';
 import {defineAbilityFor} from '../identity/index.mjs';
-import {propertyPool,publicPropertyEligibility,transaction} from '../properties/index.mjs';
+import {sharedPool as propertyPool, transaction} from '../../database.mjs';
+import {publicPropertyEligibility} from '../properties/index.mjs';
 import {privateInputHash} from './plans.mjs';
 
 /** @typedef {{id:string,role:string}} Actor */

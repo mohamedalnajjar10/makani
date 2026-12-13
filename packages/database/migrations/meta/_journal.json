@@ -127,6 +127,41 @@
       "when": 1796931033625,
       "tag": "0017_recorded_revenue",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797101625598,
+      "tag": "0018_search_index_receipts",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797102080480,
+      "tag": "0019_anonymize_contact_reveals",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797102734341,
+      "tag": "0020_redact_viewing_phone",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797172402486,
+      "tag": "0021_worker_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1797173234460,
+      "tag": "0022_erase_deleted_listing_locations",
+      "breakpoints": true
     }
   ]
 }

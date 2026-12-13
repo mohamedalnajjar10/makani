@@ -4,9 +4,9 @@ import {randomUUID} from 'node:crypto';
 import {cookies} from 'next/headers';
 import {revalidatePath} from 'next/cache';
 import {
-  google, login, logout, logoutAll, oauthChallenge, register, requestPhone, revokeSession, upgrade, verifyPhone,
+  deleteMe, google, login, logout, logoutAll, oauthChallenge, register, requestPhone, revokeSession, updateMe, upgrade, verifyPhone,
 } from '@makani/api-client';
-import {listerUpgradeInput, oauthChallengeInput, oauthInput} from '@makani/validation';
+import {accountProfileInput, listerUpgradeInput, oauthChallengeInput, oauthInput} from '@makani/validation';
 import {
   apiOptions, authenticatedOptions, cookieOptions, forwardedHeaders, protectOrigin, renew, writeTokens,
 } from './session.mjs';
@@ -60,6 +60,22 @@ export async function accountAction(previous, form) {
 
   try {
     switch (action) {
+      case 'updateProfile': {
+        const input = accountProfileInput.safeParse({fullName: value(form, 'fullName')});
+        if (!input.success) return {status: 'error'};
+        const result = await updateMe(input.data, await authenticatedOptions());
+        if (result.status !== 200) return {status: 'error'};
+        break;
+      }
+      case 'deleteAccount': {
+        if (value(form, 'confirmDeletion') !== 'on') return {status: 'error'};
+        const result = await deleteMe(await authenticatedOptions());
+        if (result.status !== 204) return {status: 'error'};
+        jar.delete('makani_access');
+        jar.delete('makani_refresh');
+        clearPhoneCookies(jar);
+        break;
+      }
       case 'register': {
         const requestHeaders = await forwardedHeaders({'Idempotency-Key': value(form, 'key') || randomUUID()});
         const result = await register({email: value(form, 'email'), password: value(form, 'password'),

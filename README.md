@@ -1,14 +1,18 @@
 # منصة مكاني
 
-يتطلب التطوير Docker Desktop في وضع Linux وNode.js 26.14.0 وpnpm 10.34.9. من جذر المستودع:
+يتطلب التطوير Docker Desktop في وضع Linux وNode.js 26.15.0 وpnpm 10.34.9. من جذر المستودع:
 
 ```powershell
 pnpm install
 pnpm setup:dev
+$env:AUTH_SIGNING_KEY = node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('hex'))"
+$env:OTP_LOCAL_ENABLED = '1'
 pnpm dev
 ```
 
 يفتح الموقع على http://localhost:3000 ولوحة الإدارة على http://localhost:3001. مسار صحة الخادم هو http://localhost:3002/health. يعرض Expo عنوان اتصال تطبيق الموبايل في الطرفية.
+
+يشغّل `pnpm dev` عمّال الوسائط والبحث والتنبيهات وصيانة الباقات. افتح Mailpit على http://localhost:18025 لفحص رسائل البريد. لتوثيق رقم الهاتف محليًا، شغّل طرفية OTP الخاصة بنفس مفتاح الجلسات كما هو موضح في [دليل المرحلة الأولى](docs/runbooks/phase-1.md).
 
 يشغّل `pnpm lint` و`pnpm typecheck` فحوص مجلدات العمل التي تحتوي على كود. في طلبات الدمج يحدد Turborepo مجلدات العمل المتأثرة بالفرق عن الفرع الأساسي، ويستمر فحص الأدوات والاختبارات المشتركة في جذر المشروع.
 

@@ -90,8 +90,20 @@ test('New matches, Daily digest, Price drop, and Provider crash recovery against
     const daily = await subscribe('DAILY', {purpose: 'SALE', q: marker});
     const unrelated = await subscribe('INSTANT', {purpose: 'RENT'});
     const paused = await subscribe('INSTANT', {purpose: 'SALE'});
+    const bulk=await account();
+    const {rows:batch}=await propertyPool.query(`
+      INSERT INTO saved_searches(user_id,name,filters,filters_hash,locale,frequency)
+      SELECT $1,'batch-'||n,$2,uuidv7()::text,'en','INSTANT' FROM generate_series(1,201) n RETURNING id
+    `,[bulk.id,{purpose:'SALE',q:marker}]);
+    searches.push(...batch.map(row=>row.id));
     const first = await approve('1000000');
     await Promise.all([consumePublication(first.id), consumePublication(first.id)]);
+    while(await consumePublication(first.id)) { /* resume remaining pages */ }
+    const progress=await propertyPool.query('SELECT match_cursor FROM outbox_events WHERE aggregate_id=$1 AND match_cursor IS NOT NULL',[first.id]);
+    assert.ok(progress.rowCount);
+    const deliveries=await propertyPool.query('SELECT count(*)::int AS n FROM saved_search_deliveries WHERE user_id=$1',[bulk.id]);
+    assert.equal(deliveries.rows[0].n,201);
+    await propertyPool.query('UPDATE saved_searches SET is_active=false WHERE user_id=$1',[bulk.id]);
     const replayId = randomUUID();
     await propertyPool.query("INSERT INTO outbox_events (id,event,aggregate_id,payload) VALUES ($1,'property.published',$2,$3)",
       [replayId, first.id, {...first.payload, eventId: replayId}]);

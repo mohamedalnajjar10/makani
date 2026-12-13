@@ -34,9 +34,9 @@ export const savedSearches = pgTable('saved_searches', {
 export const contactReveals = pgTable('contact_reveals', {
   id: uuid().primaryKey().default(sql`uuidv7()`),
   propertyId: uuid('property_id').notNull().references(() => properties.id, {onDelete: 'cascade'}),
-  viewerId: uuid('viewer_id').notNull().references(() => users.id, {onDelete: 'cascade'}),
-  ipHash: text('ip_hash').notNull(),
-  keyHash: text('key_hash').notNull(),
+  viewerId: uuid('viewer_id').references(() => users.id, {onDelete: 'set null'}),
+  ipHash: text('ip_hash'),
+  keyHash: text('key_hash'),
   channel: text().notNull(),
   createdAt: timestamp('created_at', {withTimezone: true}).notNull().defaultNow(),
 }, table => [

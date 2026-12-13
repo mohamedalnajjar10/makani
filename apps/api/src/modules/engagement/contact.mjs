@@ -3,7 +3,8 @@ import {ForbiddenError} from '@casl/ability';
 import {ConflictException, HttpException, NotFoundException, ServiceUnavailableException, UnauthorizedException} from '@nestjs/common';
 import {contactResponse} from '@makani/validation';
 import {defineAbilityFor} from '../identity/index.mjs';
-import {publicPropertyEligibility, transaction} from '../properties/index.mjs';
+import {transaction} from '../../database.mjs';
+import {publicPropertyEligibility} from '../properties/index.mjs';
 
 /** @typedef {import('zod').infer<typeof import('@makani/validation').contactInput>} ContactInput */
 
@@ -34,9 +35,10 @@ export async function revealContact(actor, propertyId, input, key, ip) {
       SELECT u.phone_e164 AS phone, p.owner_id, p.ref, p.live_revision_id
       FROM properties p JOIN users u ON u.id=p.owner_id
       JOIN property_revisions r ON r.id=p.live_revision_id AND r.property_id=p.id
+      JOIN users viewer ON viewer.id=$2 AND viewer.status='ACTIVE' AND viewer.deleted_at IS NULL
       WHERE p.id=$1 AND ${publicPropertyEligibility} AND u.phone_verified_at IS NOT NULL AND u.phone_e164 IS NOT NULL
-      FOR SHARE OF p, u
-    `, [propertyId]);
+      FOR SHARE OF p, u, viewer
+    `, [propertyId, actor.id]);
     if (!target) throw new NotFoundException();
     const publicContact = contactResponse.parse({phone: target.phone, ref: target.ref});
     const {rows: [prior]} = await db.query('SELECT property_id,channel FROM contact_reveals WHERE viewer_id=$1 AND key_hash=$2',
@@ -48,10 +50,13 @@ export async function revealContact(actor, propertyId, input, key, ip) {
       return publicContact;
     }
     const {rows: [quota]} = await db.query(`
-      SELECT count(*)::int AS used FROM contact_reveals
-      WHERE viewer_id=$1 AND created_at >= date_trunc('day', statement_timestamp(), 'Africa/Cairo')
+      SELECT count(*) FILTER (WHERE created_at >= date_trunc('day', statement_timestamp(), 'Africa/Cairo'))::int AS today,
+             count(*) FILTER (WHERE created_at >= statement_timestamp() - interval '1 minute')::int AS recent
+      FROM contact_reveals WHERE viewer_id=$1 AND created_at >= LEAST(
+        date_trunc('day', statement_timestamp(), 'Africa/Cairo'), statement_timestamp() - interval '1 minute'
+      )
     `, [actor.id]);
-    if (quota.used >= 30) throw new HttpException({code: 'CONTACT_REVEAL_LIMIT'}, 429);
+    if (quota.today >= 30 || quota.recent >= 5) throw new HttpException({code: 'CONTACT_REVEAL_LIMIT'}, 429);
     const {rows: [audit]} = await db.query(`
       INSERT INTO contact_reveals (property_id,viewer_id,ip_hash,key_hash,channel,created_at)
       VALUES ($1,$2,$3,$4,$5,statement_timestamp()) RETURNING id

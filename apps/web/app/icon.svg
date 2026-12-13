@@ -1,0 +1,23 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="makani-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14746D" />
+      <stop offset="100%" stop-color="#0D3B38" />
+    </linearGradient>
+    <linearGradient id="makani-gold" x1="24" y1="22" x2="40" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#makani-bg)" stroke="#CCFBF1" stroke-opacity="0.22" stroke-width="2" />
+  <path
+    d="M32 10.5C21.8 10.5 13.5 18.8 13.5 29C13.5 41.8 32 54.5 32 54.5C32 54.5 50.5 41.8 50.5 29C50.5 18.8 42.2 10.5 32 10.5Z"
+    stroke="#CCFBF1"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M23 30.5L32 22.5L41 30.5V39.5H35.2V33.2H28.8V39.5H23V30.5Z"
+    fill="url(#makani-gold)"
+  />
+</svg>

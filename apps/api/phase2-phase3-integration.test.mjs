@@ -116,7 +116,7 @@ test('Phase 2 + Phase 3 E2E: admin-approved real listing appears in Details, Sea
             precision: 'APPROXIMATE',
             pin: exactPin,
           },
-          areaSqm: 175,
+          areaSqm: 175.5,
           attributes: {bedrooms: 3, floor: 4},
           amenities: [],
           priceEgp: '16500',
@@ -170,6 +170,12 @@ test('Phase 2 + Phase 3 E2E: admin-approved real listing appears in Details, Sea
     // 6. Phase 3 Search Indexer drains the real Phase 2 outbox event
     const drainedPublish = await searchService.indexer.drainOutboxBatch(200);
     assert(drainedPublish.processed >= 1, 'Expected Phase 3 indexer to process real property.published outbox event');
+    const {rows: [receipt]} = await pool.query(`
+      SELECT r.event_id FROM search_index_receipts r
+      JOIN outbox_events o ON o.id = r.event_id
+      WHERE o.aggregate_id = $1 AND o.event = 'property.published'
+    `, [draft.id]);
+    assert(receipt, 'Expected the publication receipt to persist in PostgreSQL');
 
     // 7. Verify the EXACT SAME listing appears in Details, Search, AND Map with approximate geo only
     const pubDetail = await api.inject({method: 'GET', url: `/v1/public/properties/${ref}`, remoteAddress: remoteIp()});
@@ -186,6 +192,15 @@ test('Phase 2 + Phase 3 E2E: admin-approved real listing appears in Details, Sea
     assert.equal(searchRes.statusCode, 200);
     const searchHit = searchRes.json().items.find((/** @type {any} */ item) => item.refCode === ref);
     assert(searchHit, `Expected admin-approved listing ${ref} in Search results`);
+    assert.equal(searchHit.areaSqm, 176);
+    assert.equal(Object.hasOwn(searchHit,'areaSqmExact'),false);
+    const detail = await api.inject({method:'GET',url:`/v1/search/properties/${ref}`,remoteAddress:remoteIp()});
+    assert.equal(detail.statusCode,200);
+    assert.equal(detail.headers['makani-area-sqm'],'175.5');
+    assert.equal(detail.json().property.areaSqm,176);
+    for (const hit of [detail.json().property,...detail.json().similar]) {
+      assert.equal(Object.hasOwn(hit,'areaSqmExact'),false);
+    }
     assert(searchHit.geo, 'Expected public approximate geo on search hit');
     assert.notDeepEqual(searchHit.geo, exactPin, 'Exact private pin MUST NEVER be exposed in Search');
     assert.deepEqual(searchHit.geo, detailBody.location.point, 'Search geo must match Phase 2 quantized public_location');

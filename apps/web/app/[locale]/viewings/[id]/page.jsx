@@ -35,7 +35,7 @@ export default async function ViewingPage({params,searchParams}) {
         {viewing.confirmedStartsAt && <p className="text-lg font-semibold">{formatViewingTime(locale,viewing.confirmedStartsAt)}</p>}
         {viewing.message && <p>{viewing.message}</p>}
         {viewing.cancelReason && <p>{viewing.cancelReason}</p>}
-        <a dir="ltr" href={`tel:${viewing.contactPhone}`} className="w-fit underline">{viewing.contactPhone}</a>
+        {viewing.contactPhone && <a dir="ltr" href={`tel:${viewing.contactPhone}`} className="w-fit underline">{viewing.contactPhone}</a>}
         {viewing.canRespond && (
           <form action={act} className="grid gap-3">
             <fieldset className="grid gap-2">

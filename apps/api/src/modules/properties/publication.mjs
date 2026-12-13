@@ -5,8 +5,8 @@ import {authorize, propertyPool} from './repository.mjs';
 
 /** @typedef {import('pg').PoolClient} Client */
 /** @typedef {import('pg').QueryResultRow} Row */
-export const publicPropertyEligibility = `p.status = 'PUBLISHED' AND p.expires_at > statement_timestamp()
-  AND r.state = 'APPROVED' AND u.status = 'ACTIVE' AND u.deleted_at IS NULL`;
+import {publicPropertyEligibility} from '../../listing-sql.mjs';
+export {publicPropertyEligibility};
 
 /** @param {Client | typeof propertyPool} db @param {string} key @param {boolean} byRef */
 async function project(db, key, byRef) {

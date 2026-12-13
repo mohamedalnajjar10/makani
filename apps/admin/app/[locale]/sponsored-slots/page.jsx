@@ -7,6 +7,7 @@ import copy from '@makani/i18n/sponsors.json';
 import common from '@makani/i18n/commerce.json';
 import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
+import {cairoDateTimeInput} from '@makani/ui/lib/cairo-time';
 import {editSponsor} from '../commerce/actions.mjs';
 import {staffOptions} from '../commerce/session.mjs';
 
@@ -29,7 +30,7 @@ function SponsorEditor({locale,id,slot}) {
           <input name={name} type="number" min={1} className={field} defaultValue={slot?.[name]??''} />
         </label>)}
         {/** @type {const} */ (['startsAt','endsAt']).map(name=><label key={name} className="grid gap-1">{labels[name]}
-          <input name={name} type="datetime-local" required className={field} defaultValue={slot?.[name]?.slice(0,16)} />
+          <input name={name} type="datetime-local" required className={field} defaultValue={slot ? cairoDateTimeInput(slot[name]) : undefined} />
         </label>)}
         <label className="grid gap-1">{labels.priority}<input name="priority" type="number" min={0} max={100} className={field} defaultValue={slot?.priority??0} required /></label>
         <label className="flex items-center gap-2"><input name="active" type="checkbox" defaultChecked={slot?.active??true} />{labels.active}</label>

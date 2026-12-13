@@ -2,8 +2,9 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {propertyPool} from './modules/properties/index.mjs';
 import {consumePublication, deliverSavedSearchMail, deliverReportWarning, deliverViewingNotice, mailpitTransport} from './modules/engagement/index.mjs';
 
-const origin = process.env.MAKANI_WEB_ORIGIN || 'http://127.0.0.1:4300';
-const transport = mailpitTransport(process.env.MAILPIT_URL || 'http://127.0.0.1:38025');
+const origin = process.env.MAKANI_WEB_ORIGIN || 'http://localhost:3000';
+import {localInbox} from './modules/engagement/index.mjs';
+const transport = process.env.MAKANI_LOCAL_INBOX ? await localInbox(process.env.MAKANI_LOCAL_INBOX) : mailpitTransport(process.env.MAILPIT_URL || 'http://127.0.0.1:18025');
 const once = process.argv.includes('--once');
 let running = true;
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => { running = false; });

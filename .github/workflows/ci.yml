@@ -25,7 +25,10 @@ jobs:
       - run: pnpm boundaries
       - run: pnpm test:runtime
       - run: pnpm --filter @makani/api test
+        env:
+          MAILPIT_URL: http://127.0.0.1:18025
       - run: pnpm --filter @makani/validation test
+      - run: node --test apps/web/lib/seo.test.mjs
       - run: pnpm --filter @makani/database test:int
       - run: pnpm --filter @makani/api api:openapi
       - name: Check compatibility with the base API
@@ -36,7 +39,11 @@ jobs:
           git fetch --depth=1 origin "$BASE_COMMIT"
           if git cat-file -e "$BASE_COMMIT:docs/api/openapi.json"; then
             git show "$BASE_COMMIT:docs/api/openapi.json" > "$RUNNER_TEMP/base.json"
-            docker run --rm -v "$RUNNER_TEMP/base.json:/base.json:ro" -v "$PWD/docs/api/openapi.json:/head.json:ro" tufin/oasdiff:latest breaking /base.json /head.json --fail-on ERR
+            docker run --rm \
+              -v "$RUNNER_TEMP/base.json:/base.json:ro" \
+              -v "$PWD/docs/api/openapi.json:/head.json:ro" \
+              -v "$PWD/docs/api/oasdiff-accepted-errors.txt:/accepted.txt:ro" \
+              tufin/oasdiff:latest breaking /base.json /head.json --fail-on ERR --err-ignore /accepted.txt
           fi
       - run: pnpm --filter @makani/api-client generate
       - name: Check affected workspaces

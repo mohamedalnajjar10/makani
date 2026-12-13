@@ -77,7 +77,7 @@ export default async function MapPage({params}) {
             mapPrivacyNote: t('search.mapPrivacyNote'),
             showList: t('search.showList'),
             showMap: t('search.showMap'),
-            clustersCount: t('search.clustersCount'),
+            clustersCount: String(t.raw('search.clustersCount')),
             emptyTitle: t('search.emptyTitle'),
           }}
         />

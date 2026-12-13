@@ -23,6 +23,15 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
+/** @param {{params: Promise<{locale: string}>}} props */
+export async function generateMetadata({params}) {
+  const {locale} = await params;
+  return {
+    title: locale === 'en' ? 'Makani — Admin Console' : 'مكاني — لوحة الإدارة',
+    robots: {index: false, follow: false},
+  };
+}
+
 /** @param {{children: import('react').ReactNode, params: Promise<{locale: string}>}} props */
 export default async function Layout({children, params}) {
   const {locale} = await params;

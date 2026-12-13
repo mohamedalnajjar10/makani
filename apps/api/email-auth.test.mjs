@@ -38,6 +38,11 @@ test('email registration and refresh connect CASL, PostgreSQL and Valkey', async
       headers: {authorization: `Bearer ${token}`}});
     assert.equal((await me(first.accessToken)).json().role, 'SEEKER');
     const guest = await api.inject({method: 'GET', url: '/v1/me'});
+    const update = (/** @type {object} */ payload, /** @type {string | undefined} */ token = undefined) => api.inject({
+      method: 'PATCH', url: '/v1/me', payload, headers: token ? {authorization: `Bearer ${token}`} : {},
+    });
+    assert.equal((await update({fullName: 'Updated name'})).statusCode, 401);
+    assert.equal((await update({fullName: 'Updated name', role: 'ADMIN'}, first.accessToken)).statusCode, 400);
     assert.equal(guest.statusCode, 401);
     assert.match(guest.headers['content-type'], /^application\/problem\+json/);
     assert.equal(guest.headers['content-language'], 'ar');
@@ -56,6 +61,13 @@ test('email registration and refresh connect CASL, PostgreSQL and Valkey', async
     const second = await api.inject({method: 'POST', url: '/v1/auth/login', remoteAddress, payload: {email: otherEmail, password}});
     assert.equal(second.statusCode, 200);
     const other = second.json();
+    assert.equal((await update({fullName: 'Potential foreign update', id: (await me(other.accessToken)).json().id},
+      first.accessToken)).statusCode, 400);
+    const updated = await update({fullName: '  Updated name  '}, first.accessToken);
+    assert.equal(updated.statusCode, 200);
+    assert.equal(updated.json().fullName, 'Updated name');
+    assert.equal((await me(first.accessToken)).json().fullName, 'Updated name');
+    assert.equal((await me(other.accessToken)).json().fullName, 'Second test account');
     assert.equal((await list(other.accessToken)).json().items.some(
       (/** @type {{sessionId:string}} */ item) => item.sessionId === sessionId), false);
     const foreign = await api.inject({method: 'DELETE', url: '/v1/me/sessions/' + sessionId,

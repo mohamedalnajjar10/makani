@@ -1,8 +1,7 @@
+import {transact} from '../../database.mjs';
 /** @param {import('pg').Pool} pool @param {string} id */
 export async function deleteAccount(pool, id) {
-  const db = await pool.connect();
-  try {
-    await db.query('BEGIN');
+  return transact(pool,async db=>{
     const changed = await db.query(`
       UPDATE users
       SET status = 'DELETED',
@@ -45,10 +44,19 @@ export async function deleteAccount(pool, id) {
 
       await db.query(`
         UPDATE property_revisions r
-        SET content = (r.content #- '{location,pin}') #- '{location,address}'
+        SET public_location = NULL, content = (r.content #- '{location,pin}') #- '{location,address}'
         FROM properties p
         WHERE r.property_id = p.id AND p.owner_id = $1
       `, [id]);
+
+      await db.query(`
+        UPDATE outbox_events o SET payload=jsonb_set(jsonb_set(o.payload,
+          '{projection,location,point}','null'),'{projection,location,precision}','"AREA_ONLY"')
+        FROM properties p WHERE p.id=o.aggregate_id AND p.owner_id=$1
+        AND o.event IN ('property.published','property.updated')
+        AND o.payload #>> '{projection,location,precision}'='EXACT'
+      `,[id]);
+      await db.query('UPDATE property_publication SET projection=NULL WHERE property_id IN (SELECT id FROM properties WHERE owner_id=$1)',[id]);
 
       await db.query(
         'UPDATE media_assets SET revoked_at = now(), revoked_reason = COALESCE(revoked_reason, $2) WHERE owner_id = $1 AND revoked_at IS NULL',
@@ -75,10 +83,34 @@ export async function deleteAccount(pool, id) {
         FROM events
       `, [id]);
 
-      await db.query("UPDATE viewing_requests SET contact_phone = '+201000000000', message = NULL WHERE seeker_id = $1", [id]);
+      await db.query('UPDATE viewing_requests SET contact_phone = NULL, message = NULL WHERE seeker_id = $1', [id]);
       await db.query('UPDATE lead_events SET actor_id = NULL WHERE actor_id = $1', [id]);
-      await db.query("UPDATE plan_requests SET phone = '', agency = NULL, note = NULL WHERE user_id = $1", [id]);
-      await db.query("UPDATE user_plan_assignments SET status = 'REVOKED' WHERE user_id = $1 AND status = 'ACTIVE'", [id]);
+      await db.query('UPDATE contact_reveals SET viewer_id = NULL, ip_hash = NULL, key_hash = NULL WHERE viewer_id = $1', [id]);
+      await db.query(`
+        UPDATE outbox_events
+        SET payload = payload
+          - CASE WHEN payload->>'viewerId' = $1 THEN 'viewerId' ELSE '' END
+          - CASE WHEN payload->>'ownerId' = $1 THEN 'ownerId' ELSE '' END
+        WHERE event = 'contact.revealed' AND (payload->>'viewerId' = $1 OR payload->>'ownerId' = $1)
+      `, [id]);
+      await db.query("UPDATE plan_requests SET phone = '', agency = NULL, note = NULL, status = CASE WHEN status = 'NEW' THEN 'DECLINED' ELSE status END WHERE user_id = $1", [id]);
+      await db.query(`
+        WITH revoked AS (
+          UPDATE user_plan_assignments SET status = 'REVOKED'
+          WHERE user_id = $1 AND status = 'ACTIVE' RETURNING id
+        )
+        INSERT INTO entitlement_ledger (user_id, credit_type, entry_type, delta, assignment_id, activity_key, actor_id)
+        SELECT $1, l.credit_type, 'REVOKE', -sum(l.delta)::int, r.id, r.id || ':REVOKE:' || l.credit_type, $1
+        FROM revoked r JOIN entitlement_ledger l ON l.assignment_id = r.id
+        GROUP BY r.id, l.credit_type HAVING sum(l.delta) > 0
+      `, [id]);
+      await db.query(`
+        UPDATE user_entitlements b SET balance = balances.amount, updated_at = now()
+        FROM (
+          SELECT credit_type, sum(delta)::int AS amount FROM entitlement_ledger
+          WHERE user_id = $1 GROUP BY credit_type
+        ) balances WHERE b.user_id = $1 AND b.credit_type = balances.credit_type
+      `, [id]);
 
       await db.query(`
         WITH placements AS (
@@ -95,11 +127,5 @@ export async function deleteAccount(pool, id) {
 
       await db.query("INSERT INTO audit_logs (actor_id, event, resource_id) VALUES ($1, 'identity.deleted', $1::uuid)", [id]);
     }
-    await db.query('COMMIT');
-  } catch (error) {
-    await db.query('ROLLBACK');
-    throw error;
-  } finally {
-    db.release();
-  }
+  });
 }

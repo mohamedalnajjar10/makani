@@ -41,7 +41,7 @@ test('local registration, outbox OTP and concurrent lister upgrade work end to e
     assert.equal(otp.statusCode, 202);
     const {challengeId, expiresAt} = otp.json();
     const ttlSeconds = (Date.parse(expiresAt) - Date.now()) / 1000;
-    assert(ttlSeconds > 45 && ttlSeconds <= 65, `Expected ~60s OTP expiry, got ${ttlSeconds}s`);
+    assert(ttlSeconds > 285 && ttlSeconds <= 305, `Expected ~5-minute OTP expiry, got ${ttlSeconds}s`);
     challenges.push(challengeId);
     assert.equal(otp.body.includes(phone), false);
     assert.equal((await post('/v1/auth/otp/request', {phone})).statusCode, 429);
@@ -49,6 +49,9 @@ test('local registration, outbox OTP and concurrent lister upgrade work end to e
     assert.deepEqual(events.rows, [{payload: {}}]);
 
     assert.equal(await deliverNextOtp(pool, {async send() { assert.fail('Local OTP reached a live provider'); }}, challengeId), false);
+    const oldKey = process.env.AUTH_SIGNING_KEY;
+    process.env.AUTH_SIGNING_KEY_PREVIOUS = oldKey;
+    process.env.AUTH_SIGNING_KEY = randomBytes(32).toString('hex');
     const delivered = await takeNextLocalOtp(pool, challengeId);
     assert(delivered);
     assert.equal(await takeNextLocalOtp(pool, challengeId), null);
@@ -69,6 +72,8 @@ test('local registration, outbox OTP and concurrent lister upgrade work end to e
     const verified = await post('/v1/auth/otp/verify', {challengeId, code: delivered.code});
     assert.equal(verified.statusCode, 200);
     assert.equal(verified.json().phoneVerified, true);
+    process.env.AUTH_SIGNING_KEY = oldKey;
+    delete process.env.AUTH_SIGNING_KEY_PREVIOUS;
     assert.equal(verified.body.includes(phone), false);
     assert.equal((await post('/v1/auth/otp/verify', {challengeId, code: delivered.code})).statusCode, 401);
 

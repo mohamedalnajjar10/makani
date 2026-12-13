@@ -11,7 +11,7 @@ export function mailpitTransport(origin) {
     throw new Error('Mailpit transport requires a loopback test inbox');
   }
   return {
-    /** @param {string} id */
+    /** @param {string} id @returns {Promise<string|null>} */
     async find(id) {
       const endpoint = new URL('/api/v1/search', url);
       endpoint.searchParams.set('query', 'message-id:' + messageId(id));

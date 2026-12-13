@@ -2,7 +2,7 @@ import {ForbiddenError,subject} from '@casl/ability';
 import {ConflictException,NotFoundException} from '@nestjs/common';
 import {plan} from '@makani/validation';
 import {defineAbilityFor} from '../identity/index.mjs';
-import {propertyPool,transaction} from '../properties/index.mjs';
+import {sharedPool as propertyPool, transaction} from '../../database.mjs';
 import {credit,expireAssignment,planColumns,presentAssignment,privateInputHash} from './plans.mjs';
 
 /** @typedef {{id:string,role:string}} Actor */
