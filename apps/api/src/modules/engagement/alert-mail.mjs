@@ -1,5 +1,6 @@
 import copy from '@makani/i18n/alerts.json' with {type: 'json'};
-import {publicPropertyEligibility, transaction} from '../properties/index.mjs';
+import {transaction} from '../../database.mjs';
+import {publicPropertyEligibility} from '../properties/index.mjs';
 
 /** @typedef {import('pg').QueryResultRow} Row */
 /** @typedef {ReturnType<typeof import('./mailpit.mjs').mailpitTransport>} MailTransport */

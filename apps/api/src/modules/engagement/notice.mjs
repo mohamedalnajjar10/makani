@@ -1,4 +1,4 @@
-import {propertyPool,transaction} from '../properties/index.mjs';
+import {sharedPool as propertyPool, transaction} from '../../database.mjs';
 
 /**
  * @param {(db:import('pg').PoolClient)=>Promise<import('pg').QueryResultRow|undefined>} select

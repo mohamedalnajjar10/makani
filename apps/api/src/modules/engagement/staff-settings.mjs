@@ -2,7 +2,7 @@ import {ForbiddenError} from '@casl/ability';
 import {BadRequestException,NotFoundException} from '@nestjs/common';
 import {synonymPage,taxonomyEntries,taxonomyEntry,toolsResult,queueOverview} from '@makani/validation';
 import {defineAbilityFor} from '../identity/index.mjs';
-import {propertyPool,transaction} from '../properties/index.mjs';
+import {sharedPool as propertyPool, transaction} from '../../database.mjs';
 
 /** @typedef {{id:string,role:string}} Actor */
 /** @typedef {import('zod').infer<typeof import('@makani/validation').taxonomyUpdate>} Settings */

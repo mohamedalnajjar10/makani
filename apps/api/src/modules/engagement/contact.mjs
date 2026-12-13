@@ -3,7 +3,8 @@ import {ForbiddenError} from '@casl/ability';
 import {ConflictException, HttpException, NotFoundException, ServiceUnavailableException, UnauthorizedException} from '@nestjs/common';
 import {contactResponse} from '@makani/validation';
 import {defineAbilityFor} from '../identity/index.mjs';
-import {publicPropertyEligibility, transaction} from '../properties/index.mjs';
+import {transaction} from '../../database.mjs';
+import {publicPropertyEligibility} from '../properties/index.mjs';
 
 /** @typedef {import('zod').infer<typeof import('@makani/validation').contactInput>} ContactInput */
 

@@ -3,7 +3,7 @@ import {ApiBody,ApiOperation,ApiParam,ApiQuery,ApiResponse} from '@nestjs/swagge
 import {z} from 'zod';
 import {sponsorAdminPage,sponsorInput,sponsorInteraction,sponsorQuery,sponsorRecorded,sponsorSlot,viewingId} from '@makani/validation';
 import {authenticate,IdentityThrottle,problemSchema,resolveClientIp} from '../identity/index.mjs';
-import {propertyPool} from '../properties/index.mjs';
+import {sharedPool as propertyPool} from '../../database.mjs';
 import {SponsorMetrics} from './sponsor-metrics.mjs';
 import {checkSponsor,publicSponsors,saveSponsor,staffSponsors,stopSponsor} from './sponsors.mjs';
 

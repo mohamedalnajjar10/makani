@@ -3,7 +3,7 @@ import {ApiOperation, ApiParam, ApiQuery, ApiResponse} from '@nestjs/swagger';
 import {favoriteCursor, favoritePage, favoritePropertyId, favoriteState} from '@makani/validation';
 import {z} from 'zod';
 import {authenticate, problemSchema} from '../identity/index.mjs';
-import {propertyPool} from '../properties/index.mjs';
+import {sharedPool as propertyPool} from '../../database.mjs';
 import {deleteFavorite, getFavorite, listFavorites, putFavorite} from './favorites.mjs';
 import {StaffSettingsController} from './staff-settings-controller.mjs';
 import {StaffOverviewController} from './staff-overview-controller.mjs';

@@ -3,7 +3,7 @@ import {ApiBody,ApiOperation,ApiParam,ApiQuery,ApiResponse} from '@nestjs/swagge
 import {queueOverview,synonymPage,synonymTerm,synonymValues,taxonomyEntries,taxonomyEntry,taxonomyId,taxonomyUpdate,toolsResult} from '@makani/validation';
 import {z} from 'zod';
 import {authenticate,problemSchema} from '../identity/index.mjs';
-import {propertyPool} from '../properties/index.mjs';
+import {sharedPool as propertyPool} from '../../database.mjs';
 import {changeSynonym,listSynonyms,listTaxonomy,queueSearchSetting,queueStatuses,saveTaxonomy} from './staff-settings.mjs';
 
 /** @typedef {import('fastify').FastifyRequest<{Params:{kind:string,id:string,term:string},Querystring:{cursor?:string}}> } Request */

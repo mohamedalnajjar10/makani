@@ -1,7 +1,7 @@
 import {lockActiveUser} from '../identity/index.mjs';
 import {createHash} from 'node:crypto';
 import {ConflictException, NotFoundException} from '@nestjs/common';
-import {propertyPool, transaction} from '../properties/index.mjs';
+import {sharedPool as propertyPool, transaction} from '../../database.mjs';
 
 /** @typedef {import('zod').infer<typeof import('@makani/validation').savedSearchSettings>} Settings */
 

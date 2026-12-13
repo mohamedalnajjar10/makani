@@ -3,7 +3,7 @@ import {ApiBody, ApiHeader, ApiOperation, ApiParam, ApiQuery, ApiResponse} from 
 import {z} from 'zod';
 import {favoriteCursor, savedSearchId, savedSearchKey, savedSearchPage, savedSearchPatch, savedSearchResponse, savedSearchSettings} from '@makani/validation';
 import {authenticate, problemSchema} from '../identity/index.mjs';
-import {propertyPool} from '../properties/index.mjs';
+import {sharedPool as propertyPool} from '../../database.mjs';
 import {createSavedSearch, deleteSavedSearch, getSavedSearch, listSavedSearches, patchSavedSearch} from './saved-searches.mjs';
 
 /** @template T @param {z.ZodType<T>} schema @param {unknown} input */

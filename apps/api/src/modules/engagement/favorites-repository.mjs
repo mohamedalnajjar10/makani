@@ -1,4 +1,5 @@
-import {propertyPool, publicPropertyEligibility} from '../properties/index.mjs';
+import {sharedPool as propertyPool} from '../../database.mjs';
+import {publicPropertyEligibility} from '../properties/index.mjs';
 
 const listing = `
   FROM properties p

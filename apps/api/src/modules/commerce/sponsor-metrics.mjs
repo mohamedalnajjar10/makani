@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import Redis from 'ioredis';
-import {transaction} from '../properties/index.mjs';
+import {transaction} from '../../database.mjs';
 
 const pending='makani:sponsors:pending';
 const active='makani:sponsors:collect';

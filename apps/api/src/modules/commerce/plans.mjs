@@ -4,7 +4,7 @@ import {ForbiddenError,subject} from '@casl/ability';
 import {ConflictException,ForbiddenException,NotFoundException,ServiceUnavailableException} from '@nestjs/common';
 import {adminPlanRequests,assignmentResponse,freeListingSlots,listingEntitlements,plan,planCatalog,planRequest,planRequestPage} from '@makani/validation';
 import {defineAbilityFor} from '../identity/index.mjs';
-import {propertyPool,transaction} from '../properties/index.mjs';
+import {sharedPool as propertyPool, transaction} from '../../database.mjs';
 
 /** @typedef {import('pg').QueryResultRow} Row */
 /** @typedef {import('pg').PoolClient} Client */

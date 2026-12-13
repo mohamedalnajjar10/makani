@@ -1,6 +1,6 @@
 import {propertyEventV1, savedSearchFilters} from '@makani/validation';
 import {buildMeilisearchDocument, discoveryMatcher, PropertySearchSource} from '../search/index.mjs';
-import {propertyPool, transaction} from '../properties/index.mjs';
+import {sharedPool as propertyPool, transaction} from '../../database.mjs';
 
 const search = new PropertySearchSource({pool: propertyPool, mode: 'postgres'});
 

@@ -3,7 +3,7 @@ import {ApiBody, ApiHeader, ApiOperation, ApiParam, ApiResponse} from '@nestjs/s
 import {z} from 'zod';
 import {contactInput, contactResponse, favoritePropertyId, idempotencyKey} from '@makani/validation';
 import {authenticate, problemSchema, resolveClientIp} from '../identity/index.mjs';
-import {propertyPool} from '../properties/index.mjs';
+import {sharedPool as propertyPool} from '../../database.mjs';
 import {revealContact} from './contact.mjs';
 
 /** @template T @param {z.ZodType<T>} definition @param {unknown} input */

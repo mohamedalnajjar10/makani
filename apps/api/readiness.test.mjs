@@ -100,3 +100,53 @@ test('bootstrap probes one id and HTTP failure schedules revalidation',async t=>
     await service.onModuleDestroy();
   }
 });
+
+import {transaction} from './src/database.mjs';
+test('shared transaction rolls back all writes and returns a reusable connection',async()=>{
+  const id=randomUUID();
+  await assert.rejects(transaction(async db=>{
+    await db.query("INSERT INTO outbox_events(id,event,aggregate_id,payload) VALUES ($1,'test.rollback',$1,'{}')",[id]);
+    throw new Error('rejected operation');
+  }),/rejected operation/);
+  assert.equal((await propertyPool.query('SELECT id FROM outbox_events WHERE id=$1',[id])).rowCount,0);
+});
+
+import {listingProjection,publicPropertyEligibility} from './src/listing-sql.mjs';
+import {lockActiveUser} from './src/modules/identity/index.mjs';
+test('a compound without a district never inherits a district with the same numeric id',async()=>{
+  const db=await propertyPool.connect();
+  try {
+    await db.query('BEGIN');
+    const {rows:[place]}=await db.query(`SELECT co.id,co.city_id,c.governorate_id FROM compounds co
+      JOIN cities c ON c.id=co.city_id JOIN districts d ON d.id=co.id AND d.city_id=c.id
+      WHERE co.district_id IS NULL LIMIT 1`);
+    assert.ok(place);
+    const {rows:[user]}=await db.query("INSERT INTO users(full_name,email) VALUES ('Synthetic',$1) RETURNING id",[randomUUID()+'@example.test']);
+    const {rows:[p]}=await db.query("INSERT INTO properties(owner_id,category_id,purpose) VALUES ($1,1,'SALE') RETURNING id",[user.id]);
+    const {rows:[rev]}=await db.query(`INSERT INTO property_revisions(property_id,state,content,public_location,price_egp)
+      VALUES ($1,'APPROVED',$2,$3,100000) RETURNING id`,[p.id,{location:{compoundId:place.id}},
+      {areaIds:[place.governorate_id,place.city_id,place.id],precision:'AREA_ONLY',point:null}]);
+    await db.query("UPDATE properties SET status='PUBLISHED', live_revision_id=$2, expires_at=now()+interval '1 hour' WHERE id=$1",[p.id,rev.id]);
+    const {rows:[projection]}=await db.query(listingProjection+' WHERE '+publicPropertyEligibility+' AND p.id=$1',[p.id]);
+    assert.equal(projection.compound.id,place.id);
+    assert.equal(projection.district.id,null);
+    assert.equal(projection.isEligible,true);
+  } finally {await db.query('ROLLBACK');db.release();}
+});
+
+test('in-flight private write waits for concurrent account deletion then fails',async()=>{
+  const {rows:[account]}=await propertyPool.query("INSERT INTO users(full_name,email) VALUES ('Synthetic',$1) RETURNING id",[randomUUID()+'@example.test']);
+  const deletion=await propertyPool.connect();
+  try {
+    await deletion.query('BEGIN');
+    await deletion.query("UPDATE users SET status='DELETED',deleted_at=now() WHERE id=$1",[account.id]);
+    const pending=assert.rejects(transaction(db=>lockActiveUser(db,account.id)),{name:'UnauthorizedException'});
+    await deletion.query('SELECT pg_sleep(0.05)');
+    await deletion.query('COMMIT');
+    await pending;
+  } finally {
+    await deletion.query('ROLLBACK');
+    deletion.release();
+    await propertyPool.query('DELETE FROM users WHERE id=$1',[account.id]);
+  }
+});

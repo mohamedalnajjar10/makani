@@ -1,3 +1,4 @@
+import {publicPropertyEligibility} from '../../listing-sql.mjs';
 import {GoneException, NotFoundException} from '@nestjs/common';
 import {
   adminReindexResponse,
@@ -430,8 +431,7 @@ export class SearchService {
           LEFT JOIN compounds co ON co.id=(r.content#>>'{location,compoundId}')::int
           LEFT JOIN districts d ON d.id=COALESCE((r.content#>>'{location,districtId}')::int,co.district_id,
             CASE WHEN co.id IS NULL THEN (r.public_location#>>'{areaIds,2}')::int END)
-          WHERE p.status='PUBLISHED' AND p.expires_at>statement_timestamp() AND r.state='APPROVED'
-          AND u.status='ACTIVE' AND u.deleted_at IS NULL
+          WHERE ${publicPropertyEligibility}
         ), locations AS (
           SELECT purpose,category AS "categorySlug",path AS "locationPath",count(*) AS count
           FROM eligible CROSS JOIN LATERAL unnest(ARRAY[gov,gov||'/'||city,gov||'/'||city||'/'||district]) path

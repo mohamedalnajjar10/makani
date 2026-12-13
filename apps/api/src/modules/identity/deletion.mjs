@@ -1,8 +1,7 @@
+import {transact} from '../../database.mjs';
 /** @param {import('pg').Pool} pool @param {string} id */
 export async function deleteAccount(pool, id) {
-  const db = await pool.connect();
-  try {
-    await db.query('BEGIN');
+  return transact(pool,async db=>{
     const changed = await db.query(`
       UPDATE users
       SET status = 'DELETED',
@@ -128,11 +127,5 @@ export async function deleteAccount(pool, id) {
 
       await db.query("INSERT INTO audit_logs (actor_id, event, resource_id) VALUES ($1, 'identity.deleted', $1::uuid)", [id]);
     }
-    await db.query('COMMIT');
-  } catch (error) {
-    await db.query('ROLLBACK');
-    throw error;
-  } finally {
-    db.release();
-  }
+  });
 }

@@ -1,4 +1,4 @@
-import pg from 'pg';
+import {createPool} from '../../database.mjs';
 import {LRUCache} from 'lru-cache';
 
 export class ReferenceRepository {
@@ -20,10 +20,7 @@ export class ReferenceRepository {
     this.cache.clear();
   }
 
-  pool = new pg.Pool({connectionTimeoutMillis:3000,max:8,
-    statement_timeout: 5000,
-    connectionString: process.env.DATABASE_URL || 'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev',
-  });
+  pool = createPool();
 
   /** @param {string} sql @param {(string | number | null)[]} parameters */
   async rows(sql, parameters = []) {

@@ -1,4 +1,4 @@
-import pg from 'pg';
+import {sharedPool} from '../../database.mjs';
 import {ConflictException, NotFoundException} from '@nestjs/common';
 import {ForbiddenError, subject} from '@casl/ability';
 import {defineAbilityFor} from '../identity/index.mjs';
@@ -6,34 +6,16 @@ import {defineAbilityFor} from '../identity/index.mjs';
 /** @typedef {import('pg').PoolClient} Client */
 /** @typedef {{id: string, role: string, phone_verified_at?: unknown}} Actor */
 /** @typedef {import('pg').QueryResultRow} Row */
-export const propertyPool = new pg.Pool({connectionTimeoutMillis:3000,max:8,
-  allowExitOnIdle: true,
-  statement_timeout: 5000,
-  connectionString: process.env.DATABASE_URL || 'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev',
-});
+export const propertyPool = sharedPool;
 
-/** @template T @param {(db: Client) => Promise<T>} operation @returns {Promise<T>} */
-export async function transaction(operation) {
-  const db = await propertyPool.connect();
-  try {
-    await db.query('BEGIN');
-    const result = await operation(db);
-    await db.query('COMMIT');
-    return result;
-  } catch (error) {
-    await db.query('ROLLBACK');
-    throw error;
-  } finally {
-    db.release();
-  }
-}
+export {transaction} from '../../database.mjs';
 
 /** @param {Actor | null} actor @param {string} action @param {string} resource */
 export function authorize(actor, action, resource) {
   ForbiddenError.from(defineAbilityFor(actor)).throwUnlessCan(action, resource);
 }
 
-/** @param {Client | pg.Pool} db @param {string} id @param {Actor} actor @param {'owner' | 'review'} access @param {boolean | 'share'} lock */
+/** @param {Client | import('pg').Pool} db @param {string} id @param {Actor} actor @param {'owner' | 'review'} access @param {boolean | 'share'} lock */
 export async function propertyRow(db, id, actor, access, lock) {
   authorize(actor, access === 'owner' ? 'update' : 'review', 'Property');
   const {rows: [row]} = await db.query(
@@ -52,7 +34,7 @@ export function checkVersion(row, version) {
   if (row.version !== version) throw new ConflictException({code: 'STALE_PROPERTY_VERSION'});
 }
 
-/** @param {Client | pg.Pool} db @param {string | null} id */
+/** @param {Client | import('pg').Pool} db @param {string | null} id */
 export async function revision(db, id) {
   if (!id) return null;
   const {rows: [row]} = await db.query(`
@@ -72,7 +54,7 @@ export function summary(row, editor) {
   };
 }
 
-/** @param {Client | pg.Pool} db @param {Row} row */
+/** @param {Client | import('pg').Pool} db @param {Row} row */
 export async function detail(db, row) {
   const editor = await revision(db, row.editor_id ?? row.live_revision_id);
   const {rows: media} = await db.query(`
