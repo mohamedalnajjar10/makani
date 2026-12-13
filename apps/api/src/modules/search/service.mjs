@@ -399,11 +399,12 @@ export class SearchService {
     });
     const similar = similarRes.items.filter(item => item.refCode !== property.refCode).slice(0, 4);
 
-    return publicPropertyDetailResponse.parse({
+    const body = publicPropertyDetailResponse.parse({
       property,
       status: live.status,
       similar,
     });
+    return {body, exactArea: doc.areaSqm};
   }
 
   /**

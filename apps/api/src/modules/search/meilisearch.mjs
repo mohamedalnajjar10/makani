@@ -187,7 +187,6 @@ export function mapMeiliHitToPublic(doc) {
     isSeasonal: Boolean(doc.isSeasonal),
     furnishing: doc.furnishing ?? null,
     areaSqm: Math.max(1, Math.round(doc.areaSqm)),
-    areaSqmExact: doc.areaSqm,
     pricePerSqm: doc.pricePerSqm,
     bedrooms: doc.bedrooms ?? null,
     bathrooms: doc.bathrooms ?? null,

@@ -74,6 +74,7 @@ async function loadUnifiedProperty(ref, locale) {
     const locationNames = await resolveAreaNames(listing.location.areaIds, locale);
     const priceNum = Number(listing.priceEgp);
     const searchDetail = await getSearchPropertyDetail(ref, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null);
+    const exactArea = Number(searchDetail?.headers.get('Makani-Area-Sqm'));
     const publicDetails = searchDetail?.status === 200 ? searchDetail.data.property : null;
     const similar = searchDetail?.status === 200 ? searchDetail.data.similar.slice(0, 3) : [];
 
@@ -96,7 +97,7 @@ async function loadUnifiedProperty(ref, locale) {
         monthlyEquivalentEgp: listing.purpose === 'RENT'
           ? calculateMonthlyEquivalentEgp(priceNum, listing.rentPeriod)
           : null,
-        areaSqm: publicDetails?.areaSqmExact ?? publicDetails?.areaSqm ?? null,
+        areaSqm: Number.isFinite(exactArea) && exactArea > 0 ? exactArea : publicDetails?.areaSqm ?? null,
         bedrooms: publicDetails?.bedrooms ?? null,
         bathrooms: publicDetails?.bathrooms ?? null,
         pricePerSqm: publicDetails?.pricePerSqm ?? null,

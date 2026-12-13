@@ -193,7 +193,14 @@ test('Phase 2 + Phase 3 E2E: admin-approved real listing appears in Details, Sea
     const searchHit = searchRes.json().items.find((/** @type {any} */ item) => item.refCode === ref);
     assert(searchHit, `Expected admin-approved listing ${ref} in Search results`);
     assert.equal(searchHit.areaSqm, 176);
-    assert.equal(searchHit.areaSqmExact, 175.5);
+    assert.equal(Object.hasOwn(searchHit,'areaSqmExact'),false);
+    const detail = await api.inject({method:'GET',url:`/v1/search/properties/${ref}`,remoteAddress:remoteIp()});
+    assert.equal(detail.statusCode,200);
+    assert.equal(detail.headers['makani-area-sqm'],'175.5');
+    assert.equal(detail.json().property.areaSqm,176);
+    for (const hit of [detail.json().property,...detail.json().similar]) {
+      assert.equal(Object.hasOwn(hit,'areaSqmExact'),false);
+    }
     assert(searchHit.geo, 'Expected public approximate geo on search hit');
     assert.notDeepEqual(searchHit.geo, exactPin, 'Exact private pin MUST NEVER be exposed in Search');
     assert.deepEqual(searchHit.geo, detailBody.location.point, 'Search geo must match Phase 2 quantized public_location');

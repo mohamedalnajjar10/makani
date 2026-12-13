@@ -195,7 +195,6 @@ export const publicSearchHit = z.object({
   isSeasonal: z.boolean(),
   furnishing: searchFurnishing.nullable(),
   areaSqm: z.number().int().positive(),
-  areaSqmExact: z.number().positive().optional(),
   pricePerSqm: z.number().int().nonnegative(),
   bedrooms: z.number().int().nonnegative().nullable(),
   bathrooms: z.number().int().nonnegative().nullable(),

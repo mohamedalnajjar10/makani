@@ -5927,8 +5927,6 @@ export type SearchProperties200ItemsItem = {
      * @exclusiveMinimum 0
      */
   areaSqm: number;
-  /** @exclusiveMinimum 0 */
-  areaSqmExact?: number;
   /**
      * @minimum 0
      * @maximum 9007199254740991
@@ -6628,8 +6626,6 @@ export type GetSearchPropertyDetail200Property = {
      * @exclusiveMinimum 0
      */
   areaSqm: number;
-  /** @exclusiveMinimum 0 */
-  areaSqmExact?: number;
   /**
      * @minimum 0
      * @maximum 9007199254740991
@@ -6871,8 +6867,6 @@ export type GetSearchPropertyDetail200SimilarItem = {
      * @exclusiveMinimum 0
      */
   areaSqm: number;
-  /** @exclusiveMinimum 0 */
-  areaSqmExact?: number;
   /**
      * @minimum 0
      * @maximum 9007199254740991
