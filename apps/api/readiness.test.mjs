@@ -150,3 +150,46 @@ test('in-flight private write waits for concurrent account deletion then fails',
     await propertyPool.query('DELETE FROM users WHERE id=$1',[account.id]);
   }
 });
+
+test('auto sitemap includes fixture slugs without loading listing media',async t=>{
+  const service=new SearchService({source:new PropertySearchSource({mode:'auto'})});
+  const full=t.mock.method(service.source,'listPublishedForIndexing');
+  try {
+    const result=await service.getSitemapEntries();
+    assert.ok(result.properties.some(item=>item.refCode==='EG-10492'));
+    assert.equal(full.mock.callCount(),0);
+  } finally {await service.onModuleDestroy();}
+});
+
+test('a withdrawal arriving during staging runs after swap, and failed reads never delete documents',async t=>{
+  const source=new PropertySearchSource({mode:'postgres'});
+  const service=new SearchService({source});
+  const meili=service.meili;
+  const row=[...source.fixtures.values()][0];
+  const active=new Set([row.id]);
+  t.mock.method(meili,'ensureIndex',async()=>{});
+  t.mock.method(meili,'getSettings',async()=>({}));
+  t.mock.method(meili,'deleteIndex',async()=>{});
+  t.mock.method(meili,'listDocumentVersions',async()=>new Map([[row.id,row.stateVersion]]));
+  t.mock.method(service.cache,'invalidateAll',async()=>{});
+  t.mock.method(source,'getLivePropertyState',async()=>null);
+  t.mock.method(meili,'swapIndexes',async()=>active.add(row.id));
+  t.mock.method(meili,'deleteDocument',async()=>active.delete(row.id));
+  const deletes=t.mock.method(meili,'deleteDocuments',async()=>{});
+  const list=t.mock.method(source,'listPublishedForIndexing',async()=>[row]);
+  /** @type {Promise<unknown>|undefined} */
+  let withdrawal;
+  t.mock.method(meili,'addDocuments',async()=>{
+    withdrawal=service.indexer.syncPropertyFromTruth(row.id);
+    await source.pool.query('SELECT pg_sleep(0.05)');
+    assert.equal(active.has(row.id),true);
+  });
+  try {
+    await service.indexer.rebuildIndex();
+    await withdrawal;
+    assert.equal(active.has(row.id),false);
+    list.mock.mockImplementation(async()=>{throw new Error('source offline');});
+    await assert.rejects(service.indexer.reconcileIndex(),/source offline/);
+    assert.equal(deletes.mock.callCount(),0);
+  } finally {await service.onModuleDestroy();}
+});

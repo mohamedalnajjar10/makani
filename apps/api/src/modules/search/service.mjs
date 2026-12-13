@@ -418,10 +418,16 @@ export class SearchService {
     const safePageSize = Math.min(10000, Math.max(1, pageSize));
     const offset = (safePage - 1) * safePageSize;
 
-    if (!this.source.shouldIncludeFixtures()) {
+    if (this.source.mode!=='fixture') {
+      const fixtures=this.source.shouldIncludeFixtures() ? [...this.source.fixtures.values()]
+        .filter(item=>item.status==='PUBLISHED').map(item=>({
+          ref:item.refCode,slug:item.slug,created_at:new Date(item.publishedAt*1000).toISOString(),
+          purpose:item.purpose.toLowerCase(),category:item.categorySlug,gov:item.governorateSlug,
+          city:item.citySlug,district:item.districtSlug,
+        })) : [];
       const {rows:[result]}=await this.source.pool.query(`
-        WITH eligible AS MATERIALIZED (
-          SELECT p.id,p.ref,p.created_at,lower(p.purpose::text) purpose,c.slug category,
+        WITH live AS MATERIALIZED (
+          SELECT p.id,p.ref,lower(p.ref) slug,p.created_at,lower(p.purpose::text) purpose,c.slug category,
             g.slug gov,ct.slug city,d.slug district
           FROM properties p JOIN users u ON u.id=p.owner_id
           JOIN property_revisions r ON r.id=p.live_revision_id AND r.property_id=p.id
@@ -432,17 +438,23 @@ export class SearchService {
           LEFT JOIN districts d ON d.id=COALESCE((r.content#>>'{location,districtId}')::int,co.district_id,
             CASE WHEN co.id IS NULL THEN (r.public_location#>>'{areaIds,2}')::int END)
           WHERE ${publicPropertyEligibility}
+        ), eligible AS (
+          SELECT * FROM live
+          UNION ALL
+          SELECT NULL::uuid,fixture.* FROM jsonb_to_recordset($3::jsonb)
+            fixture(ref text,slug text,created_at timestamptz,purpose text,category text,gov text,city text,district text)
+          WHERE NOT EXISTS (SELECT 1 FROM live WHERE live.ref=fixture.ref)
         ), locations AS (
           SELECT purpose,category AS "categorySlug",path AS "locationPath",count(*) AS count
           FROM eligible CROSS JOIN LATERAL unnest(ARRAY[gov,gov||'/'||city,gov||'/'||city||'/'||district]) path
           WHERE path IS NOT NULL GROUP BY purpose,category,path HAVING count(*)>=3
         ), entries AS (
-          SELECT ref AS "refCode",lower(ref) slug,created_at AS "updatedAt" FROM eligible ORDER BY id LIMIT $1 OFFSET $2
+          SELECT ref AS "refCode",slug,created_at AS "updatedAt" FROM eligible ORDER BY id,ref LIMIT $1 OFFSET $2
         )
         SELECT count(*)::int AS "totalProperties",
           COALESCE((SELECT json_agg(entries) FROM entries),'[]') properties,
           COALESCE((SELECT json_agg(locations ORDER BY count DESC) FROM locations),'[]') locations FROM eligible
-      `,[safePageSize,offset]);
+      `,[safePageSize,offset,JSON.stringify(fixtures)]);
       return sitemapEntriesResponse.parse({...result,page:safePage,pageSize:safePageSize,
         properties:result.properties.map((/** @type {{updatedAt:string}} */ item)=>({...item,updatedAt:new Date(item.updatedAt).toISOString()}))});
     }

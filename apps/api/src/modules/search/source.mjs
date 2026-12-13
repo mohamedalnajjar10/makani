@@ -283,9 +283,10 @@ export class PropertySearchSource {
    * Enforces: status='PUBLISHED', expires_at > now, revision='APPROVED', owner ACTIVE.
    */
   async listPublishedForIndexing() {
-    if (this.mode !== 'fixture' && !await this.hasPostgresSchema()) throw new Error('Search source unavailable');
+    const available=await this.hasPostgresSchema();
+    if (this.mode !== 'fixture' && !available) throw new Error('Search source unavailable');
     /** @type {Record<string, any>[]} */
-    const pgRows = (await this.hasPostgresSchema()) ? await this.queryPostgresPublished() : [];
+    const pgRows = available ? await this.queryPostgresPublished() : [];
     if (!this.shouldIncludeFixtures()) return pgRows;
 
     const seenRefs = new Set(pgRows.map(r => String(r.refCode).toUpperCase()));
