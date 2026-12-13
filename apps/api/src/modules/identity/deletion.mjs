@@ -45,10 +45,19 @@ export async function deleteAccount(pool, id) {
 
       await db.query(`
         UPDATE property_revisions r
-        SET content = (r.content #- '{location,pin}') #- '{location,address}'
+        SET public_location = NULL, content = (r.content #- '{location,pin}') #- '{location,address}'
         FROM properties p
         WHERE r.property_id = p.id AND p.owner_id = $1
       `, [id]);
+
+      await db.query(`
+        UPDATE outbox_events o SET payload=jsonb_set(jsonb_set(o.payload,
+          '{projection,location,point}','null'),'{projection,location,precision}','"AREA_ONLY"')
+        FROM properties p WHERE p.id=o.aggregate_id AND p.owner_id=$1
+        AND o.event IN ('property.published','property.updated')
+        AND o.payload #>> '{projection,location,precision}'='EXACT'
+      `,[id]);
+      await db.query('UPDATE property_publication SET projection=NULL WHERE property_id IN (SELECT id FROM properties WHERE owner_id=$1)',[id]);
 
       await db.query(
         'UPDATE media_assets SET revoked_at = now(), revoked_reason = COALESCE(revoked_reason, $2) WHERE owner_id = $1 AND revoked_at IS NULL',

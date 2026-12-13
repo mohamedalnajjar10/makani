@@ -1,3 +1,4 @@
+import {lockActiveUser} from '../identity/index.mjs';
 import {createHash,createHmac} from 'node:crypto';
 import {ForbiddenError,subject} from '@casl/ability';
 import {ConflictException,ForbiddenException,NotFoundException,ServiceUnavailableException} from '@nestjs/common';
@@ -47,6 +48,7 @@ export function submitPlanRequest(actor,input,key) {
   if (actor.role!=='LISTER') throw new ForbiddenException();
   authorize(actor,'create','PlanRequest',actor.id);
   return transaction(async db=>{
+    await lockActiveUser(db,actor.id);
     const hash=keyHash(key), fingerprint=privateInputHash(input);
     await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['plan-request:'+actor.id+':'+hash]);
     const {rows:[prior]}=await db.query(`SELECT ${requestColumns},r.request_hash FROM plan_requests r

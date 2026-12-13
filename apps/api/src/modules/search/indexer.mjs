@@ -37,6 +37,11 @@ export class SearchIndexer {
    * @param {number} [incomingEventVersion]
    */
   async syncPropertyFromTruth(propertyId, incomingEventVersion) {
+    return this.source.writeIndex(() => this.#sync(propertyId, incomingEventVersion));
+  }
+
+  /** @param {string} propertyId @param {number} [incomingEventVersion] */
+  async #sync(propertyId, incomingEventVersion) {
     const live = await this.source.getLivePropertyState(propertyId);
     if (!live || live.status !== 'PUBLISHED') {
       await this.meili.deleteDocument(propertyId);
@@ -69,7 +74,7 @@ export class SearchIndexer {
     if (this.paused) return {processed: 0, paused: true};
     const processed = await this.source.processOutboxEvents(limit, async event => {
       const versioned=['property.published','property.updated','property.hidden'].includes(event.eventType);
-      await this.syncPropertyFromTruth(String(event.propertyId), versioned ? Number(event.stateVersion ?? 0) : undefined);
+      await this.#sync(String(event.propertyId), versioned ? Number(event.stateVersion ?? 0) : undefined);
     });
     return {processed, paused: false};
   }
@@ -80,6 +85,10 @@ export class SearchIndexer {
    * deleting orphans and upserting missing/outdated documents.
    */
   async reconcileIndex() {
+    return this.source.writeIndex(() => this.#reconcileIndex());
+  }
+
+  async #reconcileIndex() {
     await this.meili.ensureIndex();
     const published = await this.source.listPublishedForIndexing();
     const indexedVersions = await this.meili.listDocumentVersions();
@@ -121,6 +130,10 @@ export class SearchIndexer {
    * then removes the old staging index.
    */
   async rebuildIndex() {
+    return this.source.writeIndex(() => this.#rebuildIndex());
+  }
+
+  async #rebuildIndex() {
     const started = performance.now();
     await this.meili.ensureIndex(this.meili.indexName);
     const stagingIndex = `${this.meili.indexName}_v_${Date.now()}_${randomUUID().slice(0, 8)}`;
@@ -137,7 +150,7 @@ export class SearchIndexer {
     }
 
     const stagedVersions = await this.meili.listDocumentVersions(stagingIndex);
-    if (stagedVersions.size !== docs.length) {
+    if (stagedVersions.size !== docs.length || docs.some(doc => stagedVersions.get(doc.id) !== doc.stateVersion)) {
       await this.meili.deleteIndex(stagingIndex);
       throw new Error(`Rebuild verification failed: expected ${docs.length}, got ${stagedVersions.size}`);
     }

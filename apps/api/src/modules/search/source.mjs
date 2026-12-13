@@ -141,7 +141,7 @@ export class PropertySearchSource {
       statement_timeout: 5000,
     });
     this.ownsPool = !options.pool;
-    this.mode = options.mode || /** @type {'auto' | 'postgres' | 'fixture'} */ (process.env.SEARCH_SOURCE_MODE || 'auto');
+    this.mode = process.env.NODE_ENV === 'production' ? 'postgres' : options.mode || /** @type {'auto' | 'postgres' | 'fixture'} */ (process.env.SEARCH_SOURCE_MODE || 'auto');
     /** @type {boolean | null} */
     this.hasPhase2Tables = null;
 
@@ -160,15 +160,13 @@ export class PropertySearchSource {
   async hasPostgresSchema() {
     if (this.mode === 'fixture') return false;
     if (this.mode === 'postgres') return true;
-    try {
+    {
       const {rows} = await this.pool.query(
         `SELECT COUNT(*)::int AS cnt FROM information_schema.tables
          WHERE table_schema = 'public'
            AND table_name IN ('properties', 'property_revisions', 'outbox_events')`,
       );
       return Number(rows[0]?.cnt ?? 0) === 3;
-    } catch {
-      return false;
     }
   }
 
@@ -323,6 +321,7 @@ export class PropertySearchSource {
    * Enforces: status='PUBLISHED', expires_at > now, revision='APPROVED', owner ACTIVE.
    */
   async listPublishedForIndexing() {
+    if (this.mode !== 'fixture' && !await this.hasPostgresSchema()) throw new Error('Search source unavailable');
     /** @type {Record<string, any>[]} */
     const pgRows = (await this.hasPostgresSchema()) ? await this.queryPostgresPublished() : [];
     if (!this.shouldIncludeFixtures()) return pgRows;
@@ -686,6 +685,22 @@ export class PropertySearchSource {
         bedrooms: countBy(d => d.bedrooms),
       },
     };
+  }
+
+  /** @template T @param {()=>Promise<T>} work */
+  async writeIndex(work) {
+    if (this.mode === 'fixture') return work();
+    const db = await this.pool.connect();
+    try {
+      await db.query('BEGIN');
+      await db.query("SELECT pg_advisory_xact_lock(hashtextextended('makani.search.index.outbox',0))");
+      const result = await work();
+      await db.query('COMMIT');
+      return result;
+    } catch (error) {
+      await db.query('ROLLBACK');
+      throw error;
+    } finally { db.release(); }
   }
 
   async close() {

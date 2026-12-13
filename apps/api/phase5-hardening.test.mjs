@@ -831,6 +831,10 @@ test('Phase 4 + Phase 5 unified hardening: readiness, security headers, key rota
       headers: {authorization: `Bearer ${listerDel.accessToken}`},
     });
     assert.equal(deleteRes.statusCode, 204);
+    const {lockActiveUser}=await import('./src/modules/identity/index.mjs');
+    const staleWriter=await pool.connect();
+    try { await assert.rejects(lockActiveUser(staleWriter,listerDel.id),{name:'UnauthorizedException'}); }
+    finally { staleWriter.release(); }
     const afterDeletion = await planQueue();
     assert.equal(afterDeletion.statusCode, 200);
     assert(!afterDeletion.json().items.some((/** @type {{id: string}} */ item) => item.id === planReqRes.json().id));
@@ -867,7 +871,8 @@ test('Phase 4 + Phase 5 unified hardening: readiness, security headers, key rota
       headers: {authorization: `Bearer ${seekerB.accessToken}`, 'idempotency-key': randomUUID()},
       payload: {slots: [slotTime], contactPhone: '+201099999999'},
     })).statusCode, 404);
-    const {rows: [scrubbedRev]} = await pool.query('SELECT content FROM property_revisions WHERE property_id = $1 LIMIT 1', [listing.id]);
+    const {rows: [scrubbedRev]} = await pool.query('SELECT content,public_location FROM property_revisions WHERE property_id = $1 LIMIT 1', [listing.id]);
+    assert.equal(scrubbedRev.public_location,null);
     assert.equal(scrubbedRev.content?.location?.pin, undefined, 'Exact pin must be scrubbed on account deletion');
     await searchService.indexer.drainOutboxBatch(200);
     const searchAfterDelete = await api.inject({

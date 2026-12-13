@@ -1,3 +1,4 @@
+import {lockActiveUser} from '../identity/index.mjs';
 import {createHash} from 'node:crypto';
 import {ConflictException, NotFoundException} from '@nestjs/common';
 import {propertyPool, transaction} from '../properties/index.mjs';
@@ -25,6 +26,7 @@ export function createSavedSearch(userId, settings, key) {
   const keyHash = hashJson(key);
   const requestHash = hashJson(settings);
   return transaction(async db => {
+    await lockActiveUser(db,userId);
     await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))', [scope + ':' + keyHash]);
     const args = [scope, keyHash];
     const {rows: [prior]} = await db.query(`SELECT resource_id, request_hash FROM idempotency_records

@@ -80,3 +80,5 @@ export {deliverSavedSearchMail} from './alert-mail.mjs';
 export {mailpitTransport} from './mailpit.mjs';
 export {deliverViewingNotice} from './viewing-mail.mjs';
 export {deliverReportWarning} from './report-mail.mjs';
+
+export {localInbox} from './local-inbox.mjs';

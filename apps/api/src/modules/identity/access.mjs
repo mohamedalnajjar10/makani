@@ -51,3 +51,9 @@ export async function authenticate(authorization, pool) {
   if (!account) throw new UnauthorizedException();
   return {...account, id: account.id, role: account.role, sessionId: claims.data.sid, token_version: claims.data.tv};
 }
+
+/** @param {import('pg').PoolClient} db @param {string} id */
+export async function lockActiveUser(db,id) {
+  const result=await db.query("SELECT id FROM users WHERE id=$1 AND status='ACTIVE' AND deleted_at IS NULL FOR SHARE",[id]);
+  if (!result.rowCount) throw new UnauthorizedException();
+}

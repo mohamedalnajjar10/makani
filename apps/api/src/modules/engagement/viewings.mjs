@@ -1,3 +1,4 @@
+import {lockActiveUser} from '../identity/index.mjs';
 import {createHash, createHmac} from 'node:crypto';
 import {ForbiddenError, subject} from '@casl/ability';
 import {BadRequestException, ConflictException, ForbiddenException, NotFoundException, ServiceUnavailableException} from '@nestjs/common';
@@ -89,6 +90,7 @@ export function createViewing(actor, propertyId, input, key) {
   const hash = createHash('sha256').update(key).digest('hex');
   const requestHash = createHmac('sha256',secret).update(JSON.stringify([propertyId,input])).digest('hex');
   return transaction(async db => {
+    await lockActiveUser(db,actor.id);
     await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,0))',['viewing:'+actor.id+':'+hash]);
     const {rows:[existing]} = await db.query('SELECT id,request_hash FROM viewing_requests WHERE seeker_id=$1 AND key_hash=$2',[actor.id,hash]);
     if (existing) {
