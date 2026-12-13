@@ -155,6 +155,13 @@
       "when": 1797172402486,
       "tag": "0021_worker_progress",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1797173234460,
+      "tag": "0022_erase_deleted_listing_locations",
+      "breakpoints": true
     }
   ]
 }
