@@ -48,11 +48,17 @@ test('Contact reveal is private, replay-safe and limited under concurrent Cairo-
     const listing = await server.inject({method:'GET',url:'/v1/public/properties/' + property.ref});
     assert.equal(listing.statusCode,200);
     assert(!listing.payload.includes(phone));
-    const results = await Promise.all([request(key), request(key), ...Array.from({length:30}, () => request(randomUUID()))]);
-    assert.equal(results.filter(result => result.statusCode === 200).length,6);
+    // Promise order does not determine which requests acquire the quota lock first.
+    const duplicates = await Promise.all([request(key), request(key)]);
+    for (const result of duplicates) {
+      assert.equal(result.statusCode,200);
+      assert.equal(result.headers['cache-control'],'private, no-store');
+      assert.equal(result.json().phone,phone);
+    }
+    const results = await Promise.all(Array.from({length:30}, () => request(randomUUID())));
+    assert.equal(results.filter(result => result.statusCode === 200).length,4);
     assert.equal(results.filter(result => result.statusCode === 429).length,26);
-    assert.equal(results[0].headers['cache-control'],'private, no-store');
-    assert.equal(results[0].json().phone,phone);
+    assert.equal((await request(key)).statusCode,200);
     assert.equal((await request(key,'WHATSAPP')).statusCode,409);
     const audit = await propertyPool.query('SELECT ip_hash,channel FROM contact_reveals WHERE viewer_id=$1', [actor]);
     assert.equal(audit.rowCount,5);
