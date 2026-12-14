@@ -5,7 +5,7 @@ import {revalidatePath} from 'next/cache';
 import {redirect} from 'next/navigation';
 import {getMe, login, logout, putAdminLocation} from '@makani/api-client';
 import {adminLocationInput, referenceId} from '@makani/validation';
-import {apiOptions as api, staffCookie, staffOptions, staffOrigin, staffRefresh, writeStaffTokens} from '../commerce/session.mjs';
+import {staffCookie, staffOrigin, staffPublicOptions, staffRefresh, withStaffRetry, writeStaffTokens} from '../commerce/session.mjs';
 
 /** @param {FormData} form @param {string} key */
 const value = (form, key) => String(form.get(key) ?? '');
@@ -21,22 +21,26 @@ export async function locationAction(previous, form) {
 
   try {
     if (action === 'login') {
-      const session = await login({email: value(form, 'email'), password: value(form, 'password'), platform: 'WEB'}, api);
+      const publicOptions = await staffPublicOptions();
+      const session = await login({email: value(form, 'email'), password: value(form, 'password'), platform: 'WEB'}, publicOptions);
       if (session.status !== 200) return {status: 'error'};
-      const profile = await getMe({...api, headers: {authorization: `Bearer ${session.data.accessToken}`}});
+      const profileHeaders = new Headers(publicOptions.headers);
+      profileHeaders.set('authorization', `Bearer ${session.data.accessToken}`);
+      const profile = await getMe({...publicOptions, headers: profileHeaders});
       if (profile.status !== 200 || profile.data.role !== 'ADMIN') {
-        await logout({refreshToken: session.data.refreshToken}, api);
+        await logout({refreshToken: session.data.refreshToken}, publicOptions).catch(() => null);
         return {status: 'error'};
       }
       await writeStaffTokens(session.data, origin);
     } else if (action === 'logout') {
       const token = jar.get(staffRefresh)?.value;
-      if (token) await logout({refreshToken: token}, api);
-      jar.delete(staffCookie);
-      jar.delete(staffRefresh);
+      try {
+        if (token) await logout({refreshToken: token}, await staffPublicOptions()).catch(() => null);
+      } finally {
+        jar.delete(staffCookie);
+        jar.delete(staffRefresh);
+      }
     } else if (action === 'save') {
-      const options = await staffOptions();
-      if (!options.headers.has('authorization')) return {status: 'error'};
       const kind = value(form, 'kind');
       const latitude = value(form, 'latitude');
       const longitude = value(form, 'longitude');
@@ -49,9 +53,9 @@ export async function locationAction(previous, form) {
         center: latitude ? {latitude: Number(latitude), longitude: Number(longitude)} : null, ...parent, ...extra});
       const id = referenceId.safeParse(value(form, 'id'));
       if (!input.success || !id.success) return {status: 'error'};
-      const result = await putAdminLocation(input.data.kind, String(id.data), input.data,
-        options);
-      if (result.status !== 200) return {status: 'error'};
+      const result = await withStaffRetry(options =>
+        putAdminLocation(input.data.kind, String(id.data), input.data, options));
+      if (!result || result.status !== 200) return {status: 'error'};
     } else {
       return {status: 'error'};
     }
