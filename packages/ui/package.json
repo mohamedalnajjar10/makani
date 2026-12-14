@@ -4,11 +4,12 @@
   "exports": {
     "./styles.css": "./styles.css",
     "./components/*": "./components/*.jsx",
-    "./lib/*": "./lib/*.mjs",
-    "./hooks/*": "./hooks/*.mjs"
+    "./lib/*": "./lib/*.mjs"
   },
   "peerDependencies": {
-    "react": "^19"
+    "react": "^19",
+    "react-dom": "^19",
+    "tailwindcss": "^4"
   },
   "scripts": {
     "lint": "eslint .",
@@ -16,7 +17,6 @@
   },
   "imports": {
     "#components/*": "./components/*.jsx",
-    "#hooks/*": "./hooks/*.mjs",
     "#lib/*": "./lib/*.mjs"
   },
   "dependencies": {

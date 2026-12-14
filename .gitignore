@@ -4,6 +4,12 @@ node_modules/
 .expo/
 .turbo/
 dist/
+build/
+.cache/
+coverage/
+*.tmp
+*.temp
+*.tsbuildinfo
 .env
 .env.local
 *.log
@@ -18,6 +24,9 @@ playwright-report/
 !.env.*.example
 *.pem
 *.pfx
+*.p12
+*.jks
+*.keystore
 *.key
 *.sqlite
 *.sqlite3

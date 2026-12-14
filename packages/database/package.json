@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "db:migrate": "node migrate.mjs",
+    "db:seed:demo": "node seed-demo.mjs",
     "test:int": "node --test integration.test.mjs",
     "db:generate": "drizzle-kit generate",
     "lint": "eslint .",

@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "next dev -p 3001",
     "build": "next build",
+    "start": "next start -p 3001",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.check.json"
   },
@@ -12,6 +13,7 @@
     "next": "^16",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "server-only": "^0.0.1",
     "next-intl": "^4",
     "@makani/api-client": "workspace:*",
     "@makani/i18n": "workspace:*",
