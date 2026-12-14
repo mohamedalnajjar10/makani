@@ -1,9 +1,11 @@
+import {cache} from 'react';
 import {notFound} from 'next/navigation';
 import {createTranslator} from 'next-intl';
 import {getCategories, getSearchFacets, searchProperties} from '@makani/api-client';
 import messages from '@makani/i18n/messages.json';
 import {BrowseView} from '#components/browse-view';
 import {apiBaseUrl, buildAlternates, buildRobots, getSiteUrl} from '#lib/seo';
+import {forwardedHeaders} from '../../account/session.mjs';
 
 export const revalidate = 300;
 
@@ -14,18 +16,33 @@ function toApiPurpose(purpose) {
   return null;
 }
 
+const fetchCategories = cache(async () =>
+  getCategories({baseUrl: apiBaseUrl, next: {revalidate: 300}}).catch(() => null),
+);
+
+const fetchCategorySummary = cache(async (/** @type {'SALE' | 'RENT'} */ apiPurpose, /** @type {string} */ category) =>
+  searchProperties({purpose: apiPurpose, category}, {baseUrl: apiBaseUrl, next: {revalidate: 300}}).catch(() => null),
+);
+
 /** @param {{params: Promise<{locale: string, purpose: string, category: string}>}} props */
 export async function generateMetadata({params}) {
   const {locale, purpose, category} = await params;
   const apiPurpose = toApiPurpose(purpose);
-  if (!apiPurpose) return {};
-  const safeLocale = locale === 'en' ? 'en' : 'ar';
+  if ((locale !== 'ar' && locale !== 'en') || !apiPurpose) notFound();
+  const safeLocale = locale;
   const t = createTranslator({locale: safeLocale, messages: messages[safeLocale]});
-  const res = await searchProperties({purpose: apiPurpose, category, limit: '1'}, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null);
+  const [categoriesRes, res] = await Promise.all([
+    fetchCategories(),
+    fetchCategorySummary(apiPurpose, category),
+  ]);
+  const categories = categoriesRes?.status === 200 && Array.isArray(categoriesRes.data) ? categoriesRes.data : [];
+  const activeCat = categories.find(c => c.slug === category);
+  if (categories.length > 0 && !activeCat) notFound();
   const total = Number(res?.status === 200 ? res.data?.total ?? 0 : 0);
   const purposeLabel = apiPurpose === 'SALE' ? t('search.navSale') : t('search.navRent');
+  const catLabel = activeCat ? (safeLocale === 'ar' ? activeCat.nameAr : activeCat.nameEn) : category;
   return {
-    title: `${category} ${purposeLabel} | ${t('web')}`,
+    title: `${catLabel} ${purposeLabel} | ${t('web')}`,
     alternates: buildAlternates(safeLocale, `/${purpose}/${category}`),
     robots: buildRobots({noindex: total < 3}),
   };
@@ -40,19 +57,29 @@ export default async function CategoryBrowsePage({params, searchParams}) {
   const rawSearch = await searchParams;
   /** @type {Record<string, string>} */
   const query = {purpose: apiPurpose, category};
+  let hasExtraFilters = false;
   for (const [k, v] of Object.entries(rawSearch || {})) {
     const val = Array.isArray(v) ? v[0] : v;
-    if (val && k !== 'purpose' && k !== 'category') query[k] = val;
+    if (val && k !== 'purpose' && k !== 'category') {
+      query[k] = val;
+      hasExtraFilters = true;
+    }
   }
 
+  const dynamicOpts = hasExtraFilters
+    ? {baseUrl: apiBaseUrl, cache: /** @type {const} */ ('no-store'), headers: await forwardedHeaders()}
+    : {baseUrl: apiBaseUrl, next: {revalidate: 300}};
+
   const [categoriesRes, searchRes, facetsRes] = await Promise.all([
-    getCategories({baseUrl: apiBaseUrl}).catch(() => null),
-    searchProperties(query, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
-    getSearchFacets(query, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
+    fetchCategories(),
+    hasExtraFilters ? searchProperties(query, dynamicOpts).catch(() => null) : fetchCategorySummary(apiPurpose, category),
+    getSearchFacets(query, dynamicOpts).catch(() => null),
   ]);
 
   const categories = categoriesRes?.status === 200 && Array.isArray(categoriesRes.data) ? categoriesRes.data : [];
   const activeCat = categories.find(c => c.slug === category);
+  if (categories.length > 0 && !activeCat) notFound();
+
   const searchResult = searchRes?.status === 200 ? searchRes.data : {items: [], total: 0, page: 1, totalPages: 1};
   const facetsResult = facetsRes?.status === 200 ? facetsRes.data : null;
 

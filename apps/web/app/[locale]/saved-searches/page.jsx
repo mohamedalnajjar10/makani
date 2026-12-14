@@ -3,8 +3,9 @@ import {notFound, redirect} from 'next/navigation';
 import {listSavedSearches} from '@makani/api-client';
 import {favoriteCursor} from '@makani/validation';
 import messages from '@makani/i18n/messages.json';
-import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
+import {SubmitButton} from '@makani/ui/components/submit-button';
+import {SiteWebHeader} from '#components/site-web-header';
 import {authenticatedOptions} from '../account/session.mjs';
 import {changeSavedSearch} from './actions.mjs';
 import {SavedSearchPreferences} from './preferences.jsx';
@@ -20,7 +21,9 @@ export default async function SavedSearchesPage({params, searchParams}) {
   if (response?.status === 401) redirect(`/${locale}/account`);
   const copy = messages[locale].savedSearches;
   return (
-    <main className="mx-auto grid w-full max-w-4xl gap-5 px-4 py-8">
+    <>
+      <SiteWebHeader locale={locale} switchPath="/saved-searches" />
+      <main className="mx-auto grid w-full max-w-4xl gap-5 px-4 py-8">
       <Link href={`/${locale}/search`} className="w-fit underline">{messages[locale].search.navSearch}</Link>
       <h1 className="text-2xl font-bold">{copy.title}</h1>
       {(response?.status !== 200 || query.error) && <p role="alert">{copy.error}</p>}
@@ -33,8 +36,8 @@ export default async function SavedSearchesPage({params, searchParams}) {
             <form action={changeSavedSearch.bind(null, locale, search.id)} className="grid gap-4">
               <SavedSearchPreferences locale={locale} search={search} />
               <div className="flex flex-wrap gap-3">
-                <button type="submit" className={buttonClasses({variant: 'secondary'})}>{copy.update}</button>
-                <button type="submit" name="operation" value="delete" formNoValidate className={buttonClasses({variant: 'outline'})}>{copy.remove}</button>
+                <SubmitButton variant="secondary">{copy.update}</SubmitButton>
+                <SubmitButton name="operation" value="delete" formNoValidate variant="outline">{copy.remove}</SubmitButton>
               </div>
             </form>
           </Card>
@@ -43,6 +46,7 @@ export default async function SavedSearchesPage({params, searchParams}) {
       {response?.status === 200 && response.data.next && (
         <Link href={`/${locale}/saved-searches?cursor=${response.data.next}`} className="w-fit underline">{messages[locale].favorites.next}</Link>
       )}
-    </main>
+      </main>
+    </>
   );
 }

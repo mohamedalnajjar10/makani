@@ -1,11 +1,12 @@
 import {randomUUID} from 'node:crypto';
+import {cache} from 'react';
 import Link from 'next/link';
 import {ContactControls} from './contact-controls.jsx';
 import {ReportingControls} from './reporting-controls.jsx';
 import {RequestViewing} from '../../../viewings/controls.jsx';
 import {notFound, permanentRedirect} from 'next/navigation';
 import {createTranslator} from 'next-intl';
-import {authenticatedOptions} from '../../../account/session.mjs';
+import {account, authenticatedOptions} from '../../../account/session.mjs';
 import {FavoriteButton} from '../../../favorites/button.jsx';
 import {
   getCities,
@@ -65,7 +66,7 @@ async function resolveAreaNames(areaIds, locale) {
  * @param {string} ref
  * @param {'ar' | 'en'} locale
  */
-async function loadUnifiedProperty(ref, locale) {
+const loadUnifiedProperty = cache(async function loadUnifiedProperty(/** @type {string} */ ref, /** @type {'ar' | 'en'} */ locale) {
   if (!listingRef.safeParse(ref).success) return {kind: /** @type {const} */ ('not_found')};
 
   const p2Res = await getPublicProperty(ref, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null);
@@ -130,7 +131,7 @@ async function loadUnifiedProperty(ref, locale) {
     property: p3Res.data.property,
     similar: p3Res.data.similar || [],
   };
-}
+});
 
 /** @param {{params: Promise<{locale: string, ref: string, slug?: string[]}>}} props */
 export async function generateMetadata({params}) {
@@ -193,7 +194,7 @@ export default async function PropertyDetailPage({params}) {
           ctaLabel={t('nav.addProperty')}
         />
         <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
-          <StatusBadge status="sold">410 Gone</StatusBadge>
+          <StatusBadge status="sold">{locale === 'ar' ? 'غير متاح (410)' : 'Unavailable (410)'}</StatusBadge>
           <h1 className="text-[28px] font-bold text-[var(--foreground)]">{t('property.goneTitle')}</h1>
           <p className="text-[15px] text-[var(--muted-foreground)]">{t('property.goneDesc')}</p>
           <Link href={`/${locale}/search`} className={buttonClasses({variant: 'primary', size: 'md', className: 'no-underline'})}>
@@ -210,7 +211,8 @@ export default async function PropertyDetailPage({params}) {
   }
 
   const {property, status, similar} = loaded;
-  const favorite = loaded.kind === 'phase2'
+  const viewer = loaded.kind === 'phase2' ? await account() : null;
+  const favorite = loaded.kind === 'phase2' && viewer
     ? await getFavorite(loaded.propertyId, await authenticatedOptions()).catch(() => null)
     : null;
   const title = locale === 'ar' ? property.titleAr : (property.titleEn || property.titleAr);
@@ -397,7 +399,7 @@ export default async function PropertyDetailPage({params}) {
                 <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">{t('property.contactCardDesc')}</p>
               </div>
 
-              {loaded.kind === 'phase2' && favorite?.status === 200 ? (
+              {loaded.kind === 'phase2' && viewer ? (
                 <ContactControls locale={locale} propertyId={loaded.propertyId} operationKey={randomUUID()}
                   refCode={property.refCode} publicUrl={canonicalUrl} siteKey={process.env.TURNSTILE_SITE_KEY} />
               ) : (
@@ -405,14 +407,14 @@ export default async function PropertyDetailPage({params}) {
                   {t('property.contactCta')}
                 </Link>
               )}
-              {loaded.kind === 'phase2' && favorite?.status === 200 && (
+              {loaded.kind === 'phase2' && viewer && (
                 <>
                   <RequestViewing locale={locale} propertyId={loaded.propertyId} />
                   <ReportingControls locale={locale} propertyId={loaded.propertyId} publicUrl={canonicalUrl} />
                 </>
               )}
-              {loaded.kind === 'phase2' && (favorite?.status === 200
-                ? <FavoriteButton id={loaded.propertyId} locale={locale} saved={favorite.data.saved} />
+              {loaded.kind === 'phase2' && (viewer
+                ? <FavoriteButton id={loaded.propertyId} locale={locale} saved={favorite?.status === 200 ? favorite.data.saved : false} />
                 : <Link href={`/${locale}/account`} className="underline">{t('favorites.add')}</Link>)}
             </Card>
           </aside>
@@ -422,7 +424,7 @@ export default async function PropertyDetailPage({params}) {
           <section className="grid gap-4 border-t border-[var(--border)] pt-6">
             <h2 className="text-[22px] font-semibold text-[var(--foreground)]">{t('property.similarTitle')}</h2>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {similar.map((/** @type {Record<string, any>} */ item) => (
+              {similar.map(item => (
                 <PropertyCard key={item.id} property={item} locale={locale} t={t} decorativeImage />
               ))}
             </div>

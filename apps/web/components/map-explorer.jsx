@@ -3,6 +3,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import * as maplibregl from 'maplibre-gl';
 import Link from 'next/link';
+import {useRouter} from 'next/navigation';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {buttonClasses} from '@makani/ui/components/button';
 import {StatusBadge} from '@makani/ui/components/status-badge';
@@ -30,26 +31,33 @@ const DEFAULT_STYLE = /** @type {import('maplibre-gl').StyleSpecification} */ ({
  * @param {{
  *   locale: 'ar' | 'en',
  *   apiUrl: string,
- *   initialClusters: Array<Record<string, any>>,
- *   initialProperties: Array<Record<string, any>>,
+ *   initialClusters: Array<import('@makani/api-client').GetSearchMapClusters200ClustersItem>,
+ *   initialProperties: Array<import('@makani/api-client').SearchProperties200ItemsItem>,
  *   labels: Record<string, string>,
  * }} props
  */
 export function MapExplorer({locale, apiUrl, initialClusters, initialProperties, labels}) {
+  const router = useRouter();
   const containerRef = useRef(/** @type {HTMLDivElement | null} */ (null));
   const mapRef = useRef(/** @type {maplibregl.Map | null} */ (null));
   const markersRef = useRef(/** @type {maplibregl.Marker[]} */ ([]));
+  const abortRef = useRef(/** @type {AbortController | null} */ (null));
 
   const [clusters, setClusters] = useState(initialClusters);
   const [properties, setProperties] = useState(initialProperties);
   const [purpose, setPurpose] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
   const [mobileView, setMobileView] = useState(/** @type {'map' | 'list'} */ ('map'));
   const [bbox, setBbox] = useState(DEFAULT_BBOX);
   const [zoom, setZoom] = useState(10);
 
   const fetchArea = useCallback(async (/** @type {string} */ nextBbox, /** @type {number} */ nextZoom, /** @type {string} */ nextPurpose) => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
     setLoading(true);
+    setError(false);
     try {
       const clusterParams = new URLSearchParams({bbox: nextBbox, zoom: String(Math.round(nextZoom))});
       const propParams = new URLSearchParams({bbox: nextBbox, limit: '20'});
@@ -57,24 +65,41 @@ export function MapExplorer({locale, apiUrl, initialClusters, initialProperties,
         clusterParams.set('purpose', nextPurpose);
         propParams.set('purpose', nextPurpose);
       }
-      const [cRes, pRes] = await Promise.all([
-        fetch(`${apiUrl}/v1/search/map-clusters?${clusterParams}`),
-        fetch(`${apiUrl}/v1/search/properties?${propParams}`),
-      ]);
-      if (cRes.ok) {
-        const cData = await cRes.json();
+      if (apiUrl) {
+        const [cRes, pRes] = await Promise.all([
+          fetch(`${apiUrl}/v1/search/map-clusters?${clusterParams}`, {signal: controller.signal}),
+          fetch(`${apiUrl}/v1/search/properties?${propParams}`, {signal: controller.signal}),
+        ]);
+        if (!cRes.ok || !pRes.ok) {
+          setError(true);
+          return;
+        }
+        const [cData, pData] = await Promise.all([cRes.json(), pRes.json()]);
         setClusters(cData.clusters || []);
-      }
-      if (pRes.ok) {
-        const pData = await pRes.json();
         setProperties(pData.items || []);
+      } else {
+        const res = await fetch(`/api/map-search?${clusterParams}`, {signal: controller.signal});
+        if (!res.ok) {
+          setError(true);
+          return;
+        }
+        const data = await res.json();
+        setClusters(data.clusters || []);
+        setProperties(data.items || []);
       }
-    } catch {
-      // Preserve last known state on transient network failure.
+    } catch (caught) {
+      if (caught instanceof DOMException && caught.name === 'AbortError') return;
+      setError(true);
     } finally {
-      setLoading(false);
+      if (abortRef.current === controller) {
+        setLoading(false);
+      }
     }
   }, [apiUrl]);
+
+  useEffect(() => () => {
+    abortRef.current?.abort();
+  }, []);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -120,6 +145,13 @@ export function MapExplorer({locale, apiUrl, initialClusters, initialProperties,
       el.onclick = () => {
         if (cluster.type === 'cluster') {
           map.flyTo({center: [cluster.lng, cluster.lat], zoom: Math.min(15, map.getZoom() + 2)});
+          return;
+        }
+        const matched = properties.find(item => item.refCode === cluster.refCode || item.id === cluster.id);
+        if (matched) {
+          router.push(`/${locale}/property/${matched.refCode}/${matched.slug}`);
+        } else if (cluster.refCode) {
+          router.push(`/${locale}/property/${cluster.refCode}`);
         }
       };
       const marker = new maplibregl.Marker({element: el})
@@ -127,7 +159,7 @@ export function MapExplorer({locale, apiUrl, initialClusters, initialProperties,
         .addTo(map);
       markersRef.current.push(marker);
     }
-  }, [clusters, locale]);
+  }, [clusters, locale, properties, router]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -173,6 +205,12 @@ export function MapExplorer({locale, apiUrl, initialClusters, initialProperties,
       <p className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--accent)] px-3.5 py-2 text-[13px] text-[var(--primary)]">
         {labels.mapPrivacyNote}
       </p>
+
+      {error && (
+        <p role="alert" className="rounded-[var(--radius-md)] border border-[var(--status-rejected-border)] bg-[var(--status-rejected-bg)] px-3.5 py-2 text-[13px] text-[var(--status-rejected-fg)]">
+          {labels.errorMessage || (locale === 'ar' ? 'تعذّر تحديث نتائج الخريطة.' : 'Unable to refresh map listings.')}
+        </p>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-[56%_44%]">
         <div className={`${mobileView === 'list' ? 'hidden lg:block' : 'block'} relative h-[520px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--muted)]`}>

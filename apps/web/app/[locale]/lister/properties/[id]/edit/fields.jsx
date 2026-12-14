@@ -101,8 +101,8 @@ export function DetailFields({t,locale,listing,content,change,attributes}) {
   </div>;
 }
 
-/** @param {{t:Copy,listing:Listing,content:Content,change:(patch:Partial<Content>)=>void}} props */
-export function PriceFields({t,listing,content,change}) {
+/** @param {{t:Copy,locale?:string,listing:Listing,content:Content,change:(patch:Partial<Content>)=>void}} props */
+export function PriceFields({t,locale='ar',listing,content,change}) {
   const category = propertyCategories.find(item=>item.metadata.id===listing.categoryId);
   return <div className="grid gap-4 sm:grid-cols-2">
     <Field label={t.price}><input className={inputClass} inputMode="numeric" value={content.priceEgp??''} onChange={e=>change({priceEgp:e.target.value||undefined})}/></Field>
@@ -112,6 +112,6 @@ export function PriceFields({t,listing,content,change}) {
     {listing.purpose==='RENT'&&<Field label={t.rentPeriod}><select className={inputClass} value={content.rentPeriod??''} onChange={e=>change({
       rentPeriod:/** @type {Content['rentPeriod']} */ (e.target.value||undefined),
     })}><option value="">{t.choose}</option>{category?.metadata.allowedRentPeriods.map(period=><option key={period} value={period}>{t[/** @type {'DAILY'|'WEEKLY'|'MONTHLY'|'YEARLY'} */ (period)]}</option>)}</select></Field>}
-    {content.areaSqm&&content.priceEgp&&/^\d+$/.test(content.priceEgp)&&<p>{t.priceSqm} · {Math.round(Number(content.priceEgp)/content.areaSqm).toLocaleString()}</p>}
+    {content.areaSqm&&content.priceEgp&&/^\d+$/.test(content.priceEgp)&&<p>{t.priceSqm} · {Math.round(Number(content.priceEgp)/content.areaSqm).toLocaleString(locale === 'ar' ? 'ar-EG' : 'en-US')}</p>}
   </div>;
 }

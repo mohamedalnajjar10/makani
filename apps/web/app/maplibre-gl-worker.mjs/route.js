@@ -1,4 +1,5 @@
 import {existsSync, readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
 import {resolve} from 'node:path';
 
 export const runtime = 'nodejs';
@@ -7,6 +8,19 @@ export const runtime = 'nodejs';
 let cachedWorkerSource = null;
 
 function resolveWorkerPath() {
+  const pkgPath = resolve(process.cwd(), 'package.json');
+  if (existsSync(/*turbopackIgnore: true*/ pkgPath)) {
+    try {
+      const runtimeRequire = createRequire(/*turbopackIgnore: true*/ pkgPath);
+      const spec = ['maplibre-gl', 'dist', 'maplibre-gl-worker.mjs'].join('/');
+      const resolved = runtimeRequire.resolve(spec);
+      if (typeof resolved === 'string' && existsSync(/*turbopackIgnore: true*/ resolved)) {
+        return resolved;
+      }
+    } catch {
+      // Fallback to explicit filesystem search below
+    }
+  }
   const rel = 'node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs';
   const candidates = [
     resolve(process.cwd(), rel),

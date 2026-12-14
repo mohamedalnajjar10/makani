@@ -16,8 +16,8 @@ const DynamicMapExplorer = dynamic(
  * @param {{
  *   locale: 'ar' | 'en',
  *   apiUrl: string,
- *   initialClusters: Array<Record<string, any>>,
- *   initialProperties: Array<Record<string, any>>,
+ *   initialClusters: Array<import('@makani/api-client').GetSearchMapClusters200ClustersItem>,
+ *   initialProperties: Array<import('@makani/api-client').SearchProperties200ItemsItem>,
  *   labels: Record<string, string>,
  * }} props
  */

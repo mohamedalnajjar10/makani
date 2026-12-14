@@ -6,6 +6,7 @@ import messages from '@makani/i18n/messages.json';
 import {WebHeader} from '@makani/ui/components/web-header';
 import {MapExplorerClient} from '#components/map-explorer-client';
 import {apiBaseUrl, buildAlternates, buildRobots} from '#lib/seo';
+import {forwardedHeaders} from '../account/session.mjs';
 
 const DEFAULT_BBOX = '28.5,29.5,32.2,31.4';
 
@@ -28,14 +29,15 @@ export default async function MapPage({params}) {
   const t = createTranslator({locale, messages: messages[locale]});
   const otherLocale = locale === 'ar' ? 'en' : 'ar';
 
+  const reqHeaders = await forwardedHeaders();
   const [clustersRes, propsRes] = await Promise.all([
-    getSearchMapClusters({bbox: DEFAULT_BBOX, zoom: '10'}, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
-    searchProperties({bbox: DEFAULT_BBOX, limit: '20'}, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
+    getSearchMapClusters({bbox: DEFAULT_BBOX, zoom: '10'}, {baseUrl: apiBaseUrl, cache: 'no-store', headers: reqHeaders}).catch(() => null),
+    searchProperties({bbox: DEFAULT_BBOX, limit: '20'}, {baseUrl: apiBaseUrl, cache: 'no-store', headers: reqHeaders}).catch(() => null),
   ]);
 
   const initialClusters = clustersRes?.status === 200 ? (clustersRes.data?.clusters || []) : [];
   const initialProperties = propsRes?.status === 200 ? (propsRes.data?.items || []) : [];
-  const publicApiUrl = process.env.NEXT_PUBLIC_API_URL || apiBaseUrl;
+  const publicApiUrl = process.env.NEXT_PUBLIC_API_URL || '';
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--background)]">
@@ -79,6 +81,7 @@ export default async function MapPage({params}) {
             showMap: t('search.showMap'),
             clustersCount: String(t.raw('search.clustersCount')),
             emptyTitle: t('search.emptyTitle'),
+            errorMessage: t('identity.error'),
           }}
         />
       </main>

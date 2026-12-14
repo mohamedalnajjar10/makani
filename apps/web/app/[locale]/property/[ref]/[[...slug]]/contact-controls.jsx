@@ -16,10 +16,14 @@ export function ContactControls({locale, propertyId, operationKey, refCode, publ
   );
   if (state.phone) {
     const draft = copy.whatsAppMessage.replace('{ref}', refCode).replace('{url}', publicUrl);
+    const waDigits = state.phone.replace(/^\+/, '').replace(/\D/g, '');
+    const nextActionId = () => (typeof crypto?.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(16).slice(2)}`);
     return (
       <div className="flex flex-wrap gap-2" aria-live="polite">
-        <a dir="ltr" href={`tel:${state.phone}`} onClick={()=>void trackLead(propertyId,'CALL_CLICK',crypto.randomUUID())} className={buttonClasses({variant: 'primary'})}>{state.phone}</a>
-        <a href={`https://wa.me/${state.phone.slice(1)}?text=${encodeURIComponent(draft)}`} target="_blank" rel="noopener noreferrer" onClick={()=>void trackLead(propertyId,'WHATSAPP_CLICK',crypto.randomUUID())}
+        <a dir="ltr" href={`tel:${state.phone}`} onClick={()=>void trackLead(propertyId,'CALL_CLICK',nextActionId())} className={buttonClasses({variant: 'primary'})}>{state.phone}</a>
+        <a href={`https://wa.me/${waDigits}?text=${encodeURIComponent(draft)}`} target="_blank" rel="noopener noreferrer" onClick={()=>void trackLead(propertyId,'WHATSAPP_CLICK',nextActionId())}
           className={buttonClasses({variant: 'whatsapp'})}>{copy.whatsApp}</a>
       </div>
     );

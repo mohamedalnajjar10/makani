@@ -1,17 +1,30 @@
 import 'server-only';
+import {cache} from 'react';
 import {cookies, headers} from 'next/headers';
 import {getMe, listSessions, refresh} from '@makani/api-client';
 
-const baseUrl = process.env.MAKANI_API_URL || 'http://127.0.0.1:3002';
+const baseUrl = process.env.MAKANI_API_URL || 'http://localhost:3002';
 export const apiOptions = {baseUrl, cache: /** @type {const} */ ('no-store')};
+const configuredOrigin = process.env.MAKANI_WEB_ORIGIN;
+const secureCookie = configuredOrigin
+  ? configuredOrigin.startsWith('https://')
+  : process.env.NODE_ENV === 'production';
 export const cookieOptions = {httpOnly: true, sameSite: /** @type {const} */ ('lax'),
-  secure: process.env.MAKANI_WEB_ORIGIN?.startsWith('https://') ?? false, path: '/'};
+  secure: secureCookie, path: '/'};
 
 export async function protectOrigin() {
   const request = await headers();
   const origin = request.get('origin');
   const host = request.get('host');
-  if (process.env.MAKANI_WEB_ORIGIN) return origin === process.env.MAKANI_WEB_ORIGIN;
+  const configured = process.env.MAKANI_WEB_ORIGIN;
+  if (configured) {
+    if (origin === configured) return true;
+    const isLoopbackConfigured = /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(configured);
+    if (isLoopbackConfigured && host && /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host)) {
+      return origin === `http://${host}`;
+    }
+    return false;
+  }
   return Boolean(host && /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host) && origin === `http://${host}`);
 }
 
@@ -43,26 +56,60 @@ export async function renew() {
   const jar = await cookies();
   const value = jar.get('makani_refresh')?.value;
   if (!value) return false;
-  const response = await refresh({refreshToken: value}, apiOptions);
-  if (response.status === 200) {
+  const response = await refresh({refreshToken: value}, {...apiOptions, headers: await forwardedHeaders()}).catch(() => null);
+  if (response?.status === 200) {
     await writeTokens(response.data);
     return true;
   }
-  jar.delete('makani_access');
-  jar.delete('makani_refresh');
+  if (response && (response.status === 401 || Number(response.status) === 403)) {
+    jar.delete('makani_access');
+    jar.delete('makani_refresh');
+  }
   return false;
 }
 
-export async function account() {
+/**
+ * Runs an authenticated Server Action API call, automatically rotating the access token
+ * once on 401 when a valid refresh cookie is present.
+ * @template {{status: number}} T
+ * @param {(options: Awaited<ReturnType<typeof authenticatedOptions>>) => Promise<T>} fn
+ * @returns {Promise<T>}
+ */
+export async function withSessionRetry(fn) {
+  const first = await fn(await authenticatedOptions());
+  if (first.status === 401 && await renew()) {
+    return fn(await authenticatedOptions());
+  }
+  return first;
+}
+
+/**
+ * Validates that a returnUrl is a safe same-origin relative path under `/ar` or `/en`
+ * (blocks open-redirect protocols, double slashes, and loops back to `/account`).
+ * @param {string | undefined | null} raw
+ * @param {'ar' | 'en'} locale
+ */
+export function sanitizeReturnUrl(raw, locale) {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('\\') || /[\r\n]/.test(trimmed)) {
+    return null;
+  }
+  if (!/^\/(ar|en)(\/|$|\?)/.test(trimmed)) return null;
+  if (/^\/(ar|en)\/account(\/|$|\?)/.test(trimmed)) return null;
+  return trimmed.startsWith(`/${locale}`) ? trimmed : trimmed;
+}
+
+export const account = cache(async function account() {
   const jar = await cookies();
   if (!jar.has('makani_access')) return null;
   const response = await getMe(await authenticatedOptions()).catch(() => null);
   return response?.status === 200 ? response.data : null;
-}
+});
 
-export async function activeSessions() {
+export const activeSessions = cache(async function activeSessions() {
   const jar = await cookies();
   if (!jar.has('makani_access')) return [];
   const response = await listSessions(undefined, await authenticatedOptions()).catch(() => null);
   return response?.status === 200 ? response.data.items : [];
-}
+});

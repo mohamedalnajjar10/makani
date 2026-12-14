@@ -4,9 +4,10 @@ import {notFound} from 'next/navigation';
 import {listPlans,listProperties} from '@makani/api-client';
 import {freeListingSlots} from '@makani/validation';
 import copy from '@makani/i18n/commerce.json';
-import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
-import {account,apiOptions,authenticatedOptions} from '../account/session.mjs';
+import {SubmitButton} from '@makani/ui/components/submit-button';
+import {SiteWebHeader} from '#components/site-web-header';
+import {account,apiOptions,authenticatedOptions,forwardedHeaders} from '../account/session.mjs';
 import {sendPlanRequest} from './actions.mjs';
 
 const field='rounded-md border bg-[var(--background)] p-2';
@@ -16,12 +17,14 @@ export default async function PackagesPage({params,searchParams}) {
   const {locale}=await params;
   if (locale!=='ar' && locale!=='en') notFound();
   const labels=copy[locale];
-  const [catalog,viewer]=await Promise.all([listPlans(apiOptions).catch(()=>null),account()]);
+  const [catalog,viewer]=await Promise.all([listPlans({...apiOptions,headers:await forwardedHeaders()}).catch(()=>null),account()]);
   const own=viewer?.role==='LISTER'?await listProperties(undefined,await authenticatedOptions()).catch(()=>null):null;
   const available=own?.status===200?own.data.items.filter(item=>item.status==='PUBLISHED'):[];
   const {error}=await searchParams;
   return (
-    <main className="mx-auto grid max-w-6xl gap-5 px-4 py-8">
+    <>
+      <SiteWebHeader locale={locale} switchPath="/packages" />
+      <main className="mx-auto grid max-w-6xl gap-5 px-4 py-8">
       <Link href={`/${locale}/lister/plans`} className="w-fit underline">{labels.myPlan}</Link>
       <h1 className="text-3xl font-bold">{labels.packages}</h1>
       <p>{labels.offline}</p>
@@ -49,13 +52,14 @@ export default async function PackagesPage({params,searchParams}) {
                   <label className="grid gap-1">{labels.phone}<input name="phone" type="tel" dir="ltr" className={field} required /></label>
                   <label className="grid gap-1">{labels.agency}<input name="agency" className={field} maxLength={120} /></label>
                   <label className="grid gap-1">{labels.notes}<textarea name="note" className={field} maxLength={500} /></label>
-                  <button type="submit" className={buttonClasses()}>{labels.ask}</button>
+                  <SubmitButton>{labels.ask}</SubmitButton>
                 </form>
               </details>
             ):<Link href={`/${locale}/account`} className="underline">{labels.signIn}</Link>)}
           </Card>;
         })}
       </section>
-    </main>
+      </main>
+    </>
   );
 }

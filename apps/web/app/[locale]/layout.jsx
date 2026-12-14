@@ -1,6 +1,7 @@
 import {Cairo, IBM_Plex_Mono, IBM_Plex_Sans} from 'next/font/google';
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
+import messages from '@makani/i18n/messages.json';
 import siteInfo from '@makani/i18n/site-info.json';
 import '@makani/ui/styles.css';
 import {buildRobots} from '#lib/seo';
@@ -29,11 +30,11 @@ const ibmPlexMono = IBM_Plex_Mono({
 /** @param {{params: Promise<{locale: string}>}} props */
 export async function generateMetadata({params}) {
   const {locale} = await params;
+  const safeLocale = locale === 'en' ? 'en' : 'ar';
+  const dict = messages[safeLocale];
   return {
-    title: locale === 'en' ? 'Makani — Egyptian Real Estate' : 'مكاني — منصة العقارات المصرية',
-    description: locale === 'en'
-      ? 'Verified properties for sale and rent across Egypt with transparent EGP pricing and privacy-first location maps.'
-      : 'ابحث عن عقارات للبيع والإيجار في جميع محافظات مصر بأسعار واضحة بالجنيه المصري وخرائط تحمي الخصوصية.',
+    title: `${dict.web} — ${dict.home.tagline}`,
+    description: dict.home.description,
     robots: buildRobots(),
   };
 }
@@ -52,14 +53,15 @@ export default async function Layout({children, params}) {
     >
       <body className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
         {children}
-        <footer className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 px-4 py-6 text-sm">
-          <Link href={`/${locale}/about`}>{info.about.title}</Link>
-          <Link href={`/${locale}/how-it-works`}>{info.howItWorks.title}</Link>
-          <Link href={`/${locale}/contact`}>{info.contact.title}</Link>
-          {process.env.MAKANI_ENV !== 'production' && <>
+        <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-[var(--border)] px-4 py-6 text-sm text-[var(--muted-foreground)]">
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href={`/${locale}/about`}>{info.about.title}</Link>
+            <Link href={`/${locale}/how-it-works`}>{info.howItWorks.title}</Link>
+            <Link href={`/${locale}/contact`}>{info.contact.title}</Link>
             <Link href={`/${locale}/privacy`}>{info.privacy.title}</Link>
             <Link href={`/${locale}/terms`}>{info.terms.title}</Link>
-          </>}
+          </div>
+          <span className="text-xs">{messages[locale].home.footerNote}</span>
         </footer>
       </body>
     </html>

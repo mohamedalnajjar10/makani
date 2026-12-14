@@ -57,7 +57,7 @@ export function OtpVerifySection({
   const copy = dict.identity;
   const authUi = dict.authUi;
 
-  const [remaining, setRemaining] = useState(() => secondsUntil(expiresAt));
+  const [remaining, setRemaining] = useState(/** @type {number | null} */ (null));
   const [verifyState, verifySubmit, verifyPending] = useActionState(
     accountAction,
     /** @type {import('./actions.mjs').AccountActionState} */ ({status: 'initial'}),
@@ -74,7 +74,8 @@ export function OtpVerifySection({
     return () => clearInterval(timer);
   }, [expiresAt]);
 
-  const expired = remaining <= 0;
+  const expired = remaining !== null && remaining <= 0;
+  const displaySeconds = remaining === null ? '—' : String(expired ? 0 : remaining);
   const limitReached = sendCount >= maxSends;
   const verifyError = resolveError(verifyState, dict, maxSends);
   const resendError = resolveError(resendState, dict, maxSends);
@@ -85,9 +86,7 @@ export function OtpVerifySection({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <StatusBadge status={expired ? 'rejected' : 'published'}>
           <span className="font-mono">
-            {expired
-              ? authUi.otpValidFor.replace('{seconds}', '0')
-              : authUi.otpValidFor.replace('{seconds}', String(remaining))}
+            {authUi.otpValidFor.replace('{seconds}', displaySeconds)}
           </span>
         </StatusBadge>
         <span className="text-[12px] text-[var(--muted-foreground)]">
@@ -170,7 +169,7 @@ export function OtpVerifySection({
           >
             {expired
               ? authUi.resendCode
-              : authUi.resendIn.replace('{seconds}', String(remaining))}
+              : authUi.resendIn.replace('{seconds}', displaySeconds)}
           </Button>
         </div>
         {limitReached && expired && (
