@@ -87,6 +87,52 @@ export function WebHeader(props) {
               {ctaLabel}
             </NavLink>
           )}
+
+          {navItems.length > 0 && (
+            <details className="relative md:hidden">
+              <summary
+                aria-label={props.locale === 'ar' ? 'القائمة' : 'Menu'}
+                className="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--muted)]"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                </svg>
+              </summary>
+              <nav
+                aria-label={brandName}
+                className="absolute end-0 top-11 z-40 grid min-w-[200px] gap-1 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] p-2 shadow-[var(--shadow-floating)]"
+              >
+                {navItems.map(item => (
+                  <NavLink
+                    key={`mobile-${item.href}-${item.label}`}
+                    href={item.href}
+                    className={
+                      item.active
+                        ? 'flex items-center justify-between rounded-[var(--radius-md)] bg-[var(--accent)] px-3 py-2 text-[14px] font-semibold text-[var(--primary)] no-underline'
+                        : 'flex items-center justify-between rounded-[var(--radius-md)] px-3 py-2 text-[14px] font-medium text-[var(--foreground)] hover:bg-[var(--muted)] no-underline'
+                    }
+                  >
+                    <span>{item.label}</span>
+                    {item.badge && (
+                      <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--muted-foreground)]">
+                        {item.badge}
+                      </span>
+                    )}
+                  </NavLink>
+                ))}
+                {ctaHref && ctaLabel && (
+                  <NavLink
+                    href={ctaHref}
+                    className={buttonClasses({variant: 'primary', size: 'sm', className: 'mt-1 w-full justify-center no-underline sm:hidden'})}
+                  >
+                    {ctaLabel}
+                  </NavLink>
+                )}
+              </nav>
+            </details>
+          )}
         </div>
       </div>
     </header>
