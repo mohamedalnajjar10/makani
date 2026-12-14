@@ -2,6 +2,7 @@ import {createCipheriv,createDecipheriv,createHmac,randomBytes,timingSafeEqual} 
 import {ForbiddenError} from '@casl/ability';
 import {ConflictException,ServiceUnavailableException,UnauthorizedException} from '@nestjs/common';
 import {defineAbilityFor} from './ability.mjs';
+import {transact} from '../../database.mjs';
 
 /** @typedef {{id:string,role:string,sessionId:string}} Staff */
 /** @typedef {import('pg').Pool} Pool */
@@ -86,9 +87,7 @@ export async function adminFactorStatus(pool,actor) {
 /** @param {Pool} pool @param {Staff} actor @param {string} code */
 export async function confirmAdminFactor(pool,actor,code) {
   authorize(actor);
-  const db=await pool.connect();
-  try {
-    await db.query('BEGIN');
+  return transact(pool, async db => {
     const {rows:[row]}=await db.query('SELECT * FROM admin_totp WHERE user_id=$1 FOR UPDATE',[actor.id]);
     if (!row) throw new UnauthorizedException();
     const secret=recover(row.encrypted_secret,actor.id);
@@ -102,10 +101,6 @@ export async function confirmAdminFactor(pool,actor,code) {
       INSERT INTO admin_step_up(session_id,user_id,expires_at) VALUES ($1,$2,now()+interval '10 minutes')
       ON CONFLICT(session_id) DO UPDATE SET expires_at=EXCLUDED.expires_at RETURNING expires_at
     `,[actor.sessionId,actor.id]);
-    await db.query('COMMIT');
     return {required:staffStepUpRequired(),enrolled:true,verifiedUntil:grant.expires_at.toISOString()};
-  } catch(error) {
-    await db.query('ROLLBACK');
-    throw error;
-  } finally { db.release(); }
+  });
 }

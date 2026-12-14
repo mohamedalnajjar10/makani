@@ -1,4 +1,5 @@
 import {createHash, randomBytes} from 'node:crypto';
+import {transact} from '../../database.mjs';
 
 /** @param {string} secret */
 function digest(secret) {
@@ -55,32 +56,20 @@ export class Sessions {
   async mutate(secret, work) {
     if (!/^[A-Za-z0-9_-]{43}$/.test(secret)) return null;
     const tokenHash = digest(secret);
-    const client = await this.pool.connect();
-    try {
-      await client.query('BEGIN');
+    return transact(this.pool, async client => {
       const {rows: [account]} = await client.query(`
         SELECT u.id, u.role, u.token_version, u.phone_verified_at
         FROM refresh_tokens t JOIN users u ON u.id = t.user_id
         WHERE t.token_hash = $1 AND u.status = 'ACTIVE' AND u.deleted_at IS NULL FOR UPDATE OF u
       `, [tokenHash]);
-      if (!account) {
-        await client.query('COMMIT');
-        return null;
-      }
+      if (!account) return null;
       // Read after taking the account lock so concurrent requests see committed rotation.
       const {rows: [token]} = await client.query(`
         SELECT *, expires_at <= statement_timestamp() AS expired FROM refresh_tokens
         WHERE token_hash = $1 AND user_id = $2
       `, [tokenHash, account.id]);
-      const result = token ? await work(client, token, account) : null;
-      await client.query('COMMIT');
-      return result;
-    } catch (error) {
-      await client.query('ROLLBACK');
-      throw error;
-    } finally {
-      client.release();
-    }
+      return token ? work(client, token, account) : null;
+    });
   }
 
   /**

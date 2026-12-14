@@ -1,8 +1,10 @@
 import pg from 'pg';
+import {resolveDatabaseUrl} from './config.mjs';
 
-export function createPool() {
+/** @param {string} [connectionString] */
+export function createPool(connectionString) {
   const pool=new pg.Pool({
-    connectionString:process.env.DATABASE_URL || 'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev',
+    connectionString: resolveDatabaseUrl(connectionString),
     connectionTimeoutMillis:3000,statement_timeout:5000,max:8,allowExitOnIdle:true,
   });
   pool.on('error',()=>process.stderr.write('database.idle_connection_failed\n'));
@@ -18,7 +20,7 @@ export async function transact(pool, work) {
   const client = await pool.connect();
   let discard=false;
   try {
-    await client.query('BEGIN');
+    await client.query("BEGIN; SET LOCAL statement_timeout = '5000'");
     const result = await work(client);
     await client.query('COMMIT');
     return result;
