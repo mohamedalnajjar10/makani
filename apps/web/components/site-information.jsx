@@ -9,8 +9,7 @@ import copy from '@makani/i18n/site-info.json';
 async function section(key, {params}) {
   const {locale} = await params;
   if (locale !== 'ar' && locale !== 'en') notFound();
-  const draft = key === 'privacy' || key === 'terms';
-  if (draft && process.env.MAKANI_ENV === 'production') notFound();
+  const draft = (key === 'privacy' || key === 'terms') && process.env.MAKANI_LEGAL_DRAFT === '1';
   const labels = copy[locale];
   return {locale, draft, labels, content: labels[key]};
 }

@@ -1,9 +1,11 @@
+import {cache} from 'react';
 import {notFound} from 'next/navigation';
 import {createTranslator} from 'next-intl';
 import {getCategories, getSearchFacets, searchProperties} from '@makani/api-client';
 import messages from '@makani/i18n/messages.json';
 import {BrowseView} from '#components/browse-view';
 import {apiBaseUrl, buildAlternates, buildRobots, getSiteUrl} from '#lib/seo';
+import {forwardedHeaders} from '../account/session.mjs';
 
 export const revalidate = 300;
 
@@ -14,14 +16,18 @@ function toApiPurpose(purpose) {
   return null;
 }
 
+const fetchPurposeSummary = cache(async (/** @type {'SALE' | 'RENT'} */ apiPurpose) =>
+  searchProperties({purpose: apiPurpose}, {baseUrl: apiBaseUrl, next: {revalidate: 300}}).catch(() => null),
+);
+
 /** @param {{params: Promise<{locale: string, purpose: string}>}} props */
 export async function generateMetadata({params}) {
   const {locale, purpose} = await params;
   const apiPurpose = toApiPurpose(purpose);
-  if (!apiPurpose) return {};
-  const safeLocale = locale === 'en' ? 'en' : 'ar';
+  if ((locale !== 'ar' && locale !== 'en') || !apiPurpose) notFound();
+  const safeLocale = locale;
   const t = createTranslator({locale: safeLocale, messages: messages[safeLocale]});
-  const res = await searchProperties({purpose: apiPurpose, limit: '1'}, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null);
+  const res = await fetchPurposeSummary(apiPurpose);
   const total = Number(res?.status === 200 ? res.data?.total ?? 0 : 0);
   const label = apiPurpose === 'SALE' ? t('search.navSale') : t('search.navRent');
   return {
@@ -40,15 +46,23 @@ export default async function PurposeBrowsePage({params, searchParams}) {
   const rawSearch = await searchParams;
   /** @type {Record<string, string>} */
   const query = {purpose: apiPurpose};
+  let hasExtraFilters = false;
   for (const [k, v] of Object.entries(rawSearch || {})) {
     const val = Array.isArray(v) ? v[0] : v;
-    if (val && k !== 'purpose') query[k] = val;
+    if (val && k !== 'purpose') {
+      query[k] = val;
+      hasExtraFilters = true;
+    }
   }
 
+  const dynamicOpts = hasExtraFilters
+    ? {baseUrl: apiBaseUrl, cache: /** @type {const} */ ('no-store'), headers: await forwardedHeaders()}
+    : {baseUrl: apiBaseUrl, next: {revalidate: 300}};
+
   const [categoriesRes, searchRes, facetsRes] = await Promise.all([
-    getCategories({baseUrl: apiBaseUrl}).catch(() => null),
-    searchProperties(query, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
-    getSearchFacets(query, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
+    getCategories({baseUrl: apiBaseUrl, next: {revalidate: 300}}).catch(() => null),
+    hasExtraFilters ? searchProperties(query, dynamicOpts).catch(() => null) : fetchPurposeSummary(apiPurpose),
+    getSearchFacets(query, dynamicOpts).catch(() => null),
   ]);
 
   const categories = categoriesRes?.status === 200 && Array.isArray(categoriesRes.data) ? categoriesRes.data : [];

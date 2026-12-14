@@ -21,10 +21,11 @@ test('Arabic admin can create and deactivate a location through the generated cl
   try {
     await prepare('grant');
     await page.goto('http://127.0.0.1:3101/ar');
-    await page.getByRole('link', {name: 'إدارة المواقع'}).click();
+    await expect(page).toHaveURL('http://127.0.0.1:3101/ar/commerce');
     await page.getByLabel('البريد الإلكتروني').fill(email);
     await page.getByLabel('كلمة المرور').fill(password);
     await page.getByRole('button', {name: 'تسجيل الدخول'}).click();
+    await page.getByRole('link', {name: 'إدارة المواقع'}).click();
     const editor = page.locator('form').filter({has: page.getByRole('button', {name: 'حفظ الموقع'})});
     await editor.getByLabel('نوع الموقع').selectOption('district');
     async function fillLocation() {

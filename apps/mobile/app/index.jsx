@@ -38,7 +38,7 @@ export default function Home() {
       <View style={styles.topBar}>
         <View style={styles.brandRow}>
           <View style={styles.logoMark}>
-            <Text style={styles.logoLetter}>م</Text>
+            <Text style={styles.logoLetter}>{copy.web.slice(0, 1)}</Text>
           </View>
           <Text style={styles.brandTitle}>{copy.web}</Text>
         </View>

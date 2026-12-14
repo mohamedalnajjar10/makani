@@ -5,7 +5,7 @@ import {
 import {createHash, timingSafeEqual} from 'node:crypto';
 import {ApiBody, ApiHeader, ApiOperation, ApiParam, ApiQuery, ApiResponse} from '@nestjs/swagger';
 import {ForbiddenError, subject} from '@casl/ability';
-import {createPool} from '../../database.mjs';
+import {sharedPool} from '../../database.mjs';
 import {deleteAccount} from './deletion.mjs';
 import {z} from 'zod';
 import {accountProfileInput, accountResponse, idempotencyKey, listerUpgradeInput, loginInput, oauthChallengeInput, oauthChallengeResponse, oauthInput,
@@ -28,9 +28,7 @@ import {IdentityThrottle, resolveClientIp} from './throttle.mjs';
 const anonymous = defineAbilityFor(null);
 
 class IdentityDatabase {
-  pool = createPool();
-
-  async onModuleDestroy() { await this.pool.end(); }
+  pool = sharedPool;
 }
 
 /** @template T @param {z.ZodType<T>} schema @param {unknown} input */
@@ -76,7 +74,9 @@ class IdentityController {
   async login(request) {
     await this.allow(request, 'login', 10);
     identityKey();
-    const result = await this.accounts.login(parse(loginInput, request.body));
+    const input = parse(loginInput, request.body);
+    await this.throttle.check('login-account', input.email.toLowerCase(), 10, 900);
+    const result = await this.accounts.login(input);
     return publicSession(result.account, result.session);
   }
 
@@ -124,10 +124,11 @@ class IdentityController {
     const clientIp = resolveClientIp(request);
     await this.throttle.check('otp-ip', clientIp, 10, 3600);
     await this.throttle.check('otp-account-hour', account.id, 5, 3600);
+    // Verify human challenge BEFORE consuming victim phone/prefix quotas (prevents quota-exhaustion DoS).
+    const delivery = await requireOtpDelivery(input.turnstile);
     await this.throttle.check('otp-prefix-hour', input.phone.slice(0, 7), 20, 3600);
     await this.throttle.check('otp-phone-hour', input.phone, 5, 3600);
     await this.throttle.check('otp-phone-minute', input.phone, 1);
-    const delivery = await requireOtpDelivery(input.turnstile);
     return phoneChallengeResponse.parse(await this.phone.request(account, input.phone, delivery));
   }
 
@@ -288,4 +289,4 @@ route('whatsappWebhook', 204, undefined, undefined, 'webhooks/whatsapp', 'POST',
 route('verifyWhatsappWebhook', 200, undefined, undefined, 'webhooks/whatsapp', 'GET', [400, 401, 503]);
 
 export class IdentityModule {}
-Module({controllers: [IdentityController], providers: [IdentityDatabase, IdentityThrottle]})(IdentityModule);
+Module({controllers: [IdentityController], providers: [IdentityDatabase, IdentityThrottle], exports: [IdentityThrottle]})(IdentityModule);

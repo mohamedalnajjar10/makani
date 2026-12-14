@@ -1,5 +1,5 @@
 import {lockActiveUser} from '../identity/index.mjs';
-import {createHash,createHmac} from 'node:crypto';
+import {createHash,createHmac,timingSafeEqual} from 'node:crypto';
 import {ForbiddenError,subject} from '@casl/ability';
 import {ConflictException,ForbiddenException,NotFoundException,ServiceUnavailableException} from '@nestjs/common';
 import {adminPlanRequests,assignmentResponse,freeListingSlots,listingEntitlements,plan,planCatalog,planRequest,planRequestPage} from '@makani/validation';
@@ -24,11 +24,26 @@ function authorize(actor,action,resource,userId) {
   ForbiddenError.from(defineAbilityFor(actor)).throwUnlessCan(action,userId?subject(resource,{userId}):resource);
 }
 
-/** @param {unknown} value */
-export function privateInputHash(value) {
-  const secret=process.env.AUTH_SIGNING_KEY;
+/** @param {unknown} value @param {string} [secretOverride] */
+export function privateInputHash(value, secretOverride) {
+  const secret = secretOverride ?? process.env.AUTH_SIGNING_KEY;
   if (!secret) throw new ServiceUnavailableException();
-  return createHmac('sha256',secret).update(JSON.stringify(value)).digest('hex');
+  return createHmac('sha256', secret).update(JSON.stringify(value)).digest('hex');
+}
+
+/**
+ * Constant-time check supporting AUTH_SIGNING_KEY_PREVIOUS during zero-downtime key rotation (F-41).
+ * @param {string | null | undefined} stored @param {unknown} value
+ */
+export function matchesPrivateInputHash(stored, value) {
+  if (!stored) return false;
+  const storedBuf = Buffer.from(stored, 'utf8');
+  for (const secret of [process.env.AUTH_SIGNING_KEY, process.env.AUTH_SIGNING_KEY_PREVIOUS]) {
+    if (!secret) continue;
+    const candidate = Buffer.from(privateInputHash(value, secret), 'utf8');
+    if (candidate.length === storedBuf.length && timingSafeEqual(candidate, storedBuf)) return true;
+  }
+  return false;
 }
 
 /** @param {Row} row */
@@ -54,7 +69,7 @@ export function submitPlanRequest(actor,input,key) {
     const {rows:[prior]}=await db.query(`SELECT ${requestColumns},r.request_hash FROM plan_requests r
       JOIN plans p ON p.id=r.plan_id WHERE r.user_id=$1 AND r.key_hash=$2`,[actor.id,hash]);
     if (prior) {
-      if (prior.request_hash!==fingerprint) throw new ConflictException({code:'IDEMPOTENCY_KEY_REUSED'});
+      if (!matchesPrivateInputHash(prior.request_hash, input)) throw new ConflictException({code:'IDEMPOTENCY_KEY_REUSED'});
       return planRequest.parse(presentRequest(prior));
     }
     const {rows:[selected]}=await db.query('SELECT code FROM plans WHERE id=$1 AND is_active',[input.planId]);
@@ -138,10 +153,11 @@ export function activatePlan(actor,userId,input,key) {
     const {rows:[request]}=await db.query(`SELECT r.*,p.is_active FROM plan_requests r JOIN plans p ON p.id=r.plan_id
       WHERE r.id=$1 AND r.user_id=$2 FOR UPDATE OF r,p`,[input.requestId,userId]);
     if (!request) throw new NotFoundException();
-    const consumingKey=privateInputHash(input.recordedRevenueEgp?[key,input.externalRef??null,input.recordedRevenueEgp]:[key,input.externalRef??null]);
+    const activationPayload = input.recordedRevenueEgp ? [key,input.externalRef??null,input.recordedRevenueEgp] : [key,input.externalRef??null];
+    const consumingKey=privateInputHash(activationPayload);
     if (request.status==='ACTIVATED') {
       const {rows:[prior]}=await db.query('SELECT * FROM user_plan_assignments WHERE request_id=$1',[request.id]);
-      if (prior?.activation_key!==consumingKey) throw new ConflictException({code:'PLAN_ALREADY_ACTIVATED'});
+      if (!matchesPrivateInputHash(prior?.activation_key, activationPayload)) throw new ConflictException({code:'PLAN_ALREADY_ACTIVATED'});
       return presentAssignment(prior);
     }
     if (request.status!=='NEW' || !request.is_active) throw new ConflictException({code:'PLAN_UNAVAILABLE'});
@@ -150,6 +166,13 @@ export function activatePlan(actor,userId,input,key) {
       const owned=await db.query(`SELECT 1 FROM properties WHERE id=$1 AND owner_id=$2 AND status='PUBLISHED'
         AND expires_at>now() FOR UPDATE`,[request.property_id,userId]);
       if (!owned.rowCount) throw new NotFoundException();
+      if (snapshot.featureDays > 0) {
+        const activePlacement = await db.query(
+          "SELECT 1 FROM feature_placements WHERE property_id=$1 AND status='ACTIVE' AND ends_at>now()",
+          [request.property_id],
+        );
+        if (activePlacement.rowCount) throw new ConflictException({code:'FEATURE_ALREADY_ACTIVE'});
+      }
     }
     const {rows:[assignment]}=await db.query(`INSERT INTO user_plan_assignments
       (user_id,plan_id,request_id,plan_snapshot,ends_at,created_by,external_ref,activation_key,recorded_revenue_egp)

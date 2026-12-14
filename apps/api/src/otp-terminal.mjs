@@ -1,6 +1,6 @@
 import {setTimeout as delay} from 'node:timers/promises';
-import pg from 'pg';
 import messages from '@makani/i18n/messages.json' with {type: 'json'};
+import {createPool} from './database.mjs';
 import {takeNextLocalOtp} from './modules/identity/index.mjs';
 
 const copy = messages[process.env.MAKANI_LOCALE === 'en' ? 'en' : 'ar'];
@@ -16,7 +16,7 @@ if (!databaseUrl || !['127.0.0.1', 'localhost', '[::1]'].includes(databaseUrl.ho
   throw new Error(copy.otpTerminal.localDatabase);
 }
 
-const pool = new pg.Pool({connectionString: databaseUrl.href, connectionTimeoutMillis: 3000});
+const pool = createPool(databaseUrl.href);
 let running = true;
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => { running = false; });
 

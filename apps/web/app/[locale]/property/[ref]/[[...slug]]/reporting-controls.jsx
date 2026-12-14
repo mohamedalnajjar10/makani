@@ -24,9 +24,18 @@ export function ReportingControls({locale,propertyId,publicUrl}) {
       </form>
     </details>
     <button type="button" className="w-fit underline" onClick={async()=>{
-      await navigator.clipboard.writeText(publicUrl);
-      setCopied(true);
-      void trackLead(propertyId,'SHARE',crypto.randomUUID());
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(publicUrl);
+          setCopied(true);
+        }
+      } catch {
+        // Ignore clipboard errors in restricted or non-HTTPS contexts
+      }
+      const actionId = typeof crypto?.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      void trackLead(propertyId,'SHARE',actionId);
     }}>{copied?labels.copied:labels.share}</button>
   </div>;
 }

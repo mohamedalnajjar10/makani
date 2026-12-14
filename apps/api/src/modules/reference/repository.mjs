@@ -1,4 +1,4 @@
-import {createPool} from '../../database.mjs';
+import {sharedPool} from '../../database.mjs';
 import {LRUCache} from 'lru-cache';
 
 export class ReferenceRepository {
@@ -20,14 +20,10 @@ export class ReferenceRepository {
     this.cache.clear();
   }
 
-  pool = createPool();
+  pool = sharedPool;
 
   /** @param {string} sql @param {(string | number | null)[]} parameters */
   async rows(sql, parameters = []) {
     return (await this.pool.query(sql, parameters)).rows;
-  }
-
-  async onModuleDestroy() {
-    await this.pool.end();
   }
 }

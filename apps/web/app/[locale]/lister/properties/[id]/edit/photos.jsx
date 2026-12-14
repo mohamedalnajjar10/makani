@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {useCallback,useEffect,useRef,useState} from 'react';
 import {Button} from '@makani/ui/components/button';
 import {beginPhoto,finishPhoto,refreshPhotos} from '../../../actions.mjs';
 import {inputClass} from './fields.jsx';
@@ -15,19 +15,38 @@ export default function Photos({t,listing,photos,onChange,disabled,onBusy,readOn
   const [uploading,setUploading] = useState(false);
   const [error,setError] = useState(false);
 
-  async function refresh() {
-    const result = await refreshPhotos(listing.id);
-    if (result) { setMedia(result.media); setPreviews(result.previews); }
-  }
-  useEffect(()=>{
+  const mountedRef = useRef(true);
+  const inFlightRef = useRef(false);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  const refresh = useCallback(async () => {
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
+    try {
+      const result = await refreshPhotos(listing.id);
+      if (result && mountedRef.current) {
+        setMedia(result.media);
+        setPreviews(result.previews);
+      }
+    } finally {
+      inFlightRef.current = false;
+    }
+  }, [listing.id]);
+  useEffect(() => {
     void refresh();
-  },[listing.id]);
+  }, [refresh]);
   const pending = !readOnly && photos.some(id=>!media.some(item=>item.id===id&&!['INTENT','UPLOADED'].includes(item.status)));
   useEffect(()=>{
     if (!pending) return;
     const timer = window.setInterval(()=>{void refresh();},2500);
     return ()=>window.clearInterval(timer);
-  },[listing.id,pending]);
+  },[refresh,pending]);
 
   /** @param {File} file @param {string} revisionId */
   async function upload(file,revisionId) {

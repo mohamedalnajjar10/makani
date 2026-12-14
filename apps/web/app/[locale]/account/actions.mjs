@@ -8,7 +8,7 @@ import {
 } from '@makani/api-client';
 import {accountProfileInput, listerUpgradeInput, oauthChallengeInput, oauthInput} from '@makani/validation';
 import {
-  apiOptions, authenticatedOptions, cookieOptions, forwardedHeaders, protectOrigin, renew, writeTokens,
+  apiOptions, authenticatedOptions, cookieOptions, forwardedHeaders, protectOrigin, renew, withSessionRetry, writeTokens,
 } from './session.mjs';
 
 const MAX_HOURLY_OTP_SENDS = 5;
@@ -63,13 +63,13 @@ export async function accountAction(previous, form) {
       case 'updateProfile': {
         const input = accountProfileInput.safeParse({fullName: value(form, 'fullName')});
         if (!input.success) return {status: 'error'};
-        const result = await updateMe(input.data, await authenticatedOptions());
+        const result = await withSessionRetry(options => updateMe(input.data, options));
         if (result.status !== 200) return {status: 'error'};
         break;
       }
       case 'deleteAccount': {
         if (value(form, 'confirmDeletion') !== 'on') return {status: 'error'};
-        const result = await deleteMe(await authenticatedOptions());
+        const result = await withSessionRetry(options => deleteMe(options));
         if (result.status !== 204) return {status: 'error'};
         jar.delete('makani_access');
         jar.delete('makani_refresh');
@@ -96,16 +96,18 @@ export async function accountAction(previous, form) {
         break;
       case 'logout': {
         const token = jar.get('makani_refresh')?.value;
-        if (token) {
-          const result = await logout({refreshToken: token}, apiOptions);
-          if (Number(result.status) !== 204) return {status: 'error'};
+        try {
+          if (token) {
+            await logout({refreshToken: token}, {...apiOptions, headers: await forwardedHeaders()}).catch(() => null);
+          }
+        } finally {
+          for (const name of ['makani_access', 'makani_refresh']) jar.delete(name);
+          clearPhoneCookies(jar);
         }
-        for (const name of ['makani_access', 'makani_refresh']) jar.delete(name);
-        clearPhoneCookies(jar);
         break;
       }
       case 'logoutAll': {
-        const result = await logoutAll(await authenticatedOptions());
+        const result = await withSessionRetry(options => logoutAll(options));
         if (Number(result.status) !== 204) return {status: 'error'};
         for (const name of ['makani_access', 'makani_refresh']) jar.delete(name);
         clearPhoneCookies(jar);
@@ -114,7 +116,7 @@ export async function accountAction(previous, form) {
       case 'revokeSession': {
         const sessionId = value(form, 'sessionId');
         if (!sessionId) return {status: 'error'};
-        const result = await revokeSession(sessionId, await authenticatedOptions());
+        const result = await withSessionRetry(options => revokeSession(sessionId, options));
         if (Number(result.status) !== 204) return {status: 'error'};
         break;
       }
@@ -170,9 +172,11 @@ export async function accountAction(previous, form) {
       case 'upgrade': {
         const input = listerUpgradeInput.safeParse({listerType: value(form, 'listerType')});
         if (!input.success) return {status: 'error'};
-        const options = await authenticatedOptions();
-        options.headers.set('Idempotency-Key', value(form, 'key') || randomUUID());
-        const result = await upgrade(input.data, options);
+        const key = value(form, 'key') || randomUUID();
+        const result = await withSessionRetry(options => {
+          options.headers.set('Idempotency-Key', key);
+          return upgrade(input.data, options);
+        });
         if (result.status !== 200 || !await renew()) return {status: 'error'};
         break;
       }
@@ -187,40 +191,42 @@ export async function accountAction(previous, form) {
 }
 
 export async function requestOAuthChallenge() {
-  if (!await protectOrigin()) return {status: 'error', nonce: null};
+  if (!await protectOrigin()) return {status: 'error', reason: 'origin_mismatch', nonce: null};
   const parsed = oauthChallengeInput.safeParse({provider: 'google'});
-  if (!parsed.success) return {status: 'error', nonce: null};
+  if (!parsed.success) return {status: 'error', reason: 'invalid_input', nonce: null};
   try {
     const result = await oauthChallenge(parsed.data, {...apiOptions, headers: await forwardedHeaders()});
-    if (result.status === 503) return {status: 'unavailable', nonce: null};
-    if (result.status !== 200) return {status: 'error', nonce: null};
-    return {status: 'ready', nonce: result.data.nonce};
+    if (result.status === 503) return {status: 'unavailable', reason: 'unconfigured', nonce: null};
+    if (result.status === 429) return {status: 'error', reason: 'rate_limited', nonce: null};
+    if (result.status !== 200) return {status: 'error', reason: `api_${result.status}`, nonce: null};
+    return {status: 'ready', reason: null, nonce: result.data.nonce};
   } catch {
-    return {status: 'error', nonce: null};
+    return {status: 'error', reason: 'api_unreachable', nonce: null};
   }
 }
 
 /** @param {{locale: 'ar' | 'en', idToken: string, nonce: string}} payload */
 export async function completeOAuthSignIn(payload) {
-  if (!await protectOrigin()) return {status: 'error'};
+  if (!await protectOrigin()) return {status: 'error', reason: 'origin_mismatch'};
   const locale = payload.locale === 'en' ? 'en' : 'ar';
   const input = oauthInput.safeParse({
     idToken: payload.idToken,
     nonce: payload.nonce,
     platform: 'WEB',
   });
-  if (!input.success) return {status: 'error'};
+  if (!input.success) return {status: 'error', reason: 'invalid_input'};
   try {
     const result = await google(input.data, {...apiOptions, headers: await forwardedHeaders()});
-    if (result.status === 409) return {status: 'conflict'};
-    if (result.status === 503) return {status: 'unavailable'};
-    if (result.status !== 200) return {status: 'error'};
+    if (result.status === 409) return {status: 'conflict', reason: 'email_conflict'};
+    if (result.status === 503) return {status: 'unavailable', reason: 'unconfigured'};
+    if (result.status === 429) return {status: 'error', reason: 'rate_limited'};
+    if (result.status !== 200) return {status: 'error', reason: `api_${result.status}`};
     const jar = await cookies();
     clearPhoneCookies(jar);
     await writeTokens(result.data);
     revalidatePath(`/${locale}/account`);
-    return {status: 'success'};
+    return {status: 'success', reason: null};
   } catch {
-    return {status: 'error'};
+    return {status: 'error', reason: 'api_unreachable'};
   }
 }

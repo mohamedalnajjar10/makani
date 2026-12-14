@@ -54,8 +54,12 @@ export class CurationController {
       if(!source.is_active) throw new ConflictException();
       if(source.city_id!==target.city_id||(input.kind==='compound'&&source.district_id!==target.district_id)) throw new ConflictException();
       const key=input.kind+'Id';
+      // Check exact JSONB location field (and tail of areaIds past [gov, city]) to avoid gov/city ID collisions (F-34).
       const used=await db.query(`SELECT 1 FROM property_revisions WHERE
-        (content #>> ARRAY['location',$2::text])=$1::text OR public_location->'areaIds' @> jsonb_build_array($1::int) LIMIT 1`,[source.id,key]);
+        (content #>> ARRAY['location',$2::text])=$1::text
+        OR ($2::text = 'districtId' AND (public_location->'areaIds'->>2) = $1::text AND (content #>> '{location,compoundId}') IS NULL)
+        OR ($2::text = 'compoundId' AND ((public_location->'areaIds'->>3) = $1::text OR ((public_location->'areaIds'->>2) = $1::text AND (content #>> '{location,districtId}') IS NULL)))
+        LIMIT 1`,[source.id,key]);
       const children=await db.query(input.kind==='district'
         ? 'SELECT 1 FROM compounds WHERE district_id=$1 LIMIT 1' : 'SELECT 1 FROM compound_leads WHERE compound_id=$1 LIMIT 1',[source.id]);
       if(used.rowCount||children.rowCount) throw new ConflictException({code:'LOCATION_HAS_REFERENCES'});
@@ -70,6 +74,8 @@ export class CurationController {
       await db.query(`UPDATE ${table} SET is_active=false WHERE id=$1`,[source.id]);
       await db.query("INSERT INTO audit_logs(actor_id,event,resource_id,changes) VALUES ($1,'reference.location_merged',md5($2)::uuid,$3)",
         [actor.id,input.kind+':'+source.id,{before:{source:source.id},after:{target:target.id}}]);
+      await db.query("INSERT INTO outbox_events(event,aggregate_id,payload) VALUES ('reference.location_updated',md5($1)::uuid,$2)",
+        [input.kind+':'+source.id,{schemaVersion:1,kind:input.kind,source:source.id,target:target.id}]);
       return toolsResult.parse({accepted:true});
     }).then(result => {
       this.repository.invalidateCache();

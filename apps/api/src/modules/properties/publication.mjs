@@ -26,7 +26,7 @@ async function project(db, key, byRef) {
   return publicPropertyV1.parse({
     propertyId: row.id, ref: row.ref, revisionId: row.live_revision_id, version: row.version,
     purpose: row.purpose, categoryId: row.category_id, title: row.content.title, description: row.content.description,
-    location: row.public_location, priceEgp: row.price_egp, rentPeriod: row.rent_period ?? row.content.rentPeriod,
+    location: row.public_location, priceEgp: row.price_egp, rentPeriod: row.rent_period ?? row.content.rentPeriod ?? null,
     images: row.images.map((/** @type {{id: string, blurhash: string}} */ image) => ({
       ...image, variants: {
         thumb: '/v1/public/property-media/' + image.id + '/thumb',

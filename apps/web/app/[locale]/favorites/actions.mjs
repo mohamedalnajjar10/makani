@@ -4,7 +4,7 @@ import {deleteFavorite, putFavorite} from '@makani/api-client';
 import {favoritePropertyId} from '@makani/validation';
 import {revalidatePath} from 'next/cache';
 import {redirect} from 'next/navigation';
-import {authenticatedOptions, protectOrigin} from '../account/session.mjs';
+import {protectOrigin, withSessionRetry} from '../account/session.mjs';
 
 /** @param {'ar' | 'en'} locale @param {string} id @param {boolean} saved */
 export async function changeFavorite(locale, id, saved) {
@@ -12,7 +12,7 @@ export async function changeFavorite(locale, id, saved) {
     return {failed: true};
   }
   const operation = saved ? putFavorite : deleteFavorite;
-  const response = await operation(id, await authenticatedOptions()).catch(() => null);
+  const response = await withSessionRetry(options => operation(id, options)).catch(() => null);
   if (response?.status === 401) redirect(`/${locale}/account`);
   if (response?.status !== 200) return {failed: true};
   revalidatePath(`/${locale}/favorites`);

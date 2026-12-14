@@ -1,3 +1,4 @@
+import {cache} from 'react';
 import {notFound} from 'next/navigation';
 import {createTranslator} from 'next-intl';
 import {getCategories, getSearchFacets, listPublicSponsors, resolveLocation, searchProperties} from '@makani/api-client';
@@ -5,6 +6,7 @@ import messages from '@makani/i18n/messages.json';
 import {BrowseView} from '#components/browse-view';
 import {SponsorCards} from '../../../sponsors/cards.jsx';
 import {apiBaseUrl, buildAlternates, buildRobots, getSiteUrl} from '#lib/seo';
+import {forwardedHeaders} from '../../../account/session.mjs';
 
 export const revalidate = 300;
 
@@ -26,22 +28,50 @@ function locationFiltersFromSegments(segments) {
   return filters;
 }
 
+const fetchCategories = cache(async () =>
+  getCategories({baseUrl: apiBaseUrl, next: {revalidate: 300}}).catch(() => null),
+);
+
+const fetchResolvedLocation = cache(async (/** @type {string} */ locPath) =>
+  resolveLocation({path: locPath}, {baseUrl: apiBaseUrl, next: {revalidate: 300}}).catch(() => null),
+);
+
+const fetchLocationSummary = cache(async (/** @type {'SALE' | 'RENT'} */ apiPurpose, /** @type {string} */ category, /** @type {string} */ locPath) =>
+  searchProperties(
+    {purpose: apiPurpose, category, ...locationFiltersFromSegments(locPath.split('/'))},
+    {baseUrl: apiBaseUrl, next: {revalidate: 300}},
+  ).catch(() => null),
+);
+
 /** @param {{params: Promise<{locale: string, purpose: string, category: string, location: string[]}>}} props */
 export async function generateMetadata({params}) {
   const {locale, purpose, category, location} = await params;
   const apiPurpose = toApiPurpose(purpose);
-  if (!apiPurpose || !Array.isArray(location) || location.length === 0 || location.length > 4) return {};
-  const safeLocale = locale === 'en' ? 'en' : 'ar';
+  if ((locale !== 'ar' && locale !== 'en') || !apiPurpose || !Array.isArray(location) || location.length === 0 || location.length > 4) {
+    notFound();
+  }
+  const safeLocale = locale;
   const t = createTranslator({locale: safeLocale, messages: messages[safeLocale]});
   const locPath = location.join('/');
-  const res = await searchProperties(
-    {purpose: apiPurpose, category, ...locationFiltersFromSegments(location), limit: '1'},
-    {baseUrl: apiBaseUrl, cache: 'no-store'},
-  ).catch(() => null);
+  const [categoriesRes, resolvedRes, res] = await Promise.all([
+    fetchCategories(),
+    fetchResolvedLocation(locPath),
+    fetchLocationSummary(apiPurpose, category, locPath),
+  ]);
+  const categories = categoriesRes?.status === 200 && Array.isArray(categoriesRes.data) ? categoriesRes.data : [];
+  const activeCat = categories.find(c => c.slug === category);
+  if (categories.length > 0 && !activeCat) notFound();
+  if (resolvedRes && (resolvedRes.status === 404 || resolvedRes.status === 400)) notFound();
+  const resolvedChain = resolvedRes?.status === 200 && Array.isArray(resolvedRes.data) ? resolvedRes.data : [];
+  if (resolvedRes?.status === 200 && resolvedChain.length !== location.length) notFound();
   const total = Number(res?.status === 200 ? res.data?.total ?? 0 : 0);
   const purposeLabel = apiPurpose === 'SALE' ? t('search.navSale') : t('search.navRent');
+  const catLabel = activeCat ? (safeLocale === 'ar' ? activeCat.nameAr : activeCat.nameEn) : category;
+  const locNames = resolvedChain.length === location.length
+    ? resolvedChain.map(item => (safeLocale === 'ar' ? item.nameAr : item.nameEn)).join(' / ')
+    : location.join(' / ');
   return {
-    title: `${category} ${purposeLabel} — ${location.join(' / ')} | ${t('web')}`,
+    title: `${catLabel} ${purposeLabel} — ${locNames} | ${t('web')}`,
     alternates: buildAlternates(safeLocale, `/${purpose}/${category}/${locPath}`),
     robots: buildRobots({noindex: total < 3}),
   };
@@ -63,27 +93,47 @@ export default async function HierarchicalLocationPage({params, searchParams}) {
     category,
     ...locationFiltersFromSegments(location),
   };
+  let hasExtraFilters = false;
   for (const [k, v] of Object.entries(rawSearch || {})) {
     const val = Array.isArray(v) ? v[0] : v;
-    if (val && !(k in query)) query[k] = val;
+    if (val && !(k in query)) {
+      query[k] = val;
+      hasExtraFilters = true;
+    }
   }
 
+  const dynamicOpts = hasExtraFilters
+    ? {baseUrl: apiBaseUrl, cache: /** @type {const} */ ('no-store'), headers: await forwardedHeaders()}
+    : {baseUrl: apiBaseUrl, next: {revalidate: 300}};
+
   const [categoriesRes, resolvedRes, searchRes, facetsRes] = await Promise.all([
-    getCategories({baseUrl: apiBaseUrl}).catch(() => null),
-    resolveLocation({path: locPath}, {baseUrl: apiBaseUrl}).catch(() => null),
-    searchProperties(query, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
-    getSearchFacets(query, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
+    fetchCategories(),
+    fetchResolvedLocation(locPath),
+    hasExtraFilters ? searchProperties(query, dynamicOpts).catch(() => null) : fetchLocationSummary(apiPurpose, category, locPath),
+    getSearchFacets(query, dynamicOpts).catch(() => null),
   ]);
 
   const categories = categoriesRes?.status === 200 && Array.isArray(categoriesRes.data) ? categoriesRes.data : [];
   const activeCat = categories.find(c => c.slug === category);
+  if (categories.length > 0 && !activeCat) notFound();
+  if (resolvedRes && (resolvedRes.status === 404 || resolvedRes.status === 400)) notFound();
+
   const resolvedChain = resolvedRes?.status === 200 && Array.isArray(resolvedRes.data) ? resolvedRes.data : [];
-  const idOf=(/** @type {string} */ level)=>resolvedChain.find(item=>item.type===level)?.id;
-  const city=idOf('CITY');
-  const sponsors=city?await listPublicSponsors({
-    gov:String(idOf('GOVERNORATE')??'')||undefined,city:String(city),district:String(idOf('DISTRICT')??'')||undefined,
-    category:activeCat?String(activeCat.id):undefined,
-  },{baseUrl:apiBaseUrl,cache:'no-store'}).catch(()=>null):null;
+  if (resolvedRes?.status === 200 && resolvedChain.length !== location.length) notFound();
+
+  const idOf = (/** @type {string} */ level) => resolvedChain.find(item => item.type === level)?.id;
+  const city = idOf('CITY');
+  const sponsors = city
+    ? await listPublicSponsors(
+        {
+          gov: String(idOf('GOVERNORATE') ?? '') || undefined,
+          city: String(city),
+          district: String(idOf('DISTRICT') ?? '') || undefined,
+          category: activeCat ? String(activeCat.id) : undefined,
+        },
+        {baseUrl: apiBaseUrl, next: {revalidate: 300}},
+      ).catch(() => null)
+    : null;
   const searchResult = searchRes?.status === 200 ? searchRes.data : {items: [], total: 0, page: 1, totalPages: 1};
   const facetsResult = facetsRes?.status === 200 ? facetsRes.data : null;
 
@@ -123,7 +173,7 @@ export default async function HierarchicalLocationPage({params, searchParams}) {
       switchLocaleHref={`/${otherLocale}/${purpose}/${category}/${locPath}`}
       breadcrumbs={breadcrumbs}
       initialFilters={query}
-      sponsors={sponsors?.status===200&&<SponsorCards locale={locale} slots={sponsors.data} />}
+      sponsors={sponsors?.status === 200 && <SponsorCards locale={locale} slots={sponsors.data} />}
       categories={categories}
       searchResult={searchResult}
       facetsResult={facetsResult}

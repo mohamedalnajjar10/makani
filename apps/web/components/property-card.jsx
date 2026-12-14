@@ -5,10 +5,14 @@ import {MapPinIcon} from '@makani/ui/components/icons';
 import {formatEgp} from '#lib/seo';
 
 /**
+ * @typedef {import('@makani/api-client').SearchProperties200ItemsItem} PropertySummary
+ */
+
+/**
  * @param {{
- *   property: Record<string, any>,
+ *   property: PropertySummary,
  *   locale: 'ar' | 'en',
- *   t: any,
+ *   t: ReturnType<typeof import('next-intl').createTranslator>,
  *   decorativeImage?: boolean,
  * }} props
  */
@@ -18,7 +22,8 @@ export function PropertyCard({property, locale, t, decorativeImage = false}) {
   const locationLabel = locationParts.slice(1).join(' • ') || locationParts[0] || '';
   const detailHref = `/${locale}/property/${property.refCode}/${property.slug}`;
   const priceText = formatEgp(property.priceEgp, locale);
-  const periodLabel = property.rentPeriod ? t(`search.period${property.rentPeriod}`) : null;
+  const translate = /** @type {(key: string, values?: Record<string, string | number>) => string} */ (/** @type {unknown} */ (t));
+  const periodLabel = property.rentPeriod ? translate(`search.period${property.rentPeriod}`) : null;
   const showMonthlyEq = property.purpose === 'RENT'
     && property.rentPeriod
     && property.rentPeriod !== 'MONTHLY'
@@ -70,8 +75,8 @@ export function PropertyCard({property, locale, t, decorativeImage = false}) {
 
           {showMonthlyEq && (
             <div className="w-fit rounded-[var(--radius-sm)] bg-[var(--accent)] px-2 py-0.5 text-[12px] font-medium text-[var(--primary)]">
-              {t('search.monthlyEqBadge', {
-                amount: new Intl.NumberFormat('en-US', {maximumFractionDigits: 0}).format(property.monthlyEquivalentEgp),
+              {translate('search.monthlyEqBadge', {
+                amount: new Intl.NumberFormat('en-US', {maximumFractionDigits: 0}).format(property.monthlyEquivalentEgp ?? 0),
               })}
             </div>
           )}
@@ -100,7 +105,7 @@ export function PropertyCard({property, locale, t, decorativeImage = false}) {
             )}
           </div>
           <span className="text-[11px] font-semibold text-[var(--primary)]">
-            {t(`search.lister${property.listerType}`)}
+            {translate(`search.lister${property.listerType}`)}
           </span>
         </div>
       </div>

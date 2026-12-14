@@ -1,7 +1,7 @@
 'use client';
 
 import {useRouter} from 'next/navigation';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import {buttonClasses} from '@makani/ui/components/button';
 
 /**
@@ -30,6 +30,24 @@ export function SearchFilters({locale, basePath, initialFilters, categories, lab
     sort: initialFilters.sort || 'featured',
   });
 
+  const initialKey = JSON.stringify(initialFilters);
+  useEffect(() => {
+    /** @type {Record<string, string>} */
+    const next = JSON.parse(initialKey);
+    setForm({
+      q: next.q || '',
+      purpose: next.purpose || '',
+      category: next.category || '',
+      district: next.district || '',
+      priceMin: next.priceMin || '',
+      priceMax: next.priceMax || '',
+      beds: next.beds || '',
+      furnishing: next.furnishing || '',
+      rentPeriod: next.rentPeriod || '',
+      isSeasonal: next.isSeasonal || '',
+      sort: next.sort || 'featured',
+    });
+  }, [initialKey]);
   /** @param {import('react').FormEvent} event */
   function handleSubmit(event) {
     event.preventDefault();
@@ -164,15 +182,27 @@ export function SearchFilters({locale, basePath, initialFilters, categories, lab
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <label className="inline-flex items-center gap-2 text-[13px] font-medium text-[var(--foreground)]">
-          <input
-            type="checkbox"
-            checked={form.isSeasonal === 'true'}
-            onChange={e => setForm(prev => ({...prev, isSeasonal: e.target.checked ? 'true' : ''}))}
-            className="h-4 w-4 accent-[var(--primary)]"
-          />
-          <span>{labels.seasonalOnly}</span>
-        </label>
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="inline-flex items-center gap-2 text-[13px] font-medium text-[var(--foreground)]">
+            <input
+              type="checkbox"
+              checked={form.isSeasonal === 'true'}
+              onChange={e => setForm(prev => ({...prev, isSeasonal: e.target.checked ? 'true' : ''}))}
+              className="h-4 w-4 accent-[var(--primary)]"
+            />
+            <span>{labels.seasonalOnly}</span>
+          </label>
+          {form.district && (
+            <button
+              type="button"
+              onClick={() => setForm(prev => ({...prev, district: ''}))}
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--muted)] px-2.5 py-0.5 text-[12px] text-[var(--foreground)] hover:border-[var(--primary)]"
+            >
+              <span>{form.district}</span>
+              <span aria-hidden="true">×</span>
+            </button>
+          )}
+        </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button

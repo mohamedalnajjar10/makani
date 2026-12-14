@@ -2,8 +2,12 @@
   "expo": {
     "name": "مكاني",
     "slug": "makani",
+    "version": "1.0.0",
     "owner": "mohamedalnajjar10s-team",
     "scheme": "makani",
+    "ios": {
+      "bundleIdentifier": "com.mohamedalnajjar10.makani"
+    },
     "android": {
       "package": "com.mohamedalnajjar10.makani"
     },

@@ -23,6 +23,6 @@ export async function LeadStats({locale,cursor}) {
         <dt>{copied.shares}</dt><dd>{row.shares}</dd>
       </dl>
     </Card>)}
-    {result.data.next&&<Link className="underline" href={`/${locale}/lister/leads?leadCursor=${result.data.next}`}>›</Link>}
+    {result.data.next&&<Link className="w-fit underline" href={`/${locale}/lister/leads?leadCursor=${result.data.next}`}>{locale === 'ar' ? 'الصفحة التالية' : 'Next page'}</Link>}
   </section>;
 }

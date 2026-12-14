@@ -5,7 +5,7 @@ import {
   assignmentChange,assignmentHistory as assignmentHistoryShape,featureReceipt,featureRequest,planCode,planEditor,staffPlan,adminPlanRequests,assignmentInput,assignmentResponse,compoundDetail,compoundId,compoundLeadChange,compoundLeadInput,
   compoundLeadPage,compoundLeadReceipt,compoundSlug,egpPrice,idempotencyKey,listingEntitlements,planCatalog,planRequest,planRequestDecline,planRequestInput,planRequestPage,toolsResult,
 } from '@makani/validation';
-import {authenticate,IdentityThrottle,problemSchema,resolveClientIp} from '../identity/index.mjs';
+import {authenticate,IdentityModule,IdentityThrottle,problemSchema,resolveClientIp} from '../identity/index.mjs';
 import {sharedPool as propertyPool} from '../../database.mjs';
 import {changeCompoundLead,getCompoundPage,listCompoundLeads,submitCompoundLead} from './compounds.mjs';
 import {SponsorMetrics} from './sponsor-metrics.mjs';
@@ -129,7 +129,7 @@ route('leads',Get,'admin/compound-leads','listAdminCompoundLeads',['auth','filte
 route('patchLead',Patch,'admin/compound-leads/:id','patchCompoundLead',['auth','id','body'],compoundLeadReceipt,compoundLeadChange);
 
 export class CommerceModule {}
-Module({controllers:[CommerceController,SponsorsController],providers:[IdentityThrottle,SponsorMetrics]})(CommerceModule);
+Module({imports:[IdentityModule],controllers:[CommerceController,SponsorsController],providers:[SponsorMetrics]})(CommerceModule);
 export {attachMaintenanceBoard} from './maintenance-board.mjs';
 export {runCommerceScheduler} from './maintenance-queue.mjs';
 export {expirePlans} from './plans.mjs';

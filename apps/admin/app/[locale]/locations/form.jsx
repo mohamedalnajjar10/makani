@@ -8,8 +8,8 @@ import curation from '@makani/i18n/location-curation.json';
 import {StaffLocationMap} from '../../../components/staff-location-map.jsx';
 import {locationAction} from './actions.mjs';
 
-/** @param {{locale: 'ar' | 'en', authorized: boolean, staffVerified?:boolean}} props */
-export function LocationForm({locale, authorized, staffVerified}) {
+/** @param {{locale: 'ar' | 'en', authorized: boolean}} props */
+export function LocationForm({locale, authorized}) {
   const [result, submit, pending] = useActionState(locationAction, {status: 'initial'});
   const [coordinates,setCoordinates]=useState({latitude:'',longitude:''});
   const [kind, setKind] = useState('governorate');
@@ -111,7 +111,7 @@ export function LocationForm({locale, authorized, staffVerified}) {
         <Button type="submit" disabled={pending} name="action" value={authorized ? 'save' : 'login'} variant="primary" size="lg">
           {authorized ? copy.save : identity.login}
         </Button>
-        {authorized && !staffVerified && (
+        {authorized && (
           <Button type="submit" disabled={pending} formNoValidate name="action" value="logout" variant="outline" size="lg">
             {identity.logout}
           </Button>

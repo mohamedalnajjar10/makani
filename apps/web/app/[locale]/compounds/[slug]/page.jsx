@@ -4,9 +4,10 @@ import {notFound} from 'next/navigation';
 import {getCompoundPage} from '@makani/api-client';
 import {compoundSlug} from '@makani/validation';
 import copy from '@makani/i18n/commerce.json';
-import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
-import {apiOptions} from '../../account/session.mjs';
+import {SubmitButton} from '@makani/ui/components/submit-button';
+import {SiteWebHeader} from '#components/site-web-header';
+import {apiOptions,forwardedHeaders} from '../../account/session.mjs';
 import {sendConsultation} from '../../packages/actions.mjs';
 
 const field='rounded-md border bg-[var(--background)] p-2';
@@ -15,15 +16,17 @@ const field='rounded-md border bg-[var(--background)] p-2';
 export default async function CompoundPage({params,searchParams}) {
   const {locale,slug}=await params;
   if ((locale!=='ar' && locale!=='en') || !compoundSlug.safeParse(slug).success) notFound();
-  const response=await getCompoundPage(slug,apiOptions).catch(()=>null);
+  const response=await getCompoundPage(slug,{...apiOptions,headers:await forwardedHeaders()}).catch(()=>null);
   if (response?.status===404) notFound();
   const labels=copy[locale];
-  if (response?.status!==200) return <main className="mx-auto max-w-3xl p-6"><p role="alert">{labels.error}</p></main>;
+  if (response?.status!==200) return <><SiteWebHeader locale={locale} switchPath={`/compounds/${slug}`} /><main className="mx-auto max-w-3xl p-6"><p role="alert">{labels.error}</p></main></>;
   const detail=response.data;
   const {sent,error}=await searchParams;
   const formatter=new Intl.NumberFormat(locale,{style:'currency',currency:'EGP',maximumFractionDigits:0});
   return (
-    <main className="mx-auto grid max-w-5xl gap-6 px-4 py-8">
+    <>
+      <SiteWebHeader locale={locale} switchPath={`/compounds/${slug}`} />
+      <main className="mx-auto grid max-w-5xl gap-6 px-4 py-8">
       <header className="grid gap-2">
         <h1 className="text-3xl font-bold">{locale==='ar'?detail.nameAr:detail.nameEn}</h1>
         <p>{locale==='ar'?detail.cityAr:detail.cityEn}{detail.developer&&` · ${detail.developer}`}</p>
@@ -42,7 +45,7 @@ export default async function CompoundPage({params,searchParams}) {
             <label className="grid gap-1">{labels.purpose}<select name="purpose" className={field}>
               <option value="SALE">{labels.sale}</option><option value="RENT">{labels.rent}</option>
             </select></label>
-            <button className={buttonClasses()} type="submit">{labels.consult}</button>
+            <SubmitButton>{labels.consult}</SubmitButton>
           </form>
         </Card>
         <div className="grid content-start gap-3">
@@ -52,6 +55,7 @@ export default async function CompoundPage({params,searchParams}) {
           </Card>)}
         </div>
       </div>
-    </main>
+      </main>
+    </>
   );
 }

@@ -1,5 +1,5 @@
 import {publicPropertyEligibility} from '../../listing-sql.mjs';
-import {GoneException, NotFoundException} from '@nestjs/common';
+import {BadRequestException, GoneException, NotFoundException} from '@nestjs/common';
 import {
   adminReindexResponse,
   mapClustersResponse,
@@ -258,7 +258,10 @@ export class SearchService {
           cached: false,
           processingTimeMs: Math.max(0, Math.round((performance.now() - started) * 100) / 100),
         };
-      } catch {
+      } catch (error) {
+        if (error instanceof Error && /Meilisearch HTTP 4\d\d/.test(error.message)) {
+          throw new BadRequestException();
+        }
         return this.source.fallbackSearch(query);
       }
     });
@@ -313,7 +316,10 @@ export class SearchService {
             bedrooms: toBuckets('bedrooms'),
           },
         };
-      } catch {
+      } catch (error) {
+        if (error instanceof Error && /Meilisearch HTTP 4\d\d/.test(error.message)) {
+          throw new BadRequestException();
+        }
         return this.source.fallbackFacets(query);
       }
     });
@@ -346,7 +352,10 @@ export class SearchService {
           cached: false,
           clusters,
         };
-      } catch {
+      } catch (error) {
+        if (error instanceof Error && /Meilisearch HTTP 4\d\d/.test(error.message)) {
+          throw new BadRequestException();
+        }
         return this.completeMap(query);
       }
     });
@@ -354,18 +363,104 @@ export class SearchService {
     return mapClustersResponse.parse({...value, cached});
   }
 
-  /** @param {Record<string,any>} query */
+  /**
+   * Streams clusters incrementally without buffering unbounded raw hits into heap (F-16).
+   * At zoom >= 14, caps individual pins at 1000 while preserving exact total count.
+   * @param {Record<string,any>} query
+   */
   async completeMap(query) {
-    /** @type {Record<string,any>[]} */
-    const hits=[];
-    const {count}=await this.source.filterPublishedDocs(query,doc=>{
-      const {geo,refCode,titleAr,titleEn,priceEgp,slug,purpose,rentPeriod,locationPrecision,
-        governorateSlug,citySlug,districtSlug,locationNamesAr,locationNamesEn}=mapMeiliHitToPublic(doc);
-      if(geo) hits.push({geo,refCode,titleAr,titleEn,priceEgp,slug,purpose,rentPeriod,locationPrecision,
-        governorateSlug,citySlug,districtSlug,locationNamesAr,locationNamesEn});
+    const zoom = Number(query.zoom ?? 10);
+    if (zoom >= 14) {
+      const MAX_INDIVIDUAL_PINS = 1000;
+      /** @type {Record<string, any>[]} */
+      const clusters = [];
+      const {count} = await this.source.filterPublishedDocs(query, doc => {
+        if (clusters.length >= MAX_INDIVIDUAL_PINS) return;
+        const hit = mapMeiliHitToPublic(doc);
+        if (!hit.geo) return;
+        clusters.push({
+          id: hit.refCode,
+          type: /** @type {const} */ ('property'),
+          count: 1,
+          lat: hit.geo.lat,
+          lng: hit.geo.lng,
+          labelAr: hit.titleAr,
+          labelEn: hit.titleEn || hit.titleAr,
+          minPriceEgp: hit.priceEgp,
+          maxPriceEgp: hit.priceEgp,
+          refCode: hit.refCode,
+          slug: hit.slug,
+          purpose: hit.purpose,
+          rentPeriod: hit.rentPeriod,
+          locationPrecision: hit.locationPrecision,
+        });
+      });
+      return {zoom, level: /** @type {const} */ ('individual'), clusters, total: count,
+        engine: /** @type {const} */ ('postgres_fallback'), cached: false};
+    }
+
+    const level = zoom <= 8 ? /** @type {const} */ ('governorate')
+      : zoom <= 11 ? /** @type {const} */ ('city')
+      : /** @type {const} */ ('district');
+    /** @type {Map<string, {latSum: number, lngSum: number, count: number, minPrice: number, maxPrice: number, labelAr: string, labelEn: string}>} */
+    const groups = new Map();
+    const {count} = await this.source.filterPublishedDocs(query, doc => {
+      const hit = mapMeiliHitToPublic(doc);
+      if (!hit.geo) return;
+      let key;
+      let labelAr;
+      let labelEn;
+      if (level === 'governorate') {
+        key = `gov:${hit.governorateSlug}`;
+        labelAr = hit.locationNamesAr[0] || hit.governorateSlug;
+        labelEn = hit.locationNamesEn[0] || hit.governorateSlug;
+      } else if (level === 'city') {
+        key = `city:${hit.citySlug}`;
+        labelAr = hit.locationNamesAr[1] || hit.locationNamesAr[0] || hit.citySlug;
+        labelEn = hit.locationNamesEn[1] || hit.locationNamesEn[0] || hit.citySlug;
+      } else {
+        key = `district:${hit.districtSlug || hit.citySlug}`;
+        labelAr = hit.locationNamesAr[2] || hit.locationNamesAr[1] || hit.citySlug;
+        labelEn = hit.locationNamesEn[2] || hit.locationNamesEn[1] || hit.citySlug;
+      }
+      const existing = groups.get(key);
+      if (!existing) {
+        groups.set(key, {
+          latSum: hit.geo.lat,
+          lngSum: hit.geo.lng,
+          count: 1,
+          minPrice: hit.priceEgp,
+          maxPrice: hit.priceEgp,
+          labelAr,
+          labelEn,
+        });
+      } else {
+        existing.latSum += hit.geo.lat;
+        existing.lngSum += hit.geo.lng;
+        existing.count += 1;
+        existing.minPrice = Math.min(existing.minPrice, hit.priceEgp);
+        existing.maxPrice = Math.max(existing.maxPrice, hit.priceEgp);
+      }
     });
-    return {zoom:query.zoom,...buildClustersFromHits(hits,query.zoom),total:count,
-      engine:/** @type {const} */('postgres_fallback'),cached:false};
+
+    const clusters = [...groups.entries()].map(([id, agg]) => ({
+      id,
+      type: /** @type {const} */ ('cluster'),
+      count: agg.count,
+      lat: Math.round((agg.latSum / agg.count) * 10000) / 10000,
+      lng: Math.round((agg.lngSum / agg.count) * 10000) / 10000,
+      labelAr: agg.labelAr,
+      labelEn: agg.labelEn,
+      minPriceEgp: agg.minPrice,
+      maxPriceEgp: agg.maxPrice,
+      refCode: null,
+      slug: null,
+      purpose: null,
+      rentPeriod: null,
+      locationPrecision: /** @type {const} */ ('AREA_ONLY'),
+    }));
+    return {zoom, level, clusters, total: count,
+      engine: /** @type {const} */ ('postgres_fallback'), cached: false};
   }
 
   /**

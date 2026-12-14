@@ -24,7 +24,8 @@ test('Arabic web account supports Google OAuth sign-in with server nonces and Ht
     sub: `g-${googleEmail}`, nonce, email: googleEmail, email_verified: true, name: 'مستخدم جوجل',
   }));
   // Block external Google CDN scripts during local automated test and provide local browser SDK stubs.
-  await page.route('https://accounts.google.com/**', route => route.abort());
+  await page.route('https://accounts.google.com/**', route =>
+    route.fulfill({contentType: 'application/javascript', body: ''}));
   await page.addInitScript(() => {
     /** @type {{nonce?: string, callback?: Function}} */
     let gConfig = {};

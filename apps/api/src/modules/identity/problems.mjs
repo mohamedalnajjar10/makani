@@ -3,6 +3,7 @@ import {ForbiddenError} from '@casl/ability';
 import {z} from 'zod';
 import messages from '@makani/i18n/messages.json' with {type: 'json'};
 import {problemDetails} from '@makani/validation';
+import {captureServerError} from '../../observability.mjs';
 
 const statusCodes = /** @type {Record<number, string>} */ ({
   400: 'INVALID_INPUT',
@@ -31,6 +32,12 @@ export function preferredLocale(header) {
 const {$schema, ...problemSchemaObject} = z.toJSONSchema(problemDetails, {target: 'openapi-3.0'});
 export const problemSchema = /** @type {import('@nestjs/swagger').SchemaObject} */ (problemSchemaObject);
 
+/** @param {unknown} error */
+function extractSafeFrames(error) {
+  if (!(error instanceof Error) || typeof error.stack !== 'string') return [];
+  return error.stack.split('\n').slice(1, 9).map(line => line.trim());
+}
+
 export class IdentityProblems {
   /** @param {unknown} error @param {import('@nestjs/common').ArgumentsHost} host */
   catch(error, host) {
@@ -51,6 +58,23 @@ export class IdentityProblems {
     } else if (error && typeof error === 'object' && 'statusCode' in error && typeof error.statusCode === 'number') {
       status = error.statusCode;
       code = statusCodes[status] ?? statusCodes[500];
+    }
+    if (status >= 500) {
+      const record = /** @type {{name?: string, code?: string, constraint?: string, table?: string}} */ (error ?? {});
+      const diagnostic = {
+        event: 'api.server_error',
+        status,
+        code,
+        method: request.method,
+        route: request.routeOptions?.url || (typeof request.url === 'string' ? request.url.split('?')[0] : undefined),
+        errorType: typeof record.name === 'string' ? record.name : 'Error',
+        errorCode: typeof record.code === 'string' ? record.code : undefined,
+        constraint: typeof record.constraint === 'string' ? record.constraint : undefined,
+        table: typeof record.table === 'string' ? record.table : undefined,
+        frames: extractSafeFrames(error),
+      };
+      request.log?.error(diagnostic, 'Unhandled server error');
+      captureServerError(error, {status, code, method: diagnostic.method, route: diagnostic.route});
     }
     const translations = /** @type {Record<string, string>} */ (messages[locale].apiProblems);
     const title = translations[status] ?? translations[500];

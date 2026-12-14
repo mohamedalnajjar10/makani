@@ -4,6 +4,7 @@ import {PostgreSqlContainer} from '@testcontainers/postgresql';
 import pg from 'pg';
 import {drizzle} from 'drizzle-orm/node-postgres';
 import {migrate} from 'drizzle-orm/node-postgres/migrator';
+import {applyConcurrentMigrations} from './concurrent.mjs';
 import {seedCategories} from './seed-categories.mjs';
 import {importEgyptLocations} from './import-locations.mjs';
 import {curatedLocationSummary} from './curated-locations.mjs';
@@ -16,6 +17,8 @@ test('extensions migration supports a fresh database and retry', async () => {
     const db = drizzle(pool);
     await migrate(db, {migrationsFolder: './migrations'});
     await migrate(db, {migrationsFolder: './migrations'});
+    await applyConcurrentMigrations(pool);
+    await applyConcurrentMigrations(pool);
     const extensions = await pool.query('SELECT extname FROM pg_extension');
     for (const name of ['postgis', 'pg_trgm', 'citext', 'unaccent']) {
       assert(extensions.rows.some(row => row.extname === name), name);
@@ -139,6 +142,37 @@ test('extensions migration supports a fresh database and retry', async () => {
       INSERT INTO refresh_tokens (user_id, family_id, token_hash, platform, expires_at)
       VALUES ($1, $2, 'test-hash-2', 'WEB', now() + interval '30 days')
     `, [id, session.rows[0].family_id]), {code: '23505'});
+
+    // Verify F-08/F-21/F-22/F-33/F-35: concurrent indexes, Egypt bounds CHECK, and confirmed viewing deletion.
+    const idxCheck = await pool.query(`
+      SELECT indexname FROM pg_indexes
+      WHERE schemaname = 'public' AND indexname = ANY($1::text[])
+    `, [['feature_placements_single_active_idx', 'outbox_events_event_pending_idx', 'outbox_events_aggregate_event_idx',
+      'location_aliases_governorate_id_idx', 'location_aliases_city_id_idx', 'districts_boundary_gist_idx']]);
+    assert.equal(idxCheck.rowCount, 6);
+
+    await assert.rejects(pool.query(`
+      INSERT INTO governorates (id, slug, name_ar, name_en, sort_order, center)
+      VALUES (99, 'outside-egypt', 'خارج مصر', 'Outside Egypt', 99, ST_SetSRID(ST_MakePoint(0, 0), 4326)::geography)
+    `), {code: '23514'});
+
+    const prop = await pool.query("INSERT INTO properties (owner_id, category_id, purpose) VALUES ($1, 1, 'SALE') RETURNING id", [id]);
+    const rev = await pool.query("INSERT INTO property_revisions (property_id, price_egp) VALUES ($1, 1000000) RETURNING id", [prop.rows[0].id]);
+    await assert.rejects(pool.query('INSERT INTO property_revisions (property_id, price_egp) VALUES ($1, -5)', [prop.rows[0].id]), {code: '23514'});
+    const vr = await pool.query(`
+      INSERT INTO viewing_requests (property_id, revision_id, seeker_id, owner_id, key_hash, request_hash, proposer_id)
+      VALUES ($1, $2, $3, $3, 'k1', 'r1', $3) RETURNING id
+    `, [prop.rows[0].id, rev.rows[0].id, id]);
+    const slot = await pool.query(`
+      INSERT INTO viewing_slots (request_id, starts_at, proposed_by, round)
+      VALUES ($1, now() + interval '1 day', $2, 1) RETURNING id
+    `, [vr.rows[0].id, id]);
+    await pool.query("UPDATE viewing_requests SET status = 'CONFIRMED', confirmed_slot_id = $2 WHERE id = $1", [vr.rows[0].id, slot.rows[0].id]);
+    await pool.query("INSERT INTO viewing_events (request_id, actor_id, action, version, slot_id) VALUES ($1, $2, 'CONFIRMED', 1, $3)",
+      [vr.rows[0].id, id, slot.rows[0].id]);
+    // Deleting a confirmed viewing request must succeed without circular FK 23503 violation.
+    await pool.query('DELETE FROM viewing_requests WHERE id = $1', [vr.rows[0].id]);
+    assert.equal((await pool.query('SELECT id FROM viewing_requests WHERE id = $1', [vr.rows[0].id])).rowCount, 0);
   } finally {
     await pool.end();
     await container.stop();

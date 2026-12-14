@@ -19,10 +19,26 @@ export async function request<Result>(path: string, options: ApiRequestOptions =
   destination.search = queryStart === -1 ? '' : path.slice(queryStart);
   destination.hash = '';
   const response = await fetch(destination, {...init, redirect: 'error'});
-  const contentType = response.headers.get('content-type');
-  const data = contentType?.startsWith('image/')
-    ? await response.blob()
-    : await response.text().then(body => contentType?.startsWith('text/plain') ? body : body ? JSON.parse(body) : {});
+  const contentType = response.headers.get('content-type') ?? '';
+  let data: unknown;
+  if (contentType.startsWith('image/')) {
+    data = await response.blob();
+  } else {
+    const body = await response.text();
+    if (!body) {
+      data = {};
+    } else if (contentType.startsWith('text/plain')) {
+      data = body;
+    } else if (contentType.includes('json')) {
+      try {
+        data = JSON.parse(body);
+      } catch {
+        data = {type: 'about:blank', title: 'Invalid upstream JSON response', status: response.status, code: 'UPSTREAM_INVALID_JSON'};
+      }
+    } else {
+      data = {type: 'about:blank', title: 'Unexpected upstream response', status: response.status, code: 'UPSTREAM_NON_JSON'};
+    }
+  }
   return {
     data,
     status: response.status,

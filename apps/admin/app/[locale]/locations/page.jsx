@@ -21,13 +21,14 @@ export default async function Locations({params,searchParams}) {
   const staff=await staffOptions();
   const factor=staff.headers.has('authorization') ? await getAdminFactorStatus(staff).catch(()=>null) : null;
   const staffVerified=factor?.status===200 && (!factor.data.required || Boolean(factor.data.verifiedUntil));
-  if (factor?.status === 200 && !staffVerified) redirect(`/${locale}/commerce`);
+  if (!staff.headers.has('authorization') || !staffVerified) redirect(`/${locale}/commerce`);
   const [profile, governoratesRes] = await Promise.all([
-    staffVerified ? getMe(staff).catch(() => null) : null,
-    getGovernorates({baseUrl, cache: 'no-store'}).catch(() => null),
+    getMe(staff).catch(() => null),
+    getGovernorates({...staff, baseUrl}).catch(() => null),
   ]);
 
   const authorized = profile?.status === 200 && profile.data.role === 'ADMIN';
+  if (!authorized) redirect(`/${locale}/commerce`);
   const governorates = governoratesRes?.status === 200 && Array.isArray(governoratesRes.data)
     ? governoratesRes.data
     : [];
@@ -71,7 +72,7 @@ export default async function Locations({params,searchParams}) {
 
         <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
           <div className="grid gap-4">
-            <LocationForm key={String(authorized)} locale={locale} authorized={authorized} staffVerified={staffVerified} />
+            <LocationForm key={String(authorized)} locale={locale} authorized={authorized} />
             {staffVerified&&authorized&&<Curation locale={locale} status={query} />}
           </div>
 

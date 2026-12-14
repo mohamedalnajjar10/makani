@@ -71,11 +71,11 @@ class PropertiesController {
   async publicListing(ref,res) { noStore(res); return readPublic(parse(listingRef,ref)); }
   /** @param {unknown} id @param {unknown} size @param {import('fastify').FastifyReply} res */
   async publicPhoto(id,size,res) {
-    noStore(res);
     const key = parse(uuid,id);
     await requirePublicPhoto(key);
     const object = await readVariant(key,parse(listingMediaSize,size));
     if (!(object.Body instanceof Readable)) throw new Error('Missing media stream');
+    res.header('Cache-Control','public, max-age=3600, s-maxage=86400, stale-while-revalidate=600');
     return new StreamableFile(object.Body,{type:'image/webp',length:object.ContentLength});
   }
 }

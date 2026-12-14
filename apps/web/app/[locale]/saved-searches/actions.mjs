@@ -3,7 +3,7 @@
 import {createSavedSearch, deleteSavedSearch, patchSavedSearch} from '@makani/api-client';
 import {savedSearchFilters, savedSearchId, savedSearchKey, savedSearchPatch, savedSearchSettings} from '@makani/validation';
 import {redirect} from 'next/navigation';
-import {authenticatedOptions, protectOrigin} from '../account/session.mjs';
+import {protectOrigin, withSessionRetry} from '../account/session.mjs';
 
 /** @param {FormData} form */
 function readPreferences(form) {
@@ -26,9 +26,10 @@ export async function saveSearch(locale, filters, key, form) {
     afterUpdate(locale, 400, 201);
     return;
   }
-  const options = await authenticatedOptions();
-  options.headers.set('idempotency-key', key);
-  const result = await createSavedSearch(input.data, options).catch(() => null);
+  const result = await withSessionRetry(options => {
+    options.headers.set('idempotency-key', key);
+    return createSavedSearch(input.data, options);
+  }).catch(() => null);
   afterUpdate(locale, result?.status, 201);
 }
 
@@ -39,14 +40,13 @@ export async function changeSavedSearch(locale, id, form) {
     afterUpdate(locale, 400, 200);
     return;
   }
-  const options = await authenticatedOptions();
   if (form.get('operation') === 'delete') {
-    const result = await deleteSavedSearch(id, options).catch(() => null);
+    const result = await withSessionRetry(options => deleteSavedSearch(id, options)).catch(() => null);
     afterUpdate(locale, result?.status, 200);
     return;
   }
   const input = savedSearchPatch.safeParse(readPreferences(form));
   if (!input.success) return afterUpdate(locale, 400, 200);
-  const result = await patchSavedSearch(id, input.data, options).catch(() => null);
+  const result = await withSessionRetry(options => patchSavedSearch(id, input.data, options)).catch(() => null);
   afterUpdate(locale, result?.status, 200);
 }

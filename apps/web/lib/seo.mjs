@@ -1,7 +1,20 @@
-export const apiBaseUrl = process.env.MAKANI_API_URL || 'http://127.0.0.1:3002';
+export const apiBaseUrl = process.env.MAKANI_API_URL || 'http://localhost:3002';
 
 export function getSiteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL || 'http://127.0.0.1:3000').replace(/\/$/, '');
+  return (process.env.MAKANI_WEB_ORIGIN || process.env.NEXT_PUBLIC_SITE_URL || 'http://127.0.0.1:3000').replace(/\/$/, '');
+}
+
+/**
+ * Escapes XML special characters for safe sitemap output (F-28).
+ * @param {string} value
+ */
+export function escapeXml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
 }
 
 /**

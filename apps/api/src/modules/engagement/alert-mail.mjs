@@ -113,8 +113,18 @@ export async function deliverSavedSearchMail(transport, {origin, savedSearchId, 
     await finish(mail, providerId);
     return true;
   } catch (error) {
-    await transaction(db => db.query("UPDATE saved_search_mail SET last_error='DELIVERY_UNCONFIRMED' WHERE id=$1 AND attempts=$2",
-      [mail.id, mail.attempt]));
+    const MAX_ATTEMPTS = 5;
+    await transaction(async db => {
+      if (mail.attempt >= MAX_ATTEMPTS) {
+        await db.query("UPDATE saved_search_mail SET status='FAILED', last_error='DELIVERY_EXHAUSTED' WHERE id=$1 AND attempts=$2",
+          [mail.id, mail.attempt]);
+        await db.query("UPDATE saved_search_deliveries SET status='FAILED' WHERE mail_id=$1 AND status='SENDING'", [mail.id]);
+        await db.query('UPDATE outbox_events SET processed_at=now() WHERE id=$1', [mail.id]);
+      } else {
+        await db.query("UPDATE saved_search_mail SET last_error='DELIVERY_UNCONFIRMED' WHERE id=$1 AND attempts=$2",
+          [mail.id, mail.attempt]);
+      }
+    });
     throw error;
   }
 }

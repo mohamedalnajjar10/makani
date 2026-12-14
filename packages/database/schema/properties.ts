@@ -37,6 +37,7 @@ export const propertyRevisions = pgTable('property_revisions', {
 }, t => [
   unique().on(t.id, t.propertyId),
   uniqueIndex('property_active_edit').on(t.propertyId).where(sql`${t.state} IN ('EDITING','SUBMITTED','CHANGES_REQUESTED')`),
+  check('property_revisions_positive_price', sql`${t.priceEgp} IS NULL OR ${t.priceEgp} > 0`),
 ]);
 
 export const mediaAssets = pgTable('media_assets', {
@@ -48,12 +49,14 @@ export const mediaAssets = pgTable('media_assets', {
   blurhash: text(), phash: text(), duplicate: boolean().notNull().default(false),
   revokedAt: date('revoked_at'), revokedReason: text('revoked_reason'), variantsDeletedAt: date('variants_deleted_at'),
   originalsDeletedAt: date('originals_deleted_at'), createdAt: date('created_at').notNull().defaultNow(),
-}, t => [index().on(t.propertyId), index().on(t.uploadedFor), index().on(t.status,t.createdAt)]);
+}, t => [index().on(t.propertyId), index().on(t.uploadedFor), index().on(t.status,t.createdAt),
+  check('media_assets_positive_bytes', sql`${t.bytes} > 0`)]);
 
 export const revisionMedia = pgTable('revision_media', {
   revisionId: uuid('revision_id').notNull().references(() => propertyRevisions.id),
   mediaId: uuid('media_id').notNull().references(() => mediaAssets.id), sortOrder: smallint('sort_order').notNull(),
-}, t => [primaryKey({columns: [t.revisionId,t.mediaId]}), unique().on(t.revisionId,t.sortOrder), index().on(t.mediaId)]);
+}, t => [primaryKey({columns: [t.revisionId,t.mediaId]}), unique().on(t.revisionId,t.sortOrder), index().on(t.mediaId),
+  check('revision_media_nonnegative_order', sql`${t.sortOrder} >= 0`)]);
 
 export const propertyStatusHistory = pgTable('property_status_history', {
   id: id(), propertyId: uuid('property_id').notNull().references(() => properties.id),
@@ -73,7 +76,10 @@ export const moderationDecisions = pgTable('moderation_decisions', {
   moderatorId: uuid('moderator_id').notNull().references(() => users.id),
   decision: text().notNull(), reason: text(), contentHash: text('content_hash').notNull(),
   createdAt: date('created_at').notNull().defaultNow(),
-}, t => [foreignKey({columns:[t.revisionId,t.propertyId],foreignColumns:[propertyRevisions.id,propertyRevisions.propertyId]})]);
+}, t => [
+  foreignKey({columns:[t.revisionId,t.propertyId],foreignColumns:[propertyRevisions.id,propertyRevisions.propertyId]}),
+  check('moderation_decisions_valid_decision', sql`${t.decision} IN ('APPROVE','REJECT','REQUEST_CHANGES')`),
+]);
 
 export const propertyPublication = pgTable('property_publication', {
   propertyId: uuid('property_id').primaryKey().references(() => properties.id),

@@ -1,5 +1,7 @@
 import {getSiteUrl, isStagingEnvironment} from '#lib/seo';
 
+export const dynamic = 'force-dynamic';
+
 /** @returns {import('next').MetadataRoute.Robots} */
 export default function robots() {
   const site = getSiteUrl();

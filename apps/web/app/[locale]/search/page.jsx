@@ -3,7 +3,7 @@ import {notFound} from 'next/navigation';
 import Link from 'next/link';
 import {buttonClasses} from '@makani/ui/components/button';
 import {savedSearchFilters} from '@makani/validation';
-import {account} from '../account/session.mjs';
+import {account, forwardedHeaders} from '../account/session.mjs';
 import {saveSearch} from '../saved-searches/actions.mjs';
 import {SavedSearchPreferences} from '../saved-searches/preferences.jsx';
 import {createTranslator} from 'next-intl';
@@ -37,10 +37,11 @@ export default async function SearchPage({params, searchParams}) {
     if (val) cleanParams[k] = val;
   }
 
+  const reqHeaders = await forwardedHeaders();
   const [categoriesRes, searchRes, facetsRes] = await Promise.all([
-    getCategories({baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
-    searchProperties(cleanParams, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
-    getSearchFacets(cleanParams, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
+    getCategories({baseUrl: apiBaseUrl, next: {revalidate: 300}}).catch(() => null),
+    searchProperties(cleanParams, {baseUrl: apiBaseUrl, cache: 'no-store', headers: reqHeaders}).catch(() => null),
+    getSearchFacets(cleanParams, {baseUrl: apiBaseUrl, cache: 'no-store', headers: reqHeaders}).catch(() => null),
   ]);
 
   const categories = categoriesRes?.status === 200 && Array.isArray(categoriesRes.data) ? categoriesRes.data : [];

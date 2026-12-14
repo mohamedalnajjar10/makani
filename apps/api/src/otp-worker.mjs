@@ -1,5 +1,5 @@
 import {setTimeout as delay} from 'node:timers/promises';
-import pg from 'pg';
+import {createPool} from './database.mjs';
 import {
   configuredOtpAdapters, deliverNextOtp, deliverNextSmsFallback, escalateTimedOutWhatsappOtps,
 } from './modules/identity/index.mjs';
@@ -10,7 +10,7 @@ if (process.env.OTP_DELIVERY_ENABLED !== '1' || process.env.OTP_LOCAL_ENABLED ==
 }
 
 const adapters = configuredOtpAdapters();
-const pool = new pg.Pool({connectionString: process.env.DATABASE_URL});
+const pool = createPool(process.env.DATABASE_URL);
 let running = true;
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => { running = false; });
 

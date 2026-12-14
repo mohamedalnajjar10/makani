@@ -4,6 +4,7 @@ import {ForbiddenError} from '@casl/ability';
 import {z} from 'zod';
 import {adminLocationInput, adminLocationResult, locationKind, normalizeLocation, referenceId} from '@makani/validation';
 import {authenticate, defineAbilityFor, problemSchema} from '../identity/index.mjs';
+import {transact} from '../../database.mjs';
 import {ReferenceRepository} from './repository.mjs';
 
 const relations = {
@@ -31,37 +32,37 @@ class AdminLocationService {
     const extraUpdate = input.kind === 'compound' ? ', district_id = EXCLUDED.district_id' : '';
     if (input.kind === 'compound') params.push(input.districtId ?? null);
 
-    const client = await this.repository.pool.connect();
     try {
-      await client.query('BEGIN');
-      const {rows: [account]} = await client.query("SELECT id, role, status FROM users WHERE id = $1 AND status = 'ACTIVE' AND token_version = $2 FOR UPDATE",
-        [actor.id, actor.token_version]);
-      if (!account) throw new UnauthorizedException();
-      ForbiddenError.from(defineAbilityFor(account)).throwUnlessCan('manage', 'Location');
-      await client.query(`
-        INSERT INTO ${table} (id, slug, name_ar, name_en, is_active, ${parent}, center${extra})
-        VALUES ($1, $2, $3, $4, $5, $6, ST_SetSRID(ST_MakePoint($7,$8),4326)::geography${extraBind})
-        ON CONFLICT (id) DO UPDATE SET slug = EXCLUDED.slug, name_ar = EXCLUDED.name_ar, name_en = EXCLUDED.name_en,
-          is_active = EXCLUDED.is_active, ${parent} = EXCLUDED.${parent}, center = EXCLUDED.center${extraUpdate}
-      `, params);
-      await client.query(`
-        INSERT INTO location_aliases (${input.kind}_id, alias, alias_normalized, locale, kind)
-        VALUES ($1,$2,$3,'ar','SPELLING'), ($1,$4,$5,'en','TRANSLATION') ON CONFLICT DO NOTHING
-      `, [id, input.nameAr, normalizeLocation(input.nameAr), input.nameEn, normalizeLocation(input.nameEn)]);
-      await client.query(`
-        INSERT INTO audit_logs (actor_id, event, resource_id)
-        VALUES ($1, 'reference.location_curated', md5($2)::uuid)
-      `, [actor.id, `location:${input.kind}:${id}`]);
-      await client.query('COMMIT');
+      await transact(this.repository.pool, async client => {
+        const {rows: [account]} = await client.query("SELECT id, role, status FROM users WHERE id = $1 AND status = 'ACTIVE' AND token_version = $2 FOR UPDATE",
+          [actor.id, actor.token_version]);
+        if (!account) throw new UnauthorizedException();
+        ForbiddenError.from(defineAbilityFor(account)).throwUnlessCan('manage', 'Location');
+        await client.query(`
+          INSERT INTO ${table} (id, slug, name_ar, name_en, is_active, ${parent}, center${extra})
+          VALUES ($1, $2, $3, $4, $5, $6, ST_SetSRID(ST_MakePoint($7,$8),4326)::geography${extraBind})
+          ON CONFLICT (id) DO UPDATE SET slug = EXCLUDED.slug, name_ar = EXCLUDED.name_ar, name_en = EXCLUDED.name_en,
+            is_active = EXCLUDED.is_active, ${parent} = EXCLUDED.${parent}, center = EXCLUDED.center${extraUpdate}
+        `, params);
+        await client.query(`
+          INSERT INTO location_aliases (${input.kind}_id, alias, alias_normalized, locale, kind)
+          VALUES ($1,$2,$3,'ar','SPELLING'), ($1,$4,$5,'en','TRANSLATION') ON CONFLICT DO NOTHING
+        `, [id, input.nameAr, normalizeLocation(input.nameAr), input.nameEn, normalizeLocation(input.nameEn)]);
+        await client.query(`
+          INSERT INTO audit_logs (actor_id, event, resource_id)
+          VALUES ($1, 'reference.location_curated', md5($2)::uuid)
+        `, [actor.id, `location:${input.kind}:${id}`]);
+        await client.query(`
+          INSERT INTO outbox_events (event, aggregate_id, payload)
+          VALUES ('reference.location_updated', md5($1)::uuid, $2)
+        `, [`location:${input.kind}:${id}`, {schemaVersion: 1, kind: input.kind, id}]);
+      });
       this.repository.invalidateCache();
       return adminLocationResult.parse({id, ...input});
     } catch (error) {
-      await client.query('ROLLBACK');
       const code = /** @type {import('pg').DatabaseError} */ (error).code;
       if (code === '23503' || code === '23505') throw new ConflictException();
       throw error;
-    } finally {
-      client.release();
     }
   }
 }

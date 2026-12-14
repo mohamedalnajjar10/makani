@@ -4,9 +4,9 @@ import {sharedPool as propertyPool, transaction} from '../../database.mjs';
 
 const search = new PropertySearchSource({pool: propertyPool, mode: 'postgres'});
 
-/** @param {string} propertyId */
-export async function readDiscoveryDoc(propertyId) {
-  const current = await search.getLivePropertyState(propertyId);
+/** @param {string} propertyId @param {import('pg').Pool | import('pg').PoolClient} [client] */
+export async function readDiscoveryDoc(propertyId, client) {
+  const current = await search.getLivePropertyState(propertyId, client);
   return current?.status === 'PUBLISHED' ? buildMeilisearchDocument(current) : null;
 }
 
@@ -31,7 +31,7 @@ export function consumePublication(propertyId) {
     if (parsed.success && parsed.data.projection) {
       const {projection, type} = parsed.data;
       // A worker may have received a stale publication after an edit or a withdrawal.
-      const doc = await readDiscoveryDoc(projection.propertyId);
+      const doc = await readDiscoveryDoc(projection.propertyId, db);
       if (doc && doc.stateVersion >= projection.version &&
           (type === 'property.published' || doc.revisionId === projection.revisionId)) {
         const {rows: [revision]} = await db.query(`

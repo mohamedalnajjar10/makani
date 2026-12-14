@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import {notFound} from 'next/navigation';
+import {notFound, redirect} from 'next/navigation';
 import {createTranslator} from 'next-intl';
-import {getCategories, getGovernorates, getHealth} from '@makani/api-client';
+import {getCategories, getGovernorates, getHealth, getMe} from '@makani/api-client';
 import messages from '@makani/i18n/messages.json';
 import commerceCopy from '@makani/i18n/commerce.json';
 import {AdminShell} from '@makani/ui/components/admin-shell';
@@ -9,6 +9,7 @@ import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
 import {LayersIcon, MapPinIcon} from '@makani/ui/components/icons';
 import {StatusBadge} from '@makani/ui/components/status-badge';
+import {staffOptions} from './commerce/session.mjs';
 
 const apiBaseUrl = process.env.MAKANI_API_URL || 'http://127.0.0.1:3002';
 
@@ -17,13 +18,19 @@ export default async function Page({params}) {
   const {locale} = await params;
   if (locale !== 'ar' && locale !== 'en') notFound();
 
+  const staff = await staffOptions();
+  const profile = staff.headers.has('authorization') ? await getMe(staff).catch(() => null) : null;
+  if (profile?.status !== 200 || !['ADMIN', 'MODERATOR'].includes(profile.data.role)) {
+    redirect(`/${locale}/commerce`);
+  }
+
   const t = createTranslator({locale, messages: messages[locale]});
   const otherLocale = locale === 'ar' ? 'en' : 'ar';
 
   const [healthRes, governoratesRes, categoriesRes] = await Promise.all([
-    getHealth({baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
-    getGovernorates({baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
-    getCategories({baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null),
+    getHealth({...staff, baseUrl: apiBaseUrl}).catch(() => null),
+    getGovernorates({...staff, baseUrl: apiBaseUrl}).catch(() => null),
+    getCategories({...staff, baseUrl: apiBaseUrl}).catch(() => null),
   ]);
 
   const apiHealthy = healthRes?.status === 200;

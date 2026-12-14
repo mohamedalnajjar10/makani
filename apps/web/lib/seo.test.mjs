@@ -5,6 +5,8 @@ import {
   buildBreadcrumbJsonLd,
   buildRealEstateListingJsonLd,
   buildRobots,
+  escapeXml,
+  getSiteUrl,
   isStagingEnvironment,
   serializeJsonLd,
 } from './seo.mjs';
@@ -67,4 +69,23 @@ test('JSON-LD escapes markup characters without changing the decoded data', () =
   const serialized = serializeJsonLd(listing);
   assert.equal(serialized.includes('<'), false);
   assert.deepEqual(JSON.parse(serialized), listing);
+});
+
+test('escapeXml escapes all XML special characters and getSiteUrl prefers runtime MAKANI_WEB_ORIGIN', () => {
+  assert.equal(escapeXml(`https://makani.eg/?a=1&b="2"&c='3'<tag>`),
+    'https://makani.eg/?a=1&amp;b=&quot;2&quot;&amp;c=&apos;3&apos;&lt;tag&gt;');
+  const prevOrigin = process.env.MAKANI_WEB_ORIGIN;
+  const prevPublic = process.env.NEXT_PUBLIC_SITE_URL;
+  try {
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://build-time.example.test/';
+    process.env.MAKANI_WEB_ORIGIN = 'https://runtime.makani.eg/';
+    assert.equal(getSiteUrl(), 'https://runtime.makani.eg');
+    delete process.env.MAKANI_WEB_ORIGIN;
+    assert.equal(getSiteUrl(), 'https://build-time.example.test');
+  } finally {
+    if (prevOrigin === undefined) delete process.env.MAKANI_WEB_ORIGIN;
+    else process.env.MAKANI_WEB_ORIGIN = prevOrigin;
+    if (prevPublic === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
+    else process.env.NEXT_PUBLIC_SITE_URL = prevPublic;
+  }
 });

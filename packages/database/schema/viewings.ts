@@ -21,7 +21,7 @@ export const viewingRequests = pgTable('viewing_requests', {
   version: integer().notNull().default(1),
   round: integer().notNull().default(1),
   proposerId: uuid('proposer_id').notNull().references(() => users.id),
-  confirmedSlotId: uuid('confirmed_slot_id').references((): AnyPgColumn => viewingSlots.id),
+  confirmedSlotId: uuid('confirmed_slot_id').references((): AnyPgColumn => viewingSlots.id, {onDelete: 'set null'}),
   confirmedBy: uuid('confirmed_by').references(() => users.id),
   confirmedAt: date('confirmed_at'),
   cancelledBy: uuid('cancelled_by').references(() => users.id),
@@ -44,6 +44,6 @@ export const viewingEvents = pgTable('viewing_events', {
   actorId: uuid('actor_id').notNull().references(() => users.id),
   action: text().notNull(),
   version: integer().notNull(),
-  slotId: uuid('slot_id').references(() => viewingSlots.id),
+  slotId: uuid('slot_id').references(() => viewingSlots.id, {onDelete: 'set null'}),
   createdAt: date('created_at').notNull().defaultNow(),
 }, row => [unique().on(row.requestId, row.version)]);

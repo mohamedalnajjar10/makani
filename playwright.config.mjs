@@ -30,8 +30,9 @@ export default defineConfig({
         MAKANI_API_URL: api,
         ...(name === 'web' ? {
           MAKANI_WEB_ORIGIN: 'http://127.0.0.1:3100',
+          MAKANI_LEGAL_DRAFT: '1',
           GOOGLE_CLIENT_IDS: 'makani.browser.google',
-        } : {}),
+        } : {MAKANI_ADMIN_ORIGIN: 'http://127.0.0.1:3101'}),
       },
     })),
   ],

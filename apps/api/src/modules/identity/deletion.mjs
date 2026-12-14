@@ -1,7 +1,10 @@
+import {ForbiddenException} from '@nestjs/common';
 import {transact} from '../../database.mjs';
 /** @param {import('pg').Pool} pool @param {string} id */
 export async function deleteAccount(pool, id) {
   return transact(pool,async db=>{
+    const {rows: [existing]} = await db.query('SELECT role, status FROM users WHERE id = $1 FOR UPDATE', [id]);
+    if (existing?.role === 'ADMIN') throw new ForbiddenException({code: 'ADMIN_SELF_DELETE_FORBIDDEN'});
     const changed = await db.query(`
       UPDATE users
       SET status = 'DELETED',
@@ -23,10 +26,33 @@ export async function deleteAccount(pool, id) {
       }
 
       await db.query(`
-        WITH archived AS (
-          UPDATE properties SET status = 'ARCHIVED', version = version + 1
+        DELETE FROM moderation_locks ml
+        USING property_revisions r, properties p
+        WHERE ml.revision_id = r.id AND r.property_id = p.id AND p.owner_id = $1
+      `, [id]);
+
+      await db.query(`
+        UPDATE property_revisions r
+        SET state = 'WITHDRAWN'
+        FROM properties p
+        WHERE r.property_id = p.id AND p.owner_id = $1
+          AND r.state IN ('EDITING', 'SUBMITTED', 'CHANGES_REQUESTED')
+      `, [id]);
+
+      await db.query(`
+        WITH prior AS (
+          SELECT id, status, editor_id, live_revision_id FROM properties
           WHERE owner_id = $1 AND status <> 'ARCHIVED'
-          RETURNING id, version
+          FOR UPDATE
+        ), archived AS (
+          UPDATE properties p SET status = 'ARCHIVED', editor_id = NULL, version = p.version + 1
+          FROM prior
+          WHERE p.id = prior.id
+          RETURNING p.id, p.version, prior.status AS from_status, COALESCE(prior.editor_id, prior.live_revision_id) AS rev_id
+        ), history AS (
+          INSERT INTO property_status_history (property_id, revision_id, version, from_status, to_status, action, actor_id, reason)
+          SELECT id, rev_id, version, from_status, 'ARCHIVED', 'ACCOUNT_DELETED', $1, 'Account deleted'
+          FROM archived
         )
         INSERT INTO outbox_events (id, event, aggregate_id, payload)
         SELECT event_id, 'property.hidden', id,
@@ -41,6 +67,8 @@ export async function deleteAccount(pool, id) {
           )
         FROM (SELECT *, uuidv7() AS event_id FROM archived) events
       `, [id]);
+
+      await db.query('UPDATE properties SET editor_id = NULL WHERE owner_id = $1 AND editor_id IS NOT NULL', [id]);
 
       await db.query(`
         UPDATE property_revisions r

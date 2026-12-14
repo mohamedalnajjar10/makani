@@ -36,9 +36,28 @@ export function OAuthButtons({locale, googleClientId}) {
   const [status, setStatus] = useState(
     /** @type {'idle' | 'pending' | 'ready' | 'unconfigured' | 'conflict' | 'error'} */ ('idle'),
   );
+  const [errorReason, setErrorReason] = useState(/** @type {string | null} */ (null));
+  const [gsiLoadFailed, setGsiLoadFailed] = useState(false);
   const googleButtonRef = useRef(/** @type {HTMLDivElement | null} */ (null));
   const copy = messages[locale].identity;
   const authUi = messages[locale].authUi;
+
+  function resolveErrorText() {
+    if (errorReason === 'gsi_blocked') {
+      return locale === 'ar'
+        ? 'تعذّر تحميل خدمة Google Sign-In في المتصفح (تحقق من الاتصال أو تعطيل حظر الإعلانات/Brave Shields لهذا الموقع).'
+        : 'Could not load Google Sign-In in the browser (check your network or disable ad-blockers / Brave Shields for this site).';
+    }
+    if (errorReason === 'api_unreachable') {
+      return locale === 'ar'
+        ? 'تعذّر الاتصال بخادم المصادقة. تأكد من تشغيل خادم الـ API وحاول مجددًا.'
+        : 'Could not reach the authentication API server. Please ensure the API is running and try again.';
+    }
+    if (errorReason === 'rate_limited') {
+      return messages[locale].apiProblems['429'];
+    }
+    return copy.error;
+  }
 
   async function signInWithGoogle() {
     if (!googleClientId) {
@@ -46,12 +65,22 @@ export function OAuthButtons({locale, googleClientId}) {
       return;
     }
     setStatus('pending');
-    const [challenge, gsi] = await Promise.all([requestOAuthChallenge(), waitForGoogleGsi()]);
+    setErrorReason(null);
+    const [challenge, gsi] = await Promise.all([
+      requestOAuthChallenge(),
+      gsiLoadFailed ? Promise.resolve(null) : waitForGoogleGsi(),
+    ]);
     if (challenge.status === 'unavailable') {
       setStatus('unconfigured');
       return;
     }
-    if (challenge.status !== 'ready' || !challenge.nonce || !gsi) {
+    if (challenge.status !== 'ready' || !challenge.nonce) {
+      setErrorReason(challenge.reason || 'error');
+      setStatus('error');
+      return;
+    }
+    if (!gsi) {
+      setErrorReason('gsi_blocked');
       setStatus('error');
       return;
     }
@@ -64,16 +93,19 @@ export function OAuthButtons({locale, googleClientId}) {
       /** @param {{credential?: string}} response */
       callback: async response => {
         if (!response?.credential) {
+          setErrorReason('error');
           setStatus('error');
           return;
         }
         setStatus('pending');
+        setErrorReason(null);
         const done = await completeOAuthSignIn({locale, idToken: response.credential, nonce});
         if (done.status === 'success') {
           setStatus('idle');
           router.refresh();
           return;
         }
+        setErrorReason(done.reason || 'error');
         setStatus(done.status === 'conflict' ? 'conflict' : done.status === 'unavailable' ? 'unconfigured' : 'error');
       },
     });
@@ -89,7 +121,14 @@ export function OAuthButtons({locale, googleClientId}) {
 
   return (
     <section className="grid gap-3 rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--card)] p-5 shadow-[var(--shadow-card)]">
-      {googleClientId && <Script src="https://accounts.google.com/gsi/client" strategy="afterInteractive" />}
+      {googleClientId && (
+        <Script
+          src="https://accounts.google.com/gsi/client"
+          strategy="afterInteractive"
+          onLoad={() => setGsiLoadFailed(false)}
+          onError={() => setGsiLoadFailed(true)}
+        />
+      )}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-[15px] font-semibold text-[var(--foreground)]">{authUi.oauthTitle}</h2>
@@ -128,7 +167,7 @@ export function OAuthButtons({locale, googleClientId}) {
       )}
       {status === 'error' && (
         <p role="alert" className="rounded-[var(--radius-md)] border border-[var(--status-rejected-border)] bg-[var(--status-rejected-bg)] px-3.5 py-2 text-[13px] text-[var(--status-rejected-fg)]">
-          {copy.error}
+          {resolveErrorText()}
         </p>
       )}
     </section>

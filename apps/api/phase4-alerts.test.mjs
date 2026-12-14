@@ -124,7 +124,11 @@ test('New matches, Daily digest, Price drop, and Provider crash recovery against
         origin: 'http://127.0.0.1:4300', savedSearchId: process.env.ALERT_TEST_SEARCH_ID,
         afterAcceptance: () => process.exit(77),
       });
-    `], {env: {...process.env, ALERT_TEST_SEARCH_ID: instant.search}, timeout: 25000, encoding: 'utf8'});
+    `], {
+      cwd: new URL('.', import.meta.url),
+      env: {...process.env, ALERT_TEST_SEARCH_ID: instant.search},
+      timeout: 25000, encoding: 'utf8',
+    });
     assert.equal(child.status, 77, child.stderr);
     [message] = await listMail(instant.search);
     assert.equal(message.status, 'SENDING');

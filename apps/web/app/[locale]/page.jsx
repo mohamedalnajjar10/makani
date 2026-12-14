@@ -36,11 +36,12 @@ export default async function Page({params}) {
   const t = createTranslator({locale, messages: messages[locale]});
   const otherLocale = locale === 'ar' ? 'en' : 'ar';
 
+  const isrOptions = {baseUrl: apiBaseUrl, next: {revalidate: 300}};
   const [governoratesRes, categoriesRes, featuredRes, sponsorRes] = await Promise.all([
-    getGovernorates({baseUrl: apiBaseUrl}).catch(() => null),
-    getCategories({baseUrl: apiBaseUrl}).catch(() => null),
-    searchProperties({sort: 'featured', limit: '6'}, {baseUrl: apiBaseUrl}).catch(() => null),
-    listPublicSponsors(undefined,{baseUrl:apiBaseUrl,cache:'no-store'}).catch(()=>null),
+    getGovernorates(isrOptions).catch(() => null),
+    getCategories(isrOptions).catch(() => null),
+    searchProperties({sort: 'featured', limit: '6'}, isrOptions).catch(() => null),
+    listPublicSponsors(undefined, isrOptions).catch(() => null),
   ]);
 
   const governorates = governoratesRes?.status === 200 && Array.isArray(governoratesRes.data)
@@ -179,7 +180,7 @@ export default async function Page({params}) {
               </Link>
             </div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {featuredProperties.map((/** @type {Record<string, any>} */ property) => (
+              {featuredProperties.map(property => (
                 <PropertyCard key={property.id} property={property} locale={locale} t={t} />
               ))}
             </div>
@@ -288,10 +289,6 @@ export default async function Page({params}) {
           </Card>
         </section>
       </main>
-
-      <footer className="border-t border-[var(--border)] bg-[var(--card)] px-4 py-5 text-center text-[12px] text-[var(--muted-foreground)]">
-        {t('home.footerNote')}
-      </footer>
     </div>
   );
 }

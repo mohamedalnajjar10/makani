@@ -62,6 +62,8 @@ jobs:
       - run: pnpm exec knip --include files
       - run: git diff --exit-code -- docs/api packages/api-client
       - run: pnpm build
+        env:
+          PROPERTY_S3_ENDPOINT: http://127.0.0.1:19000
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm exec playwright test
       - run: pnpm exec lhci autorun

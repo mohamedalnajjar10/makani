@@ -68,7 +68,7 @@ export default async function OperationsPage({params,searchParams}) {
       </form>
       <Card className="grid gap-2 p-4">
         <h2 className="font-semibold">{labels.queues}</h2>
-        <Link href="/v1/admin/tools/bull-board" className="w-fit underline">{labels.bullBoard}</Link>
+        <a href="/v1/admin/tools/bull-board" className="w-fit underline">{labels.bullBoard}</a>
         {queues?.status===200?queues.data.pending.map(row=><p key={row.event}>{row.event} · {row.count}</p>):<p>{labels.unavailable}</p>}
       </Card>
     </>}

@@ -6640,7 +6640,7 @@
                             },
                             "priceEgp": {
                               "type": "string",
-                              "pattern": "^[1-9][0-9]{0,18}$"
+                              "pattern": "^[1-9][0-9]{0,11}$"
                             },
                             "rentPeriod": {
                               "nullable": true,
@@ -7186,7 +7186,7 @@
                                   },
                                   "priceEgp": {
                                     "type": "string",
-                                    "pattern": "^[1-9][0-9]{0,18}$"
+                                    "pattern": "^[1-9][0-9]{0,11}$"
                                   },
                                   "rentPeriod": {
                                     "nullable": true,
@@ -7653,7 +7653,7 @@
                             },
                             "priceEgp": {
                               "type": "string",
-                              "pattern": "^[1-9][0-9]{0,18}$"
+                              "pattern": "^[1-9][0-9]{0,11}$"
                             },
                             "rentPeriod": {
                               "nullable": true,
@@ -8129,7 +8129,7 @@
                       },
                       "priceEgp": {
                         "type": "string",
-                        "pattern": "^[1-9][0-9]{0,18}$"
+                        "pattern": "^[1-9][0-9]{0,11}$"
                       },
                       "rentPeriod": {
                         "nullable": true,
@@ -8362,7 +8362,7 @@
                             },
                             "priceEgp": {
                               "type": "string",
-                              "pattern": "^[1-9][0-9]{0,18}$"
+                              "pattern": "^[1-9][0-9]{0,11}$"
                             },
                             "rentPeriod": {
                               "nullable": true,
@@ -8940,7 +8940,7 @@
                             },
                             "priceEgp": {
                               "type": "string",
-                              "pattern": "^[1-9][0-9]{0,18}$"
+                              "pattern": "^[1-9][0-9]{0,11}$"
                             },
                             "rentPeriod": {
                               "nullable": true,
@@ -10201,7 +10201,7 @@
                             },
                             "priceEgp": {
                               "type": "string",
-                              "pattern": "^[1-9][0-9]{0,18}$"
+                              "pattern": "^[1-9][0-9]{0,11}$"
                             },
                             "rentPeriod": {
                               "nullable": true,
@@ -11261,7 +11261,7 @@
                             },
                             "priceEgp": {
                               "type": "string",
-                              "pattern": "^[1-9][0-9]{0,18}$"
+                              "pattern": "^[1-9][0-9]{0,11}$"
                             },
                             "rentPeriod": {
                               "nullable": true,
@@ -11839,7 +11839,7 @@
                             },
                             "priceEgp": {
                               "type": "string",
-                              "pattern": "^[1-9][0-9]{0,18}$"
+                              "pattern": "^[1-9][0-9]{0,11}$"
                             },
                             "rentPeriod": {
                               "nullable": true,
@@ -12415,7 +12415,7 @@
                             },
                             "priceEgp": {
                               "type": "string",
-                              "pattern": "^[1-9][0-9]{0,18}$"
+                              "pattern": "^[1-9][0-9]{0,11}$"
                             },
                             "rentPeriod": {
                               "nullable": true,
@@ -12862,7 +12862,7 @@
                     },
                     "priceEgp": {
                       "type": "string",
-                      "pattern": "^[1-9][0-9]{0,18}$"
+                      "pattern": "^[1-9][0-9]{0,11}$"
                     },
                     "rentPeriod": {
                       "nullable": true,
@@ -27306,7 +27306,7 @@
                         "anyOf": [
                           {
                             "type": "string",
-                            "pattern": "^[1-9][0-9]{0,18}$"
+                            "pattern": "^[1-9][0-9]{0,11}$"
                           },
                           {
                             "type": "string",
@@ -27630,7 +27630,7 @@
                         "anyOf": [
                           {
                             "type": "string",
-                            "pattern": "^[1-9][0-9]{0,18}$"
+                            "pattern": "^[1-9][0-9]{0,11}$"
                           },
                           {
                             "type": "string",
@@ -27959,7 +27959,7 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "pattern": "^[1-9][0-9]{0,18}$"
+                        "pattern": "^[1-9][0-9]{0,11}$"
                       },
                       {
                         "type": "string",
@@ -28040,7 +28040,7 @@
                       "anyOf": [
                         {
                           "type": "string",
-                          "pattern": "^[1-9][0-9]{0,18}$"
+                          "pattern": "^[1-9][0-9]{0,11}$"
                         },
                         {
                           "type": "string",
@@ -29018,7 +29018,7 @@
                                 "anyOf": [
                                   {
                                     "type": "string",
-                                    "pattern": "^[1-9][0-9]{0,18}$"
+                                    "pattern": "^[1-9][0-9]{0,11}$"
                                   },
                                   {
                                     "type": "string",
@@ -29405,7 +29405,7 @@
                   },
                   "recordedRevenueEgp": {
                     "type": "string",
-                    "pattern": "^[1-9][0-9]{0,18}$"
+                    "pattern": "^[1-9][0-9]{0,11}$"
                   }
                 },
                 "required": [
@@ -29460,7 +29460,7 @@
                           "anyOf": [
                             {
                               "type": "string",
-                              "pattern": "^[1-9][0-9]{0,18}$"
+                              "pattern": "^[1-9][0-9]{0,11}$"
                             },
                             {
                               "type": "string",
@@ -29932,7 +29932,7 @@
                           "anyOf": [
                             {
                               "type": "string",
-                              "pattern": "^[1-9][0-9]{0,18}$"
+                              "pattern": "^[1-9][0-9]{0,11}$"
                             },
                             {
                               "type": "string",
@@ -30588,12 +30588,12 @@
                     "minPrice": {
                       "nullable": true,
                       "type": "string",
-                      "pattern": "^[1-9][0-9]{0,18}$"
+                      "pattern": "^[1-9][0-9]{0,11}$"
                     },
                     "maxPrice": {
                       "nullable": true,
                       "type": "string",
-                      "pattern": "^[1-9][0-9]{0,18}$"
+                      "pattern": "^[1-9][0-9]{0,11}$"
                     },
                     "units": {
                       "type": "array",
@@ -30608,7 +30608,7 @@
                           },
                           "priceEgp": {
                             "type": "string",
-                            "pattern": "^[1-9][0-9]{0,18}$"
+                            "pattern": "^[1-9][0-9]{0,11}$"
                           }
                         },
                         "required": [
@@ -30915,7 +30915,7 @@
                   },
                   "budgetEgp": {
                     "type": "string",
-                    "pattern": "^[1-9][0-9]{0,18}$"
+                    "pattern": "^[1-9][0-9]{0,11}$"
                   },
                   "unitType": {
                     "type": "string",
@@ -32333,7 +32333,7 @@
                                 "anyOf": [
                                   {
                                     "type": "string",
-                                    "pattern": "^[1-9][0-9]{0,18}$"
+                                    "pattern": "^[1-9][0-9]{0,11}$"
                                   },
                                   {
                                     "type": "string",
@@ -32726,7 +32726,7 @@
                           "budgetEgp": {
                             "nullable": true,
                             "type": "string",
-                            "pattern": "^[1-9][0-9]{0,18}$"
+                            "pattern": "^[1-9][0-9]{0,11}$"
                           },
                           "unitType": {
                             "type": "string"

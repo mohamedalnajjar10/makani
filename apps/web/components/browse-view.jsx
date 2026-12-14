@@ -20,8 +20,8 @@ import {buildBreadcrumbJsonLd, serializeJsonLd} from '#lib/seo';
  *   breadcrumbs: Array<{name: string, href: string, url: string}>,
  *   initialFilters: Record<string, string>,
  *   categories: Array<{slug: string, nameAr: string, nameEn: string}>,
- *   searchResult: Record<string, any>,
- *   facetsResult: Record<string, any> | null,
+ *   searchResult: Partial<import('@makani/api-client').SearchProperties200> & {items: import('@makani/api-client').SearchProperties200ItemsItem[]},
+ *   facetsResult: import('@makani/api-client').GetSearchFacets200 | null,
  *   isThinPage?: boolean,
  *   savedSearchControls?: import('react').ReactNode,
  *   sponsors?: import('react').ReactNode,
@@ -164,10 +164,10 @@ export function BrowseView({
           </div>
         )}
 
-        {facetsResult && facetsResult.facets?.districtSlug?.length > 0 && (
+        {facetsResult && (facetsResult.facets?.districtSlug?.length ?? 0) > 0 && (
           <section className="flex flex-wrap items-center gap-2" aria-label={t('search.facetsTitle')}>
             <span className="text-[12px] font-semibold text-[var(--muted-foreground)]">{t('search.facetsTitle')}:</span>
-            {facetsResult.facets.districtSlug.slice(0, 6).map((/** @type {{value: string, count: number}} */ bucket) => (
+            {(facetsResult.facets?.districtSlug ?? []).slice(0, 6).map(bucket => (
               <Link
                 key={bucket.value}
                 href={`/${locale}/search?district=${encodeURIComponent(bucket.value)}`}
@@ -194,7 +194,7 @@ export function BrowseView({
           </Card>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((/** @type {Record<string, any>} */ property) => (
+            {items.map(property => (
               <PropertyCard key={property.id} property={property} locale={locale} t={t} />
             ))}
           </div>

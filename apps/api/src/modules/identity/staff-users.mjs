@@ -3,7 +3,7 @@ import {ApiBody,ApiOperation,ApiParam,ApiQuery,ApiResponse} from '@nestjs/swagge
 import {ForbiddenError} from '@casl/ability';
 import {staffSessionRevoked,staffSessions,staffUser,staffUserPage,staffUserQuery,staffUserUpdate,viewingId} from '@makani/validation';
 import {z} from 'zod';
-import {sharedPool} from '../../database.mjs';
+import {sharedPool, transaction} from '../../database.mjs';
 import {authenticate} from './access.mjs';
 import {defineAbilityFor} from './ability.mjs';
 import {problemSchema} from './problems.mjs';
@@ -28,18 +28,9 @@ async function staff(request) {
   return actor;
 }
 
-/** @template T @param {(client:import('pg').PoolClient)=>Promise<T>} execute */
-async function transaction(execute) {
-  const client=await pool.connect();
-  try {
-    await client.query('BEGIN');
-    const response=await execute(client);
-    await client.query('COMMIT');
-    return response;
-  } catch(error) {
-    await client.query('ROLLBACK');
-    throw error;
-  } finally {client.release();}
+/** @param {string} value */
+function escapeLike(value) {
+  return value.replace(/[\\%_]/g, '\\$&');
 }
 
 /** @param {import('pg').QueryResultRow[]} rows */
@@ -52,9 +43,10 @@ export class StaffUsersController {
   async list(request) {
     await staff(request);
     const {cursor,q}=parse(staffUserQuery,request.query);
+    const escapedPrefix = q ? escapeLike(q) + '%' : null;
     const {rows}=await pool.query(`SELECT ${fields} FROM users WHERE deleted_at IS NULL AND ($1::uuid IS NULL OR id<$1)
-      AND ($2::text IS NULL OR email::text ILIKE $2||'%' OR phone_e164=$2 OR id::text=$2)
-      ORDER BY id DESC LIMIT 21`,[cursor??null,q||null]);
+      AND ($2::text IS NULL OR email::text ILIKE $3 ESCAPE '\\' OR phone_e164=$2 OR id::text=$2)
+      ORDER BY id DESC LIMIT 21`,[cursor??null,q||null,escapedPrefix]);
     return staffUserPage.parse(page(rows));
   }
 
@@ -77,6 +69,9 @@ export class StaffUsersController {
         INSERT INTO outbox_events(event,aggregate_id,payload)
         SELECT 'property.owner_changed',id,jsonb_build_object('schemaVersion',1,'version',version)
         FROM properties WHERE owner_id=$1 AND status='PUBLISHED'`,[id]);
+      if(input.status !== 'ACTIVE' || input.role !== 'LISTER') {
+        await db.query('UPDATE property_publication SET projection=NULL WHERE property_id IN (SELECT id FROM properties WHERE owner_id=$1)', [id]);
+      }
       await db.query("INSERT INTO audit_logs(actor_id,event,resource_id,changes) VALUES ($1,'staff.user_updated',$2,$3)",[actor.id,id,{
         before:{role:previous.role,status:previous.status,verified:previous.verified,trusted:previous.trusted},after:input,
       }]);

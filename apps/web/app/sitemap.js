@@ -1,6 +1,8 @@
 import {getSearchSitemap} from '@makani/api-client';
 import {apiBaseUrl, getSiteUrl, isStagingEnvironment} from '#lib/seo';
 
+export const dynamic = 'force-dynamic';
+
 /** @returns {Promise<import('next').MetadataRoute.Sitemap>} */
 export default async function sitemap() {
   if (isStagingEnvironment()) return [];
@@ -32,7 +34,11 @@ export default async function sitemap() {
     },
   ];
 
-  const res = await getSearchSitemap({page: '1', pageSize: '1000'}, {baseUrl: apiBaseUrl, cache: 'no-store'}).catch(() => null);
+  const res = await getSearchSitemap({page: '1', pageSize: '1000'}, {
+    baseUrl: apiBaseUrl,
+    cache: 'no-store',
+    signal: AbortSignal.timeout(5000),
+  }).catch(() => null);
   if (res?.status === 200 && res.data) {
     for (const loc of res.data.locations || []) {
       const path = `/${loc.purpose}/${loc.categorySlug}/${loc.locationPath}`;

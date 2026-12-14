@@ -15,9 +15,9 @@ const platform = Platform.OS === 'ios' ? 'IOS' : 'ANDROID';
 
 /** @param {import('@makani/api-client').Login200} tokens */
 async function storeSession(tokens) {
-  await setItemAsync(refreshKey, tokens.refreshToken);
   const profile = await getMe({baseUrl, headers: {authorization: `Bearer ${tokens.accessToken}`}});
   if (profile.status !== 200) throw new Error();
+  await setItemAsync(refreshKey, tokens.refreshToken);
   return profile.data.fullName;
 }
 
@@ -68,12 +68,14 @@ export default function SignIn() {
     try {
       if (fullName) {
         const token = await getItemAsync(refreshKey);
-        if (token) {
-          const result = await logout({refreshToken: token}, {baseUrl});
-          if (Number(result.status) !== 204) throw new Error();
+        try {
+          if (token) {
+            await logout({refreshToken: token}, {baseUrl}).catch(() => null);
+          }
+        } finally {
+          await deleteItemAsync(refreshKey);
+          setFullName(null);
         }
-        await deleteItemAsync(refreshKey);
-        setFullName(null);
       } else {
         const result = await login({email, password, platform}, {baseUrl});
         if (result.status !== 200) throw new Error();
@@ -116,7 +118,7 @@ export default function SignIn() {
               keyboardType="email-address"
               autoComplete="email"
               autoCapitalize="none"
-              placeholder="name@example.com"
+              placeholder={copy.email}
               placeholderTextColor={colors.textMuted}
               style={styles.input}
             />

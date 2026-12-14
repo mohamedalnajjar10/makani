@@ -3,8 +3,9 @@ import {notFound,redirect} from 'next/navigation';
 import {getViewingRequest} from '@makani/api-client';
 import {viewingId} from '@makani/validation';
 import copy from '@makani/i18n/viewings.json';
-import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
+import {SubmitButton} from '@makani/ui/components/submit-button';
+import {SiteWebHeader} from '#components/site-web-header';
 import {authenticatedOptions} from '../../account/session.mjs';
 import {updateViewing} from '../actions.mjs';
 import {formatViewingTime,ViewingSlotsFields} from '../controls.jsx';
@@ -17,7 +18,7 @@ export default async function ViewingPage({params,searchParams}) {
   if (response?.status===401) redirect(`/${locale}/account`);
   if (response?.status===404) notFound();
   const labels=copy[locale];
-  if (response?.status!==200) return <main className="mx-auto max-w-3xl p-6"><p role="alert">{labels.error}</p></main>;
+  if (response?.status!==200) return <><SiteWebHeader locale={locale} switchPath={`/viewings/${id}`} /><main className="mx-auto max-w-3xl p-6"><p role="alert">{labels.error}</p></main></>;
   const viewing=response.data;
   const {error}=await searchParams;
   const inbox=viewing.participant==='LISTER'?'/lister/leads':'/viewings';
@@ -25,7 +26,9 @@ export default async function ViewingPage({params,searchParams}) {
   const act=updateViewing.bind(null,locale,id,viewing.version);
   const actionable=['REQUESTED','ALTERNATIVE_PROPOSED','CONFIRMED'].includes(viewing.status);
   return (
-    <main className="mx-auto grid max-w-3xl gap-5 px-4 py-8">
+    <>
+      <SiteWebHeader locale={locale} switchPath={`/viewings/${id}`} />
+      <main className="mx-auto grid max-w-3xl gap-5 px-4 py-8">
       <Link href={`/${locale}${inbox}`} className="w-fit underline">{labels.title}</Link>
       <h1 className="text-2xl font-bold">{labels.actions[viewing.status]}</h1>
       <Link href={`/${locale}/property/${viewing.ref}`} className="w-fit underline">{viewing.ref}</Link>
@@ -48,8 +51,8 @@ export default async function ViewingPage({params,searchParams}) {
               ))}
             </fieldset>
             <div className="flex flex-wrap gap-2">
-              <button name="action" value="confirm" type="submit" className={buttonClasses()}>{labels.confirm}</button>
-              <button name="action" value="decline" type="submit" formNoValidate className={buttonClasses({variant:'outline'})}>{labels.decline}</button>
+              <SubmitButton name="action" value="confirm">{labels.confirm}</SubmitButton>
+              <SubmitButton name="action" value="decline" formNoValidate variant="outline">{labels.decline}</SubmitButton>
             </div>
           </form>
         )}
@@ -58,7 +61,7 @@ export default async function ViewingPage({params,searchParams}) {
             <summary className="cursor-pointer">{labels.propose}</summary>
             <form action={act} className="mt-3 grid gap-2">
               <ViewingSlotsFields locale={locale} />
-              <button name="action" value="propose" type="submit" className={buttonClasses({variant:'secondary',className:'w-fit'})}>{labels.propose}</button>
+              <SubmitButton name="action" value="propose" variant="secondary" className="w-fit">{labels.propose}</SubmitButton>
             </form>
           </details>
         )}
@@ -69,7 +72,7 @@ export default async function ViewingPage({params,searchParams}) {
               <label className="grid gap-1">{labels.reason}
                 <input name="reason" required maxLength={240} className="rounded-md border p-2" />
               </label>
-              <button name="action" value="cancel" type="submit" className={buttonClasses({variant:'outline',className:'w-fit'})}>{labels.cancel}</button>
+              <SubmitButton name="action" value="cancel" variant="outline" className="w-fit">{labels.cancel}</SubmitButton>
             </form>
           </details>
         )}
@@ -81,6 +84,7 @@ export default async function ViewingPage({params,searchParams}) {
           </li>
         ))}
       </ol>
-    </main>
+      </main>
+    </>
   );
 }

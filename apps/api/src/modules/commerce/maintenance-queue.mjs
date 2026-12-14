@@ -1,17 +1,20 @@
 import {Queue,Worker} from 'bullmq';
+import {resolveValkeyUrl} from '../../config.mjs';
 
 export const maintenanceQueueName='makani-commerce-maintenance';
-const valkey=new URL(process.env.VALKEY_URL||'redis://127.0.0.1:16379');
-const connection={
-  host:valkey.hostname, port:Number(valkey.port||6379),
-  ...(valkey.username?{username:decodeURIComponent(valkey.username)}:{}),
-  ...(valkey.password?{password:decodeURIComponent(valkey.password)}:{}),
-  ...(valkey.pathname.length>1?{db:Number(valkey.pathname.slice(1))}:{}),
-  ...(valkey.protocol==='rediss:'?{tls:{}}:{}),
-};
+function queueConnection() {
+  const valkey=new URL(resolveValkeyUrl());
+  return {
+    host:valkey.hostname, port:Number(valkey.port||6379),
+    ...(valkey.username?{username:decodeURIComponent(valkey.username)}:{}),
+    ...(valkey.password?{password:decodeURIComponent(valkey.password)}:{}),
+    ...(valkey.pathname.length>1?{db:Number(valkey.pathname.slice(1))}:{}),
+    ...(valkey.protocol==='rediss:'?{tls:{}}:{}),
+  };
+}
 
 export function openMaintenanceQueue() {
-  return new Queue(maintenanceQueueName,{connection});
+  return new Queue(maintenanceQueueName,{connection:queueConnection()});
 }
 
 /** @param {() => Promise<void>} expire @param {() => Promise<void>} reconcile */
@@ -32,7 +35,7 @@ export async function runCommerceScheduler(expire,reconcile) {
       if(job.name==='expire-commerce') await expire();
       else if(job.name==='reconcile-balances') await reconcile();
       else throw new Error('Unrecognized commerce maintenance job');
-    },{connection});
+    },{connection:queueConnection()});
     worker.on('error',logFailure);
     worker.on('failed',logFailure);
     await new Promise(resolve=>{

@@ -262,7 +262,7 @@ test('Plan request, Activate, Ledger, Expiry and compound consultation on localh
       assert.equal(remaining.balances.FEATURE_DAYS,chosen.featureDays-2);
       featuringUsed=true;
     }
-    await propertyPool.query("UPDATE user_plan_assignments SET ends_at=now()-interval '1 hour' WHERE id=$1",[assignment.id]);
+    await propertyPool.query("UPDATE user_plan_assignments SET starts_at=now()-interval '2 hours', ends_at=now()-interval '1 hour' WHERE id=$1",[assignment.id]);
     await Promise.all([expirePlans(),expirePlans()]);
     assert.equal((await expect(await request('/me/entitlements',{token:broker.token}),200)).balances.LISTING_SLOT,0);
     const reversed=await propertyPool.query('SELECT sum(delta)::int AS total,count(*)::int AS entries FROM entitlement_ledger WHERE assignment_id=$1',[assignment.id]);

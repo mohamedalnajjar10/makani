@@ -47,6 +47,11 @@ export class PhoneVerification {
     return transact(this.pool, async client => {
       const current = await lockAccount(client, account);
       if (current.token_version !== account.token_version) throw new UnauthorizedException();
+      const {rowCount: phoneTaken} = await client.query(`
+        SELECT 1 FROM users
+        WHERE phone_e164 = $1 AND id <> $2 AND status = 'ACTIVE' AND deleted_at IS NULL
+      `, [phone, account.id]);
+      if (phoneTaken) throw new ConflictException();
       const {rows: [usage]} = await client.query(`
         SELECT count(DISTINCT phone_e164)::int AS other_phones FROM otp_challenges
         WHERE user_id = $1 AND created_at > now() - interval '1 day' AND phone_e164 <> $2

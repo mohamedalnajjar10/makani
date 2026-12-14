@@ -4,6 +4,7 @@ import {
   normalizeArabicText,
   publicGeoPoint,
 } from '@makani/validation';
+import {resolveMeilisearchKey, resolveMeilisearchUrl} from '../../config.mjs';
 
 export const DEFAULT_PROPERTIES_INDEX = process.env.MEILISEARCH_INDEX || 'properties';
 
@@ -221,8 +222,8 @@ export class MeilisearchClient {
    * @param {{url?: string, apiKey?: string, indexName?: string, timeoutMs?: number}} [options]
    */
   constructor(options = {}) {
-    this.url = (options.url || process.env.MEILISEARCH_URL || 'http://127.0.0.1:17700').replace(/\/$/, '');
-    this.apiKey = options.apiKey ?? process.env.MEILI_MASTER_KEY ?? 'makani_local_dev_only';
+    this.url = resolveMeilisearchUrl(options.url);
+    this.apiKey = resolveMeilisearchKey(options.apiKey);
     this.indexName = options.indexName || DEFAULT_PROPERTIES_INDEX;
     this.timeoutMs = options.timeoutMs ?? 3000;
     this.forceUnavailable = false;
