@@ -30,3 +30,14 @@ test('the browser uses its own origin when the caller supplies no API origin', a
   await request('/health');
   assert.equal(String(fetch.mock.calls[0].arguments[0]), 'https://www.example.test/health');
 });
+
+test('non-JSON upstream error pages (e.g., 502 HTML) return structured fallback instead of throwing SyntaxError', async t => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('<html><body>502 Bad Gateway</body></html>', {
+    status: 502,
+    headers: {'content-type': 'text/html; charset=utf-8'},
+  }));
+  const res = await request('/v1/search/properties', {baseUrl: 'https://api.example.test'});
+  assert.equal(res.status, 502);
+  assert.equal(typeof res.data, 'object');
+  assert.equal(/** @type {{status: number}} */ (res.data).status, 502);
+});

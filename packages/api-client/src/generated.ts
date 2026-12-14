@@ -2390,7 +2390,7 @@ export type CreateProperty201EditorContent = {
      * @items.maximum 2147483647
      */
   amenities?: number[];
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   priceEgp?: string;
   /** @nullable */
   rentPeriod?: CreateProperty201EditorContentRentPeriod;
@@ -2699,7 +2699,7 @@ export type ListProperties200ItemsItemEditorContent = {
      * @items.maximum 2147483647
      */
   amenities?: number[];
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   priceEgp?: string;
   /** @nullable */
   rentPeriod?: ListProperties200ItemsItemEditorContentRentPeriod;
@@ -2945,7 +2945,7 @@ export type GetProperty200EditorContent = {
      * @items.maximum 2147483647
      */
   amenities?: number[];
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   priceEgp?: string;
   /** @nullable */
   rentPeriod?: GetProperty200EditorContentRentPeriod;
@@ -3213,7 +3213,7 @@ export type EditPropertyBodyContent = {
      * @items.maximum 2147483647
      */
   amenities?: number[];
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   priceEgp?: string;
   /** @nullable */
   rentPeriod?: EditPropertyBodyContentRentPeriod;
@@ -3363,7 +3363,7 @@ export type EditProperty200EditorContent = {
      * @items.maximum 2147483647
      */
   amenities?: number[];
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   priceEgp?: string;
   /** @nullable */
   rentPeriod?: EditProperty200EditorContentRentPeriod;
@@ -3691,7 +3691,7 @@ export type ActOnProperty201EditorContent = {
      * @items.maximum 2147483647
      */
   amenities?: number[];
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   priceEgp?: string;
   /** @nullable */
   rentPeriod?: ActOnProperty201EditorContentRentPeriod;
@@ -4220,7 +4220,7 @@ export type GetPropertyReview200EditorContent = {
      * @items.maximum 2147483647
      */
   amenities?: number[];
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   priceEgp?: string;
   /** @nullable */
   rentPeriod?: GetPropertyReview200EditorContentRentPeriod;
@@ -4690,7 +4690,7 @@ export type DecidePropertyReview201EditorContent = {
      * @items.maximum 2147483647
      */
   amenities?: number[];
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   priceEgp?: string;
   /** @nullable */
   rentPeriod?: DecidePropertyReview201EditorContentRentPeriod;
@@ -5017,7 +5017,7 @@ export type ModeratePropertyVisibility201EditorContent = {
      * @items.maximum 2147483647
      */
   amenities?: number[];
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   priceEgp?: string;
   /** @nullable */
   rentPeriod?: ModeratePropertyVisibility201EditorContentRentPeriod;
@@ -5337,7 +5337,7 @@ export type RevokePropertyPhoto201EditorContent = {
      * @items.maximum 2147483647
      */
   amenities?: number[];
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   priceEgp?: string;
   /** @nullable */
   rentPeriod?: RevokePropertyPhoto201EditorContentRentPeriod;
@@ -5616,7 +5616,7 @@ export type GetPublicProperty200 = {
   /** @minLength 1 */
   description: string;
   location: GetPublicProperty200Location;
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   priceEgp: string;
   /** @nullable */
   rentPeriod: GetPublicProperty200RentPeriod;
@@ -12643,7 +12643,7 @@ export type ActivatePlanAssignmentBody = {
   requestId: string;
   /** @maxLength 120 */
   externalRef?: string;
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   recordedRevenueEgp?: string;
 };
 
@@ -13026,7 +13026,7 @@ export type FeatureMyProperty503 = {
 export type GetCompoundPage200UnitsItem = {
   ref: string;
   title: string;
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   priceEgp: string;
 };
 
@@ -13049,12 +13049,12 @@ export type GetCompoundPage200 = {
   developer: string | null;
   /**
      * @nullable
-     * @pattern ^[1-9][0-9]{0,18}$
+     * @pattern ^[1-9][0-9]{0,11}$
      */
   minPrice: string | null;
   /**
      * @nullable
-     * @pattern ^[1-9][0-9]{0,18}$
+     * @pattern ^[1-9][0-9]{0,11}$
      */
   maxPrice: string | null;
   units: GetCompoundPage200UnitsItem[];
@@ -13153,7 +13153,7 @@ export type SubmitCompoundLeadBody = {
   fullName: string;
   /** @pattern ^[+]20(?:10|11|12|15)[0-9]{8}$ */
   phone: string;
-  /** @pattern ^[1-9][0-9]{0,18}$ */
+  /** @pattern ^[1-9][0-9]{0,11}$ */
   budgetEgp?: string;
   /**
      * @minLength 1
@@ -13800,7 +13800,7 @@ export type ListAdminCompoundLeads200ItemsItem = {
   phone: string;
   /**
      * @nullable
-     * @pattern ^[1-9][0-9]{0,18}$
+     * @pattern ^[1-9][0-9]{0,11}$
      */
   budgetEgp: string | null;
   unitType: string;
