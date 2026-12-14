@@ -15,6 +15,7 @@
       "persistent": true
     },
     "build": {
+      "env": ["PROPERTY_S3_ENDPOINT"],
       "dependsOn": [
         "^build"
       ],

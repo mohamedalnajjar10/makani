@@ -23,8 +23,8 @@ export default async function CommerceHome({params,searchParams}) {
   const permitted=factor?.status===200 && (!factor.data.required || Boolean(factor.data.verifiedUntil));
   const {error}=await searchParams;
   return <main className="mx-auto grid max-w-3xl gap-4 px-4 py-8">
-    <Link href={`/${locale}`} className="w-fit underline">{messages[locale].admin}</Link>
-    <h1 className="text-2xl font-bold">{labels.packages}</h1>
+    {profile?.status===200 && <Link href={`/${locale}`} className="w-fit underline">{messages[locale].admin}</Link>}
+    <h1 className="text-2xl font-bold">{profile?.status===200 ? labels.packages : messages[locale].admin}</h1>
     {error && <p role="alert">{labels.error}</p>}
     {profile?.status===200 && <form action={signOutStaff.bind(null,locale)}><button type="submit" className={buttonClasses({variant:'outline'})}>{common.logout}</button></form>}
     {factor?.status===200 && factor.data.required && !factor.data.verifiedUntil && <StaffSecondFactor locale={locale} enrolled={factor.data.enrolled} />}

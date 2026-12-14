@@ -6,12 +6,17 @@ const apiOrigin = (() => {
     return '';
   }
 })();
+// Direct browser uploads to local object storage need an explicit HTTP origin.
+const uploadEndpoint = process.env.PROPERTY_S3_ENDPOINT;
+const uploadOrigin = uploadEndpoint ? new URL(uploadEndpoint) : null;
+const localUpload = uploadOrigin?.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(uploadOrigin.hostname)
+  ? ' ' + uploadOrigin.origin : '';
 const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'" + (development ? " 'unsafe-eval'" : '') + ' https://accounts.google.com https://challenges.cloudflare.com',
   "style-src 'self' 'unsafe-inline' https://accounts.google.com",
   "img-src 'self' data: blob: https:" + (development ? ' http:' : (apiOrigin.startsWith('http://') ? ` ${apiOrigin}` : '')),
-  "connect-src 'self' https:" + (development ? ' http: ws: wss:' : (apiOrigin.startsWith('http://') ? ` ${apiOrigin}` : '')),
+  "connect-src 'self' https:" + (development ? ' http: ws: wss:' : (apiOrigin.startsWith('http://') ? ` ${apiOrigin}` : '') + localUpload),
   "worker-src 'self' blob:",
   'frame-src https://accounts.google.com https://challenges.cloudflare.com',
   "frame-ancestors 'none'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
