@@ -33,6 +33,7 @@ export async function pendingModeration(actor,cursor) {
         WHERE property_id=p.id AND revision_id=r.id AND action IN ('SUBMIT','RENEW')
         ORDER BY version DESC LIMIT 1
       ) history ON true
+      WHERE p.status <> 'ARCHIVED' AND u.status = 'ACTIVE' AND u.deleted_at IS NULL
     )
     SELECT * FROM queue WHERE $1::int IS NULL OR priority<$1 OR
       (priority=$1 AND ("submittedAt",id)>($2::timestamptz,$3::uuid))

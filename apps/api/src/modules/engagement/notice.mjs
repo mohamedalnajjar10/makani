@@ -18,9 +18,11 @@ export async function deliverNotice(select,send) {
   const params=[claim.row.id,claim.token];
   try { await send(claim.row); }
   catch(error) {
+    const MAX_ATTEMPTS = 5;
     await propertyPool.query(`UPDATE outbox_events SET mail_lease=NULL,
+      processed_at = CASE WHEN mail_attempts >= $3 THEN now() ELSE processed_at END,
       mail_available_at=now()+make_interval(secs=>power(2,least(mail_attempts,12)))
-      WHERE id=$1 AND mail_lease=$2`,params);
+      WHERE id=$1 AND mail_lease=$2`,[...params, MAX_ATTEMPTS]);
     throw error;
   }
   await propertyPool.query('UPDATE outbox_events SET processed_at=now(), mail_lease=NULL WHERE id=$1 AND mail_lease=$2',params);

@@ -78,6 +78,7 @@ Module({controllers: [FavoritesController, SavedSearchController, ContactControl
 export {consumePublication} from './alert-matching.mjs';
 export {deliverSavedSearchMail} from './alert-mail.mjs';
 export {mailpitTransport} from './mailpit.mjs';
+export {configuredEmailTransport, httpEmailTransport} from './email-transport.mjs';
 export {deliverViewingNotice} from './viewing-mail.mjs';
 export {deliverReportWarning} from './report-mail.mjs';
 

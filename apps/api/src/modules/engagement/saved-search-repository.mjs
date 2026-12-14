@@ -38,6 +38,8 @@ export function createSavedSearch(userId, settings, key) {
       return saved;
     }
     await db.query('DELETE FROM idempotency_records WHERE scope = $1 AND key_hash = $2', args);
+    const {rows: [existingCount]} = await db.query('SELECT count(*)::int AS total FROM saved_searches WHERE user_id = $1', [userId]);
+    if (existingCount.total >= 50) throw new ConflictException({code: 'SAVED_SEARCH_LIMIT'});
     const {rows: [saved]} = await db.query(`
       INSERT INTO saved_searches (user_id, name, filters, filters_hash, locale, frequency, notify_price_drops, is_active)
       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING ${columns}

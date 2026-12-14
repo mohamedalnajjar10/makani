@@ -1,5 +1,7 @@
 import {randomUUID} from 'node:crypto';
+import {ServiceUnavailableException} from '@nestjs/common';
 import Redis from 'ioredis';
+import {resolveValkeyUrl} from '../../config.mjs';
 import {transaction} from '../../database.mjs';
 
 const pending='makani:sponsors:pending';
@@ -21,7 +23,7 @@ const rotate=`
 `;
 
 export class SponsorMetrics {
-  redis=new Redis(process.env.VALKEY_URL||'redis://127.0.0.1:16379',{
+  redis=new Redis(resolveValkeyUrl(),{
     lazyConnect:true,maxRetriesPerRequest:0,connectTimeout:2000,commandTimeout:5000,
   });
 
@@ -32,7 +34,8 @@ export class SponsorMetrics {
 
   /** @param {string} slotId @param {string} actionId @param {'impressions'|'clicks'} kind */
   async record(slotId,actionId,kind) {
-    await this.redis.eval(add,3,`${prefix}seen:${slotId}:${kind}:${actionId}`,`${prefix}live:${slotId}:${cairo.format(new Date())}`,active,kind);
+    await this.redis.eval(add,3,`${prefix}seen:${slotId}:${kind}:${actionId}`,`${prefix}live:${slotId}:${cairo.format(new Date())}`,active,kind)
+      .catch(() => { throw new ServiceUnavailableException(); });
   }
 
   /** @param {string} key */

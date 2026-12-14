@@ -50,20 +50,25 @@ export function resolveReport(actor,id,input) {
   const abilities=ForbiddenError.from(defineAbilityFor(actor));
   abilities.throwUnlessCan(input.action==='BAN'?'ban':'triage','Report');
   return transaction(async db=>{
-    const {rows:[row]}=await db.query(`SELECT report.*,p.owner_id,p.status AS property_status,p.version
-      FROM reports report JOIN properties p ON p.id=report.property_id WHERE report.id=$1 FOR UPDATE OF report`,[id]);
+    const {rows:[row]}=await db.query(`SELECT report.*,p.owner_id,p.status AS property_status,p.version,
+      p.expires_at > statement_timestamp() AS unexpired
+      FROM reports report JOIN properties p ON p.id=report.property_id WHERE report.id=$1 FOR UPDATE OF report, p`,[id]);
     if(!row) throw new NotFoundException();
     if(row.status!=='OPEN') return reportReceipt.parse(row);
-    if (input.action==='HIDE' && row.property_status!=='SUSPENDED') {
+    if (input.action==='HIDE' && row.property_status==='PUBLISHED' && row.unexpired) {
       await moderateVisibilityInTransaction(db,actor,row.property_id,{action:'SUSPEND',version:row.version,reason:input.note});
     }
     if(input.action==='BAN') {
-      const banned=await db.query("UPDATE users SET status='BANNED',token_version=token_version+1 WHERE id=$1 AND role IN ('LISTER','SEEKER') RETURNING id",[row.owner_id]);
+      const banned=await db.query(
+        "UPDATE users SET status='BANNED',token_version=token_version+1 WHERE id=$1 AND role IN ('LISTER','SEEKER') AND deleted_at IS NULL AND status<>'DELETED' RETURNING id",
+        [row.owner_id],
+      );
       if(!banned.rowCount) throw new ConflictException({code:'REPORT_OWNER_PROTECTED'});
       await db.query('UPDATE refresh_tokens SET revoked_at=now() WHERE user_id=$1 AND revoked_at IS NULL',[row.owner_id]);
       await db.query(`INSERT INTO outbox_events(event,aggregate_id,payload)
         SELECT 'property.owner_banned',id,jsonb_build_object('schemaVersion',1,'version',version)
         FROM properties WHERE owner_id=$1 AND status='PUBLISHED'`,[row.owner_id]);
+      await db.query('UPDATE property_publication SET projection=NULL WHERE property_id IN (SELECT id FROM properties WHERE owner_id=$1)',[row.owner_id]);
     }
     if(input.action==='WARN') {
       await db.query("INSERT INTO outbox_events(event,aggregate_id,payload) VALUES ('report.publisher_warned',$1,$2)",

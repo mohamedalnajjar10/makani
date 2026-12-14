@@ -33,6 +33,8 @@ export function saveTaxonomy(actor,kind,id,input) {
       WHERE id=$1 RETURNING ${returning}`,[id,input.active,input.order,...(category?[input.purposes??null]:[])]);
     await db.query(`INSERT INTO audit_logs(actor_id,event,resource_id,changes)
       VALUES ($1,$2,md5($3)::uuid,$4)`,[actor.id,'taxonomy.'+kind,kind+':'+id,{before:prior,after:row}]);
+    await db.query(`INSERT INTO outbox_events(event,aggregate_id,payload)
+      VALUES ('reference.taxonomy_updated',md5($1)::uuid,$2)`,[kind+':'+id,{schemaVersion:1,kind,id}]);
     return taxonomyEntry.parse({...row,kind});
   });
 }

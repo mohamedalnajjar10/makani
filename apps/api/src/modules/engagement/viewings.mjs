@@ -98,6 +98,11 @@ export function createViewing(actor, propertyId, input, key) {
       if (existing.request_hash !== requestHash) throw new ConflictException({code:'IDEMPOTENCY_KEY_REUSED'});
       return detail(db,actor.id,await readRow(db,actor,existing.id));
     }
+    const {rows:[openCount]} = await db.query(`
+      SELECT count(*)::int AS total FROM viewing_requests
+      WHERE seeker_id = $1 AND status IN ('REQUESTED','ALTERNATIVE_PROPOSED','CONFIRMED')
+    `, [actor.id]);
+    if (openCount.total >= 20) throw new ConflictException({code:'VIEWING_LIMIT'});
     const {rows:[property]} = await db.query(`SELECT p.owner_id,p.live_revision_id FROM properties p
       JOIN users u ON u.id=p.owner_id JOIN property_revisions r ON r.id=p.live_revision_id AND r.property_id=p.id
       WHERE p.id=$1 AND p.owner_id<>$2 AND ${publicPropertyEligibility} FOR SHARE OF p,u`,[propertyId,actor.id]);
@@ -114,7 +119,7 @@ export function createViewing(actor, propertyId, input, key) {
 
 /** @param {Actor} actor @param {string} id */
 export function getViewing(actor,id) {
-  return transaction(async db => detail(db,actor.id,await readRow(db,actor,id,true)));
+  return transaction(async db => detail(db,actor.id,await readRow(db,actor,id,false)));
 }
 
 /** @param {Actor} actor @param {'seeker' | 'owner'} scope @param {string | undefined} cursor */
