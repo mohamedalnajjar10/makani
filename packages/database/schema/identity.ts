@@ -1,7 +1,7 @@
 import {sql} from 'drizzle-orm';
 import {
   boolean, check, customType, index, integer, jsonb, pgEnum, pgTable, smallint, text, timestamp,
-  unique, uniqueIndex, uuid,
+  unique, uniqueIndex, uuid, type AnyPgColumn,
 } from 'drizzle-orm/pg-core';
 
 const citext = customType<{data: string}>({dataType: () => 'citext'});
@@ -45,7 +45,7 @@ export const refreshTokens = pgTable('refresh_tokens', {
   familyId: uuid('family_id').notNull(), tokenHash: text('token_hash').notNull().unique(),
   platform: sessionPlatform().notNull(), deviceName: text('device_name'),
   expiresAt: timestamptz('expires_at').notNull(), revokedAt: timestamptz('revoked_at'),
-  createdAt: timestamptz('created_at').notNull().defaultNow(), replacedBy: uuid('replaced_by'),
+  createdAt: timestamptz('created_at').notNull().defaultNow(), replacedBy: uuid('replaced_by').references((): AnyPgColumn => refreshTokens.id, {onDelete: 'set null'}),
 }, table => [
   index().on(table.userId, table.createdAt, table.id),
   index().on(table.familyId),

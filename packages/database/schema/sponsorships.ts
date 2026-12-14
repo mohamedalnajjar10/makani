@@ -12,7 +12,8 @@ export const sponsoredSlots=pgTable('sponsored_slots',{
 export const sponsoredDaily=pgTable('sponsored_daily',{
   slotId:uuid('slot_id').notNull().references(()=>sponsoredSlots.id,{onDelete:'cascade'}),day:date().notNull(),
   impressions:integer().notNull().default(0),clicks:integer().notNull().default(0),
-},row=>[primaryKey({columns:[row.slotId,row.day]})]);
+},row=>[primaryKey({columns:[row.slotId,row.day]}),
+  check('sponsored_daily_nonnegative',sql`${row.impressions}>=0 AND ${row.clicks}>=0`)]);
 export const sponsoredBatches=pgTable('sponsored_batches',{
   id:uuid().primaryKey(),appliedAt:timestamp('applied_at',{withTimezone:true}).notNull().defaultNow(),
 });

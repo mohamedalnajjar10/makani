@@ -162,6 +162,13 @@
       "when": 1797173234460,
       "tag": "0022_erase_deleted_listing_locations",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1797193780016,
+      "tag": "0023_integrity_constraints",
+      "breakpoints": true
     }
   ]
 }
