@@ -7,7 +7,8 @@ import {once} from 'node:events';
 
 test('public health route reports readiness', async () => {
   const api = spawn(process.execPath, [fileURLToPath(new URL('./src/main.mjs', import.meta.url))], {
-    env: {...process.env, PORT: '0'}, stdio: ['ignore','pipe','inherit'], windowsHide: true
+    env: {...process.env, NODE_ENV: 'test', HOST: '127.0.0.1', PORT: '0'},
+    stdio: ['ignore','pipe','inherit'], windowsHide: true
   });
   let output = '';
   api.stdout.on('data', chunk => { output += chunk; });
