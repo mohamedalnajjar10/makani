@@ -27,6 +27,7 @@ import {
 import {
   authenticate,
   defineAbilityFor,
+  IdentityModule,
   IdentityThrottle,
   problemSchema,
   resolveClientIp,
@@ -87,9 +88,10 @@ export class SearchController {
     return body;
   }
 
-  /** @param {Record<string, unknown>} rawQuery */
-  async sitemap(rawQuery) {
+  /** @param {Record<string, unknown>} rawQuery @param {import('fastify').FastifyRequest} req */
+  async sitemap(rawQuery, req) {
     ForbiddenError.from(publicAbility).throwUnlessCan('read', 'Search');
+    await this.throttle.check('search:sitemap', resolveClientIp(req), 30, 60);
     const parsed = sitemapQuery.safeParse(rawQuery);
     if (!parsed.success) throw new BadRequestException();
     return this.service.getSitemapEntries(parsed.data.page, parsed.data.pageSize);
@@ -160,6 +162,7 @@ registerSearchRoute('detail', 'properties/:refCode', 'getSearchPropertyDetail', 
   param: 'refCode',
 });
 registerSearchRoute('sitemap', 'sitemap', 'getSearchSitemap', sitemapEntriesResponse, {
+  withReq: true,
   queryParams: [{name: 'page'}, {name: 'pageSize'}],
 });
 
@@ -193,9 +196,9 @@ for (const status of [401, 403]) {
 
 export class SearchModule {}
 Module({
+  imports: [IdentityModule],
   controllers: [SearchController, AdminSearchController],
   providers: [
-    IdentityThrottle,
     {provide: SearchService, useFactory: () => new SearchService()},
   ],
   exports: [SearchService],

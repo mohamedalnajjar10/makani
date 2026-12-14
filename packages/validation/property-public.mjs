@@ -3,7 +3,9 @@ import {z} from 'zod';
 const uuid = z.uuid();
 const version = z.number().int().positive();
 const point = z.strictObject({lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180)});
-export const egpPrice = z.string().regex(/^[1-9][0-9]{0,18}$/).refine(value => value.length < 19 || value <= '9223372036854775807');
+// Cap at 100 billion EGP so priceEgp and DAILY * 30 stay strictly within Number.MAX_SAFE_INTEGER (F-06).
+export const MAX_EGP_PRICE = 100_000_000_000n;
+export const egpPrice = z.string().regex(/^[1-9][0-9]{0,11}$/).refine(value => BigInt(value) <= MAX_EGP_PRICE);
 const ref = z.string().regex(/^EG-\d+$/);
 export const publicPropertyV1 = z.strictObject({
   propertyId: uuid, ref, revisionId: uuid, version,

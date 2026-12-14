@@ -103,6 +103,8 @@ export function updateDraft(actor,id,input) {
   return transaction(async db => {
     const p = await propertyRow(db,id,actor,'owner',true);
     checkVersion(p,input.version);
+    const effective = p.status === 'PUBLISHED' && !p.unexpired ? 'EXPIRED' : p.status;
+    if (!visibility.EDIT.includes(effective)) throw new ConflictException({code:'INVALID_PROPERTY_TRANSITION'});
     const r = await revision(db,p.editor_id);
     if (!r || r.id !== input.revisionId || r.state !== 'EDITING') throw new ConflictException({code:'REVISION_NOT_EDITABLE'});
     const {rowCount} = await db.query(`
@@ -247,6 +249,11 @@ export function decideReview(actor,id,input) {
     const revisionState = {APPROVE:'APPROVED',REJECT:'REJECTED',REQUEST_CHANGES:'CHANGES_REQUESTED'}[decision];
     const next = {...p};
     if (decision === 'APPROVE') {
+      const {rowCount: activeLister} = await db.query(
+        "SELECT 1 FROM users WHERE id=$1 AND status='ACTIVE' AND deleted_at IS NULL AND role='LISTER' FOR SHARE",
+        [p.owner_id],
+      );
+      if (!activeLister) throw new ConflictException({code:'OWNER_NOT_ELIGIBLE'});
       await validatedSubmission(db,p,r);
       if (p.live_revision_id) await db.query("UPDATE property_revisions SET state='SUPERSEDED' WHERE id=$1",[p.live_revision_id]);
       Object.assign(next,{status:'PUBLISHED',live_revision_id:r.id,editor_id:null,expires_at:nextExpiry()});

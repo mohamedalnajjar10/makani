@@ -1,3 +1,4 @@
+import {AsyncLocalStorage} from 'node:async_hooks';
 import {listingProjection,publicPropertyEligibility} from '../../listing-sql.mjs';
 import {createPool,transact} from '../../database.mjs';
 import {
@@ -139,6 +140,8 @@ export class PropertySearchSource {
   constructor(options = {}) {
     this.pool = options.pool || createPool();
     this.ownsPool = !options.pool;
+    /** @type {AsyncLocalStorage<import('pg').PoolClient>} */
+    this.txStorage = new AsyncLocalStorage();
     this.mode = process.env.NODE_ENV === 'production' ? 'postgres' : options.mode || /** @type {'auto' | 'postgres' | 'fixture'} */ (process.env.SEARCH_SOURCE_MODE || 'auto');
     /** @type {boolean | null} */
     this.hasPhase2Tables = null;
@@ -153,13 +156,22 @@ export class PropertySearchSource {
   }
 
   /**
-   * Returns whether Phase 2 PostgreSQL tables (`properties`, `property_revisions`, `outbox_events`) exist.
+   * Returns the active transactional client if inside writeIndex/outbox, else the pool (prevents self-deadlock).
+   * @param {import('pg').Pool | import('pg').PoolClient} [override]
    */
-  async hasPostgresSchema() {
+  db(override) {
+    return override || this.txStorage.getStore() || this.pool;
+  }
+
+  /**
+   * Returns whether Phase 2 PostgreSQL tables (`properties`, `property_revisions`, `outbox_events`) exist.
+   * @param {import('pg').Pool | import('pg').PoolClient} [client]
+   */
+  async hasPostgresSchema(client) {
     if (this.mode === 'fixture') return false;
     if (this.mode === 'postgres') return true;
     {
-      const {rows} = await this.pool.query(
+      const {rows} = await this.db(client).query(
         `SELECT COUNT(*)::int AS cnt FROM information_schema.tables
          WHERE table_schema = 'public'
            AND table_name IN ('properties', 'property_revisions', 'outbox_events')`,
@@ -300,10 +312,11 @@ export class PropertySearchSource {
    * Loads the authoritative live state for a property by id or refCode.
    * Used by SearchIndexer (never trusting outbox payload) and by detail route (0ms consistency).
    * @param {string} idOrRef
+   * @param {import('pg').Pool | import('pg').PoolClient} [client]
    */
-  async getLivePropertyState(idOrRef) {
-    if (await this.hasPostgresSchema()) {
-      const rows = await this.queryPostgresByIdOrRef(idOrRef);
+  async getLivePropertyState(idOrRef, client) {
+    if (await this.hasPostgresSchema(client)) {
+      const rows = await this.queryPostgresByIdOrRef(idOrRef, client);
       if (rows[0]) return rows[0];
     }
     if (!this.shouldIncludeFixtures()) return null;
@@ -322,9 +335,10 @@ export class PropertySearchSource {
    *
    * @param {Record<string, any>} [filters]
    * @param {{after: string | null, limit: number}} [batch]
+   * @param {import('pg').Pool | import('pg').PoolClient} [client]
    */
-  async queryPostgresPublished(filters = {}, batch) {
-    const {rows} = await this.pool.query(`
+  async queryPostgresPublished(filters = {}, batch, client) {
+    const {rows} = await this.db(client).query(`
       ${listingProjection}
       WHERE ${publicPropertyEligibility}
         AND ($1::uuid IS NULL OR p.id > $1)
@@ -344,9 +358,9 @@ export class PropertySearchSource {
     return rows.map(row => this.mapPostgresRow(row));
   }
 
-  /** @param {string} idOrRef */
-  async queryPostgresByIdOrRef(idOrRef) {
-    const {rows} = await this.pool.query(`
+  /** @param {string} idOrRef @param {import('pg').Pool | import('pg').PoolClient} [client] */
+  async queryPostgresByIdOrRef(idOrRef, client) {
+    const {rows} = await this.db(client).query(`
       ${listingProjection}
       WHERE ${/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(idOrRef) ? 'p.id = $1::uuid' : 'p.ref = upper($1)'}
       LIMIT 1
@@ -384,15 +398,10 @@ export class PropertySearchSource {
 
   /** @param {(event: Record<string, any>) => Promise<void>} processEvent */
   async processPostgresOutboxEvent(processEvent) {
-    const db = await this.pool.connect();
-    try {
-      await db.query('BEGIN');
+    return transact(this.pool, async db => {
       // Serialize index writes across workers so older writes cannot land after newer ones.
       const {rows: [lock]} = await db.query("SELECT pg_try_advisory_xact_lock(hashtextextended('makani.search.index.outbox',0)) AS locked");
-      if (!lock.locked) {
-        await db.query('ROLLBACK');
-        return false;
-      }
+      if (!lock.locked) return false;
       const {rows: [event]} = await db.query(`
         SELECT o.id, o.aggregate_id AS "propertyId", o.event AS "eventType",
                COALESCE((o.payload->>'version')::int, 0) AS "stateVersion"
@@ -404,17 +413,11 @@ export class PropertySearchSource {
         FOR UPDATE OF o SKIP LOCKED
       `);
       if (event) {
-        await processEvent(event);
+        await this.txStorage.run(db, () => processEvent(event));
         await db.query('INSERT INTO search_index_receipts(event_id) VALUES ($1)', [event.id]);
       }
-      await db.query('COMMIT');
       return Boolean(event);
-    } catch (error) {
-      await db.query('ROLLBACK');
-      throw error;
-    } finally {
-      db.release();
-    }
+    });
   }
 
   /**
@@ -603,9 +606,9 @@ export class PropertySearchSource {
   /** @template T @param {()=>Promise<T>} work */
   async writeIndex(work) {
     if (this.mode === 'fixture') return work();
-    return transact(this.pool,async db=>{
+    return transact(this.pool, async db => {
       await db.query("SELECT pg_advisory_xact_lock(hashtextextended('makani.search.index.outbox',0))");
-      return work();
+      return this.txStorage.run(db, work);
     });
   }
 

@@ -130,7 +130,13 @@ const optionalNumberList = z.preprocess(
 export const egyptBbox = z.string().regex(
   /^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$/,
   'bbox must be minLng,minLat,maxLng,maxLat',
-);
+).refine(value => {
+  const [minLng, minLat, maxLng, maxLat] = value.split(',').map(Number);
+  return Number.isFinite(minLng) && Number.isFinite(minLat) && Number.isFinite(maxLng) && Number.isFinite(maxLat)
+    && minLng < maxLng && minLat < maxLat
+    && minLat >= 22 && maxLat <= 31.7
+    && minLng >= 24.7 && maxLng <= 37;
+}, 'bbox coordinates must be within Egypt bounds with min < max');
 
 export const searchPropertiesQuery = z.object({
   q: z.string().trim().max(120).optional(),

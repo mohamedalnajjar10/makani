@@ -37,8 +37,20 @@ export async function validatedSubmission(db, property, revision) {
   const attributes = category && categorySubmissionSchema(category.metadata.slug, property.purpose);
   if (!attributes?.safeParse({attributes: data.attributes, ...(rental ? {rentPeriod: data.rentPeriod} : {})}).success ||
     (rental !== (data.rentPeriod !== null))) throw new BadRequestException({code: 'INVALID_CATEGORY_DETAILS'});
+  const {rowCount: activeCategory} = await db.query(
+    'SELECT 1 FROM categories WHERE id = $1 AND is_active AND $2::listing_purpose = ANY(allowed_purposes)',
+    [property.category_id, property.purpose],
+  );
+  if (!activeCategory) throw new BadRequestException({code: 'INVALID_CATEGORY'});
   if (!data.amenities.every(id => propertyAmenities.some(item => item.id === id && item.categoryIds.includes(property.category_id)))) {
     throw new BadRequestException({code: 'INVALID_AMENITIES'});
+  }
+  if (data.amenities.length > 0) {
+    const {rows: [activeAmenities]} = await db.query(
+      'SELECT count(*)::int AS active FROM amenities WHERE id = ANY($1::int[]) AND is_active',
+      [data.amenities],
+    );
+    if (activeAmenities.active !== data.amenities.length) throw new BadRequestException({code: 'INVALID_AMENITIES'});
   }
   const {rows: [media]} = await db.query(`
     SELECT count(*)::int AS ready FROM media_assets

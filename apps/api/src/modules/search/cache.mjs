@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import Redis from 'ioredis';
+import {resolveValkeyUrl} from '../../config.mjs';
 
 /**
  * Valkey L2 cache with in-process Singleflight coalescing and ±10% TTL jitter
@@ -13,7 +14,7 @@ export class SearchCache {
     /** @type {Map<string, Promise<unknown>>} */
     this.inflight = new Map();
     this.localVersion = '1';
-    this.redis = new Redis(options.url || process.env.VALKEY_URL || 'redis://127.0.0.1:16379', {
+    this.redis = new Redis(resolveValkeyUrl(options.url), {
       lazyConnect: true,
       maxRetriesPerRequest: 1,
       connectTimeout: 1000,
