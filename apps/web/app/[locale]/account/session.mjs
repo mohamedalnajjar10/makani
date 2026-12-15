@@ -2,6 +2,12 @@ import 'server-only';
 import {cache} from 'react';
 import {cookies, headers} from 'next/headers';
 import {getMe, listSessions, refresh} from '@makani/api-client';
+import {
+  forgetRefreshToken,
+  isAccessTokenUsable,
+  isSecureCookieFromRequest,
+  refreshSessionSingleFlight,
+} from '#lib/session-refresh';
 
 const baseUrl = process.env.MAKANI_API_URL || 'http://localhost:3002';
 export const apiOptions = {baseUrl, cache: /** @type {const} */ ('no-store')};
@@ -11,6 +17,17 @@ const secureCookie = configuredOrigin
   : process.env.NODE_ENV === 'production';
 export const cookieOptions = {httpOnly: true, sameSite: /** @type {const} */ ('lax'),
   secure: secureCookie, path: '/'};
+
+export async function resolveCookieOptions() {
+  const incoming = await headers();
+  const secure = isSecureCookieFromRequest({
+    configuredOrigin: process.env.MAKANI_WEB_ORIGIN,
+    nodeEnv: process.env.NODE_ENV,
+    host: incoming.get('host'),
+    forwardedProto: incoming.get('x-forwarded-proto'),
+  });
+  return {httpOnly: true, sameSite: /** @type {const} */ ('lax'), secure, path: '/'};
+}
 
 export async function protectOrigin() {
   const request = await headers();
@@ -31,8 +48,16 @@ export async function protectOrigin() {
 /** @param {import('@makani/api-client').Login200} tokens */
 export async function writeTokens(tokens) {
   const jar = await cookies();
-  jar.set('makani_access', tokens.accessToken, {...cookieOptions, maxAge: 15 * 60});
-  jar.set('makani_refresh', tokens.refreshToken, {...cookieOptions, maxAge: 30 * 24 * 60 * 60});
+  const opts = await resolveCookieOptions();
+  jar.set('makani_access', tokens.accessToken, {...opts, maxAge: 15 * 60});
+  jar.set('makani_refresh', tokens.refreshToken, {...opts, maxAge: 30 * 24 * 60 * 60});
+}
+
+export async function clearSessionCookies() {
+  const jar = await cookies();
+  forgetRefreshToken(jar.get('makani_refresh')?.value);
+  jar.delete('makani_access');
+  jar.delete('makani_refresh');
 }
 
 export async function forwardedHeaders(extra = {}) {
@@ -45,8 +70,9 @@ export async function forwardedHeaders(extra = {}) {
   return requestHeaders;
 }
 
-export async function authenticatedOptions() {
-  const token = (await cookies()).get('makani_access')?.value;
+/** @param {string} [accessTokenOverride] */
+export async function authenticatedOptions(accessTokenOverride) {
+  const token = accessTokenOverride ?? (await cookies()).get('makani_access')?.value;
   const requestHeaders = await forwardedHeaders();
   if (token) requestHeaders.set('authorization', `Bearer ${token}`);
   return {...apiOptions, headers: requestHeaders};
@@ -55,30 +81,43 @@ export async function authenticatedOptions() {
 export async function renew() {
   const jar = await cookies();
   const value = jar.get('makani_refresh')?.value;
-  if (!value) return false;
-  const response = await refresh({refreshToken: value}, {...apiOptions, headers: await forwardedHeaders()}).catch(() => null);
-  if (response?.status === 200) {
-    await writeTokens(response.data);
-    return true;
+  if (!value) return null;
+  const reqHeaders = await forwardedHeaders();
+  const outcome = await refreshSessionSingleFlight(
+    value,
+    token => refresh({refreshToken: token}, {...apiOptions, headers: reqHeaders}).catch(() => null),
+  );
+  if (outcome.ok) {
+    await writeTokens(outcome.tokens);
+    return outcome.tokens;
   }
-  if (response && (response.status === 401 || Number(response.status) === 403)) {
+  if (outcome.revoke) {
+    forgetRefreshToken(value);
     jar.delete('makani_access');
     jar.delete('makani_refresh');
   }
-  return false;
+  return null;
 }
 
 /**
- * Runs an authenticated Server Action API call, automatically rotating the access token
- * once on 401 when a valid refresh cookie is present.
+ * Runs an authenticated Server Action API call, proactively refreshing an expired/missing
+ * access token and retrying once on 401 when a valid refresh cookie is present.
  * @template {{status: number}} T
  * @param {(options: Awaited<ReturnType<typeof authenticatedOptions>>) => Promise<T>} fn
  * @returns {Promise<T>}
  */
 export async function withSessionRetry(fn) {
-  const first = await fn(await authenticatedOptions());
-  if (first.status === 401 && await renew()) {
-    return fn(await authenticatedOptions());
+  const jar = await cookies();
+  const currentAccess = jar.get('makani_access')?.value;
+  let initialAccess = currentAccess;
+  if (!isAccessTokenUsable(currentAccess) && jar.has('makani_refresh')) {
+    const refreshed = await renew();
+    if (refreshed) initialAccess = refreshed.accessToken;
+  }
+  const first = await fn(await authenticatedOptions(initialAccess));
+  if (first.status === 401) {
+    const retried = await renew();
+    if (retried) return fn(await authenticatedOptions(retried.accessToken));
   }
   return first;
 }

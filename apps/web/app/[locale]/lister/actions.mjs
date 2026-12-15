@@ -2,17 +2,13 @@
 import {actOnProperty, completePropertyPhoto, createProperty, createPropertyPhoto, editProperty,
   getCities, getCompounds, getDistricts, getProperty, getPropertyPhotoPreview} from '@makani/api-client';
 import {editListing, listingCursor, listingStart, ownerTransition, photoIntent, referenceId, referenceSlug} from '@makani/validation';
-import {apiOptions, authenticatedOptions, protectOrigin, renew} from '../account/session.mjs';
+import {apiOptions, protectOrigin, withSessionRetry} from '../account/session.mjs';
 
-/** @template {{status:number}} T @param {(options: Awaited<ReturnType<typeof authenticatedOptions>>) => Promise<T>} operation */
+/** @template {{status:number}} T @param {(options: Awaited<ReturnType<typeof import('../account/session.mjs').authenticatedOptions>>) => Promise<T>} operation */
 async function mutate(operation) {
   if (!await protectOrigin()) return null;
   try {
-    let result = await operation(await authenticatedOptions());
-    if (result.status === 401 && await renew()) {
-      result = await operation(await authenticatedOptions());
-    }
-    return result;
+    return await withSessionRetry(operation);
   } catch {
     return null;
   }
