@@ -1,7 +1,60 @@
 import {z} from 'zod';
+import {egyptPhoneInput} from './phone.mjs';
 
 const email = z.email().max(254).transform(value => value.toLowerCase());
-const password = z.string().min(12).max(128);
+export const PASSWORD_MIN_LENGTH = 12;
+export const PASSWORD_MAX_LENGTH = 128;
+const password = z.string().min(PASSWORD_MIN_LENGTH).max(PASSWORD_MAX_LENGTH);
+
+/**
+ * Evaluates a password against the exact backend constraints (`min(12).max(128)`)
+ * plus live strength signals (letters, digits, uppercase/symbols, length bonus).
+ * `isValid` mirrors the backend `registrationInput` password schema 100%.
+ * @param {string} value
+ */
+export function evaluatePassword(value) {
+  const text = typeof value === 'string' ? value : '';
+  const length = text.length;
+  const minLength = length >= PASSWORD_MIN_LENGTH;
+  const maxLength = length > 0 && length <= PASSWORD_MAX_LENGTH;
+  const hasLetter = /[A-Za-z\u0600-\u06FF]/.test(text);
+  const hasNumber = /\d/.test(text);
+  const hasUpperOrSymbol = /[A-Z]/.test(text) || /[^A-Za-z0-9\u0600-\u06FF\s]/.test(text);
+  const isValid = minLength && maxLength;
+
+  let score = 0;
+  if (length > 0) {
+    if (minLength) score += 1;
+    if (minLength && length >= 16) score += 1;
+    if (hasLetter && hasNumber) score += 1;
+    if (hasUpperOrSymbol) score += 1;
+    if (!minLength) score = Math.min(score, 1);
+    if (!maxLength) score = 0;
+  }
+
+  /** @type {'empty' | 'weak' | 'fair' | 'good' | 'strong'} */
+  const level = length === 0
+    ? 'empty'
+    : !isValid || score <= 1
+      ? 'weak'
+      : score === 2
+        ? 'fair'
+        : score === 3
+          ? 'good'
+          : 'strong';
+
+  return {
+    length,
+    minLength,
+    maxLength,
+    hasLetter,
+    hasNumber,
+    hasUpperOrSymbol,
+    isValid,
+    score,
+    level,
+  };
+}
 const platform = z.enum(['WEB', 'IOS', 'ANDROID']).default('WEB');
 const role = z.enum(['SEEKER', 'LISTER', 'MODERATOR', 'ADMIN']);
 
@@ -11,7 +64,7 @@ export const loginInput = z.strictObject({email, password: z.string().min(1).max
 export const refreshInput = z.strictObject({refreshToken: z.string().regex(/^[A-Za-z0-9_-]{43}$/)});
 export const idempotencyKey = z.string().regex(/^[A-Za-z0-9_-]{16,128}$/);
 export const phoneChallengeInput = z.strictObject({
-  phone: z.string().regex(/^[+]20(?:10|11|12|15)[0-9]{8}$/),
+  phone: egyptPhoneInput,
   turnstile: z.string().min(1).max(2048).optional(),
 });
 export const phoneVerificationInput = z.strictObject({challengeId: z.uuid(), code: z.string().regex(/^[0-9]{6}$/)});

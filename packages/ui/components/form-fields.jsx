@@ -68,9 +68,10 @@ export function PhoneEgyptInput({label, hint, className, wrapperClassName, ...pr
         </span>
         <input
           type="tel"
+          inputMode="tel"
           dir="ltr"
           autoComplete="tel"
-          placeholder="100 456 7890"
+          placeholder="010 1234 5678"
           className={cn(
             'min-w-0 flex-1 bg-transparent px-3.5 font-mono text-[14px] text-[var(--foreground)] outline-none placeholder:text-[var(--text-muted)]',
             className,

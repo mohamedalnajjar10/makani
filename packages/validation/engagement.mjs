@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {egyptPhoneE164} from './phone.mjs';
 import {phoneChallengeInput} from './identity.mjs';
 import {listingRef} from './property.mjs';
 import {searchPropertiesQuery} from './search.mjs';
@@ -40,4 +41,4 @@ export const contactInput = z.strictObject({
   channel: z.enum(['PHONE', 'WHATSAPP']),
   turnstile: phoneChallengeInput.shape.turnstile,
 });
-export const contactResponse = z.object({phone: phoneChallengeInput.shape.phone, ref: listingRef});
+export const contactResponse = z.object({phone: egyptPhoneE164, ref: listingRef});
