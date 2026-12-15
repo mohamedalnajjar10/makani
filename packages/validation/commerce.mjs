@@ -1,6 +1,6 @@
 import {z} from 'zod';
 
-import {phoneChallengeInput} from './identity.mjs';
+import {egyptPhoneE164, egyptPhoneInput} from './phone.mjs';
 import {egpPrice} from './property-public.mjs';
 import {referenceSlug, referenceId} from './reference.mjs';
 
@@ -15,7 +15,7 @@ export const plan = z.object({
 });
 export const planCatalog=z.array(plan);
 export const planRequestInput=z.strictObject({
-  planId:id, propertyId:id.optional(), phone:phoneChallengeInput.shape.phone,
+  planId:id, propertyId:id.optional(), phone:egyptPhoneInput,
   agency:z.string().trim().max(120).optional(), note:z.string().trim().max(500).optional(),
 });
 export const planRequest=z.object({id, userId:id, planId:id, propertyId:id.nullable(), status:z.enum(['NEW','ACTIVATED','DECLINED']),
@@ -25,7 +25,7 @@ export const listingEntitlements=z.object({
   assignments:z.array(z.object({id,planSnapshot:plan,endsAt:z.iso.datetime()})),
 });
 export const planRequestPage=z.object({items:z.array(planRequest),next:id.nullable()});
-export const adminPlanRequests=z.object({items:z.array(planRequest.extend({phone:phoneChallengeInput.shape.phone,
+export const adminPlanRequests=z.object({items:z.array(planRequest.extend({phone:egyptPhoneE164,
   agency:z.string().nullable(),note:z.string().nullable()})),next:id.nullable()});
 export const assignmentInput=z.strictObject({requestId:id, externalRef:z.string().trim().max(120).optional(),recordedRevenueEgp:egpPrice.optional()});
 export const assignmentResponse=z.object({id,status:z.enum(['ACTIVE','EXPIRED','REVOKED']),planSnapshot:plan,endsAt:z.iso.datetime()});
@@ -34,14 +34,14 @@ export const compoundId=referenceId;
 export const compoundDetail=z.object({id:z.number().int(),slug:referenceSlug,nameAr:z.string(),nameEn:z.string(),
   cityAr:z.string(),cityEn:z.string(),developer:z.string().nullable(),minPrice:egpPrice.nullable(),maxPrice:egpPrice.nullable(),
   units:z.array(z.object({ref:z.string(),title:z.string(),priceEgp:egpPrice}))});
-export const compoundLeadInput=z.strictObject({fullName:z.string().trim().min(2).max(120),phone:phoneChallengeInput.shape.phone,
+export const compoundLeadInput=z.strictObject({fullName:z.string().trim().min(2).max(120),phone:egyptPhoneInput,
   budgetEgp:egpPrice.optional(),unitType:z.string().trim().min(1).max(80),purpose:z.enum(['SALE','RENT'])});
 export const compoundLeadStatus=z.enum(['NEW','CONTACTED','QUALIFIED','ASSIGNED_TO_PARTNER','CLOSED_WON','CLOSED_LOST']);
 export const compoundLeadReceipt=z.object({id,status:compoundLeadStatus});
 export const compoundLeadChange=z.strictObject({status:compoundLeadStatus,assignee:z.string().trim().max(120).nullable(),
   note:z.string().trim().max(500).nullable()});
 export const compoundLeadPage=z.object({items:z.array(compoundLeadReceipt.extend({
-  compoundId:z.number().int(),fullName:z.string(),phone:phoneChallengeInput.shape.phone,budgetEgp:egpPrice.nullable(),
+  compoundId:z.number().int(),fullName:z.string(),phone:egyptPhoneE164,budgetEgp:egpPrice.nullable(),
   unitType:z.string(), purpose:z.enum(['SALE','RENT']),assignee:z.string().nullable(), note:z.string().nullable(), createdAt:z.iso.datetime(),
 })),next:id.nullable()});
 

@@ -2,7 +2,7 @@
 
 import {useRouter} from 'next/navigation';
 import {useEffect, useState} from 'react';
-import {buttonClasses} from '@makani/ui/components/button';
+import {Button} from '@makani/ui/components/button';
 
 /**
  * URL-synced search & browse filter bar.
@@ -196,7 +196,7 @@ export function SearchFilters({locale, basePath, initialFilters, categories, lab
             <button
               type="button"
               onClick={() => setForm(prev => ({...prev, district: ''}))}
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--muted)] px-2.5 py-0.5 text-[12px] text-[var(--foreground)] hover:border-[var(--primary)]"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--muted)] px-2.5 py-0.5 text-[12px] text-[var(--foreground)] transition-colors hover:border-[var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
             >
               <span>{form.district}</span>
               <span aria-hidden="true">×</span>
@@ -205,19 +205,12 @@ export function SearchFilters({locale, basePath, initialFilters, categories, lab
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleReset}
-            className={buttonClasses({variant: 'outline', size: 'sm'})}
-          >
+          <Button type="button" variant="outline" size="sm" onClick={handleReset}>
             {labels.resetFilters}
-          </button>
-          <button
-            type="submit"
-            className={buttonClasses({variant: 'primary', size: 'sm'})}
-          >
+          </Button>
+          <Button type="submit" variant="primary" size="sm">
             {labels.applyFilters}
-          </button>
+          </Button>
         </div>
       </div>
     </form>

@@ -1,8 +1,8 @@
 import {randomUUID} from 'node:crypto';
 import {notFound} from 'next/navigation';
-import Link from 'next/link';
-import {buttonClasses} from '@makani/ui/components/button';
+import {SubmitButton} from '@makani/ui/components/submit-button';
 import {savedSearchFilters} from '@makani/validation';
+import {AppLink} from '#components/app-link';
 import {account, forwardedHeaders} from '../account/session.mjs';
 import {saveSearch} from '../saved-searches/actions.mjs';
 import {SavedSearchPreferences} from '../saved-searches/preferences.jsx';
@@ -38,7 +38,8 @@ export default async function SearchPage({params, searchParams}) {
   }
 
   const reqHeaders = await forwardedHeaders();
-  const [categoriesRes, searchRes, facetsRes] = await Promise.all([
+  const [viewer, categoriesRes, searchRes, facetsRes] = await Promise.all([
+    account(),
     getCategories({baseUrl: apiBaseUrl, next: {revalidate: 300}}).catch(() => null),
     searchProperties(cleanParams, {baseUrl: apiBaseUrl, cache: 'no-store', headers: reqHeaders}).catch(() => null),
     getSearchFacets(cleanParams, {baseUrl: apiBaseUrl, cache: 'no-store', headers: reqHeaders}).catch(() => null),
@@ -52,10 +53,11 @@ export default async function SearchPage({params, searchParams}) {
   const otherLocale = locale === 'ar' ? 'en' : 'ar';
   const site = getSiteUrl();
   const qs = new URLSearchParams(cleanParams).toString();
+  const currentSearchHref = qs ? `/${locale}/search?${qs}` : `/${locale}/search`;
+  const accountReturnHref = `/${locale}/account?returnUrl=${encodeURIComponent(currentSearchHref)}`;
   const filters = savedSearchFilters.safeParse(Object.fromEntries(
     Object.entries(cleanParams).filter(([key]) => Object.hasOwn(savedSearchFilters.shape, key)),
   ));
-  const viewer = searchRes?.status === 200 && filters.success ? await account() : null;
   const copy = messages[locale].savedSearches;
 
   return (
@@ -71,15 +73,16 @@ export default async function SearchPage({params, searchParams}) {
       ]}
       initialFilters={cleanParams}
       categories={categories}
+      viewer={viewer}
       savedSearchControls={searchRes?.status === 200 && filters.success && (viewer ? (
-        <details className="rounded-md border p-4">
-          <summary className="cursor-pointer font-semibold">{copy.add}</summary>
+        <details className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--card)] p-4">
+          <summary className="cursor-pointer font-semibold text-[var(--primary)]">{copy.add}</summary>
           <form action={saveSearch.bind(null, locale, filters.data, randomUUID())} className="mt-4 grid gap-4">
             <SavedSearchPreferences locale={locale} />
-            <button type="submit" className={buttonClasses({className: 'w-fit'})}>{copy.add}</button>
+            <SubmitButton className="w-fit">{copy.add}</SubmitButton>
           </form>
         </details>
-      ) : <Link href={`/${locale}/account`} className="w-fit underline">{copy.add}</Link>)}
+      ) : <AppLink href={accountReturnHref} variant="inline">{copy.add}</AppLink>)}
       searchResult={searchResult}
       facetsResult={facetsResult}
     />

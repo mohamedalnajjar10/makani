@@ -6,6 +6,12 @@ import {expect, test} from '@playwright/test';
 const fixture = promisify(execFile);
 
 test('Arabic admin can create and deactivate a location through the generated client', async ({page, request}) => {
+  /** @type {string[]} */
+  const consoleErrors = [];
+  /** @type {string[]} */
+  const pageErrors = [];
+  page.on('console', msg => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
+  page.on('pageerror', err => pageErrors.push(String(err)));
   const email = `browser-admin-${randomUUID()}@example.test`;
   const password = randomBytes(24).toString('base64url');
   const districtId = String(randomInt(1000000000, 2000000000));
@@ -22,9 +28,13 @@ test('Arabic admin can create and deactivate a location through the generated cl
     await prepare('grant');
     await page.goto('http://127.0.0.1:3101/ar');
     await expect(page).toHaveURL('http://127.0.0.1:3101/ar/commerce');
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
     await page.getByLabel('البريد الإلكتروني').fill(email);
     await page.getByLabel('كلمة المرور').fill(password);
     await page.getByRole('button', {name: 'تسجيل الدخول'}).click();
+    await expect(page.getByRole('link', {name: 'إدارة المواقع'})).toBeVisible();
+    expect(consoleErrors).toEqual([]);
     await page.getByRole('link', {name: 'إدارة المواقع'}).click();
     const editor = page.locator('form').filter({has: page.getByRole('button', {name: 'حفظ الموقع'})});
     await editor.getByLabel('نوع الموقع').selectOption('district');
@@ -45,6 +55,8 @@ test('Arabic admin can create and deactivate a location through the generated cl
     await editor.getByLabel('الظهور').selectOption('false');
     await page.getByRole('button', {name: 'حفظ الموقع'}).click();
     await expect.poll(async () => (await request.get(url)).json()).toEqual([]);
+    expect(consoleErrors.filter(e => /hydration|encType|method|action/i.test(e))).toEqual([]);
+    expect(pageErrors).toEqual([]);
   } finally {
     await prepare('cleanup');
   }

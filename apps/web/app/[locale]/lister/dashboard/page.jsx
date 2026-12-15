@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {listProperties} from '@makani/api-client';
 import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
+import {AppLink} from '#components/app-link';
 import {authenticatedOptions} from '../../account/session.mjs';
 import {ListingFrame,propertyCopy} from '../frame.jsx';
 
@@ -36,14 +37,14 @@ export default async function Page({params,searchParams}) {
         </div>
         {data.items.filter(item=>!status||item.status===status).map(item=><Card key={item.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
           <div>
-            <Link className="font-semibold underline" href={base+'/'+item.id+'/edit'}>{item.editor?.content.title||item.ref}</Link>
+            <AppLink variant="cardTitle" href={base+'/'+item.id+'/edit'}>{item.editor?.content.title||item.ref}</AppLink>
             <p className="text-sm text-[var(--muted-foreground)]">{t[item.status]} · {t[item.purpose]} · {item.ref}</p>
             {item.editor?.reason&&<p>{item.editor.reason}</p>}
           </div>
           {item.status==='PUBLISHED'&&<Link className={buttonClasses({variant:'outline',size:'sm'})} href={'/'+locale+'/property/'+item.ref}>{t.public}</Link>}
         </Card>)}
         {!data.items.some(item=>!status||item.status===status)&&<p>{t.empty}</p>}
-        {data.next&&<Link href={base+'?'+new URLSearchParams({cursor:data.next,...(status?{status}:{})})}>{t.more}</Link>}
+        {data.next&&<AppLink variant="inline" href={base+'?'+new URLSearchParams({cursor:data.next,...(status?{status}:{})})}>{t.more}</AppLink>}
       </section>
     </>}
   </ListingFrame>;

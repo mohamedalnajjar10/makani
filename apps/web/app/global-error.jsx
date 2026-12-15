@@ -13,7 +13,7 @@ export default function GlobalError({reset}) {
           <button
             type="button"
             onClick={reset}
-            className="mx-auto rounded-lg bg-[#193831] px-4 py-2 text-sm font-semibold text-white"
+            className="mx-auto cursor-pointer rounded-lg bg-[#193831] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#132b26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#193831] focus-visible:ring-offset-2"
           >
             إعادة المحاولة / Retry
           </button>

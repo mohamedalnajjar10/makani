@@ -8,7 +8,7 @@ import {SponsorCards} from '../../../sponsors/cards.jsx';
 import {apiBaseUrl, buildAlternates, buildRobots, getSiteUrl} from '#lib/seo';
 import {forwardedHeaders} from '../../../account/session.mjs';
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 /** @param {string} purpose */
 function toApiPurpose(purpose) {

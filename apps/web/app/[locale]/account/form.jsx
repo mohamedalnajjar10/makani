@@ -12,10 +12,12 @@ import {accountAction} from './actions.mjs';
  *   label: string,
  *   title?: string,
  *   subtitle?: string,
- *   variant?: 'primary' | 'secondary' | 'outline' | 'whatsapp' | 'destructive' | 'ghost',
+ *   variant?: 'primary' | 'secondary' | 'outline' | 'whatsapp' | 'destructive' | 'ghost' | 'inverse',
  *   size?: 'sm' | 'md' | 'lg',
  *   fullWidth?: boolean,
  *   bare?: boolean,
+ *   returnUrl?: string | null,
+ *   successFooter?: import('react').ReactNode,
  *   children?: import('react').ReactNode,
  * }} props
  */
@@ -29,6 +31,8 @@ export function AccountForm({
   size = 'lg',
   fullWidth = false,
   bare = false,
+  returnUrl = null,
+  successFooter = null,
   children,
 }) {
   const [result, submit, pending] = useActionState(
@@ -62,6 +66,7 @@ export function AccountForm({
     >
       <input type="hidden" name="action" value={action} />
       <input type="hidden" name="locale" value={locale} />
+      {returnUrl && <input type="hidden" name="returnUrl" value={returnUrl} />}
       {(title || subtitle) && (
         <div className="grid gap-1">
           {title && <h2 className="text-[18px] font-semibold text-[var(--foreground)]">{title}</h2>}
@@ -73,7 +78,7 @@ export function AccountForm({
         type="submit"
         variant={variant}
         size={size}
-        disabled={pending}
+        loading={pending}
         className={fullWidth ? 'w-full' : 'w-fit'}
       >
         {label}
@@ -87,12 +92,10 @@ export function AccountForm({
         </p>
       )}
       {result.status === 'success' && (
-        <p
-          role="status"
-          className="rounded-[var(--radius-md)] border border-[var(--status-published-border)] bg-[var(--status-published-bg)] px-3.5 py-2.5 text-[13px] font-medium text-[var(--status-published-fg)]"
-        >
-          {copy.success}
-        </p>
+        <div className="grid gap-2.5 rounded-[var(--radius-md)] border border-[var(--status-published-border)] bg-[var(--status-published-bg)] px-3.5 py-2.5 text-[13px] font-medium text-[var(--status-published-fg)]">
+          <p role="status">{copy.success}</p>
+          {successFooter}
+        </div>
       )}
     </form>
   );

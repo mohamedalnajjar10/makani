@@ -22,7 +22,7 @@
     "contact": {
       "title": "تواصل مع مكاني",
       "body": ["للإبلاغ عن إعلان، افتح الإعلان واستخدم خيار الإبلاغ. للاستفسار عن مشروع، افتح صفحة الكمبوند وقدّم طلب استشارة."],
-      "pending": "قناة الدعم العامة غير مفعّلة في هذه البيئة."
+      "pending": "التواصل عبر البريد الإلكتروني غير متاح حالياً؛ يمكنك استخدام خيار الإبلاغ من صفحة الإعلان أو طلب الاستشارة من صفحة الكمبوند."
     },
     "missing": {
       "title": "الصفحة غير موجودة",
@@ -52,7 +52,7 @@
     "contact": {
       "title": "Contact Makani",
       "body": ["To report a listing, use the report option on its page. For questions about a development, request a consultation on its compound page."],
-      "pending": "The public support channel is inactive in this environment."
+      "pending": "Email support is currently unavailable. Please use the report option on a listing or the consultation form on a compound page."
     },
     "missing": {
       "title": "Page not found",

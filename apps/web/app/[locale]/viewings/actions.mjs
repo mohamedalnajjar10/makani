@@ -3,14 +3,47 @@
 import {
   cancelViewingRequest, confirmViewingRequest, createViewingRequest, declineViewingRequest, proposeViewingSlots,
 } from '@makani/api-client';
-import {idempotencyKey, viewingCancel, viewingConfirm, viewingCreate, viewingDecline, viewingId, viewingPropose} from '@makani/validation';
+import {
+  idempotencyKey, parseEgyptPhone, viewingCancel, viewingConfirm, viewingCreate, viewingDecline, viewingId, viewingPropose,
+} from '@makani/validation';
 import {redirect} from 'next/navigation';
 import {cairoDateTimeToIso} from '@makani/ui/lib/cairo-time';
 import {protectOrigin, withSessionRetry} from '../account/session.mjs';
 
+/** @typedef {{status: 'initial' | 'error', reason?: 'invalidPhone' | 'invalidInput' | 'submitFailed'}} ViewingRequestState */
+
 /** @param {FormData} form */
 function slotsInCairo(form) {
   return form.getAll('startsAt').filter(Boolean).map(cairoDateTimeToIso);
+}
+
+/**
+ * Form-action variant used by `RequestViewingForm` so invalid phone numbers or slots
+ * render a clear inline error message without losing form context.
+ * @param {'ar'|'en'} locale @param {string} propertyId @param {string} key
+ * @param {ViewingRequestState} _previous @param {FormData} form
+ * @returns {Promise<ViewingRequestState>}
+ */
+export async function submitViewingState(locale, propertyId, key, _previous, form) {
+  if (locale !== 'ar' && locale !== 'en') return {status: 'error', reason: 'invalidInput'};
+  if (!viewingId.safeParse(propertyId).success || !idempotencyKey.safeParse(key).success || !(await protectOrigin())) {
+    return {status: 'error', reason: 'invalidInput'};
+  }
+  const phone = parseEgyptPhone(form.get('phone'));
+  if (!phone.ok) return {status: 'error', reason: 'invalidPhone'};
+  const input = viewingCreate.safeParse({
+    contactPhone: phone.value,
+    message: form.get('message') || undefined,
+    slots: slotsInCairo(form),
+  });
+  if (!input.success) return {status: 'error', reason: 'invalidInput'};
+  const result = await withSessionRetry(options => {
+    options.headers.set('idempotency-key', key);
+    return createViewingRequest(propertyId, input.data, options);
+  }).catch(() => null);
+  if (result?.status === 401) redirect(`/${locale}/account`);
+  if (result?.status !== 201) return {status: 'error', reason: 'submitFailed'};
+  redirect(`/${locale}/viewings/${result.data.id}`);
 }
 
 /** @param {'ar'|'en'} locale @param {string} propertyId @param {string} key @param {FormData} form */

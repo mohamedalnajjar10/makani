@@ -9,6 +9,7 @@ test('Arabic web account registers, verifies its phone, and upgrades with HttpOn
   await page.goto('http://127.0.0.1:3100/ar');
   await page.getByRole('link', {name: 'حسابي'}).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await page.getByRole('tab', {name: 'إنشاء حساب جديد'}).click();
   const register = page.locator('form').filter({has: page.getByRole('button', {name: 'إنشاء حساب'})});
   await register.getByLabel('الاسم الكامل').fill('حساب اختبار');
   await register.getByLabel('البريد الإلكتروني').fill(email);
@@ -16,6 +17,7 @@ test('Arabic web account registers, verifies its phone, and upgrades with HttpOn
   await register.getByRole('button', {name: 'إنشاء حساب'}).click();
   await expect(register.getByRole('status')).toHaveText('تم حفظ التغيير');
 
+  await page.getByRole('tab', {name: 'تسجيل الدخول'}).click();
   const login = page.locator('form').filter({has: page.getByRole('button', {name: 'تسجيل الدخول'})});
   await login.getByLabel('البريد الإلكتروني').fill(email);
   await login.getByLabel('كلمة المرور').fill(password);
@@ -51,6 +53,7 @@ test('Arabic web account registers, verifies its phone, and upgrades with HttpOn
   await login.getByLabel('البريد الإلكتروني').fill(email);
   await login.getByLabel('كلمة المرور').fill(password);
   await login.getByRole('button', {name: 'تسجيل الدخول'}).click();
+  await page.getByRole('tab', {name: 'الأمان والجلسات'}).click();
   await page.getByLabel('أؤكد أنني أريد حذف حسابي').check();
   await page.getByRole('button', {name: 'حذف حسابي'}).click();
   await expect(page.getByRole('button', {name: 'تسجيل الدخول'})).toBeVisible();

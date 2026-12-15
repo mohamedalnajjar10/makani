@@ -1,7 +1,7 @@
 import {listLeadDashboard} from '@makani/api-client';
 import copy from '@makani/i18n/reporting.json';
 import {Card} from '@makani/ui/components/card';
-import Link from 'next/link';
+import {AppLink} from '#components/app-link';
 import {authenticatedOptions} from '../../account/session.mjs';
 
 /** @param {{locale:'ar'|'en',cursor?:string}} props */
@@ -14,7 +14,7 @@ export async function LeadStats({locale,cursor}) {
   return <section className="mx-auto grid max-w-3xl gap-4 px-4 pb-8">
     <h2 className="text-xl font-semibold">{copied.dashboard}</h2>
     {result.data.items.map(row=><Card key={row.propertyId} className="grid gap-2 p-4">
-      <Link className="w-fit underline" href={`/${locale}/property/${row.ref}`}>{row.ref}</Link>
+      <AppLink variant="inline" href={`/${locale}/property/${row.ref}`}>{row.ref}</AppLink>
       <dl className="grid grid-cols-2 gap-2">
         <dt>{copied.phone}</dt><dd>{row.phoneReveals}</dd>
         <dt>{copied.call}</dt><dd>{row.callClicks}</dd>
@@ -23,6 +23,6 @@ export async function LeadStats({locale,cursor}) {
         <dt>{copied.shares}</dt><dd>{row.shares}</dd>
       </dl>
     </Card>)}
-    {result.data.next&&<Link className="w-fit underline" href={`/${locale}/lister/leads?leadCursor=${result.data.next}`}>{locale === 'ar' ? 'الصفحة التالية' : 'Next page'}</Link>}
+    {result.data.next&&<AppLink variant="inline" href={`/${locale}/lister/leads?leadCursor=${result.data.next}`}>{locale === 'ar' ? 'الصفحة التالية' : 'Next page'}</AppLink>}
   </section>;
 }

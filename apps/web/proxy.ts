@@ -1,18 +1,24 @@
 import {NextResponse, type NextRequest} from 'next/server';
 import {getPublicProperty, refresh} from '@makani/api-client';
 import copy from '@makani/i18n/property.json';
+import {
+  isAccessTokenUsable,
+  isSecureCookieFromRequest,
+  refreshSessionSingleFlight,
+} from '#lib/session-refresh';
 
 export const config = {
   matcher: ['/', '/ar', '/en', '/ar/:path*', '/en/:path*'],
 };
 
 function isSecureCookie(request: NextRequest): boolean {
-  const configured = process.env.MAKANI_WEB_ORIGIN;
-  if (configured) return configured.startsWith('https://');
-  if (process.env.NODE_ENV === 'production') {
-    return request.nextUrl.protocol === 'https:' || !/^(127\.0\.0\.1|localhost)$/.test(request.nextUrl.hostname);
-  }
-  return false;
+  return isSecureCookieFromRequest({
+    configuredOrigin: process.env.MAKANI_WEB_ORIGIN,
+    nodeEnv: process.env.NODE_ENV,
+    host: request.headers.get('host') || request.nextUrl.host,
+    forwardedProto: request.headers.get('x-forwarded-proto'),
+    protocol: request.nextUrl.protocol,
+  });
 }
 
 function forwardedIpHeaders(request: NextRequest): Headers {
@@ -40,20 +46,6 @@ function replaceCookieHeader(raw: string | null, updates: Record<string, string 
   return [...map.entries()].map(([k, v]) => `${k}=${v}`).join('; ');
 }
 
-function isAccessTokenUsable(token: string | undefined): boolean {
-  if (!token) return false;
-  const parts = token.split('.');
-  if (parts.length !== 3 || !parts[1]) return false;
-  try {
-    const padded = parts[1].replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(parts[1].length / 4) * 4, '=');
-    const payload = JSON.parse(atob(padded)) as {exp?: unknown};
-    if (typeof payload.exp !== 'number') return false;
-    return payload.exp * 1000 > Date.now() + 30_000;
-  } catch {
-    return false;
-  }
-}
-
 export async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname === '/') {
     return NextResponse.redirect(new URL('/ar', request.url), 307);
@@ -72,20 +64,23 @@ export async function proxy(request: NextRequest) {
   const hasUsableAccess = isAccessTokenUsable(accessToken);
   const refreshToken = request.cookies.get('makani_refresh')?.value;
   if (!hasUsableAccess && refreshToken) {
-    const renewed = await refresh(
-      {refreshToken},
-      {baseUrl, cache: 'no-store', headers: ipHeaders, signal: AbortSignal.timeout(4000)},
-    ).catch(() => null);
-    if (renewed?.status === 200) {
-      refreshedTokens = renewed.data;
+    const outcome = await refreshSessionSingleFlight(
+      refreshToken,
+      token => refresh(
+        {refreshToken: token},
+        {baseUrl, cache: 'no-store', headers: ipHeaders, signal: AbortSignal.timeout(4000)},
+      ).catch(() => null),
+    );
+    if (outcome.ok) {
+      refreshedTokens = outcome.tokens;
       requestHeaders.set(
         'cookie',
         replaceCookieHeader(request.headers.get('cookie'), {
-          makani_access: renewed.data.accessToken,
-          makani_refresh: renewed.data.refreshToken,
+          makani_access: outcome.tokens.accessToken,
+          makani_refresh: outcome.tokens.refreshToken,
         }),
       );
-    } else if (renewed && (renewed.status === 401 || Number(renewed.status) === 403)) {
+    } else if (outcome.revoke) {
       clearAuthCookies = true;
       requestHeaders.set(
         'cookie',

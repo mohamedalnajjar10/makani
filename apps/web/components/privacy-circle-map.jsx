@@ -3,6 +3,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import * as maplibregl from 'maplibre-gl';
 import {useEffect, useRef} from 'react';
+import {configureMapLibreWorker} from '@makani/ui/lib/maplibre-worker';
 
 const DEFAULT_STYLE = /** @type {import('maplibre-gl').StyleSpecification} */ ({
   version: 8,
@@ -49,7 +50,7 @@ export function PrivacyCircleMap({lat, lng}) {
 
   useEffect(() => {
     if (!containerRef.current) return;
-    maplibregl.setWorkerUrl(`${window.location.origin}/maplibre-gl-worker.mjs`);
+    configureMapLibreWorker(maplibregl);
     const style = process.env.NEXT_PUBLIC_MAP_STYLE_URL || DEFAULT_STYLE;
     const map = new maplibregl.Map({
       container: containerRef.current,

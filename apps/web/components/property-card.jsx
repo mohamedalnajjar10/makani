@@ -2,6 +2,7 @@ import Link from 'next/link';
 import {Card} from '@makani/ui/components/card';
 import {StatusBadge} from '@makani/ui/components/status-badge';
 import {MapPinIcon} from '@makani/ui/components/icons';
+import {AppLink} from '#components/app-link';
 import {formatEgp} from '#lib/seo';
 
 /**
@@ -31,7 +32,10 @@ export function PropertyCard({property, locale, t, decorativeImage = false}) {
 
   return (
     <Card className="group flex flex-col overflow-hidden p-0 transition-shadow hover:shadow-[var(--shadow-card)]">
-      <Link href={detailHref} className="relative block aspect-[16/10] w-full overflow-hidden bg-[var(--pine-900)]">
+      <Link
+        href={detailHref}
+        className="relative block aspect-[16/10] w-full cursor-pointer overflow-hidden bg-[var(--pine-900)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-inset"
+      >
         {property.coverUrl ? (
           <img
             src={property.coverUrl}
@@ -81,12 +85,13 @@ export function PropertyCard({property, locale, t, decorativeImage = false}) {
             </div>
           )}
 
-          <Link
+          <AppLink
             href={detailHref}
-            className="line-clamp-2 text-[16px] font-semibold leading-snug text-[var(--foreground)] no-underline hover:text-[var(--primary)]"
+            variant="cardTitle"
+            className="line-clamp-2 text-[16px] leading-snug"
           >
             {title}
-          </Link>
+          </AppLink>
 
           <div className="flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)]">
             <MapPinIcon size={15} className="shrink-0 text-[var(--primary)]" />

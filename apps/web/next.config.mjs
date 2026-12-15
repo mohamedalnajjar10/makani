@@ -15,7 +15,7 @@ const csp = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'" + (development ? " 'unsafe-eval'" : '') + ' https://accounts.google.com https://challenges.cloudflare.com',
   "style-src 'self' 'unsafe-inline' https://accounts.google.com",
-  "img-src 'self' data: blob: https:" + (development ? ' http:' : (apiOrigin.startsWith('http://') ? ` ${apiOrigin}` : '')),
+  "img-src 'self' data: blob: https:" + (development ? ' http:' : (apiOrigin.startsWith('http://') ? ` ${apiOrigin}` : '') + localUpload),
   "connect-src 'self' https:" + (development ? ' http: ws: wss:' : (apiOrigin.startsWith('http://') ? ` ${apiOrigin}` : '') + localUpload),
   "worker-src 'self' blob:",
   'frame-src https://accounts.google.com https://challenges.cloudflare.com',

@@ -3,17 +3,20 @@ import {notFound} from 'next/navigation';
 import {createTranslator} from 'next-intl';
 import {getCategories, getGovernorates, listPublicSponsors, searchProperties} from '@makani/api-client';
 import messages from '@makani/i18n/messages.json';
+import propertyLabels from '@makani/i18n/property.json';
 import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
 import {BuildingIcon, HomeIcon, MapPinIcon, PhoneIcon, ShieldCheckIcon} from '@makani/ui/components/icons';
 import {StatusBadge} from '@makani/ui/components/status-badge';
-import {WebHeader} from '@makani/ui/components/web-header';
+import {AppLink} from '#components/app-link';
 import {PropertyCard} from '#components/property-card';
 import {QuickSearchBar} from '#components/quick-search-bar';
+import {SiteWebHeader} from '#components/site-web-header';
+import {account} from './account/session.mjs';
 import {SponsorCards} from './sponsors/cards.jsx';
 import {apiBaseUrl, buildAlternates, buildRobots} from '#lib/seo';
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 /** @param {{params: Promise<{locale: string}>}} props */
 export async function generateMetadata({params}) {
@@ -34,10 +37,10 @@ export default async function Page({params}) {
   if (locale !== 'ar' && locale !== 'en') notFound();
 
   const t = createTranslator({locale, messages: messages[locale]});
-  const otherLocale = locale === 'ar' ? 'en' : 'ar';
 
   const isrOptions = {baseUrl: apiBaseUrl, next: {revalidate: 300}};
-  const [governoratesRes, categoriesRes, featuredRes, sponsorRes] = await Promise.all([
+  const [viewer, governoratesRes, categoriesRes, featuredRes, sponsorRes] = await Promise.all([
+    account(),
     getGovernorates(isrOptions).catch(() => null),
     getCategories(isrOptions).catch(() => null),
     searchProperties({sort: 'featured', limit: '6'}, isrOptions).catch(() => null),
@@ -53,27 +56,20 @@ export default async function Page({params}) {
   const featuredProperties = featuredRes?.status === 200 && Array.isArray(featuredRes.data?.items)
     ? featuredRes.data.items
     : [];
+  const heroPrimaryHref = viewer?.role === 'LISTER'
+    ? `/${locale}/lister/dashboard`
+    : viewer
+      ? `/${locale}/lister/properties/new`
+      : `/${locale}/account`;
+  const heroPrimaryLabel = viewer?.role === 'LISTER'
+    ? propertyLabels[locale].dashboard
+    : viewer
+      ? t('identity.upgrade')
+      : t('home.primaryCta');
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--background)]">
-      <WebHeader
-        LinkComponent={Link}
-        brandName={t('web')}
-        brandHref={`/${locale}`}
-        locale={locale}
-        switchLocaleHref={`/${otherLocale}`}
-        switchLocaleLabel={t('nav.switchLocale')}
-        navItems={[
-          {label: t('nav.home'), href: `/${locale}`, active: true},
-          {label: t('search.navSale'), href: `/${locale}/sale`},
-          {label: t('search.navRent'), href: `/${locale}/rent`},
-          {label: t('search.navMap'), href: `/${locale}/map`},
-        ]}
-        accountHref={`/${locale}/account`}
-        accountLabel={t('identity.account')}
-        ctaHref={`/${locale}/account`}
-        ctaLabel={t('nav.addProperty')}
-      />
+      <SiteWebHeader locale={locale} switchPath="" activeNav="home" viewer={viewer} />
 
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-10 px-4 py-8 sm:px-6 lg:px-10">
         {/* Hero Banner — Figma Pine 900 (#193831) */}
@@ -116,22 +112,14 @@ export default async function Page({params}) {
 
               <div className="mt-1 flex flex-wrap items-center gap-3">
                 <Link
-                  href={`/${locale}/account`}
-                  className={buttonClasses({
-                    variant: 'outline',
-                    size: 'md',
-                    className: 'border-white/25 bg-white/10 text-white hover:bg-white/20 no-underline',
-                  })}
+                  href={heroPrimaryHref}
+                  className={buttonClasses({variant: 'inverse', size: 'md'})}
                 >
-                  {t('home.primaryCta')}
+                  {heroPrimaryLabel}
                 </Link>
                 <Link
                   href={`/${locale}/rent/apartments/cairo/new-cairo/fifth-settlement`}
-                  className={buttonClasses({
-                    variant: 'outline',
-                    size: 'md',
-                    className: 'border-white/25 bg-white/10 text-white hover:bg-white/20 no-underline',
-                  })}
+                  className={buttonClasses({variant: 'inverse', size: 'md'})}
                 >
                   {t('home.secondaryCta')}
                 </Link>
@@ -156,11 +144,11 @@ export default async function Page({params}) {
                 </div>
               </div>
               <div className="rounded-[var(--radius-lg)] border border-white/15 bg-[var(--pine-950)]/50 p-4">
-                <div dir="ltr" className="w-fit font-mono text-[20px] font-bold text-white">+20 OTP</div>
+                <div className="text-[20px] font-bold text-white">{t('home.statAuthValue')}</div>
                 <div className="mt-1 text-[13px] text-[var(--pine-100)]">{t('home.statAuth')}</div>
               </div>
               <div className="rounded-[var(--radius-lg)] border border-white/15 bg-[var(--pine-950)]/50 p-4">
-                <div dir="ltr" className="w-fit font-mono text-[20px] font-bold text-white">0% EGP</div>
+                <div className="text-[20px] font-bold text-white">{t('home.statPaymentsValue')}</div>
                 <div className="mt-1 text-[13px] text-[var(--pine-100)]">{t('home.statPayments')}</div>
               </div>
             </div>
@@ -175,7 +163,7 @@ export default async function Page({params}) {
                 <h2 className="text-[24px] font-semibold text-[var(--foreground)]">{t('search.featuredTitle')}</h2>
                 <p className="mt-1 text-[14px] text-[var(--muted-foreground)]">{t('search.featuredSubtitle')}</p>
               </div>
-              <Link href={`/${locale}/search`} className={buttonClasses({variant: 'outline', size: 'sm', className: 'no-underline'})}>
+              <Link href={`/${locale}/search`} className={buttonClasses({variant: 'outline', size: 'sm'})}>
                 {t('search.navSearch')}
               </Link>
             </div>
@@ -211,19 +199,24 @@ export default async function Page({params}) {
                         <div className="text-[16px] font-semibold text-[var(--foreground)]">
                           {locale === 'ar' ? category.nameAr : category.nameEn}
                         </div>
-                        <div className="font-mono text-[12px] text-[var(--muted-foreground)]">{category.slug}</div>
                       </div>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {category.allowedPurposes?.includes('SALE') && (
-                      <Link href={`/${locale}/sale/${category.slug}`} className="no-underline">
-                        <StatusBadge status="brand">{t('home.purposeSale')}</StatusBadge>
+                      <Link
+                        href={`/${locale}/sale/${category.slug}`}
+                        className={buttonClasses({variant: 'secondary', size: 'sm', className: 'h-8 px-3 text-[12px]'})}
+                      >
+                        {t('home.purposeSale')}
                       </Link>
                     )}
                     {category.allowedPurposes?.includes('RENT') && (
-                      <Link href={`/${locale}/rent/${category.slug}`} className="no-underline">
-                        <StatusBadge status="featured">{t('home.purposeRent')}</StatusBadge>
+                      <Link
+                        href={`/${locale}/rent/${category.slug}`}
+                        className={buttonClasses({variant: 'outline', size: 'sm', className: 'h-8 px-3 text-[12px]'})}
+                      >
+                        {t('home.purposeRent')}
                       </Link>
                     )}
                   </div>
@@ -231,7 +224,12 @@ export default async function Page({params}) {
               ))}
             </div>
           ) : (
-            <Card className="p-6 text-[14px] text-[var(--muted-foreground)]">{t('home.emptyData')}</Card>
+            <Card className="flex flex-wrap items-center justify-between gap-3 p-6 text-[14px] text-[var(--muted-foreground)]">
+              <span>{t('home.emptyData')}</span>
+              <Link href={`/${locale}`} className={buttonClasses({variant: 'outline', size: 'sm'})}>
+                {t('home.retry')}
+              </Link>
+            </Card>
           )}
         </section>
 
@@ -248,10 +246,11 @@ export default async function Page({params}) {
           {governorates.length > 0 ? (
             <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {governorates.map(gov => (
-                <Link
+                <AppLink
                   key={gov.id}
                   href={`/${locale}/sale/apartments/${gov.slug}`}
-                  className="flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] px-4 py-3.5 no-underline shadow-[var(--shadow-subtle)] transition-colors hover:border-[var(--primary)]"
+                  variant="cardSurface"
+                  className="flex items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] px-4 py-3.5 shadow-[var(--shadow-subtle)]"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <MapPinIcon size={18} className="text-[var(--primary)]" />
@@ -259,14 +258,16 @@ export default async function Page({params}) {
                       {locale === 'ar' ? gov.nameAr : gov.nameEn}
                     </span>
                   </div>
-                  <span className="shrink-0 rounded-[var(--radius-sm)] bg-[var(--muted)] px-2 py-0.5 font-mono text-[11px] text-[var(--muted-foreground)]">
-                    {gov.slug}
-                  </span>
-                </Link>
+                </AppLink>
               ))}
             </div>
           ) : (
-            <Card className="p-6 text-[14px] text-[var(--muted-foreground)]">{t('home.emptyData')}</Card>
+            <Card className="flex flex-wrap items-center justify-between gap-3 p-6 text-[14px] text-[var(--muted-foreground)]">
+              <span>{t('home.emptyData')}</span>
+              <Link href={`/${locale}`} className={buttonClasses({variant: 'outline', size: 'sm'})}>
+                {t('home.retry')}
+              </Link>
+            </Card>
           )}
         </section>
 

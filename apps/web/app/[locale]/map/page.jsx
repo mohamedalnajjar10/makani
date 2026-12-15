@@ -1,10 +1,9 @@
-import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {createTranslator} from 'next-intl';
 import {getSearchMapClusters, searchProperties} from '@makani/api-client';
 import messages from '@makani/i18n/messages.json';
-import {WebHeader} from '@makani/ui/components/web-header';
 import {MapExplorerClient} from '#components/map-explorer-client';
+import {SiteWebHeader} from '#components/site-web-header';
 import {apiBaseUrl, buildAlternates, buildRobots} from '#lib/seo';
 import {forwardedHeaders} from '../account/session.mjs';
 
@@ -27,7 +26,6 @@ export default async function MapPage({params}) {
   const {locale} = await params;
   if (locale !== 'ar' && locale !== 'en') notFound();
   const t = createTranslator({locale, messages: messages[locale]});
-  const otherLocale = locale === 'ar' ? 'en' : 'ar';
 
   const reqHeaders = await forwardedHeaders();
   const [clustersRes, propsRes] = await Promise.all([
@@ -41,24 +39,7 @@ export default async function MapPage({params}) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--background)]">
-      <WebHeader
-        LinkComponent={Link}
-        brandName={t('web')}
-        brandHref={`/${locale}`}
-        locale={locale}
-        switchLocaleHref={`/${otherLocale}/map`}
-        switchLocaleLabel={t('nav.switchLocale')}
-        navItems={[
-          {label: t('nav.home'), href: `/${locale}`},
-          {label: t('search.navSale'), href: `/${locale}/sale`},
-          {label: t('search.navRent'), href: `/${locale}/rent`},
-          {label: t('search.navMap'), href: `/${locale}/map`, active: true},
-        ]}
-        accountHref={`/${locale}/account`}
-        accountLabel={t('identity.account')}
-        ctaHref={`/${locale}/account`}
-        ctaLabel={t('nav.addProperty')}
-      />
+      <SiteWebHeader locale={locale} switchPath="/map" activeNav="map" />
 
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 px-4 py-6 sm:px-6 lg:px-10">
         <header>

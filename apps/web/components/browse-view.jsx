@@ -4,9 +4,10 @@ import messages from '@makani/i18n/messages.json';
 import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
 import {StatusBadge} from '@makani/ui/components/status-badge';
-import {WebHeader} from '@makani/ui/components/web-header';
+import {AppLink} from '#components/app-link';
 import {PropertyCard} from '#components/property-card';
 import {SearchFilters} from '#components/search-filters';
+import {SiteWebHeader} from '#components/site-web-header';
 import {buildBreadcrumbJsonLd, serializeJsonLd} from '#lib/seo';
 
 /**
@@ -25,6 +26,7 @@ import {buildBreadcrumbJsonLd, serializeJsonLd} from '#lib/seo';
  *   isThinPage?: boolean,
  *   savedSearchControls?: import('react').ReactNode,
  *   sponsors?: import('react').ReactNode,
+ *   viewer?: Awaited<ReturnType<typeof import('../app/[locale]/account/session.mjs').account>> | undefined,
  * }} props
  */
 export function BrowseView({
@@ -41,6 +43,7 @@ export function BrowseView({
   isThinPage = false,
   savedSearchControls,
   sponsors,
+  viewer,
 }) {
   const t = createTranslator({locale, messages: messages[locale]});
   const items = searchResult?.items || [];
@@ -94,23 +97,11 @@ export function BrowseView({
         dangerouslySetInnerHTML={{__html: serializeJsonLd(breadcrumbJsonLd)}}
       />
 
-      <WebHeader
-        LinkComponent={Link}
-        brandName={t('web')}
-        brandHref={`/${locale}`}
+      <SiteWebHeader
         locale={locale}
         switchLocaleHref={switchLocaleHref}
-        switchLocaleLabel={t('nav.switchLocale')}
-        navItems={[
-          {label: t('nav.home'), href: `/${locale}`},
-          {label: t('search.navSale'), href: `/${locale}/sale`, active: initialFilters.purpose === 'SALE'},
-          {label: t('search.navRent'), href: `/${locale}/rent`, active: initialFilters.purpose === 'RENT'},
-          {label: t('search.navMap'), href: `/${locale}/map`},
-        ]}
-        accountHref={`/${locale}/account`}
-        accountLabel={t('identity.account')}
-        ctaHref={`/${locale}/account`}
-        ctaLabel={t('nav.addProperty')}
+        activeNav={initialFilters.purpose === 'SALE' ? 'sale' : initialFilters.purpose === 'RENT' ? 'rent' : undefined}
+        viewer={viewer}
       />
 
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 lg:px-10">
@@ -119,11 +110,11 @@ export function BrowseView({
             <span key={crumb.href} className="inline-flex items-center gap-1.5">
               {index > 0 && <span aria-hidden="true">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span className="font-semibold text-[var(--foreground)]">{crumb.name}</span>
+                <span aria-current="page" className="font-semibold text-[var(--foreground)]">{crumb.name}</span>
               ) : (
-                <Link href={crumb.href} className="hover:text-[var(--primary)]">
+                <AppLink href={crumb.href} variant="breadcrumb">
                   {crumb.name}
-                </Link>
+                </AppLink>
               )}
             </span>
           ))}
@@ -138,7 +129,7 @@ export function BrowseView({
           </div>
           <div className="flex items-center gap-2">
             <StatusBadge status="published">{t('search.resultsCount', {count: total})}</StatusBadge>
-            <Link href={`/${locale}/map`} className={buttonClasses({variant: 'outline', size: 'sm', className: 'no-underline'})}>
+            <Link href={`/${locale}/map`} className={buttonClasses({variant: 'outline', size: 'sm'})}>
               {t('search.openMap')}
             </Link>
           </div>
@@ -168,13 +159,14 @@ export function BrowseView({
           <section className="flex flex-wrap items-center gap-2" aria-label={t('search.facetsTitle')}>
             <span className="text-[12px] font-semibold text-[var(--muted-foreground)]">{t('search.facetsTitle')}:</span>
             {(facetsResult.facets?.districtSlug ?? []).slice(0, 6).map(bucket => (
-              <Link
+              <AppLink
                 key={bucket.value}
                 href={`/${locale}/search?district=${encodeURIComponent(bucket.value)}`}
-                className="rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[12px] font-medium text-[var(--foreground)] no-underline hover:border-[var(--primary)]"
+                variant="pill"
+                active={initialFilters.district === bucket.value}
               >
                 {bucket.value} ({bucket.count})
-              </Link>
+              </AppLink>
             ))}
           </section>
         )}
@@ -184,10 +176,10 @@ export function BrowseView({
             <h2 className="text-[18px] font-semibold text-[var(--foreground)]">{t('search.emptyTitle')}</h2>
             <p className="max-w-md text-[14px] text-[var(--muted-foreground)]">{t('search.emptySubtitle')}</p>
             <div className="mt-2 flex gap-3">
-              <Link href={`/${locale}/search`} className={buttonClasses({variant: 'primary', size: 'sm', className: 'no-underline'})}>
+              <Link href={`/${locale}/search`} className={buttonClasses({variant: 'primary', size: 'sm'})}>
                 {t('search.resetFilters')}
               </Link>
-              <Link href={`/${locale}/map`} className={buttonClasses({variant: 'outline', size: 'sm', className: 'no-underline'})}>
+              <Link href={`/${locale}/map`} className={buttonClasses({variant: 'outline', size: 'sm'})}>
                 {t('search.openMap')}
               </Link>
             </div>
@@ -203,7 +195,7 @@ export function BrowseView({
         {totalPages > 1 && (
           <nav className="flex items-center justify-center gap-3 pt-2" aria-label="Pagination">
             {page > 1 && (
-              <Link href={pageHref(page - 1)} className={buttonClasses({variant: 'outline', size: 'sm', className: 'no-underline'})}>
+              <Link href={pageHref(page - 1)} className={buttonClasses({variant: 'outline', size: 'sm'})}>
                 {t('search.prevPage')}
               </Link>
             )}
@@ -211,7 +203,7 @@ export function BrowseView({
               {t('search.pageOf', {page, total: totalPages})}
             </span>
             {page < totalPages && (
-              <Link href={pageHref(page + 1)} className={buttonClasses({variant: 'outline', size: 'sm', className: 'no-underline'})}>
+              <Link href={pageHref(page + 1)} className={buttonClasses({variant: 'outline', size: 'sm'})}>
                 {t('search.nextPage')}
               </Link>
             )}

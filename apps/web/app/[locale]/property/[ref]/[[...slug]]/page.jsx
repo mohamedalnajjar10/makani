@@ -23,9 +23,10 @@ import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
 import {MapPinIcon, ShieldCheckIcon} from '@makani/ui/components/icons';
 import {StatusBadge} from '@makani/ui/components/status-badge';
-import {WebHeader} from '@makani/ui/components/web-header';
+import {AppLink} from '#components/app-link';
 import {PrivacyCircleMapClient} from '#components/privacy-circle-map-client';
 import {PropertyCard} from '#components/property-card';
+import {SiteWebHeader} from '#components/site-web-header';
 import {
   apiBaseUrl,
   buildAlternates,
@@ -37,7 +38,7 @@ import {
   serializeJsonLd,
 } from '#lib/seo';
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 /** @param {number[]} areaIds @param {'ar' | 'en'} locale */
 async function resolveAreaNames(areaIds, locale) {
@@ -167,7 +168,7 @@ export default async function PropertyDetailPage({params}) {
   const {locale, ref, slug} = await params;
   if (locale !== 'ar' && locale !== 'en') notFound();
   const t = createTranslator({locale, messages: messages[locale]});
-  const otherLocale = locale === 'ar' ? 'en' : 'ar';
+  const viewer = await account();
 
   const loaded = await loadUnifiedProperty(ref, locale);
   if (loaded.kind === 'not_found') notFound();
@@ -175,29 +176,12 @@ export default async function PropertyDetailPage({params}) {
   if (loaded.kind === 'gone') {
     return (
       <div className="flex min-h-screen flex-col bg-[var(--background)]">
-        <WebHeader
-          LinkComponent={Link}
-          brandName={t('web')}
-          brandHref={`/${locale}`}
-          locale={locale}
-          switchLocaleHref={`/${otherLocale}/property/${ref}`}
-          switchLocaleLabel={t('nav.switchLocale')}
-          navItems={[
-            {label: t('nav.home'), href: `/${locale}`},
-            {label: t('search.navSale'), href: `/${locale}/sale`},
-            {label: t('search.navRent'), href: `/${locale}/rent`},
-            {label: t('search.navMap'), href: `/${locale}/map`},
-          ]}
-          accountHref={`/${locale}/account`}
-          accountLabel={t('identity.account')}
-          ctaHref={`/${locale}/account`}
-          ctaLabel={t('nav.addProperty')}
-        />
+        <SiteWebHeader locale={locale} switchPath={`/property/${ref}`} viewer={viewer} />
         <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
-          <StatusBadge status="sold">{locale === 'ar' ? 'غير متاح (410)' : 'Unavailable (410)'}</StatusBadge>
+          <StatusBadge status="sold">{t('property.goneBadge')}</StatusBadge>
           <h1 className="text-[28px] font-bold text-[var(--foreground)]">{t('property.goneTitle')}</h1>
           <p className="text-[15px] text-[var(--muted-foreground)]">{t('property.goneDesc')}</p>
-          <Link href={`/${locale}/search`} className={buttonClasses({variant: 'primary', size: 'md', className: 'no-underline'})}>
+          <Link href={`/${locale}/search`} className={buttonClasses({variant: 'primary', size: 'md'})}>
             {t('property.backToSearch')}
           </Link>
         </main>
@@ -211,7 +195,6 @@ export default async function PropertyDetailPage({params}) {
   }
 
   const {property, status, similar} = loaded;
-  const viewer = loaded.kind === 'phase2' ? await account() : null;
   const favorite = loaded.kind === 'phase2' && viewer
     ? await getFavorite(loaded.propertyId, await authenticatedOptions()).catch(() => null)
     : null;
@@ -223,6 +206,7 @@ export default async function PropertyDetailPage({params}) {
   const site = getSiteUrl();
   const canonicalPath = `/property/${property.refCode}`;
   const canonicalUrl = `${site}/${locale}${canonicalPath}`;
+  const accountReturnHref = `/${locale}/account?returnUrl=${encodeURIComponent(`/${locale}${canonicalPath}`)}`;
   const purposeSlug = property.purpose === 'RENT' ? 'rent' : 'sale';
   const purposeLabel = property.purpose === 'RENT' ? t('search.navRent') : t('search.navSale');
 
@@ -250,24 +234,7 @@ export default async function PropertyDetailPage({params}) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeJsonLd(listingJsonLd)}} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: serializeJsonLd(breadcrumbJsonLd)}} />
 
-      <WebHeader
-        LinkComponent={Link}
-        brandName={t('web')}
-        brandHref={`/${locale}`}
-        locale={locale}
-        switchLocaleHref={`/${otherLocale}${canonicalPath}`}
-        switchLocaleLabel={t('nav.switchLocale')}
-        navItems={[
-          {label: t('nav.home'), href: `/${locale}`},
-          {label: t('search.navSale'), href: `/${locale}/sale`},
-          {label: t('search.navRent'), href: `/${locale}/rent`},
-          {label: t('search.navMap'), href: `/${locale}/map`},
-        ]}
-        accountHref={`/${locale}/account`}
-        accountLabel={t('identity.account')}
-        ctaHref={`/${locale}/account`}
-        ctaLabel={t('nav.addProperty')}
-      />
+      <SiteWebHeader locale={locale} switchPath={canonicalPath} viewer={viewer} />
 
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-6 sm:px-6 lg:px-10">
         {status === 'SOLD' && (
@@ -399,23 +366,30 @@ export default async function PropertyDetailPage({params}) {
                 <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">{t('property.contactCardDesc')}</p>
               </div>
 
-              {loaded.kind === 'phase2' && viewer ? (
-                <ContactControls locale={locale} propertyId={loaded.propertyId} operationKey={randomUUID()}
-                  refCode={property.refCode} publicUrl={canonicalUrl} siteKey={process.env.TURNSTILE_SITE_KEY} />
+              {viewer ? (
+                loaded.kind === 'phase2' ? (
+                  <>
+                    <ContactControls locale={locale} propertyId={loaded.propertyId} operationKey={randomUUID()}
+                      refCode={property.refCode} publicUrl={canonicalUrl} siteKey={process.env.TURNSTILE_SITE_KEY} />
+                    <RequestViewing locale={locale} propertyId={loaded.propertyId} />
+                    <ReportingControls locale={locale} propertyId={loaded.propertyId} publicUrl={canonicalUrl} />
+                    <FavoriteButton id={loaded.propertyId} locale={locale} saved={favorite?.status === 200 ? favorite.data.saved : false} />
+                  </>
+                ) : (
+                  <p className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--muted)] px-3.5 py-2.5 text-[13px] text-[var(--muted-foreground)]">
+                    {t('property.previewContactUnavailable')}
+                  </p>
+                )
               ) : (
-                <Link href={`/${locale}/account`} className={buttonClasses({variant: 'primary', size: 'lg', className: 'w-full justify-center no-underline'})}>
-                  {t('property.contactCta')}
-                </Link>
-              )}
-              {loaded.kind === 'phase2' && viewer && (
                 <>
-                  <RequestViewing locale={locale} propertyId={loaded.propertyId} />
-                  <ReportingControls locale={locale} propertyId={loaded.propertyId} publicUrl={canonicalUrl} />
+                  <Link href={accountReturnHref} className={buttonClasses({variant: 'primary', size: 'lg', className: 'w-full justify-center'})}>
+                    {t('property.contactCta')}
+                  </Link>
+                  {loaded.kind === 'phase2' && (
+                    <AppLink href={accountReturnHref} variant="inline">{t('favorites.add')}</AppLink>
+                  )}
                 </>
               )}
-              {loaded.kind === 'phase2' && (viewer
-                ? <FavoriteButton id={loaded.propertyId} locale={locale} saved={favorite?.status === 200 ? favorite.data.saved : false} />
-                : <Link href={`/${locale}/account`} className="underline">{t('favorites.add')}</Link>)}
             </Card>
           </aside>
         </div>

@@ -1,4 +1,12 @@
-import {applyNextSearchSetting,restoreAppliedSynonyms,SearchService} from './modules/search/index.mjs';
+import {existsSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+
+if (process.env.NODE_ENV !== 'test' && process.env.NODE_ENV !== 'production') {
+  const envPath = fileURLToPath(new URL('../.env', import.meta.url));
+  if (existsSync(envPath)) process.loadEnvFile(envPath);
+}
+
+const {applyNextSearchSetting, restoreAppliedSynonyms, SearchService} = await import('./modules/search/index.mjs');
 
 const pollIntervalMs = Number(process.env.SEARCH_OUTBOX_POLL_MS || 500);
 const reconcileIntervalMs = Number(process.env.SEARCH_RECONCILE_MS || 60 * 60 * 1000);
