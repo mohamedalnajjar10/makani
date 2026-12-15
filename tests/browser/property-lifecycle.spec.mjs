@@ -26,8 +26,14 @@ async function account(request,role) {
   return login.json();
 }
 
-test('Arabic lister resumes the seven-step wizard and a visitor only sees the approved property and photos',async({page,request,browser})=>{
+test('Arabic lister completes the 4-step wizard with inline validation and a visitor only sees the approved property and photos',async({page,request,browser})=>{
   test.setTimeout(90_000);
+  /** @type {string[]} */
+  const consoleErrors=[];
+  /** @type {string[]} */
+  const pageErrors=[];
+  page.on('console',msg=>{if(msg.type()==='error') consoleErrors.push(msg.text());});
+  page.on('pageerror',err=>pageErrors.push(String(err)));
   await run(process.execPath,['apps/api/src/property-worker.mjs','--init-storage']);
   const owner=await account(request,'LISTER');
   const reviewer=await account(request,'ADMIN');
@@ -47,17 +53,28 @@ test('Arabic lister resumes the seven-step wizard and a visitor only sees the ap
   const initial=await (await request.get(listing,{headers:ownerHeaders})).json();
   const publicUrl=web+'/ar/property/'+initial.ref;
 
+  // Inline validation blocks advancing Step 2 without location
+  await page.getByRole('button',{name:'حفظ ومتابعة'}).click();
+  await expect(page.getByText('يرجى اختيار المحافظة أولاً.')).toBeVisible();
+
   await page.getByLabel('المحافظة').selectOption({label:'القاهرة'});
   await expect.poll(()=>page.getByLabel('المدينة').locator('option').count()).toBeGreaterThan(1);
   await page.getByLabel('المدينة').selectOption({index:1});
   await page.getByRole('button',{name:'حفظ ومتابعة'}).click();
+
+  // Step 3: Details & Price unified in one clean step with inline validation
+  await expect(page.getByRole('heading',{name:'التفاصيل والسعر',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'حفظ ومتابعة'}).click();
+  await expect(page.getByText('يرجى إدخال مساحة صحيحة أكبر من 0.')).toBeVisible();
+
   await page.getByLabel('المساحة بالمتر المربع').fill('105');
   await page.getByLabel('غرف النوم').fill('2');
-  await page.getByRole('button',{name:'حفظ ومتابعة'}).click();
   await page.getByLabel('السعر بالجنيه المصري').fill('12500');
   await page.getByLabel('فترة الإيجار').selectOption('MONTHLY');
   await page.getByRole('button',{name:'حفظ ومتابعة'}).click();
 
+  // Step 4: Photos, Title/Description & Live Readiness Review
+  await expect(page.getByRole('heading',{name:'الصور والنشر',exact:true})).toBeVisible();
   const first=await sharp({create:{width:510,height:380,channels:3,background:'#a39a85'}}).jpeg().toBuffer();
   const second=await readFile(new URL('../../apps/api/test-support/property-hevc.heic',import.meta.url));
   await page.getByLabel('الصور',{exact:true}).setInputFiles([
@@ -78,24 +95,26 @@ test('Arabic lister resumes the seven-step wizard and a visitor only sees the ap
   const cover=await page.getByRole('img',{name:'صورة العقار 1'}).getAttribute('src');
   expect(new URL(cover??'').pathname).toContain(saved.editor.photos[0]);
 
+  // Reload resumes directly on Step 4 with photos preserved
   await page.goto(draftUrl);
-  await expect(page.getByRole('heading',{name:'العنوان والوصف',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'السابق'}).click();
+  await expect(page.getByRole('heading',{name:'الصور والنشر',exact:true})).toBeVisible();
   await expect(page.getByText('صورة الغلاف · جاهزة')).toBeVisible();
   expect(new URL(await page.getByRole('img',{name:'صورة العقار 1'}).getAttribute('src')??'').pathname).toContain(saved.editor.photos[0]);
-  await page.getByRole('button',{name:'حفظ ومتابعة'}).click();
-  await page.getByRole('button',{name:/7\. المراجعة والإرسال/}).click();
+
+  // Inline validation prevents submitting without Arabic title/description
   await page.getByRole('button',{name:'إرسال للمراجعة'}).click();
-  await expect(page.getByText('راجع حقل «العنوان بالعربية» قبل الإرسال.')).toBeVisible();
+  await expect(page.getByText('العنوان يجب أن يكون 5 أحرف على الأقل.')).toBeVisible();
+
   const title='شقة مفروشة للاختبار في القاهرة';
   await page.getByLabel('العنوان بالعربية').fill(title);
   await page.getByLabel('الوصف',{exact:true}).fill('شقة اختبار مفروشة في القاهرة مع غرفتين ومساحة مناسبة.');
-  await page.getByRole('button',{name:'حفظ ومتابعة'}).click();
   await page.getByRole('button',{name:'إرسال للمراجعة'}).click();
   await expect(page.getByRole('link',{name:title})).toBeVisible();
   await page.getByRole('link',{name:title}).click();
   await expect(page.getByRole('heading',{name:'معاينة خاصة للنسخة قيد المراجعة'})).toBeVisible();
   await expect(page.getByRole('img',{name:/صورة العقار/})).toHaveCount(2);
+  expect(consoleErrors).toEqual([]);
+  expect(pageErrors).toEqual([]);
 
   const visitor=await browser.newPage();
   try {
