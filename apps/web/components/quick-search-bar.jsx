@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {useState} from 'react';
-import {buttonClasses} from '@makani/ui/components/button';
+import {Button} from '@makani/ui/components/button';
+import {AppLink} from '#components/app-link';
 
 /**
  * Quick search bar displayed in the Home hero section (Screen 3.1).
@@ -39,22 +39,24 @@ export function QuickSearchBar({locale, categories, labels}) {
           <button
             key={item}
             type="button"
+            aria-pressed={purpose === item}
             onClick={() => setPurpose(item)}
-            className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-colors ${
+            className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--pine-900)] active:scale-[0.98] ${
               purpose === item
-                ? 'bg-[var(--gold-300)] text-[var(--pine-950)]'
+                ? 'bg-[var(--gold-300)] text-[var(--pine-950)] shadow-[var(--shadow-subtle)]'
                 : 'bg-white/10 text-white hover:bg-white/20'
             }`}
           >
             {item === 'RENT' ? labels.purposeRent : labels.purposeSale}
           </button>
         ))}
-        <Link
+        <AppLink
           href={`/${locale}/map`}
-          className="ms-auto text-[13px] font-semibold text-[var(--gold-300)] underline-offset-4 hover:underline"
+          variant="onDark"
+          className="ms-auto text-[var(--gold-300)] decoration-[var(--gold-300)]/45 hover:text-[#fde07a] hover:decoration-[#fde07a]"
         >
           {labels.openMap}
-        </Link>
+        </AppLink>
       </div>
 
       <div className="grid gap-2.5 sm:grid-cols-[1.5fr_1fr_auto]">
@@ -81,16 +83,14 @@ export function QuickSearchBar({locale, categories, labels}) {
           ))}
         </select>
 
-        <button
+        <Button
           type="submit"
-          className={buttonClasses({
-            variant: 'primary',
-            size: 'md',
-            className: 'h-11 bg-[var(--gold-300)] px-6 text-[var(--pine-950)] hover:bg-[#fde07a]',
-          })}
+          variant="primary"
+          size="md"
+          className="h-11 bg-[var(--gold-300)] px-6 text-[var(--pine-950)] hover:bg-[#fde07a] active:bg-[#f7d25b]"
         >
           {labels.searchButton}
-        </button>
+        </Button>
       </div>
     </form>
   );

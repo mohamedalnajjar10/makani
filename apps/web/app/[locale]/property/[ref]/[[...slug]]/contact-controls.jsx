@@ -3,7 +3,7 @@
 import {useActionState} from 'react';
 import Script from 'next/script';
 import messages from '@makani/i18n/messages.json';
-import {buttonClasses} from '@makani/ui/components/button';
+import {Button, buttonClasses} from '@makani/ui/components/button';
 import {revealContactAction} from './contact-action.mjs';
 import {trackLead} from './reporting-actions.mjs';
 
@@ -33,8 +33,8 @@ export function ContactControls({locale, propertyId, operationKey, refCode, publ
       {siteKey && <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />}
       {siteKey && <div className="cf-turnstile" data-sitekey={siteKey} data-action="reveal-contact" />}
       <div className="flex flex-wrap gap-2">
-        <button type="submit" name="channel" value="PHONE" disabled={pending} className={buttonClasses({variant: 'primary'})}>{copy.reveal}</button>
-        <button type="submit" name="channel" value="WHATSAPP" disabled={pending} className={buttonClasses({variant: 'whatsapp'})}>{copy.whatsApp}</button>
+        <Button type="submit" name="channel" value="PHONE" variant="primary" loading={pending}>{copy.reveal}</Button>
+        <Button type="submit" name="channel" value="WHATSAPP" variant="whatsapp" loading={pending}>{copy.whatsApp}</Button>
       </div>
       {state.status && <p role="alert" className="text-sm">{state.status === 429 ? copy.limit : copy.error}</p>}
     </form>

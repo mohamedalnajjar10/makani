@@ -1,10 +1,11 @@
-import Link from 'next/link';
 import {notFound,redirect} from 'next/navigation';
 import {getViewingRequest} from '@makani/api-client';
 import {viewingId} from '@makani/validation';
 import copy from '@makani/i18n/viewings.json';
 import {Card} from '@makani/ui/components/card';
+import {linkClasses} from '@makani/ui/components/link';
 import {SubmitButton} from '@makani/ui/components/submit-button';
+import {AppLink} from '#components/app-link';
 import {SiteWebHeader} from '#components/site-web-header';
 import {authenticatedOptions} from '../../account/session.mjs';
 import {updateViewing} from '../actions.mjs';
@@ -29,16 +30,16 @@ export default async function ViewingPage({params,searchParams}) {
     <>
       <SiteWebHeader locale={locale} switchPath={`/viewings/${id}`} />
       <main className="mx-auto grid max-w-3xl gap-5 px-4 py-8">
-      <Link href={`/${locale}${inbox}`} className="w-fit underline">{labels.title}</Link>
+      <AppLink href={`/${locale}${inbox}`} variant="inline">{labels.title}</AppLink>
       <h1 className="text-2xl font-bold">{labels.actions[viewing.status]}</h1>
-      <Link href={`/${locale}/property/${viewing.ref}`} className="w-fit underline">{viewing.ref}</Link>
+      <AppLink href={`/${locale}/property/${viewing.ref}`} variant="inline">{viewing.ref}</AppLink>
       {error && <p role="alert">{labels.error}</p>}
       <Card className="grid gap-3 p-5">
         <p>{labels.timezone}</p>
         {viewing.confirmedStartsAt && <p className="text-lg font-semibold">{formatViewingTime(locale,viewing.confirmedStartsAt)}</p>}
         {viewing.message && <p>{viewing.message}</p>}
         {viewing.cancelReason && <p>{viewing.cancelReason}</p>}
-        {viewing.contactPhone && <a dir="ltr" href={`tel:${viewing.contactPhone}`} className="w-fit underline">{viewing.contactPhone}</a>}
+        {viewing.contactPhone && <a dir="ltr" href={`tel:${viewing.contactPhone}`} className={linkClasses({variant: 'inline'})}>{viewing.contactPhone}</a>}
         {viewing.canRespond && (
           <form action={act} className="grid gap-3">
             <fieldset className="grid gap-2">
@@ -72,7 +73,7 @@ export default async function ViewingPage({params,searchParams}) {
               <label className="grid gap-1">{labels.reason}
                 <input name="reason" required maxLength={240} className="rounded-md border p-2" />
               </label>
-              <SubmitButton name="action" value="cancel" variant="outline" className="w-fit">{labels.cancel}</SubmitButton>
+              <SubmitButton name="action" value="cancel" variant="destructive" className="w-fit">{labels.cancel}</SubmitButton>
             </form>
           </details>
         )}

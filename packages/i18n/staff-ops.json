@@ -66,7 +66,20 @@
     "delete": "احذف",
     "clearCache": "نظّف كاش البحث",
     "queues": "الأحداث المنتظرة",
-    "diff": "التغييرات"
+    "diff": "التغييرات",
+    "leasedNotice": "المراجعة محجوزة لك لمدة 10 دقائق ويمكنك اتخاذ القرار الآن.",
+    "leaseHint": "يمكنك حجز المراجعة لمدة 10 دقائق أثناء الفحص لمنع تضارب العمل بين المشرفين.",
+    "reviewErrors": {
+      "REVIEW_LOCK_REQUIRED": "يلزم حجز المراجعة أولاً قبل اتخاذ قرار على هذا الإعلان.",
+      "REVIEW_LOCKED": "هذا الإعلان محجوز حالياً للمراجعة من قِبل مشرف آخر. يرجى المحاولة بعد انتهاء الحجز.",
+      "STALE_PROPERTY_VERSION": "تم تحديث هذا الإعلان أثناء مراجعتك. أعد تحميل الصفحة لمراجعة أحدث نسخة قبل اتخاذ القرار.",
+      "REVISION_NOT_SUBMITTED": "هذا الإعلان لم يعد في حالة انتظار المراجعة أو تم اتخاذ قرار بشأنه مسبقاً.",
+      "OWNER_NOT_ELIGIBLE": "تعذّر اعتماد الإعلان لأن حساب المعلن غير نشط أو لم يعد مؤهلاً للنشر.",
+      "LISTING_QUOTA_REACHED": "تعذّر اعتماد الإعلان لأن المعلن بلغ الحد الأقصى للإعلانات النشطة في باقته الحالية.",
+      "PHOTOS_NOT_READY": "صور الإعلان ما زالت قيد المعالجة أو غير مكتملة. يرجى الانتظار قليلاً ثم المحاولة مجدداً.",
+      "REASON_REQUIRED": "يرجى كتابة سبب واضح أو اختيار سبب جاهز قبل رفض الإعلان أو طلب التعديل.",
+      "GENERIC_ERROR": "تعذّر إتمام العملية حالياً. يرجى المحاولة مرة أخرى."
+    }
   },
   "en": {
     "bullBoard": "Bull Board",
@@ -135,6 +148,19 @@
     "delete": "Delete",
     "clearCache": "Clear search cache",
     "queues": "Pending events",
-    "diff": "Changes"
+    "diff": "Changes",
+    "leasedNotice": "This review is reserved for you for 10 minutes — you can submit your decision now.",
+    "leaseHint": "Reserve the review for 10 minutes while inspecting to prevent conflicting decisions.",
+    "reviewErrors": {
+      "REVIEW_LOCK_REQUIRED": "A review reservation is required before submitting a decision on this listing.",
+      "REVIEW_LOCKED": "This listing is currently reserved for review by another moderator. Please try again later.",
+      "STALE_PROPERTY_VERSION": "This listing was updated while you were reviewing it. Reload the page to inspect the latest version.",
+      "REVISION_NOT_SUBMITTED": "This listing is no longer awaiting review or has already been decided.",
+      "OWNER_NOT_ELIGIBLE": "Cannot approve this listing because the publisher account is inactive or no longer eligible.",
+      "LISTING_QUOTA_REACHED": "Cannot approve this listing because the publisher has reached their active listing quota.",
+      "PHOTOS_NOT_READY": "The listing photos are still being processed or incomplete. Please wait a moment and try again.",
+      "REASON_REQUIRED": "Please enter a clear reason or select a preset before rejecting or requesting changes.",
+      "GENERIC_ERROR": "Could not complete the action right now. Please try again."
+    }
   }
 }

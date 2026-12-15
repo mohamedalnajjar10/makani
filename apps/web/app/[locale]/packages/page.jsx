@@ -1,11 +1,12 @@
 import {randomUUID} from 'node:crypto';
-import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {listPlans,listProperties} from '@makani/api-client';
 import {freeListingSlots} from '@makani/validation';
 import copy from '@makani/i18n/commerce.json';
+import messages from '@makani/i18n/messages.json';
 import {Card} from '@makani/ui/components/card';
 import {SubmitButton} from '@makani/ui/components/submit-button';
+import {AppLink} from '#components/app-link';
 import {SiteWebHeader} from '#components/site-web-header';
 import {account,apiOptions,authenticatedOptions,forwardedHeaders} from '../account/session.mjs';
 import {sendPlanRequest} from './actions.mjs';
@@ -25,10 +26,10 @@ export default async function PackagesPage({params,searchParams}) {
     <>
       <SiteWebHeader locale={locale} switchPath="/packages" />
       <main className="mx-auto grid max-w-6xl gap-5 px-4 py-8">
-      <Link href={`/${locale}/lister/plans`} className="w-fit underline">{labels.myPlan}</Link>
+      <AppLink href={`/${locale}/lister/plans`} variant="inline">{labels.myPlan}</AppLink>
       <h1 className="text-3xl font-bold">{labels.packages}</h1>
       <p>{labels.offline}</p>
-      {(error || catalog?.status!==200) && <p role="alert">{labels.error}</p>}
+      {(error || catalog?.status!==200) && <p role="alert">{error==='phone'?messages[locale].authUi.invalidPhone:labels.error}</p>}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {catalog?.status===200 && catalog.data.map(plan=>{
           const spotlight=plan.code.startsWith('FEATURE_');
@@ -49,13 +50,13 @@ export default async function PackagesPage({params,searchParams}) {
                     <option value="">{labels.selectProperty}</option>
                     {available.map(item=><option key={item.id} value={item.id}>{item.ref}</option>)}
                   </select></label>}
-                  <label className="grid gap-1">{labels.phone}<input name="phone" type="tel" dir="ltr" className={field} required /></label>
+                  <label className="grid gap-1">{labels.phone}<input name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" placeholder="01012345678" className={field} required /></label>
                   <label className="grid gap-1">{labels.agency}<input name="agency" className={field} maxLength={120} /></label>
                   <label className="grid gap-1">{labels.notes}<textarea name="note" className={field} maxLength={500} /></label>
                   <SubmitButton>{labels.ask}</SubmitButton>
                 </form>
               </details>
-            ):<Link href={`/${locale}/account`} className="underline">{labels.signIn}</Link>)}
+            ):<AppLink href={`/${locale}/account`} variant="inline">{labels.signIn}</AppLink>)}
           </Card>;
         })}
       </section>

@@ -1,11 +1,11 @@
 import {randomUUID} from 'node:crypto';
-import Link from 'next/link';
 import {notFound,redirect} from 'next/navigation';
 import {getEntitlements,listMyPlanRequests,listProperties} from '@makani/api-client';
 import {viewingId} from '@makani/validation';
 import copy from '@makani/i18n/commerce.json';
-import {buttonClasses} from '@makani/ui/components/button';
 import {Card} from '@makani/ui/components/card';
+import {SubmitButton} from '@makani/ui/components/submit-button';
+import {AppLink} from '#components/app-link';
 import {authenticatedOptions} from '../../account/session.mjs';
 import {useFeatureCredit} from './actions.mjs';
 
@@ -26,7 +26,7 @@ export default async function MyPlanPage({params,searchParams}) {
   const eligible=listings?.status===200?listings.data.items.filter(item=>item.status==='PUBLISHED'):[];
   return (
     <main className="mx-auto grid max-w-3xl gap-5 px-4 py-8">
-      <Link href={`/${locale}/packages`} className="w-fit underline">{labels.packages}</Link>
+      <AppLink href={`/${locale}/packages`} variant="inline">{labels.packages}</AppLink>
       <h1 className="text-2xl font-bold">{labels.myPlan}</h1>
       {sent && <p role="status">{labels.submitted}</p>}
       {featured&&<p role="status">{labels.featured}</p>}
@@ -46,7 +46,7 @@ export default async function MyPlanPage({params,searchParams}) {
           </select></label>
           <label className="grid gap-1">{labels.features}<input name="days" type="number" min={1}
             max={Math.min(featureDays,30)} defaultValue={Math.min(featureDays,7)} required className="rounded border p-2" /></label>
-          <button type="submit" className={buttonClasses({className:'w-fit'})}>{labels.applyFeature}</button>
+          <SubmitButton className="w-fit">{labels.applyFeature}</SubmitButton>
         </form>
       </Card>}
       <h2 className="text-lg font-bold">{labels.planQueue}</h2>
@@ -54,7 +54,7 @@ export default async function MyPlanPage({params,searchParams}) {
       {requests?.status===200 && requests.data.items.map(row=><Card key={row.id} className="p-4">
         {locale==='ar'?row.nameAr:row.nameEn} · {labels[row.status]}
       </Card>)}
-      {requests?.status===200 && requests.data.next && <Link className="underline" href={`/${locale}/lister/plans?cursor=${requests.data.next}`}>{labels.next}</Link>}
+      {requests?.status===200 && requests.data.next && <AppLink variant="inline" href={`/${locale}/lister/plans?cursor=${requests.data.next}`}>{labels.next}</AppLink>}
     </main>
   );
 }

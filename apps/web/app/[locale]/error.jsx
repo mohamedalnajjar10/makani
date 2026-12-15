@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import {usePathname} from 'next/navigation';
-import {buttonClasses} from '@makani/ui/components/button';
+import {Button, buttonClasses} from '@makani/ui/components/button';
 
 /** @param {{error: Error & {digest?: string}, reset: () => void}} props */
 export default function LocaleError({reset}) {
@@ -19,10 +19,10 @@ export default function LocaleError({reset}) {
           : 'We could not load this page right now. Please try again or return home.'}
       </p>
       <div className="flex flex-wrap gap-3">
-        <button type="button" onClick={reset} className={buttonClasses({variant: 'primary'})}>
+        <Button type="button" variant="primary" onClick={reset}>
           {locale === 'ar' ? 'إعادة المحاولة' : 'Try again'}
-        </button>
-        <Link href={`/${locale}`} className={buttonClasses({variant: 'outline', className: 'no-underline'})}>
+        </Button>
+        <Link href={`/${locale}`} className={buttonClasses({variant: 'outline'})}>
           {locale === 'ar' ? 'الرئيسية' : 'Home'}
         </Link>
       </div>

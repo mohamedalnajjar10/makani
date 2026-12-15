@@ -2,6 +2,7 @@
 
 import {useEffect,useRef} from 'react';
 import copy from '@makani/i18n/sponsors.json';
+import {linkClasses} from '@makani/ui/components/link';
 import {recordSponsor} from './actions.mjs';
 
 /** @typedef {import('@makani/api-client').ListPublicSponsors200Item} Slot */
@@ -23,8 +24,14 @@ function SponsorCard({slot,locale}) {
   },[slot.id]);
   const label=locale==='ar'?slot.nameAr:slot.nameEn;
   return (
-    <a ref={surface} className="grid overflow-hidden rounded-xl border border-[var(--border)] no-underline" href={slot.targetUrl}
-       target="_blank" rel="sponsored noopener noreferrer" onClick={()=>void recordSponsor(slot.id,crypto.randomUUID(),'click')}>
+    <a
+      ref={surface}
+      className={linkClasses({variant: 'cardSurface', className: 'grid overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)]'})}
+      href={slot.targetUrl}
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+      onClick={()=>void recordSponsor(slot.id,crypto.randomUUID(),'click')}
+    >
       <img src={slot.imageUrl} alt="" className="h-36 w-full object-cover" loading="lazy" />
       <div className="flex items-center justify-between gap-3 p-3">
         <span className="font-semibold">{label}</span>

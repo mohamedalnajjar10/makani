@@ -1,26 +1,29 @@
 'use client';
 
 import {useFormStatus} from 'react-dom';
-import {buttonClasses} from './button.jsx';
+import {Button} from './button.jsx';
 
 /**
- * Form submit button that automatically disables while its parent Server Action is pending.
+ * Form submit button that automatically disables and shows a loading indicator
+ * while its parent Server Action is pending.
  * @param {import('react').ButtonHTMLAttributes<HTMLButtonElement> & {
- *   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'whatsapp',
+ *   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'whatsapp' | 'inverse',
  *   size?: 'sm' | 'md' | 'lg',
  * }} props
  */
 export function SubmitButton({variant = 'primary', size = 'md', className, disabled, children, ...rest}) {
   const {pending} = useFormStatus();
   return (
-    <button
+    <Button
       type="submit"
-      disabled={Boolean(disabled || pending)}
-      aria-busy={pending || undefined}
-      className={buttonClasses({variant, size, className})}
+      variant={variant}
+      size={size}
+      loading={pending}
+      disabled={disabled}
+      className={className}
       {...rest}
     >
       {children}
-    </button>
+    </Button>
   );
 }

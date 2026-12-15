@@ -7,6 +7,7 @@ const STATUS_CLASSES = {
   rejected: 'border border-[var(--status-rejected-border)] bg-[var(--status-rejected-bg)] text-[var(--status-rejected-fg)]',
   featured: 'border border-transparent bg-[var(--featured-bg)] text-[var(--featured)]',
   sold: 'border border-[var(--border)] bg-[var(--status-archived-bg)] text-[var(--status-archived-fg)]',
+  archived: 'border border-[var(--border)] bg-[var(--status-archived-bg)] text-[var(--status-archived-fg)]',
   brand: 'border border-[var(--pine-200)] bg-[var(--accent)] text-[var(--primary)]',
 };
 
