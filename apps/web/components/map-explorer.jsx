@@ -2,11 +2,12 @@
 
 import 'maplibre-gl/dist/maplibre-gl.css';
 import * as maplibregl from 'maplibre-gl';
-import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {useCallback, useEffect, useRef, useState} from 'react';
-import {buttonClasses} from '@makani/ui/components/button';
+import {configureMapLibreWorker} from '@makani/ui/lib/maplibre-worker';
+import {Button} from '@makani/ui/components/button';
 import {StatusBadge} from '@makani/ui/components/status-badge';
+import {AppLink} from '#components/app-link';
 import {formatEgp} from '#lib/seo';
 
 const DEFAULT_BBOX = '28.5,29.5,32.2,31.4';
@@ -103,7 +104,7 @@ export function MapExplorer({locale, apiUrl, initialClusters, initialProperties,
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
-    maplibregl.setWorkerUrl(`${window.location.origin}/maplibre-gl-worker.mjs`);
+    configureMapLibreWorker(maplibregl);
     const style = process.env.NEXT_PUBLIC_MAP_STYLE_URL || DEFAULT_STYLE;
     const map = new maplibregl.Map({
       container: containerRef.current,
@@ -166,39 +167,41 @@ export function MapExplorer({locale, apiUrl, initialClusters, initialProperties,
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] p-3.5">
         <div className="flex flex-wrap items-center gap-2">
           {['', 'RENT', 'SALE'].map(p => (
-            <button
+            <Button
               key={p || 'ALL'}
               type="button"
+              variant={purpose === p ? 'primary' : 'outline'}
+              size="sm"
+              aria-pressed={purpose === p}
               onClick={() => {
                 setPurpose(p);
                 fetchArea(bbox, zoom, p);
               }}
-              className={buttonClasses({
-                variant: purpose === p ? 'primary' : 'outline',
-                size: 'sm',
-              })}
             >
               {p === '' ? labels.allPurposes : p === 'RENT' ? labels.purposeRent : labels.purposeSale}
-            </button>
+            </Button>
           ))}
         </div>
 
         <div className="flex items-center gap-2">
-          <button
+          <Button
             type="button"
+            variant="primary"
+            size="sm"
+            loading={loading}
             onClick={() => fetchArea(bbox, zoom, purpose)}
-            disabled={loading}
-            className={buttonClasses({variant: 'primary', size: 'sm'})}
           >
             {labels.searchThisArea}
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             onClick={() => setMobileView(v => (v === 'map' ? 'list' : 'map'))}
-            className={`${buttonClasses({variant: 'outline', size: 'sm'})} lg:hidden`}
+            className="lg:hidden"
           >
             {mobileView === 'map' ? labels.showList : labels.showMap}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -227,10 +230,11 @@ export function MapExplorer({locale, apiUrl, initialClusters, initialProperties,
             </div>
           ) : (
             properties.map(prop => (
-              <Link
+              <AppLink
                 key={prop.id}
                 href={`/${locale}/property/${prop.refCode}/${prop.slug}`}
-                className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] p-4 no-underline transition-colors hover:border-[var(--primary)]"
+                variant="cardSurface"
+                className="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] p-4"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[17px] font-bold text-[var(--primary)]">
@@ -247,7 +251,7 @@ export function MapExplorer({locale, apiUrl, initialClusters, initialProperties,
                   <span>{(locale === 'ar' ? prop.locationNamesAr : prop.locationNamesEn).slice(1).join(' • ')}</span>
                   <span className="font-mono">{prop.refCode}</span>
                 </div>
-              </Link>
+              </AppLink>
             ))
           )}
         </div>

@@ -2,6 +2,7 @@
 
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {useEffect,useRef} from 'react';
+import {configureMapLibreWorker} from '@makani/ui/lib/maplibre-worker';
 
 const egypt=/** @type {[number,number,number,number]} */ ([24.7,22,37,31.7]);
 const defaultStyle=/** @type {import('maplibre-gl').StyleSpecification} */ ({
@@ -20,8 +21,10 @@ export function StaffLocationMap({label,lat,lng,onPick}) {
     let disposed=false;
     /** @type {import('maplibre-gl').Map | undefined} */
     let map;
-    void import('maplibre-gl').then(({Map,Marker,NavigationControl})=>{
+    void import('maplibre-gl').then(maplibregl=>{
       if(disposed || !container.current) return;
+      configureMapLibreWorker(maplibregl);
+      const {Map,Marker,NavigationControl}=maplibregl;
       const marker=new Marker();
       try {
         map=new Map({container:container.current,style:process.env.NEXT_PUBLIC_MAP_STYLE_URL||defaultStyle,

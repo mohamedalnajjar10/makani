@@ -193,3 +193,28 @@ test('a withdrawal arriving during staging runs after swap, and failed reads nev
     assert.equal(deletes.mock.callCount(),0);
   } finally {await service.onModuleDestroy();}
 });
+
+test('auto search source excludes un-backed fixtures in development while keeping them in test/fixture modes', async () => {
+  const prevNodeEnv = process.env.NODE_ENV;
+  const prevMakaniEnv = process.env.MAKANI_ENV;
+  const source = new PropertySearchSource({mode: 'auto'});
+  try {
+    process.env.NODE_ENV = 'development';
+    delete process.env.MAKANI_ENV;
+    assert.equal(source.shouldIncludeFixtures(), false);
+
+    delete process.env.NODE_ENV;
+    process.env.MAKANI_ENV = 'development';
+    assert.equal(source.shouldIncludeFixtures(), false);
+
+    process.env.NODE_ENV = 'test';
+    delete process.env.MAKANI_ENV;
+    assert.equal(source.shouldIncludeFixtures(), true);
+  } finally {
+    if (prevNodeEnv === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = prevNodeEnv;
+    if (prevMakaniEnv === undefined) delete process.env.MAKANI_ENV;
+    else process.env.MAKANI_ENV = prevMakaniEnv;
+    await source.close();
+  }
+});

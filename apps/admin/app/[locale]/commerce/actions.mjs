@@ -4,6 +4,7 @@ import {cairoDateTimeToIso} from '@makani/ui/lib/cairo-time';
 
 import {activatePlanAssignment,declineStaffPlanRequest,disableAdminSponsor,enrollAdminSecondFactor,getMe,login,logout,patchCompoundLead,resolvePropertyReport,saveAdminSponsor,verifyAdminSecondFactor} from '@makani/api-client';
 import {adminChallenge,assignmentInput,compoundLeadChange,idempotencyKey,planRequestDecline,reportDecision,sponsorInput,viewingId} from '@makani/validation';
+import {revalidatePath} from 'next/cache';
 import {cookies} from 'next/headers';
 import {redirect} from 'next/navigation';
 import {staffCookie,staffPublicOptions,staffRefresh,staffOrigin,withStaffRetry,writeStaffTokens} from './session.mjs';
@@ -12,30 +13,41 @@ import {staffCookie,staffPublicOptions,staffRefresh,staffOrigin,withStaffRetry,w
 export async function signInStaff(locale,form) {
   if (locale!=='ar' && locale!=='en') redirect('/ar/commerce?error=1');
   const origin=await staffOrigin();
-  if (!origin) redirect(`/${locale}/commerce?error=1`);
+  if (!origin) redirect(`/${locale}/commerce?error=origin`);
+  const email=String(form.get('email')??'').trim();
+  const password=String(form.get('password')??'');
+  if (!email || !password) redirect(`/${locale}/commerce?error=invalid_credentials`);
   const publicOptions=await staffPublicOptions();
-  const result=await login({email:String(form.get('email')??''),password:String(form.get('password')??''),platform:'WEB'},publicOptions).catch(()=>null);
-  if (result?.status!==200) redirect(`/${locale}/commerce?error=1`);
+  const result=await login({email,password,platform:'WEB'},publicOptions).catch(()=>null);
+  if (!result || result.status>=500) redirect(`/${locale}/commerce?error=unavailable`);
+  if (result.status===429) redirect(`/${locale}/commerce?error=rate_limited`);
+  if (result.status!==200) redirect(`/${locale}/commerce?error=invalid_credentials`);
   const profileHeaders=new Headers(publicOptions.headers);
   profileHeaders.set('authorization','Bearer '+result.data.accessToken);
   const profile=await getMe({...publicOptions,headers:profileHeaders}).catch(()=>null);
-  if (profile?.status!==200 || !['ADMIN','MODERATOR'].includes(profile.data.role)) {
+  if (!profile || profile.status>=500) {
     await logout({refreshToken:result.data.refreshToken},publicOptions).catch(()=>null);
-    redirect(`/${locale}/commerce?error=1`);
+    redirect(`/${locale}/commerce?error=unavailable`);
+  }
+  if (profile.status!==200 || !['ADMIN','MODERATOR'].includes(profile.data.role)) {
+    await logout({refreshToken:result.data.refreshToken},publicOptions).catch(()=>null);
+    redirect(`/${locale}/commerce?error=forbidden`);
   }
   await writeStaffTokens(result.data, origin);
+  revalidatePath('/', 'layout');
   redirect(`/${locale}/commerce`);
 }
 
 /** @param {string} locale */
 export async function signOutStaff(locale) {
   if (locale!=='ar' && locale!=='en') redirect('/ar/commerce');
-  if (!(await staffOrigin())) redirect(`/${locale}/commerce?error=1`);
+  if (!(await staffOrigin())) redirect(`/${locale}/commerce?error=origin`);
   const jar=await cookies();
   const refresh=jar.get(staffRefresh)?.value;
   if (refresh) await logout({refreshToken:refresh},await staffPublicOptions()).catch(()=>null);
-  jar.delete(staffCookie);
-  jar.delete(staffRefresh);
+  jar.delete({name:staffCookie,path:'/'});
+  jar.delete({name:staffRefresh,path:'/'});
+  revalidatePath('/', 'layout');
   redirect(`/${locale}/commerce`);
 }
 

@@ -52,8 +52,8 @@ export async function renewStaff() {
     return true;
   }
   if (response && (response.status === 401 || Number(response.status) === 403)) {
-    jar.delete(staffCookie);
-    jar.delete(staffRefresh);
+    jar.delete({name: staffCookie, path: '/'});
+    jar.delete({name: staffRefresh, path: '/'});
   }
   return false;
 }

@@ -1,14 +1,25 @@
+import {randomUUID} from 'node:crypto';
+import {hash} from '@node-rs/argon2';
 import pg from 'pg';
+
+if (process.env.NODE_ENV === 'production') {
+  throw new Error('Refusing to run local demo seed in production.');
+}
 
 const connectionString = process.env.DATABASE_URL
   || 'postgres://makani:makani_dev@127.0.0.1:15432/makani_dev';
 
 /**
  * Seeds realistic, idempotent demo Egyptian real-estate listings (6 SALE + 6 RENT)
- * into PostgreSQL so local development immediately displays live published properties.
+ * and a local development ADMIN account into PostgreSQL so local development
+ * immediately displays live published properties and supports Admin console sign-in.
  */
 const DEMO_USER_ID = '01990000-0000-7000-8000-000000000100';
 const DEMO_USER_EMAIL = 'demo-lister@makani.local';
+const DEMO_ADMIN_ID = '01990000-0000-7000-8000-000000000001';
+const DEMO_ADMIN_EMAIL = (process.env.DEMO_ADMIN_EMAIL || 'admin.demo@makani.local').trim().toLowerCase();
+const DEMO_ADMIN_PASSWORD = process.env.DEMO_ADMIN_PASSWORD || 'MakaniAdmin!2026';
+const ARGON_OPTIONS = {memoryCost: 19456, timeCost: 2, parallelism: 1};
 
 /** @param {pg.PoolClient} client @param {string} govSlug @param {string} [citySlug] @param {string} [districtSlug] */
 async function resolveArea(client, govSlug, citySlug, districtSlug) {
@@ -169,6 +180,30 @@ try {
       ON CONFLICT (id) DO UPDATE SET status = 'ACTIVE', deleted_at = NULL, role = 'LISTER', is_verified_badge = true
     `, [DEMO_USER_ID, DEMO_USER_EMAIL]);
 
+    // 2. Ensure local demo ADMIN account exists with a valid Argon2id hash and ACTIVE status
+    const adminPasswordHash = await hash(DEMO_ADMIN_PASSWORD, ARGON_OPTIONS);
+    const existingAdmin = await client.query(
+      'SELECT id FROM users WHERE email = $1 AND deleted_at IS NULL LIMIT 1',
+      [DEMO_ADMIN_EMAIL],
+    );
+    if (existingAdmin.rowCount) {
+      await client.query(`
+        UPDATE users
+        SET password_hash = $2,
+            role = 'ADMIN',
+            status = 'ACTIVE',
+            deleted_at = NULL,
+            email_verified_at = COALESCE(email_verified_at, now()),
+            updated_at = now()
+        WHERE id = $1
+      `, [existingAdmin.rows[0].id, adminPasswordHash]);
+    } else {
+      await client.query(`
+        INSERT INTO users (id, email, password_hash, email_verified_at, full_name, role, status)
+        VALUES ($1, $2, $3, now(), 'مدير المنصة التجريبي', 'ADMIN', 'ACTIVE')
+      `, [DEMO_ADMIN_ID, DEMO_ADMIN_EMAIL, adminPasswordHash]);
+    }
+
     const {rows: catRows} = await client.query('SELECT id, slug FROM categories');
     const catBySlug = new Map(catRows.map(r => [r.slug, r.id]));
 
@@ -271,11 +306,25 @@ try {
         ON CONFLICT (property_id) DO UPDATE SET version = EXCLUDED.version, projection = EXCLUDED.projection, expires_at = EXCLUDED.expires_at
       `, [propId, JSON.stringify(projection), expiresAt]);
 
+      const eventId = randomUUID();
+      await client.query(`
+        INSERT INTO outbox_events (id, event, aggregate_id, payload)
+        VALUES ($1, 'property.published', $2, $3::jsonb)
+      `, [eventId, propId, JSON.stringify({
+        schemaVersion: 1,
+        eventId,
+        type: 'property.published',
+        occurredAt: new Date().toISOString(),
+        propertyId: propId,
+        version: 2,
+        projection,
+      })]);
+
       seeded++;
     }
 
     await client.query('COMMIT');
-    console.log(JSON.stringify({seededDemoListings: seeded, listerEmail: DEMO_USER_EMAIL}));
+    console.log(JSON.stringify({seededDemoListings: seeded, listerEmail: DEMO_USER_EMAIL, adminEmail: DEMO_ADMIN_EMAIL}));
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});
     throw error;

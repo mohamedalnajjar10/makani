@@ -21,6 +21,9 @@ const securityHeaders = [
 
 export default {
   poweredByHeader: false,
+  outputFileTracingIncludes: {
+    '/maplibre-gl-worker.mjs': ['../../node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs', './node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs'],
+  },
   async headers() {
     return [{source: '/:path*', headers: securityHeaders}];
   },

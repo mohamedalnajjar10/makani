@@ -181,15 +181,19 @@ export class PropertySearchSource {
   }
 
   /**
-   * In production or explicit `postgres` mode, PostgreSQL is the sole source of truth.
-   * In non-production `auto` mode (local dev / parallel Playwright), real Postgres rows are
+   * In production, local development, or explicit `postgres` mode, PostgreSQL is the sole
+   * source of truth so every discovered listing supports live detail, contact reveal,
+   * viewing requests, and favorites consistently.
+   * In automated test runs (`auto` outside production/development), real Postgres rows are
    * merged with isolated Phase 3 fixtures (Postgres wins on refCode collision) so concurrent
    * Phase 2 and Phase 3 test suites never starve each other.
    */
   shouldIncludeFixtures() {
     if (this.mode === 'fixture') return true;
     if (this.mode === 'postgres') return false;
-    return process.env.NODE_ENV !== 'production';
+    if (process.env.NODE_ENV === 'production' || process.env.NODE_ENV === 'development') return false;
+    if ((process.env.MAKANI_ENV || '').toLowerCase() === 'development') return false;
+    return true;
   }
 
   /**
