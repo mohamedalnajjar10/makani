@@ -130,7 +130,8 @@ export function OtpVerifySection({
             type="submit"
             variant="whatsapp"
             size="lg"
-            disabled={verifyPending || expired}
+            loading={verifyPending}
+            disabled={expired}
             className="w-fit"
           >
             {copy.verifyPhone}
@@ -164,7 +165,8 @@ export function OtpVerifySection({
             type="submit"
             variant={expired && !limitReached ? 'secondary' : 'outline'}
             size="md"
-            disabled={resendPending || !expired || limitReached}
+            loading={resendPending}
+            disabled={!expired || limitReached}
             className="w-fit"
           >
             {expired
